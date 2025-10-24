@@ -82,7 +82,6 @@ const keralaCities = [
 
 const popularSearches = [
   { name: 'Venue', imageId: 'popular-venue' },
-  { name: 'Mehndi / Henna Artists', imageId: 'popular-henna' },
   { name: 'Catering', imageId: 'popular-catering' },
   { name: 'Rental Wears', imageId: 'popular-rental-wears' },
   { name: 'Gold & Diamond', imageId: 'popular-gold-diamond' },
