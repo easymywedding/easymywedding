@@ -94,7 +94,7 @@ export default function Home() {
           </CarouselContent>
         </Carousel>
         <div className="absolute inset-0 bg-black/50" />
-        <div className="relative z-10 max-w-4xl p-4 text-center flex flex-col items-center justify-center h-full mx-auto">
+        <div className="absolute inset-0 z-10 max-w-4xl p-4 text-center flex flex-col items-center justify-center h-full mx-auto">
           <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold !leading-tight tracking-tighter">
             Crafting Unforgettable{' '}
             <span className="text-primary">Kerala</span> Weddings
