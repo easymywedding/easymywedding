@@ -104,10 +104,10 @@ export default function Home() {
       </section>
 
       {/* Popular Searches Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-24 bg-white/90">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold text-slate-800">
               Popular Searches
             </h2>
           </div>
@@ -116,6 +116,11 @@ export default function Home() {
               align: 'start',
               loop: true,
             }}
+            plugins={[
+              Autoplay({
+                delay: 3000,
+              }),
+            ]}
             className="w-full mt-12"
           >
             <CarouselContent>
@@ -203,13 +208,13 @@ export default function Home() {
       </section>
 
       {/* Featured Vendors Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-24 bg-white/90">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold text-slate-800">
               Featured Vendors
             </h2>
-            <p className="mt-4 text-muted-foreground text-lg">
+            <p className="mt-4 text-slate-600 text-lg">
               Handpicked professionals to bring your wedding vision to life.
             </p>
           </div>
@@ -234,13 +239,13 @@ export default function Home() {
                     )}
                   </div>
                   <CardContent className="p-4">
-                    <CardTitle className="font-headline text-xl">
+                    <CardTitle className="font-headline text-xl text-slate-800">
                       {vendor.name}
                     </CardTitle>
                     <p className="text-sm font-semibold text-primary mt-1">
                       {vendor.service}
                     </p>
-                    <p className="text-sm text-muted-foreground mt-2">
+                    <p className="text-sm text-slate-600 mt-2">
                       {vendor.priceRange}
                     </p>
                   </CardContent>
