@@ -41,6 +41,7 @@ import {
   Music,
   MapPin,
   Briefcase,
+  Search,
 } from 'lucide-react';
 import { featuredVendors, weddingThemes } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
