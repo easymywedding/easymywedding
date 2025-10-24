@@ -115,7 +115,7 @@ export const vendorMenu = [
     items: [
       { title: 'Bridal Makeup', href: '/vendors/bridal-makeup' },
       { title: 'Family Makeup', href: '/vendors/family-makeup' },
-      { title: 'Henna Artist', href: '/vendors/henna' },
+      { title: 'Mehndi / Henna Artist', href: '/vendors/henna' },
     ],
     viewAll: { title: 'View All Artists', href: '/vendors/artists' },
   },
