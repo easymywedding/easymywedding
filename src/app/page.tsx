@@ -82,7 +82,7 @@ const keralaCities = [
 
 const popularSearches = [
   { name: 'Venue', imageId: 'popular-venue' },
-  { name: 'Mehandi', imageId: 'popular-mehandi' },
+  { name: 'Mehandi Artists', imageId: 'popular-mehandi' },
   { name: 'Catering', imageId: 'popular-catering' },
   { name: 'Rental Wears', imageId: 'popular-rental-wears' },
   { name: 'Gold & Diamond', imageId: 'popular-gold-diamond' },
@@ -359,5 +359,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
