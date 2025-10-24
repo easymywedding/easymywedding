@@ -1,3 +1,159 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { ArrowRight } from 'lucide-react';
+import { featuredVendors, weddingThemes } from '@/lib/data';
+import { getImageById } from '@/lib/placeholder-images';
+
 export default function Home() {
-  return <></>;
+  const heroImage = getImageById('hero-wedding');
+
+  return (
+    <div>
+      {/* Hero Section */}
+      <section className="relative h-[60vh] md:h-[80vh] w-full flex items-center justify-center text-center text-white">
+        {heroImage && (
+          <Image
+            src={heroImage.imageUrl}
+            alt={heroImage.description}
+            fill
+            className="object-cover"
+            priority
+            data-ai-hint={heroImage.imageHint}
+          />
+        )}
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative z-10 max-w-4xl p-4">
+          <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold !leading-tight tracking-tighter">
+            Crafting Unforgettable{' '}
+            <span className="text-primary">Kerala</span> Weddings
+          </h1>
+          <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-neutral-200">
+            Discover the best vendors and themes to make your special day a
+            masterpiece of tradition and elegance.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Button size="lg" asChild>
+              <Link href="/vendors">
+                Explore Vendors <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+            <Button size="lg" variant="secondary" asChild>
+              <Link href="/register">Become a Vendor</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Wedding Themes Section */}
+      <section className="py-16 md:py-24">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">
+              Curated Wedding Themes
+            </h2>
+            <p className="mt-4 text-muted-foreground text-lg">
+              Inspiration for every couple, from timeless traditions to modern
+              chic.
+            </p>
+          </div>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            {weddingThemes.map((theme) => {
+              const themeImage = getImageById(theme.imageId);
+              return (
+                <Card
+                  key={theme.id}
+                  className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300"
+                >
+                  <CardHeader className="p-0">
+                    {themeImage && (
+                      <Image
+                        src={themeImage.imageUrl}
+                        alt={themeImage.description}
+                        width={600}
+                        height={400}
+                        className="object-cover w-full h-60 group-hover:scale-105 transition-transform duration-300"
+                        data-ai-hint={themeImage.imageHint}
+                      />
+                    )}
+                  </CardHeader>
+                  <CardContent className="p-6">
+                    <CardTitle className="font-headline text-2xl">
+                      {theme.name}
+                    </CardTitle>
+                    <CardDescription className="mt-2">
+                      {theme.description}
+                    </CardDescription>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Vendors Section */}
+      <section className="bg-card py-16 md:py-24">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">
+              Featured Vendors
+            </h2>
+            <p className="mt-4 text-muted-foreground text-lg">
+              Handpicked professionals to bring your wedding vision to life.
+            </p>
+          </div>
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featuredVendors.map((vendor) => {
+              const vendorImage = getImageById(vendor.imageId);
+              return (
+                <Card
+                  key={vendor.id}
+                  className="overflow-hidden hover:shadow-2xl transition-shadow duration-300"
+                >
+                  <div className="overflow-hidden">
+                    {vendorImage && (
+                      <Image
+                        src={vendorImage.imageUrl}
+                        alt={vendorImage.description}
+                        width={400}
+                        height={300}
+                        className="object-cover w-full h-52 transition-transform duration-300 group-hover:scale-105"
+                        data-ai-hint={vendorImage.imageHint}
+                      />
+                    )}
+                  </div>
+                  <CardContent className="p-4">
+                    <CardTitle className="font-headline text-xl">
+                      {vendor.name}
+                    </CardTitle>
+                    <p className="text-sm font-semibold text-primary mt-1">
+                      {vendor.service}
+                    </p>
+                    <p className="text-sm text-muted-foreground mt-2">
+                      {vendor.priceRange}
+                    </p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+          <div className="mt-12 text-center">
+            <Button size="lg" variant="outline" asChild>
+              <Link href="/vendors">
+                View All Vendors <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-wedding",
+      "description": "A beautiful Kerala wedding ceremony.",
+      "imageUrl": "https://images.unsplash.com/photo-1671852781674-c7dca34a1964?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxrZXJhbGElMjB3ZWRkaW5nfGVufDB8fHx8MTc2MTMyNDAzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kerala wedding"
+    },
+    {
+      "id": "theme-traditional",
+      "description": "Traditional Kerala sadhya feast.",
+      "imageUrl": "https://images.unsplash.com/photo-1612198446591-45aaa3a998d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0cmFkaXRpb25hbCUyMGZlYXN0fGVufDB8fHx8MTc2MTMyNDAzOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "traditional feast"
+    },
+    {
+      "id": "theme-modern",
+      "description": "A modern floral arrangement for a wedding.",
+      "imageUrl": "https://images.unsplash.com/photo-1615562715372-72b770f9d32c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjB3ZWRkaW5nfGVufDB8fHx8MTc2MTMyNDAzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern wedding"
+    },
+    {
+      "id": "theme-beach",
+      "description": "A beachside wedding setup.",
+      "imageUrl": "https://images.unsplash.com/photo-1556381255-0aaad4453d4d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxiZWFjaCUyMHdlZGRpbmd8ZW58MHx8fHwxNzYxMzI0MDM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beach wedding"
+    },
+    {
+      "id": "vendor-photographer-1",
+      "description": "A photographer capturing a wedding moment.",
+      "imageUrl": "https://images.unsplash.com/photo-1503525443530-339273ca8a86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3ZWRkaW5nJTIwcGhvdG9ncmFwaGVyfGVufDB8fHx8MTc2MTMyNDAzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding photographer"
+    },
+    {
+      "id": "vendor-caterer-1",
+      "description": "Delicious food spread by a wedding caterer.",
+      "imageUrl": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3ZWRkaW5nJTIwZm9vZHxlbnwwfHx8fDE3NjEzMjQwMzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding food"
+    },
+    {
+      "id": "vendor-venue-1",
+      "description": "An elegant wedding venue.",
+      "imageUrl": "https://images.unsplash.com/photo-1670529776180-60e4132ab90c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwdmVudWV8ZW58MHx8fHwxNzYxMzA5OTE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding venue"
+    },
+    {
+      "id": "vendor-makeup-1",
+      "description": "A bride getting her makeup done.",
+      "imageUrl": "https://images.unsplash.com/photo-1684868265714-fd2300637c23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYxMjMwNDkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bridal makeup"
+    }
+  ]
 }
