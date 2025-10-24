@@ -42,6 +42,7 @@ import {
   MapPin,
   Briefcase,
   Search,
+  Hand,
 } from 'lucide-react';
 import { featuredVendors, weddingThemes } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
@@ -63,6 +64,7 @@ const vendorCategories = [
   { name: 'Wedding cards', icon: Mail },
   { name: 'Rental Cars', icon: Car },
   { name: 'Entertainment', icon: Music },
+  { name: 'Mehandi Artists', icon: Hand },
 ];
 
 const keralaCities = [
