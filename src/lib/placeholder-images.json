@@ -61,34 +61,40 @@
       "imageHint": "bridal makeup"
     },
     {
-      "id": "popular-bridal-wear",
-      "description": "A bride in beautiful traditional bridal wear.",
-      "imageUrl": "https://images.unsplash.com/photo-1693026211298-65ac2243fadc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxicmlkYWwlMjB3ZWFyfGVufDB8fHx8MTc2MTMyNjAyNXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "bridal wear"
-    },
-    {
-      "id": "popular-bridal-makeup",
-      "description": "A close-up of a bride's intricate makeup.",
-      "imageUrl": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YnJpZGFsJTIwbWFrZXVwfGVufDB8fHx8MTc2MTIzMDQ5MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "bridal makeup"
-    },
-    {
-      "id": "popular-photographers",
-      "description": "A wedding photographer capturing a moment.",
-      "imageUrl": "https://images.unsplash.com/photo-1661668724998-fd8c24e1cd1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwcGhvdG9ncmFwaGVyfGVufDB8fHx8MTc2MTMyNDAzOHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "wedding photographer"
-    },
-    {
-      "id": "popular-invitations",
-      "description": "Elegant and creative wedding invitations.",
-      "imageUrl": "https://images.unsplash.com/photo-1612619732485-1ae018b63c55?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3ZWRkaW5nJTIwaW52aXRhdGlvbnxlbnwwfHx8fDE3NjEyMjQyMTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "wedding invitation"
-    },
-    {
       "id": "popular-catering",
       "description": "A delicious spread of wedding catering food.",
-      "imageUrl": "https://images.unsplash.com/photo-1613067532415-90df85362423?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3ZWRkaW5nJTIwZm9vZHxlbnwwfHx8fDE3NjEzMjQwMzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "wedding food"
+      "imageUrl": "https://images.unsplash.com/photo-1527751171053-6ac5ec50000b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwY2F0ZXJpbmd8ZW58MHx8fHwxNzYxMzIyNTk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding catering"
+    },
+    {
+      "id": "popular-venue",
+      "description": "An elegant wedding venue hall.",
+      "imageUrl": "https://images.unsplash.com/photo-1721677337543-37b07e7e28b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3ZWRkaW5nJTIwdmVudWV8ZW58MHx8fHwxNzYxMzA5OTE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding venue"
+    },
+    {
+      "id": "popular-mehandi",
+      "description": "A bride with intricate mehandi designs on her hands.",
+      "imageUrl": "https://images.unsplash.com/photo-1695634621375-0b66a9d5d1bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtZWhhbmRpJTIwZGVzaWdufGVufDB8fHx8MTc2MTMzNzY1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mehandi design"
+    },
+    {
+      "id": "popular-rental-wears",
+      "description": "A collection of beautiful rental wedding dresses.",
+      "imageUrl": "https://images.unsplash.com/photo-1667580385419-fd00f32b3265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwZHJlc3Nlc3xlbnwwfHx8fDE3NjEzMzc2NTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding dresses"
+    },
+    {
+      "id": "popular-gold-diamond",
+      "description": "Exquisite gold and diamond wedding jewelry.",
+      "imageUrl": "https://images.unsplash.com/photo-1610047614301-13c63f00c032?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwamV3ZWxyeXxlbnwwfHx8fDE3NjEzMzc2NTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding jewelry"
+    },
+    {
+      "id": "popular-rental-jewellery",
+      "description": "A variety of rental jewellery for weddings.",
+      "imageUrl": "https://images.unsplash.com/photo-1667419941709-7db68fe7828f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZW50YWwlMjBqZXdlbGxlcnl8ZW58MHx8fHwxNzYxMzM3NjU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rental jewellery"
     }
   ]
 }

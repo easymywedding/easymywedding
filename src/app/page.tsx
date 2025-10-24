@@ -81,11 +81,12 @@ const keralaCities = [
 ];
 
 const popularSearches = [
-  { name: 'Bridal Wear', imageId: 'popular-bridal-wear' },
-  { name: 'Bridal Makeup', imageId: 'popular-bridal-makeup' },
-  { name: 'Photographers', imageId: 'popular-photographers' },
-  { name: 'Invitations', imageId: 'popular-invitations' },
-  { name: 'Catering Services', imageId: 'popular-catering' },
+  { name: 'Venue', imageId: 'popular-venue' },
+  { name: 'Mehandi', imageId: 'popular-mehandi' },
+  { name: 'Catering', imageId: 'popular-catering' },
+  { name: 'Rental Wears', imageId: 'popular-rental-wears' },
+  { name: 'Gold & Diamond', imageId: 'popular-gold-diamond' },
+  { name: 'Rental Jewellery', imageId: 'popular-rental-jewellery' },
 ];
 
 export default function Home() {
@@ -358,3 +359,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
