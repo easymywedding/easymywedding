@@ -72,3 +72,126 @@ export const vendors: Vendor[] = [
 ];
 
 export const featuredVendors = vendors.slice(0, 3);
+
+
+export const vendorMenu = [
+    {
+      title: 'Photographers',
+      items: [
+        { title: 'Photographers', href: '/vendors/photographers' },
+      ],
+      viewAll: { title: 'View All Photographers', href: '/vendors/photographers' },
+    },
+    {
+      title: 'Makeup',
+      items: [
+        { title: 'Bridal Makeup', href: '/vendors/bridal-makeup' },
+        { title: 'Family Makeup', href: '/vendors/family-makeup' },
+      ],
+      viewAll: { title: 'View All Makeup', href: '/vendors/makeup' },
+    },
+    {
+      title: 'Pre Wedding Shoot',
+      items: [
+        { title: 'Pre Wedding Shoot Locations', href: '/vendors/pre-wedding-locations' },
+        { title: 'Pre Wedding Photographers', href: '/vendors/pre-wedding-photographers' },
+      ],
+    },
+    {
+      title: 'Planning & Decor',
+      items: [
+        { title: 'Wedding Planners', href: '/vendors/planners' },
+        { title: 'Decorators', href: '/vendors/decorators' },
+      ],
+      viewAll: { title: 'View All Planning & Decor', href: '/vendors/planning-decor' },
+    },
+    {
+      title: 'Bridal Wear',
+      items: [
+        { title: 'Bridal Lehengas', href: '/vendors/lehengas' },
+        { title: 'Kanjeevaram / Silk Sarees', href: '/vendors/sarees' },
+        { title: 'Cocktail Gowns', href: '/vendors/gowns' },
+        { title: 'Trousseau Sarees', href: '/vendors/trousseau-sarees' },
+        { title: 'Bridal Lehenga on Rent', href: '/vendors/lehenga-rent' },
+      ],
+      viewAll: { title: 'View All Bridal Wear', href: '/vendors/bridal-wear' },
+    },
+    {
+      title: 'Groom Wear',
+      items: [
+        { title: 'Sherwani', href: '/vendors/sherwani' },
+        { title: 'Wedding Suits / Tuxes', href: '/vendors/suits' },
+        { title: 'Sherwani On Rent', href: '/vendors/sherwani-rent' },
+      ],
+      viewAll: { title: 'View All Groom Wear', href: '/vendors/groom-wear' },
+    },
+    {
+      title: 'Mehndi',
+      items: [
+        { title: 'Mehendi Artist', href: '/vendors/mehndi' },
+      ],
+      viewAll: { title: 'View All Mehndi', href: '/vendors/mehndi' },
+    },
+    {
+      title: 'Jewellery & Accessories',
+      items: [
+        { title: 'Jewellery', href: '/vendors/jewellery' },
+        { title: 'Flower Jewellery', href: '/vendors/flower-jewellery' },
+        { title: 'Bridal Jewellery on Rent', href: '/vendors/jewellery-rent' },
+        { title: 'Accessories', href: '/vendors/accessories' },
+      ],
+      viewAll: { title: 'View All Jewellery & Accessories', href: '/vendors/jewellery-accessories' },
+    },
+    {
+      title: 'Invites & Gifts',
+      items: [
+        { title: 'Invitations', href: '/vendors/invitations' },
+        { title: 'Favors', href: '/vendors/favors' },
+        { title: 'Trousseau Packers', href: '/vendors/trousseau-packers' },
+        { title: 'Invitation Gifts', href: '/vendors/invitation-gifts' },
+        { title: 'Mehndi Favors', href: '/vendors/mehndi-favors' },
+      ],
+      viewAll: { title: 'View All Invites & Gifts', href: '/vendors/invites-gifts' },
+    },
+    {
+      title: 'Food',
+      items: [
+        { title: 'Catering Services', href: '/vendors/catering' },
+        { title: 'Cake', href: '/vendors/cake' },
+        { title: 'Chaat & Food Stalls', href: '/vendors/chaat' },
+        { title: 'Bartenders', href: '/vendors/bartenders' },
+      ],
+      viewAll: { title: 'View All Food', href: '/vendors/food' },
+    },
+    {
+      title: 'Pandits',
+      items: [
+        { title: 'Wedding Pandits', href: '/vendors/pandits' },
+      ],
+    },
+    {
+      title: 'Music & Dance',
+      items: [
+        { title: 'DJs', href: '/vendors/djs' },
+        { title: 'Sangeet Choreographer', href: '/vendors/choreographer' },
+        { title: 'Wedding Entertainment', href: '/vendors/entertainment' },
+      ],
+      viewAll: { title: 'View All Music & Dance', href: '/vendors/music-dance' },
+    },
+    {
+        title: 'Bridal Grooming',
+        items: [
+            { title: 'Beauty and Wellness', href: '/vendors/bridal-grooming' },
+        ]
+    }
+  ].reduce((acc, curr) => {
+      // a little hack to chunk the array into columns for the UI
+      const last = acc[acc.length - 1];
+      if (!last || last.length === 4) {
+        acc.push([curr]);
+      } else {
+        last.push(curr);
+      }
+      return acc;
+  }, [] as { title: string, items: { title: string, href: string }[], viewAll?: { title: string, href: string } }[][]).flat();
+  
