@@ -9,7 +9,22 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { ArrowRight, Utensils, Camera, Building, Palette, MicVocal, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  Utensils,
+  Camera,
+  Building,
+  Palette,
+  MicVocal,
+  Users,
+  Gem,
+  Shirt,
+  Sparkles,
+  Cake,
+  Mail,
+  Car,
+  Music,
+} from 'lucide-react';
 import { featuredVendors, weddingThemes } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
 import {
@@ -27,6 +42,14 @@ const vendorCategories = [
   { name: 'Food & Caterings', icon: Utensils },
   { name: 'Photo & Videography', icon: Camera },
   { name: 'Beauty & Grooming', icon: MicVocal },
+  { name: 'Gold & Diamonds', icon: Gem },
+  { name: 'Fashion & Jwellers', icon: Shirt },
+  { name: 'Rental Jwellers', icon: Sparkles },
+  { name: 'Rental wedding dress', icon: Shirt },
+  { name: 'Wedding Cakes', icon: Cake },
+  { name: 'Wedding cards', icon: Mail },
+  { name: 'Rental Cars', icon: Car },
+  { name: 'Entertainment', icon: Music },
 ];
 
 export default function Home() {
@@ -51,21 +74,22 @@ export default function Home() {
           onMouseLeave={plugin.current.reset}
           opts={{ loop: true }}
         >
-          <CarouselContent className='h-full'>
-            {heroImages.map((image) => (
-              image && (
-              <CarouselItem key={image.id} className='h-full'>
-                <Image
-                  src={image.imageUrl}
-                  alt={image.description}
-                  fill
-                  className="object-cover"
-                  priority={heroImages.indexOf(image) === 0}
-                  data-ai-hint={image.imageHint}
-                />
-              </CarouselItem>
-              )
-            ))}
+          <CarouselContent className="h-full">
+            {heroImages.map(
+              (image) =>
+                image && (
+                  <CarouselItem key={image.id} className="h-full">
+                    <Image
+                      src={image.imageUrl}
+                      alt={image.description}
+                      fill
+                      className="object-cover"
+                      priority={heroImages.indexOf(image) === 0}
+                      data-ai-hint={image.imageHint}
+                    />
+                  </CarouselItem>
+                )
+            )}
           </CarouselContent>
         </Carousel>
         <div className="absolute inset-0 bg-black/50" />
@@ -205,22 +229,25 @@ export default function Home() {
               Find exactly who you're looking for.
             </p>
           </div>
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {vendorCategories.map((category) => (
-              <div
+              <Card
                 key={category.name}
-                className="flex flex-col items-center text-center gap-4"
+                className="group hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center p-6"
               >
-                <div className="bg-primary/10 p-4 rounded-full">
-                  <category.icon className="w-8 h-8 text-primary" />
+                <div className="bg-primary/10 p-4 rounded-full group-hover:bg-primary/20 transition-colors">
+                  <category.icon className="w-10 h-10 text-primary" />
                 </div>
-                <h3 className="font-semibold">{category.name}</h3>
-              </div>
+                <CardHeader className="p-4">
+                  <CardTitle className="text-lg font-semibold">
+                    {category.name}
+                  </CardTitle>
+                </CardHeader>
+              </Card>
             ))}
           </div>
         </div>
       </section>
-
     </div>
   );
 }
