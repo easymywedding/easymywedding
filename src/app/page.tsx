@@ -114,16 +114,6 @@ export default function Home() {
             Discover the best vendors and themes to make your special day a
             masterpiece of tradition and elegance.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button size="lg" asChild>
-              <Link href="/vendors">
-                Explore Vendors <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-            <Button size="lg" variant="secondary" asChild>
-              <Link href="/register">Become a Vendor</Link>
-            </Button>
-          </div>
           <div className="mt-8 w-full max-w-3xl mx-auto bg-white rounded-md shadow-lg">
             <div className="grid grid-cols-1 md:grid-cols-[1fr,1fr,auto] items-center">
               <Select>
