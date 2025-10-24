@@ -124,13 +124,13 @@ export default function Home() {
               <Link href="/register">Become a Vendor</Link>
             </Button>
           </div>
-          <div className="mt-8 w-full max-w-2xl mx-auto bg-white/90 backdrop-blur-sm rounded-full p-2 shadow-2xl">
-            <div className="grid grid-cols-1 md:grid-cols-[1fr,1fr,auto] gap-2 items-center">
+          <div className="mt-8 w-full max-w-3xl mx-auto bg-white rounded-md shadow-lg">
+            <div className="grid grid-cols-1 md:grid-cols-[1fr,1fr,auto] items-center">
               <Select>
-                <SelectTrigger className="w-full h-12 bg-transparent border-0 rounded-full text-foreground focus:ring-0">
-                  <div className="flex items-center gap-2 pl-2">
+                <SelectTrigger className="w-full h-14 bg-white border-0 rounded-l-md text-foreground focus:ring-0 text-left px-4">
+                  <div className="flex items-center gap-2">
                     <Briefcase className="h-5 w-5 text-muted-foreground" />
-                    <SelectValue placeholder="Vendor type" />
+                    <SelectValue placeholder="Select vendor type" />
                   </div>
                 </SelectTrigger>
                 <SelectContent>
@@ -141,10 +141,10 @@ export default function Home() {
                   ))}
                 </SelectContent>
               </Select>
-              <div className="hidden md:block w-px h-6 bg-border mx-2" />
+              <div className="w-px h-8 bg-border mx-0" />
               <Select>
-                <SelectTrigger className="w-full h-12 bg-transparent border-0 rounded-full text-foreground focus:ring-0">
-                  <div className="flex items-center gap-2 pl-2">
+                <SelectTrigger className="w-full h-14 bg-white border-0 rounded-none text-foreground focus:ring-0 text-left px-4">
+                  <div className="flex items-center gap-2">
                     <MapPin className="h-5 w-5 text-muted-foreground" />
                     <SelectValue placeholder="Select city" />
                   </div>
@@ -157,7 +157,7 @@ export default function Home() {
                   ))}
                 </SelectContent>
               </Select>
-              <Button size="lg" className="rounded-full h-12 w-full md:w-auto px-8">
+              <Button size="lg" className="rounded-r-md rounded-l-none h-14 w-full md:w-auto px-8 bg-pink-600 hover:bg-pink-700 text-white">
                 Get Started
               </Button>
             </div>
@@ -166,7 +166,7 @@ export default function Home() {
       </section>
 
       {/* Popular Searches Section */}
-      <section className="py-16 md:py-24 bg-card">
+      <section className="py-16 md:py-24 bg-white">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">
@@ -270,7 +270,7 @@ export default function Home() {
       </section>
 
       {/* Featured Vendors Section */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-white">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">
@@ -328,10 +328,12 @@ export default function Home() {
       {/* Vendor Categories Section */}
       <section
         className="py-16 md:py-24"
-        style={{
-          '--primary-hsl': '340 82% 76%',
-          '--primary-foreground-hsl': '340 82% 16%',
-        } as React.CSSProperties}
+        style={
+          {
+            '--primary-hsl': '325 82% 56%',
+            '--primary-foreground-hsl': '325 82% 96%',
+          } as React.CSSProperties
+        }
       >
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
