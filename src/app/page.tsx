@@ -78,7 +78,7 @@ export default function Home() {
             {heroImages.map(
               (image, index) =>
                 image && (
-                  <CarouselItem key={image.id} className="h-full">
+                  <CarouselItem key={image.id} className="h-full relative">
                     <Image
                       src={image.imageUrl}
                       alt={image.description}
