@@ -4,29 +4,33 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
+  background-image: url('https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=2029&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
 @layer base {
   :root {
-    --background: 60 56% 91%;
-    --foreground: 255 50% 10%;
-    --card: 60 50% 95%;
-    --card-foreground: 255 50% 10%;
-    --popover: 60 50% 95%;
-    --popover-foreground: 255 50% 10%;
-    --primary: 33 100% 50%;
-    --primary-foreground: 255 50% 98%;
-    --secondary: 270 50% 90%;
-    --secondary-foreground: 270 50% 10%;
-    --muted: 270 50% 94%;
-    --muted-foreground: 255 50% 40%;
-    --accent: 51 100% 50%;
-    --accent-foreground: 255 50% 10%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 60 50% 88%;
-    --input: 60 50% 92%;
-    --ring: 33 100% 50%;
+    --background: 224 71% 4% / 0.5;
+    --foreground: 210 40% 98%;
+    --card: 224 71% 4% / 0.6;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 262 84% 59%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 28% 47%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 262 84% 59%;
     --chart-1: 33 100% 50%;
     --chart-2: 51 100% 50%;
     --chart-3: 220 60% 50%;
@@ -44,25 +48,25 @@ body {
   }
 
   .dark {
-    --background: 247 39% 12%;
-    --foreground: 275 40% 90%;
-    --card: 247 39% 15%;
-    --card-foreground: 275 40% 90%;
-    --popover: 247 39% 12%;
-    --popover-foreground: 275 40% 90%;
-    --primary: 33 100% 50%;
-    --primary-foreground: 33 80% 10%;
-    --secondary: 275 30% 20%;
-    --secondary-foreground: 275 40% 90%;
-    --muted: 275 30% 20%;
-    --muted-foreground: 275 40% 60%;
-    --accent: 51 100% 50%;
-    --accent-foreground: 51 70% 95%;
-    --destructive: 0 63% 40%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 275 30% 25%;
-    --input: 275 30% 25%;
-    --ring: 33 100% 50%;
+    --background: 224 71% 4% / 0.5;
+    --foreground: 210 40% 98%;
+    --card: 224 71% 4% / 0.6;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 262 84% 59%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 28% 47%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 262 84% 59%;
     --chart-1: 33 100% 50%;
     --chart-2: 51 100% 50%;
     --chart-3: 220 70% 60%;
@@ -84,6 +88,7 @@ body {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    /* text-foreground is now set in layout.tsx */
+    /* background is set with the image */
   }
 }
