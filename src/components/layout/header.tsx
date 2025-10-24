@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 
 export function Header() {
   return (
-    <header className={cn("bg-background/80 backdrop-blur-sm sticky top-0 z-40 w-full border-b", "bg-indigo-900/80 border-indigo-700")}>
+    <header className={cn("bg-background/80 backdrop-blur-sm sticky top-0 z-40 w-full border-b")}>
       <div className="container flex h-16 items-center">
         <Link href="/" className="flex items-center gap-2 mr-6">
           <NilavilakkuIcon className="h-6 w-6 text-primary" />

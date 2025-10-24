@@ -31,15 +31,13 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          'font-body antialiased min-h-screen flex flex-col text-foreground'
+          'font-body antialiased min-h-screen flex flex-col'
         )}
       >
-        <div className="min-h-screen w-full bg-background backdrop-blur-sm">
-          <Header />
-          <main className="flex-grow">{children}</main>
-          <Footer />
-          <Toaster />
-        </div>
+        <Header />
+        <main className="flex-grow">{children}</main>
+        <Footer />
+        <Toaster />
       </body>
     </html>
   );

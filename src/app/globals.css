@@ -2,19 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-image: url('https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=2029&auto=format&fit=crop');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-}
-
 @layer base {
   :root {
-    --background: 224 71% 4% / 0.5;
+    --background: 224 71% 4%;
     --foreground: 210 40% 98%;
-    --card: 224 71% 4% / 0.6;
+    --card: 224 71% 4%;
     --card-foreground: 210 40% 98%;
     --popover: 224 71% 4%;
     --popover-foreground: 210 40% 98%;
@@ -48,9 +40,9 @@ body {
   }
 
   .dark {
-    --background: 224 71% 4% / 0.5;
+    --background: 224 71% 4%;
     --foreground: 210 40% 98%;
-    --card: 224 71% 4% / 0.6;
+    --card: 224 71% 4%;
     --card-foreground: 210 40% 98%;
     --popover: 224 71% 4%;
     --popover-foreground: 210 40% 98%;
@@ -88,7 +80,6 @@ body {
     @apply border-border;
   }
   body {
-    /* text-foreground is now set in layout.tsx */
-    /* background is set with the image */
+    @apply bg-background text-foreground;
   }
 }

@@ -104,10 +104,10 @@ export default function Home() {
       </section>
 
       {/* Popular Searches Section */}
-      <section className="py-16 md:py-24 bg-white/90">
+      <section className="py-16 md:py-24 bg-card">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold text-slate-800">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">
               Popular Searches
             </h2>
           </div>
@@ -143,11 +143,11 @@ export default function Home() {
                             data-ai-hint={searchImage.imageHint}
                           />
                         )}
-                        <div className="p-4 bg-card">
-                          <p className="text-center font-semibold text-card-foreground">
+                        <CardContent className="p-4">
+                          <p className="text-center font-semibold">
                             {search.name}
                           </p>
-                        </div>
+                        </CardContent>
                       </Card>
                     </div>
                   </CarouselItem>
@@ -161,13 +161,13 @@ export default function Home() {
       </section>
 
       {/* Wedding Themes Section */}
-      <section className="bg-indigo-900/90 py-16 md:py-24">
+      <section className="bg-card py-16 md:py-24">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold text-white">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">
               Curated Wedding Themes
             </h2>
-            <p className="mt-4 text-indigo-200 text-lg">
+            <p className="mt-4 text-muted-foreground text-lg">
               Inspiration for every couple, from timeless traditions to modern
               chic.
             </p>
@@ -178,7 +178,7 @@ export default function Home() {
               return (
                 <Card
                   key={theme.id}
-                  className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300 bg-indigo-950/80 border-indigo-800 text-white"
+                  className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300"
                 >
                   <CardHeader className="p-0">
                     {themeImage && (
@@ -193,10 +193,10 @@ export default function Home() {
                     )}
                   </CardHeader>
                   <CardContent className="p-6">
-                    <CardTitle className="font-headline text-2xl text-amber-400">
+                    <CardTitle className="font-headline text-2xl text-primary">
                       {theme.name}
                     </CardTitle>
-                    <CardDescription className="mt-2 text-indigo-200">
+                    <CardDescription className="mt-2">
                       {theme.description}
                     </CardDescription>
                   </CardContent>
@@ -208,13 +208,13 @@ export default function Home() {
       </section>
 
       {/* Featured Vendors Section */}
-      <section className="py-16 md:py-24 bg-white/90">
+      <section className="py-16 md:py-24 bg-background">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold text-slate-800">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">
               Featured Vendors
             </h2>
-            <p className="mt-4 text-slate-600 text-lg">
+            <p className="mt-4 text-muted-foreground text-lg">
               Handpicked professionals to bring your wedding vision to life.
             </p>
           </div>
@@ -224,7 +224,7 @@ export default function Home() {
               return (
                 <Card
                   key={vendor.id}
-                  className="overflow-hidden hover:shadow-2xl transition-shadow duration-300 group bg-card text-card-foreground"
+                  className="overflow-hidden hover:shadow-2xl transition-shadow duration-300 group"
                 >
                   <div className="overflow-hidden">
                     {vendorImage && (
