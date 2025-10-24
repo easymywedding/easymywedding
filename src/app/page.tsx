@@ -76,15 +76,16 @@ export default function Home() {
         >
           <CarouselContent className="h-full">
             {heroImages.map(
-              (image) =>
+              (image, index) =>
                 image && (
                   <CarouselItem key={image.id} className="h-full">
                     <Image
                       src={image.imageUrl}
                       alt={image.description}
                       fill
+                      sizes="100vw"
                       className="object-cover"
-                      priority={heroImages.indexOf(image) === 0}
+                      priority={index === 0}
                       data-ai-hint={image.imageHint}
                     />
                   </CarouselItem>
@@ -179,7 +180,7 @@ export default function Home() {
               return (
                 <Card
                   key={vendor.id}
-                  className="overflow-hidden hover:shadow-2xl transition-shadow duration-300"
+                  className="overflow-hidden hover:shadow-2xl transition-shadow duration-300 group"
                 >
                   <div className="overflow-hidden">
                     {vendorImage && (
@@ -229,7 +230,7 @@ export default function Home() {
               Find exactly who you're looking for.
             </p>
           </div>
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
             {vendorCategories.map((category) => (
               <Card
                 key={category.name}
@@ -239,7 +240,7 @@ export default function Home() {
                   <category.icon className="w-10 h-10 text-primary" />
                 </div>
                 <CardHeader className="p-4">
-                  <CardTitle className="text-lg font-semibold">
+                  <CardTitle className="text-lg font-semibold leading-tight">
                     {category.name}
                   </CardTitle>
                 </CardHeader>
