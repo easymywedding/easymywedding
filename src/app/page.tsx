@@ -64,7 +64,7 @@ const vendorCategories = [
   { name: 'Wedding cards', icon: Mail },
   { name: 'Rental Cars', icon: Car },
   { name: 'Entertainment', icon: Music },
-  { name: 'Mehandi Artists', icon: Hand },
+  { name: 'Henna Artists', icon: Hand },
 ];
 
 const keralaCities = [
@@ -82,7 +82,7 @@ const keralaCities = [
 
 const popularSearches = [
   { name: 'Venue', imageId: 'popular-venue' },
-  { name: 'Mehandi Artists', imageId: 'popular-mehandi' },
+  { name: 'Henna Artists', imageId: 'popular-henna' },
   { name: 'Catering', imageId: 'popular-catering' },
   { name: 'Rental Wears', imageId: 'popular-rental-wears' },
   { name: 'Gold & Diamond', imageId: 'popular-gold-diamond' },

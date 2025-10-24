@@ -111,11 +111,11 @@ export const vendorMenu = [
     viewAll: { title: 'View All Photography', href: '/vendors/photography' },
   },
   {
-    title: 'Makeup & Mehndi',
+    title: 'Makeup & Henna',
     items: [
       { title: 'Bridal Makeup', href: '/vendors/bridal-makeup' },
       { title: 'Family Makeup', href: '/vendors/family-makeup' },
-      { title: 'Mehendi Artist', href: '/vendors/mehndi' },
+      { title: 'Henna Artist', href: '/vendors/henna' },
     ],
     viewAll: { title: 'View All Artists', href: '/vendors/artists' },
   },
