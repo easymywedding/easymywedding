@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { NilavilakkuIcon } from '@/components/icons/nilavilakku-icon';
+import { cn } from '@/lib/utils';
 
 export function Header() {
   return (
-    <header className="bg-background/80 backdrop-blur-sm sticky top-0 z-40 w-full border-b">
+    <header className={cn("bg-background/80 backdrop-blur-sm sticky top-0 z-40 w-full border-b", "bg-indigo-900/80 border-indigo-700")}>
       <div className="container flex h-16 items-center">
         <Link href="/" className="flex items-center gap-2 mr-6">
           <NilavilakkuIcon className="h-6 w-6 text-primary" />

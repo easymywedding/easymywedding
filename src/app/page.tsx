@@ -161,13 +161,13 @@ export default function Home() {
       </section>
 
       {/* Wedding Themes Section */}
-      <section className="bg-card py-16 md:py-24">
+      <section className="bg-indigo-900/90 py-16 md:py-24">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold text-white">
               Curated Wedding Themes
             </h2>
-            <p className="mt-4 text-muted-foreground text-lg">
+            <p className="mt-4 text-indigo-200 text-lg">
               Inspiration for every couple, from timeless traditions to modern
               chic.
             </p>
@@ -178,7 +178,7 @@ export default function Home() {
               return (
                 <Card
                   key={theme.id}
-                  className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300"
+                  className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300 bg-indigo-950/80 border-indigo-800 text-white"
                 >
                   <CardHeader className="p-0">
                     {themeImage && (
@@ -193,10 +193,10 @@ export default function Home() {
                     )}
                   </CardHeader>
                   <CardContent className="p-6">
-                    <CardTitle className="font-headline text-2xl">
+                    <CardTitle className="font-headline text-2xl text-amber-400">
                       {theme.name}
                     </CardTitle>
-                    <CardDescription className="mt-2">
+                    <CardDescription className="mt-2 text-indigo-200">
                       {theme.description}
                     </CardDescription>
                   </CardContent>
