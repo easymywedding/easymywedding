@@ -1,3 +1,4 @@
+'use client';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -8,29 +9,67 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Utensils, Camera, Building, Palette, MicVocal, Users } from 'lucide-react';
 import { featuredVendors, weddingThemes } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from '@/components/ui/carousel';
+import Autoplay from 'embla-carousel-autoplay';
+import React from 'react';
+
+const vendorCategories = [
+  { name: 'Wedding Venues / Auditoriums', icon: Building },
+  { name: 'Wedding Planner / Manager or choreography', icon: Users },
+  { name: 'Decoration & stage design', icon: Palette },
+  { name: 'Food & Caterings', icon: Utensils },
+  { name: 'Photo & Videography', icon: Camera },
+  { name: 'Beauty & Grooming', icon: MicVocal },
+];
 
 export default function Home() {
-  const heroImage = getImageById('hero-wedding');
+  const heroImages = [
+    getImageById('hero-hindu-wedding'),
+    getImageById('hero-muslim-wedding'),
+    getImageById('hero-christian-wedding'),
+  ].filter(Boolean);
+
+  const plugin = React.useRef(
+    Autoplay({ delay: 4000, stopOnInteraction: true })
+  );
 
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative h-[60vh] md:h-[80vh] w-full flex items-center justify-center text-center text-white">
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            fill
-            className="object-cover"
-            priority
-            data-ai-hint={heroImage.imageHint}
-          />
-        )}
+      <section className="relative h-[60vh] md:h-[80vh] w-full text-white">
+        <Carousel
+          className="w-full h-full"
+          plugins={[plugin.current]}
+          onMouseEnter={plugin.current.stop}
+          onMouseLeave={plugin.current.reset}
+          opts={{ loop: true }}
+        >
+          <CarouselContent className='h-full'>
+            {heroImages.map((image) => (
+              image && (
+              <CarouselItem key={image.id} className='h-full'>
+                <Image
+                  src={image.imageUrl}
+                  alt={image.description}
+                  fill
+                  className="object-cover"
+                  priority={heroImages.indexOf(image) === 0}
+                  data-ai-hint={image.imageHint}
+                />
+              </CarouselItem>
+              )
+            ))}
+          </CarouselContent>
+        </Carousel>
         <div className="absolute inset-0 bg-black/50" />
-        <div className="relative z-10 max-w-4xl p-4">
+        <div className="relative z-10 max-w-4xl p-4 text-center flex flex-col items-center justify-center h-full mx-auto">
           <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold !leading-tight tracking-tighter">
             Crafting Unforgettable{' '}
             <span className="text-primary">Kerala</span> Weddings
@@ -154,6 +193,34 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Vendor Categories Section */}
+      <section className="py-16 md:py-24">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">
+              Vendor Categories
+            </h2>
+            <p className="mt-4 text-muted-foreground text-lg">
+              Find exactly who you're looking for.
+            </p>
+          </div>
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+            {vendorCategories.map((category) => (
+              <div
+                key={category.name}
+                className="flex flex-col items-center text-center gap-4"
+              >
+                <div className="bg-primary/10 p-4 rounded-full">
+                  <category.icon className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="font-semibold">{category.name}</h3>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }

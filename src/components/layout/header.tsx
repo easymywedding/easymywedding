@@ -23,6 +23,12 @@ export function Header() {
           >
             Vendors
           </Link>
+          <Link
+            href="/wedding-tips"
+            className="text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Wedding Tips
+          </Link>
         </nav>
         <div className="flex flex-1 items-center justify-end gap-2">
           <Button asChild>
