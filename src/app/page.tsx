@@ -10,6 +10,13 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import {
   ArrowRight,
   Utensils,
   Camera,
@@ -27,6 +34,8 @@ import {
 } from 'lucide-react';
 import { featuredVendors, weddingThemes } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
+import Autoplay from 'embla-carousel-autoplay';
+import React from 'react';
 
 const vendorCategories = [
   { name: 'Wedding Venues / Auditoriums', icon: Building },
@@ -43,6 +52,14 @@ const vendorCategories = [
   { name: 'Wedding cards', icon: Mail },
   { name: 'Rental Cars', icon: Car },
   { name: 'Entertainment', icon: Music },
+];
+
+const popularSearches = [
+  { name: 'Bridal Wear', imageId: 'popular-bridal-wear' },
+  { name: 'Bridal Makeup', imageId: 'popular-bridal-makeup' },
+  { name: 'Photographers', imageId: 'popular-photographers' },
+  { name: 'Invitations', imageId: 'popular-invitations' },
+  { name: 'Catering Services', imageId: 'popular-catering' },
 ];
 
 export default function Home() {
@@ -86,8 +103,60 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Wedding Themes Section */}
+      {/* Popular Searches Section */}
       <section className="py-16 md:py-24">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">
+              Popular Searches
+            </h2>
+          </div>
+          <Carousel
+            opts={{
+              align: 'start',
+              loop: true,
+            }}
+            className="w-full mt-12"
+          >
+            <CarouselContent>
+              {popularSearches.map((search) => {
+                const searchImage = getImageById(search.imageId);
+                return (
+                  <CarouselItem
+                    key={search.name}
+                    className="md:basis-1/3 lg:basis-1/5"
+                  >
+                    <div className="p-1">
+                      <Card className="overflow-hidden group">
+                        {searchImage && (
+                          <Image
+                            src={searchImage.imageUrl}
+                            alt={searchImage.description}
+                            width={400}
+                            height={500}
+                            className="object-cover w-full h-80 transition-transform duration-300 group-hover:scale-105"
+                            data-ai-hint={searchImage.imageHint}
+                          />
+                        )}
+                        <div className="p-4 bg-card">
+                          <p className="text-center font-semibold">
+                            {search.name}
+                          </p>
+                        </div>
+                      </Card>
+                    </div>
+                  </CarouselItem>
+                );
+              })}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
+        </div>
+      </section>
+
+      {/* Wedding Themes Section */}
+      <section className="bg-card py-16 md:py-24">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">
@@ -134,7 +203,7 @@ export default function Home() {
       </section>
 
       {/* Featured Vendors Section */}
-      <section className="bg-card py-16 md:py-24">
+      <section className="py-16 md:py-24">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">
@@ -190,7 +259,7 @@ export default function Home() {
       </section>
 
       {/* Vendor Categories Section */}
-      <section className="py-16 md:py-24">
+      <section className="bg-card py-16 md:py-24">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">
