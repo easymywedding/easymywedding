@@ -27,13 +27,6 @@ import {
 } from 'lucide-react';
 import { featuredVendors, weddingThemes } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from '@/components/ui/carousel';
-import Autoplay from 'embla-carousel-autoplay';
-import React from 'react';
 
 const vendorCategories = [
   { name: 'Wedding Venues / Auditoriums', icon: Building },
@@ -53,46 +46,23 @@ const vendorCategories = [
 ];
 
 export default function Home() {
-  const heroImages = [
-    getImageById('hero-hindu-wedding'),
-    getImageById('hero-muslim-wedding'),
-    getImageById('hero-christian-wedding'),
-  ].filter(Boolean);
-
-  const plugin = React.useRef(
-    Autoplay({ delay: 4000, stopOnInteraction: true })
-  );
+  const heroImage = getImageById('hero-hindu-wedding');
 
   return (
     <div>
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[80vh] w-full text-white">
-        <Carousel
-          className="w-full h-full"
-          plugins={[plugin.current]}
-          onMouseEnter={plugin.current.stop}
-          onMouseLeave={plugin.current.reset}
-          opts={{ loop: true }}
-        >
-          <CarouselContent className="h-full">
-            {heroImages.map(
-              (image, index) =>
-                image && (
-                  <CarouselItem key={image.id} className="h-full relative">
-                    <Image
-                      src={image.imageUrl}
-                      alt={image.description}
-                      fill
-                      sizes="100vw"
-                      className="object-cover"
-                      priority={index === 0}
-                      data-ai-hint={image.imageHint}
-                    />
-                  </CarouselItem>
-                )
-            )}
-          </CarouselContent>
-        </Carousel>
+        {heroImage && (
+          <Image
+            src={heroImage.imageUrl}
+            alt={heroImage.description}
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+            data-ai-hint={heroImage.imageHint}
+          />
+        )}
         <div className="absolute inset-0 bg-black/50" />
         <div className="absolute inset-0 z-10 max-w-4xl p-4 text-center flex flex-col items-center justify-center h-full mx-auto">
           <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold !leading-tight tracking-tighter">
