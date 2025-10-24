@@ -144,7 +144,7 @@ export default function Home() {
                           />
                         )}
                         <div className="p-4 bg-card">
-                          <p className="text-center font-semibold">
+                          <p className="text-center font-semibold text-card-foreground">
                             {search.name}
                           </p>
                         </div>
@@ -224,7 +224,7 @@ export default function Home() {
               return (
                 <Card
                   key={vendor.id}
-                  className="overflow-hidden hover:shadow-2xl transition-shadow duration-300 group"
+                  className="overflow-hidden hover:shadow-2xl transition-shadow duration-300 group bg-card text-card-foreground"
                 >
                   <div className="overflow-hidden">
                     {vendorImage && (
@@ -239,13 +239,13 @@ export default function Home() {
                     )}
                   </div>
                   <CardContent className="p-4">
-                    <CardTitle className="font-headline text-xl text-slate-800">
+                    <CardTitle className="font-headline text-xl">
                       {vendor.name}
                     </CardTitle>
                     <p className="text-sm font-semibold text-primary mt-1">
                       {vendor.service}
                     </p>
-                    <p className="text-sm text-slate-600 mt-2">
+                    <p className="text-sm text-muted-foreground mt-2">
                       {vendor.priceRange}
                     </p>
                   </CardContent>
