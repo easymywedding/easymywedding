@@ -18,6 +18,13 @@ import {
 } from '@/components/ui/carousel';
 import { Input } from '@/components/ui/input';
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
   ArrowRight,
   Utensils,
   Camera,
@@ -32,7 +39,8 @@ import {
   Mail,
   Car,
   Music,
-  Search,
+  MapPin,
+  Briefcase,
 } from 'lucide-react';
 import { featuredVendors, weddingThemes } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
@@ -54,6 +62,19 @@ const vendorCategories = [
   { name: 'Wedding cards', icon: Mail },
   { name: 'Rental Cars', icon: Car },
   { name: 'Entertainment', icon: Music },
+];
+
+const keralaCities = [
+  'Thiruvananthapuram',
+  'Kochi',
+  'Kozhikode',
+  'Thrissur',
+  'Malappuram',
+  'Kannur',
+  'Kollam',
+  'Palakkad',
+  'Alappuzha',
+  'Kottayam',
 ];
 
 const popularSearches = [
@@ -102,14 +123,42 @@ export default function Home() {
               <Link href="/register">Become a Vendor</Link>
             </Button>
           </div>
-          <div className="mt-8 w-full max-w-xl mx-auto">
-            <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                type="search"
-                placeholder="Search for vendors, services, and more..."
-                className="w-full pl-12 pr-4 py-6 rounded-full bg-white/90 text-foreground placeholder:text-muted-foreground focus:bg-white"
-              />
+          <div className="mt-8 w-full max-w-2xl mx-auto bg-white/90 backdrop-blur-sm rounded-full p-2 shadow-2xl">
+            <div className="grid grid-cols-1 md:grid-cols-[1fr,1fr,auto] gap-2 items-center">
+              <Select>
+                <SelectTrigger className="w-full h-12 bg-transparent border-0 rounded-full text-foreground focus:ring-0">
+                  <div className="flex items-center gap-2 pl-2">
+                    <Briefcase className="h-5 w-5 text-muted-foreground" />
+                    <SelectValue placeholder="Vendor type" />
+                  </div>
+                </SelectTrigger>
+                <SelectContent>
+                  {vendorCategories.map((category) => (
+                    <SelectItem key={category.name} value={category.name}>
+                      {category.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <div className="hidden md:block w-px h-6 bg-border mx-2" />
+              <Select>
+                <SelectTrigger className="w-full h-12 bg-transparent border-0 rounded-full text-foreground focus:ring-0">
+                  <div className="flex items-center gap-2 pl-2">
+                    <MapPin className="h-5 w-5 text-muted-foreground" />
+                    <SelectValue placeholder="Select city" />
+                  </div>
+                </SelectTrigger>
+                <SelectContent>
+                  {keralaCities.map((city) => (
+                    <SelectItem key={city} value={city}>
+                      {city}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Button size="lg" className="rounded-full h-12 w-full md:w-auto px-8">
+                Get Started
+              </Button>
             </div>
           </div>
         </div>
