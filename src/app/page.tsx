@@ -264,7 +264,13 @@ export default function Home() {
       </section>
 
       {/* Vendor Categories Section */}
-      <section className="bg-card py-16 md:py-24">
+      <section
+        className="py-16 md:py-24"
+        style={{
+          '--primary-hsl': '340 82% 76%',
+          '--primary-foreground-hsl': '340 82% 16%',
+        } as React.CSSProperties}
+      >
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">
@@ -278,13 +284,19 @@ export default function Home() {
             {vendorCategories.map((category) => (
               <Card
                 key={category.name}
-                className="group hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center p-6"
+                className="group hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center p-6 bg-card"
               >
-                <div className="bg-primary/10 p-4 rounded-full group-hover:bg-primary/20 transition-colors">
-                  <category.icon className="w-10 h-10 text-primary" />
+                <div
+                  className="p-4 rounded-full transition-colors group-hover:bg-primary/20"
+                  style={{ backgroundColor: 'hsla(var(--primary-hsl), 0.1)' }}
+                >
+                  <category.icon
+                    className="w-10 h-10"
+                    style={{ color: 'hsl(var(--primary-hsl))' }}
+                  />
                 </div>
                 <CardHeader className="p-4">
-                  <CardTitle className="text-lg font-semibold leading-tight">
+                  <CardTitle className="text-lg font-semibold leading-tight text-card-foreground">
                     {category.name}
                   </CardTitle>
                 </CardHeader>
