@@ -16,6 +16,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
+import { Input } from '@/components/ui/input';
 import {
   ArrowRight,
   Utensils,
@@ -31,6 +32,7 @@ import {
   Mail,
   Car,
   Music,
+  Search,
 } from 'lucide-react';
 import { featuredVendors, weddingThemes } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
@@ -99,6 +101,16 @@ export default function Home() {
             <Button size="lg" variant="secondary" asChild>
               <Link href="/register">Become a Vendor</Link>
             </Button>
+          </div>
+          <div className="mt-8 w-full max-w-xl mx-auto">
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Input
+                type="search"
+                placeholder="Search for vendors, services, and more..."
+                className="w-full pl-12 pr-4 py-6 rounded-full bg-white/90 text-foreground placeholder:text-muted-foreground focus:bg-white"
+              />
+            </div>
           </div>
         </div>
       </section>
