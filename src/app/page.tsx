@@ -115,13 +115,10 @@ export default function Home() {
             masterpiece of tradition and elegance.
           </p>
           <div className="mt-8 w-full max-w-3xl mx-auto bg-white rounded-md shadow-lg">
-            <div className="grid grid-cols-1 md:grid-cols-[1fr,1fr,auto] items-center">
+            <div className="flex flex-col md:flex-row items-center">
               <Select>
-                <SelectTrigger className="w-full h-14 bg-white border-0 rounded-l-md text-foreground focus:ring-0 text-left px-4">
-                  <div className="flex items-center gap-2">
-                    <Briefcase className="h-5 w-5 text-muted-foreground" />
-                    <SelectValue placeholder="Select vendor type" />
-                  </div>
+                <SelectTrigger className="w-full md:w-auto flex-1 h-14 bg-white border-0 rounded-l-md text-foreground focus:ring-0 text-left px-4">
+                  <SelectValue placeholder="Select vendor type" />
                 </SelectTrigger>
                 <SelectContent>
                   {vendorCategories.map((category) => (
@@ -131,13 +128,10 @@ export default function Home() {
                   ))}
                 </SelectContent>
               </Select>
-              <div className="w-px h-8 bg-border mx-0" />
+              <div className="w-px h-8 bg-border hidden md:block" />
               <Select>
-                <SelectTrigger className="w-full h-14 bg-white border-0 rounded-none text-foreground focus:ring-0 text-left px-4">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="h-5 w-5 text-muted-foreground" />
-                    <SelectValue placeholder="Select city" />
-                  </div>
+                <SelectTrigger className="w-full md:w-auto flex-1 h-14 bg-white border-0 rounded-none text-foreground focus:ring-0 text-left px-4">
+                  <SelectValue placeholder="Select city" />
                 </SelectTrigger>
                 <SelectContent>
                   {keralaCities.map((city) => (
