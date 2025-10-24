@@ -70,7 +70,7 @@ export function Header() {
                 <div className="grid w-[600px] grid-cols-4 gap-x-2 p-4">
                   {vendorMenu.map((group) => (
                     <div key={group.title} className="flex flex-col space-y-2">
-                       <h3 className="font-medium text-primary px-3">{group.title}</h3>
+                       <h3 className="font-medium text-purple-600 px-3">{group.title}</h3>
                        {group.items.map((item) => (
                          <Link key={item.title} href={item.href} legacyBehavior passHref>
                            <a className="px-3 py-1 text-sm text-muted-foreground hover:text-foreground hover:bg-accent rounded-md">
@@ -80,7 +80,7 @@ export function Header() {
                        ))}
                        {group.viewAll && (
                          <Link href={group.viewAll.href} legacyBehavior passHref>
-                            <a className="px-3 py-1 text-sm font-semibold text-primary hover:underline">
+                            <a className="px-3 py-1 text-sm font-semibold text-purple-600 hover:underline">
                               {group.viewAll.title}
                             </a>
                          </Link>
