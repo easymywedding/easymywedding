@@ -2,6 +2,8 @@
 import { vendorCategoriesPage, vendors, Vendor } from '@/lib/data';
 import { VendorCard } from '@/components/vendor-card';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 
 export default function VendorCategoryPage({
   params,
@@ -24,6 +26,16 @@ export default function VendorCategoryPage({
 
   return (
     <div className="container py-12 md:py-16">
+      <div className="mb-8">
+        <Link
+          href="/vendors"
+          className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+        >
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to Categories
+        </Link>
+      </div>
+
       <div className="text-center max-w-2xl mx-auto mb-12">
         <h1 className="font-headline text-4xl md:text-5xl font-bold">
           {categoryDetails.title}

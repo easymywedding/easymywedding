@@ -26,6 +26,7 @@ export interface Vendor {
   categorySlug: string;
   priceRange: string;
   contact: string;
+  whatsapp: string;
   imageId: string;
   bookedDays: Date[];
 }
@@ -41,6 +42,7 @@ export const vendors: Vendor[] = [
     categorySlug: 'photographers',
     priceRange: '₹50,000 - ₹1,50,000',
     contact: 'contact@pixelperfect.com',
+    whatsapp: '919876543210',
     imageId: 'vendor-photographer-1',
     bookedDays: [
       new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8),
@@ -55,6 +57,7 @@ export const vendors: Vendor[] = [
     categorySlug: 'catering',
     priceRange: '₹800 - ₹2,500 per plate',
     contact: 'info@sadhyadelights.in',
+    whatsapp: '919876543211',
     imageId: 'vendor-caterer-1',
     bookedDays: [
       new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 10),
@@ -69,6 +72,7 @@ export const vendors: Vendor[] = [
     categorySlug: 'venues',
     priceRange: '₹2,00,000 - ₹5,00,000 per day',
     contact: 'bookings@riverfront.com',
+    whatsapp: '919876543212',
     imageId: 'vendor-venue-1',
     bookedDays: [
       new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15),
@@ -84,6 +88,7 @@ export const vendors: Vendor[] = [
     categorySlug: 'makeup',
     priceRange: '₹25,000 - ₹75,000',
     contact: 'anu@makeovers.com',
+    whatsapp: '919876543213',
     imageId: 'vendor-makeup-1',
     bookedDays: [
       new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8),
@@ -98,6 +103,7 @@ export const vendors: Vendor[] = [
     categorySlug: 'decorators',
     priceRange: 'Starting from ₹1,00,000',
     contact: 'contact@dreamdecorators.com',
+    whatsapp: '919876543214',
     imageId: 'category-decor',
     bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 12)],
   },
@@ -108,6 +114,7 @@ export const vendors: Vendor[] = [
     categorySlug: 'planners',
     priceRange: '10-15% of budget',
     contact: 'contact@elegantevents.com',
+    whatsapp: '919876543215',
     imageId: 'category-planners',
     bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 22)],
   },
@@ -118,6 +125,7 @@ export const vendors: Vendor[] = [
     categorySlug: 'photographers',
     priceRange: '₹80,000 - ₹2,00,000',
     contact: 'contact@lensqueen.com',
+    whatsapp: '919876543216',
     imageId: 'category-photographers',
     bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 5)],
   },
@@ -128,6 +136,7 @@ export const vendors: Vendor[] = [
     categorySlug: 'cakes',
     priceRange: '₹5,000 - ₹25,000',
     contact: 'orders@thecakestory.com',
+    whatsapp: '919876543217',
     imageId: 'category-cakes',
     bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 18)],
   },

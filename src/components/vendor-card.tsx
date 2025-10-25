@@ -20,6 +20,7 @@ import {
 import { Calendar as CalendarIcon, Mail } from 'lucide-react';
 import type { Vendor } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
+import { WhatsappIcon } from '@/components/icons/whatsapp-icon';
 
 interface VendorCardProps {
   vendor: Vendor;
@@ -39,16 +40,16 @@ export function VendorCard({ vendor }: VendorCardProps) {
     <Card className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-lg group">
       <CardHeader className="p-0 relative">
         <div className="overflow-hidden">
-        {vendorImage && (
-          <Image
-            src={vendorImage.imageUrl}
-            alt={vendorImage.description}
-            width={400}
-            height={300}
-            className="object-cover w-full h-56 transition-transform duration-300 group-hover:scale-105"
-            data-ai-hint={vendorImage.imageHint}
-          />
-        )}
+          {vendorImage && (
+            <Image
+              src={vendorImage.imageUrl}
+              alt={vendorImage.description}
+              width={400}
+              height={300}
+              className="object-cover w-full h-56 transition-transform duration-300 group-hover:scale-105"
+              data-ai-hint={vendorImage.imageHint}
+            />
+          )}
         </div>
       </CardHeader>
       <CardContent className="p-6 flex-grow">
@@ -81,13 +82,16 @@ export function VendorCard({ vendor }: VendorCardProps) {
                 available: {
                   backgroundColor: 'hsla(140, 60%, 92%, 1)',
                   color: 'hsl(var(--foreground))',
-                }
+                },
               }}
-              disabled={(date) => vendor.bookedDays.some(bookedDate => 
-                date.getFullYear() === bookedDate.getFullYear() &&
-                date.getMonth() === bookedDate.getMonth() &&
-                date.getDate() === bookedDate.getDate()
-              )}
+              disabled={(date) =>
+                vendor.bookedDays.some(
+                  (bookedDate) =>
+                    date.getFullYear() === bookedDate.getFullYear() &&
+                    date.getMonth() === bookedDate.getMonth() &&
+                    date.getDate() === bookedDate.getDate()
+                )
+              }
               styles={{
                 day: {
                   borderRadius: '9999px',
@@ -96,8 +100,21 @@ export function VendorCard({ vendor }: VendorCardProps) {
             />
           </PopoverContent>
         </Popover>
+        <Button asChild size="icon" className="shrink-0" variant="outline">
+          <a
+            href={`https://wa.me/${vendor.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Contact ${vendor.name} on WhatsApp`}
+          >
+            <WhatsappIcon className="h-5 w-5" />
+          </a>
+        </Button>
         <Button asChild size="icon" className="shrink-0">
-          <a href={`mailto:${vendor.contact}`} aria-label={`Contact ${vendor.name}`}>
+          <a
+            href={`mailto:${vendor.contact}`}
+            aria-label={`Contact ${vendor.name}`}
+          >
             <Mail className="h-4 w-4" />
           </a>
         </Button>
