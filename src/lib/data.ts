@@ -1167,86 +1167,45 @@ export const popularSearches = [
 export const vendorMenu = [
   {
     title: 'Venues',
-    items: [
-      { title: 'Venues', href: '/vendors/venues' },
-      { title: 'Banquet Halls', href: '/vendors/banquet-halls' },
-      { title: 'Resorts', href: '/vendors/resorts' },
-    ],
-    viewAll: { title: 'View All Venues', href: '/vendors/venues' },
-  },
-  {
-    title: 'Bridal Wear',
-    items: [
-      { title: 'Bridal Lehengas', href: '/vendors/lehengas' },
-      { title: 'Kanjeevaram Sarees', href: '/vendors/sarees' },
-      { title: 'Cocktail Gowns', href: '/vendors/gowns' },
-    ],
-    viewAll: { title: 'View All Bridal Wear', href: '/vendors/bridal-wear' },
-  },
-  {
-    title: 'Groom Wear',
-    items: [
-      { title: 'Sherwani', href: '/vendors/sherwani' },
-      { title: 'Wedding Suits', href: '/vendors/suits' },
-      { title: 'Sherwani On Rent', href: '/vendors/sherwani-rent' },
-    ],
-    viewAll: { title: 'View All Groom Wear', href: '/vendors/groom-wear' },
+    href: '/vendors/venues',
+    description: 'Banquet Halls, Resorts, and more.',
   },
   {
     title: 'Photographers',
-    items: [
-      { title: 'Photographers', href: '/vendors/photographers' },
-      {
-        title: 'Pre Wedding Shoot',
-        href: '/vendors/pre-wedding-photographers',
-      },
-    ],
-    viewAll: { title: 'View All Photography', href: '/vendors/photography' },
+    href: '/vendors/photographers',
+    description: 'Photographers, Videographers, Pre-Wedding Shoot',
   },
   {
     title: 'Makeup & Henna',
-    items: [
-      { title: 'Bridal Makeup', href: '/vendors/bridal-makeup' },
-      { title: 'Family Makeup', href: '/vendors/family-makeup' },
-      { title: 'Mehndi / Henna Artist', href: '/vendors/henna' },
-    ],
-    viewAll: { title: 'View All Artists', href: '/vendors/artists' },
+    href: '/vendors/makeup',
+    description: 'Bridal Makeup, Family Makeup, Henna Artists',
   },
   {
     title: 'Planning & Decor',
-    items: [
-      { title: 'Wedding Planners', href: '/vendors/planners' },
-      { title: 'Decorators', href: '/vendors/decorators' },
-    ],
-    viewAll: { title: 'View All', href: '/vendors/planning-decor' },
+    href: '/vendors/planners',
+    description: 'Wedding Planners and Decorators',
+  },
+  {
+    title: 'Bridal Wear',
+    href: '/vendors/fashion',
+    description: 'Lehengas, Kanjeevaram Sarees, Gowns',
+  },
+  {
+    title: 'Groom Wear',
+    href: '/vendors/fashion',
+    description: 'Sherwanis, Wedding Suits, Tuxedos',
   },
   {
     title: 'Food & Catering',
-    items: [
-      { title: 'Catering Services', href: '/vendors/catering' },
-      { title: 'Wedding Cake', href: '/vendors/cake' },
-      { title: 'Bartenders', href: '/vendors/bartenders' },
-    ],
-    viewAll: { title: 'View All Food', href: '/vendors/food' },
+    href: '/vendors/catering',
+    description: 'Catering Services, Wedding Cakes, Bartenders',
   },
   {
     title: 'Invites & Gifts',
-    items: [
-      { title: 'Invitations', href: '/vendors/invitations' },
-      { title: 'Wedding Favors', href: '/vendors/favors' },
-    ],
-    viewAll: { title: 'View All', href: '/vendors/invites-gifts' },
+    href: '/vendors/cards',
+    description: 'Invitation Cards and Wedding Favors',
   },
-].reduce((acc, curr) => {
-  const columnLimit = 3;
-  const last = acc[acc.length - 1];
-  if (!last || last.length === columnLimit) {
-    acc.push([curr]);
-  } else {
-    last.push(curr);
-  }
-  return acc;
-}, [] as { title: string; items: { title: string; href: string }[]; viewAll?: { title: string; href: string } }[][]).flat();
+];
 
 
 export const vendorCategoriesPage = [
