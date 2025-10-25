@@ -1,3 +1,20 @@
+import {
+  Building,
+  Users,
+  Palette,
+  Utensils,
+  Camera,
+  MicVocal,
+  Gem,
+  Shirt,
+  Sparkles,
+  Cake,
+  Mail,
+  Car,
+  Music,
+  Hand,
+} from 'lucide-react';
+
 export const weddingThemes = [
   {
     id: 'theme-1',
@@ -1299,4 +1316,35 @@ export const vendorCategoriesPage = [
     href: '/vendors/henna',
     imageId: 'category-henna',
   },
+];
+
+export const vendorCategories = [
+  { name: 'Wedding Venues / Auditoriums', icon: Building, slug: 'venues' },
+  { name: 'Wedding Planner / Manager or choreography', icon: Users, slug: 'planners' },
+  { name: 'Decoration & stage design', icon: Palette, slug: 'decorators' },
+  { name: 'Food & Caterings', icon: Utensils, slug: 'catering' },
+  { name: 'Photo & Videography', icon: Camera, slug: 'photographers' },
+  { name: 'Beauty & Grooming', icon: MicVocal, slug: 'makeup' },
+  { name: 'Gold & Diamonds', icon: Gem, slug: 'jewellery' },
+  { name: 'Fashion & Jewellers', icon: Shirt, slug: 'fashion' },
+  { name: 'Rental Jewellers', icon: Sparkles, slug: 'rental-jewellery' },
+  { name: 'Rental wedding dress', icon: Shirt, slug: 'rental-dress' },
+  { name: 'Wedding Cakes', icon: Cake, slug: 'cakes' },
+  { name: 'Wedding cards', icon: Mail, slug: 'cards' },
+  { name: 'Rental Cars', icon: Car, slug: 'cars' },
+  { name: 'Entertainment', icon: Music, slug: 'entertainment' },
+  { name: 'Mehndi / Henna Artists', icon: Hand, slug: 'henna' },
+];
+
+export const keralaCities = [
+  'Thiruvananthapuram',
+  'Kochi',
+  'Kozhikode',
+  'Thrissur',
+  'Malappuram',
+  'Kannur',
+  'Kollam',
+  'Palakkad',
+  'Alappuzha',
+  'Kottayam',
 ];

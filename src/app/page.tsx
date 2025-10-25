@@ -25,60 +25,12 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import {
-  ArrowRight,
-  Utensils,
-  Camera,
-  Building,
-  Palette,
-  MicVocal,
-  Users,
-  Gem,
-  Shirt,
-  Sparkles,
-  Cake,
-  Mail,
-  Car,
-  Music,
-  MapPin,
-  Briefcase,
-  Search,
-  Hand,
+  ArrowRight
 } from 'lucide-react';
-import { featuredVendors, weddingThemes, popularSearches } from '@/lib/data';
+import { featuredVendors, weddingThemes, popularSearches, vendorCategories, keralaCities } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
 import Autoplay from 'embla-carousel-autoplay';
 import React from 'react';
-
-const vendorCategories = [
-  { name: 'Wedding Venues / Auditoriums', icon: Building },
-  { name: 'Wedding Planner / Manager or choreography', icon: Users },
-  { name: 'Decoration & stage design', icon: Palette },
-  { name: 'Food & Caterings', icon: Utensils },
-  { name: 'Photo & Videography', icon: Camera },
-  { name: 'Beauty & Grooming', icon: MicVocal },
-  { name: 'Gold & Diamonds', icon: Gem },
-  { name: 'Fashion & Jwellers', icon: Shirt },
-  { name: 'Rental Jwellers', icon: Sparkles },
-  { name: 'Rental wedding dress', icon: Shirt },
-  { name: 'Wedding Cakes', icon: Cake },
-  { name: 'Wedding cards', icon: Mail },
-  { name: 'Rental Cars', icon: Car },
-  { name: 'Entertainment', icon: Music },
-  { name: 'Mehndi / Henna Artists', icon: Hand },
-];
-
-const keralaCities = [
-  'Thiruvananthapuram',
-  'Kochi',
-  'Kozhikode',
-  'Thrissur',
-  'Malappuram',
-  'Kannur',
-  'Kollam',
-  'Palakkad',
-  'Alappuzha',
-  'Kottayam',
-];
 
 export default function Home() {
   const heroImage = getImageById('hero-hindu-wedding');
@@ -324,25 +276,26 @@ export default function Home() {
           </div>
           <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
             {vendorCategories.map((category) => (
-              <Card
-                key={category.name}
-                className="group hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center p-6 bg-card"
-              >
-                <div
-                  className="p-4 rounded-full transition-colors group-hover:bg-primary/20"
-                  style={{ backgroundColor: 'hsla(var(--primary-hsl), 0.1)' }}
+              <Link key={category.name} href={`/vendors/${category.slug}`} className="group">
+                <Card
+                  className="group hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center p-6 bg-card h-full"
                 >
-                  <category.icon
-                    className="w-10 h-10"
-                    style={{ color: 'hsl(var(--primary-hsl))' }}
-                  />
-                </div>
-                <CardHeader className="p-4">
-                  <CardTitle className="text-lg font-semibold leading-tight text-card-foreground">
-                    {category.name}
-                  </CardTitle>
-                </CardHeader>
-              </Card>
+                  <div
+                    className="p-4 rounded-full transition-colors group-hover:bg-primary/20"
+                    style={{ backgroundColor: 'hsla(var(--primary-hsl), 0.1)' }}
+                  >
+                    <category.icon
+                      className="w-10 h-10"
+                      style={{ color: 'hsl(var(--primary-hsl))' }}
+                    />
+                  </div>
+                  <CardHeader className="p-4">
+                    <CardTitle className="text-lg font-semibold leading-tight text-card-foreground">
+                      {category.name}
+                    </CardTitle>
+                  </CardHeader>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>
