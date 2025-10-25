@@ -190,45 +190,93 @@ export const vendorMenu = [
 
 export const vendorCategoriesPage = [
   {
-    title: 'Venues',
-    description: 'Banquet Halls, Marriage Garden / Lawn...',
+    title: 'Wedding Venues',
+    description: 'Auditoriums, Banquet Halls, Resorts...',
     href: '/vendors/venues',
     imageId: 'category-venues',
-    bgColor: '#E6E6FA', // Lavender
   },
   {
-    title: 'Photographers',
-    description: 'Photographers, Pre-Wedding Shoot',
+    title: 'Wedding Planners',
+    description: 'Full Planning, Day-of Coordination...',
+    href: '/vendors/planners',
+    imageId: 'category-planners',
+  },
+  {
+    title: 'Decoration & Stage Design',
+    description: 'Floral, Lighting, Theme Decor...',
+    href: '/vendors/decorators',
+    imageId: 'category-decor',
+  },
+  {
+    title: 'Food & Caterings',
+    description: 'Traditional Sadhya, Multi-cuisine...',
+    href: '/vendors/catering',
+    imageId: 'category-catering',
+  },
+  {
+    title: 'Photo & Videography',
+    description: 'Candid, Traditional, Drone...',
     href: '/vendors/photographers',
     imageId: 'category-photographers',
-    bgColor: '#FAE6E6', // Soft Pink
   },
   {
-    title: 'Makeup',
-    description: 'Bridal Makeup, Family Makeup',
+    title: 'Beauty & Grooming',
+    description: 'Bridal Makeup, Groom Styling...',
     href: '/vendors/makeup',
     imageId: 'category-makeup',
-    bgColor: '#FADEE6', // Lighter Pink
   },
   {
-    title: 'Pre Wedding Shoot',
-    description: 'Pre Wedding Shoot Locations, Pre Wed...',
-    href: '/vendors/pre-wedding-shoot',
-    imageId: 'category-pre-wedding',
-    bgColor: '#E6F0FA', // Soft Blue
+    title: 'Gold & Diamonds',
+    description: 'Wedding Bands, Necklaces, Custom...',
+    href: '/vendors/jewellery',
+    imageId: 'category-gold-diamonds',
   },
   {
-    title: 'Planning & Decor',
-    description: 'Wedding Planners, Decorators',
-    href: '/vendors/planning-decor',
-    imageId: 'category-planning-decor',
-    bgColor: '#FAEFE6', // Soft Orange
-  },
-  {
-    title: 'Bridal Wear',
-    description: 'Bridal Lehengas, Kanjeevaram / Silk Sa...',
-    href: '/vendors/bridal-wear',
+    title: 'Fashion & Jewellers',
+    description: 'Bridal Wear, Groom Wear, Accessories...',
+    href: '/vendors/fashion',
     imageId: 'category-bridal-wear',
-    bgColor: '#F0FAE6', // Soft Green
+  },
+  {
+    title: 'Rental Jewellers',
+    description: 'Antique, Modern, Temple Jewellery...',
+    href: '/vendors/rental-jewellery',
+    imageId: 'category-rental-jewellery',
+  },
+  {
+    title: 'Rental Wedding Dress',
+    description: 'Sarees, Lehengas, Gowns, Sherwanis...',
+    href: '/vendors/rental-dress',
+    imageId: 'category-rental-dress',
+  },
+  {
+    title: 'Wedding Cakes',
+    description: 'Custom Cakes, Tiered Cakes, Desserts...',
+    href: '/vendors/cakes',
+    imageId: 'category-cakes',
+  },
+  {
+    title: 'Wedding Cards',
+    description: 'Digital Invites, Luxury Cards...',
+    href: '/vendors/cards',
+    imageId: 'category-cards',
+  },
+  {
+    title: 'Rental Cars',
+    description: 'Luxury, Vintage, Classic Cars...',
+    href: '/vendors/cars',
+    imageId: 'category-cars',
+  },
+  {
+    title: 'Entertainment',
+    description: 'Live Bands, DJs, Traditional Arts...',
+    href: '/vendors/entertainment',
+    imageId: 'category-entertainment',
+  },
+  {
+    title: 'Mehndi / Henna Artists',
+    description: 'Traditional, Arabic, Modern Designs...',
+    href: '/vendors/henna',
+    imageId: 'category-henna',
   },
 ];
