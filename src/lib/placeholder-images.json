@@ -61,40 +61,58 @@
       "imageHint": "bridal makeup"
     },
     {
-      "id": "popular-catering",
-      "description": "A delicious spread of wedding catering food.",
-      "imageUrl": "https://images.unsplash.com/photo-1527751171053-6ac5ec50000b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwY2F0ZXJpbmd8ZW58MHx8fHwxNzYxMzIyNTk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "wedding catering"
+      "id": "popular-bridal-wear",
+      "description": "A beautiful bridal wear collection.",
+      "imageUrl": "https://images.unsplash.com/photo-1597087455491-13788a4c1b12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxicmlkYWwlMjB3ZWFyfGVufDB8fHx8MTc2MTQxMjIwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bridal wear"
     },
     {
-      "id": "popular-venue",
-      "description": "An elegant wedding venue hall.",
-      "imageUrl": "https://images.unsplash.com/photo-1721677337543-37b07e7e28b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3ZWRkaW5nJTIwdmVudWV8ZW58MHx8fHwxNzYxMzA5OTE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "id": "popular-bridal-makeup",
+      "description": "A bride getting her makeup done.",
+      "imageUrl": "https://images.unsplash.com/photo-1543356984-95885c3b45e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxicmlkYWwlMjBtYWtldXAlMjBhcnRpc3R8ZW58MHx8fHwxNzYxNDEyMjA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bridal makeup"
+    },
+    {
+      "id": "popular-groom-studio",
+      "description": "A groom posing in a studio.",
+      "imageUrl": "https://images.unsplash.com/photo-1621328469399-4a49c6e31c83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncm9vbSUyMHN0dWRpb3xlbnwwfHx8fDE3NjE0MTIyMDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "groom studio"
+    },
+    {
+      "id": "popular-photographers",
+      "description": "A wedding photographer in action.",
+      "imageUrl": "https://images.unsplash.com/photo-1519741497674-6114d186b25c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwcGhvdG9ncmFwaGVyc3xlbnwwfHx8fDE3NjE0MTIyMDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding photographers"
+    },
+    {
+      "id": "popular-catering-service",
+      "description": "A wedding catering service setup.",
+      "imageUrl": "https://images.unsplash.com/photo-1555243896-c709b02b2790?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXRlcmluZyUyMHNlcnZpY2V8ZW58MHx8fHwxNzYxNDEyMjA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "catering service"
+    },
+    {
+      "id": "popular-venues",
+      "description": "A beautiful wedding venue.",
+      "imageUrl": "https://images.unsplash.com/photo-1523438885269-e89539f1e102?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwdmVudWV8ZW58MHx8fHwxNzYxNDEyMjA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding venue"
     },
     {
-      "id": "popular-henna",
-      "description": "A bride with intricate mehndi designs on her hands.",
-      "imageUrl": "https://images.unsplash.com/photo-1563297341-76a003369a47?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "henna design"
+      "id": "popular-groom-wear",
+      "description": "A collection of groom wear.",
+      "imageUrl": "https://images.unsplash.com/photo-1603217192193-f09458f3f82e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwZ3Jvb20lMjB3ZWFyfGVufDB8fHx8MTc2MTQxMjIwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "groom wear"
     },
     {
-      "id": "popular-rental-wears",
-      "description": "A collection of beautiful rental wedding dresses.",
-      "imageUrl": "https://images.unsplash.com/photo-1667580385419-fd00f32b3265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwZHJlc3Nlc3xlbnwwfHx8fDE3NjEzMzc2NTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "wedding dresses"
+      "id": "popular-henna-artists",
+      "description": "A bride with intricate henna designs.",
+      "imageUrl": "https://images.unsplash.com/photo-1588694853721-a5cf387f3c4d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZW5uYSUyMGFydGlzdHxlbnwwfHx8fDE3NjE0MTIyMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "henna artist"
     },
     {
-      "id": "popular-gold-diamond",
-      "description": "Exquisite gold and diamond wedding jewelry.",
-      "imageUrl": "https://images.unsplash.com/photo-1610047614301-13c63f00c032?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwamV3ZWxyeXxlbnwwfHx8fDE3NjEzMzc2NTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "wedding jewelry"
-    },
-    {
-      "id": "popular-rental-jewellery",
-      "description": "A variety of rental jewellery for weddings.",
-      "imageUrl": "https://images.unsplash.com/photo-1667419941709-7db68fe7828f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZW50YWwlMjBqZXdlbGxlcnl8ZW58MHx8fHwxNzYxMzM3NjU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "rental jewellery"
+      "id": "popular-jewellery",
+      "description": "A collection of wedding jewellery.",
+      "imageUrl": "https://images.unsplash.com/photo-1611893466136-21a41e2025d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwamV3ZWxsZXJ5fGVufDB8fHx8MTc2MTQxMjIwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding jewellery"
     }
   ]
 }
