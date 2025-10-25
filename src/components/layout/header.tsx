@@ -12,6 +12,7 @@ import {
   NavigationMenuList,
   NavigationMenuLink,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
 import { vendorMenu } from '@/lib/data';
 import React from 'react';
@@ -61,34 +62,32 @@ export function Header() {
             <NavigationMenuItem>
               <Link href="/" legacyBehavior passHref>
                 <NavigationMenuLink
-                  className={cn(
-                    'text-muted-foreground transition-colors hover:text-foreground',
-                    'h-10 w-max inline-flex items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium'
-                  )}
+                  className={navigationMenuTriggerStyle()}
                 >
                   Home
                 </NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <Link href="/vendors" legacyBehavior passHref>
-                <NavigationMenuLink
-                  className={cn(
-                    'text-muted-foreground transition-colors hover:text-foreground',
-                    'h-10 w-max inline-flex items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium'
-                  )}
-                >
-                  Vendors
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
+                <NavigationMenuTrigger>Vendors</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+                    {vendorMenu.map((component) => (
+                      <ListItem
+                        key={component.title}
+                        title={component.title}
+                        href={component.items[0].href}
+                      >
+                        {component.items.map(item => item.title).join(', ')}
+                      </ListItem>
+                    ))}
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
             <NavigationMenuItem>
               <Link href="/wedding-tips" legacyBehavior passHref>
                 <NavigationMenuLink
-                  className={cn(
-                    'text-muted-foreground transition-colors hover:text-foreground',
-                    'h-10 w-max inline-flex items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium'
-                  )}
+                  className={navigationMenuTriggerStyle()}
                 >
                   Wedding Tips
                 </NavigationMenuLink>
