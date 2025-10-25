@@ -83,7 +83,7 @@ const keralaCities = [
 const popularSearches = [
   { name: 'Bridal Wear', imageId: 'popular-bridal-wear' },
   { name: 'Bridal Makeup Artists', imageId: 'popular-bridal-makeup' },
-  { name: 'Groom Studio', imageId: 'popular-groom-studio' },
+  { name: 'Groom Makeup', imageId: 'popular-groom-makeup' },
   { name: 'Photographers', imageId: 'popular-photographers' },
   { name: 'Catering Service', imageId: 'popular-catering-service' },
   { name: 'Auditorium / Venues', imageId: 'popular-venues' },
@@ -154,7 +154,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-
+      
       {/* Popular Searches Section */}
       <section className="py-16 md:py-24 bg-white">
         <div className="container">

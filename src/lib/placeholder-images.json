@@ -63,55 +63,55 @@
     {
       "id": "popular-bridal-wear",
       "description": "A beautiful bridal wear collection.",
-      "imageUrl": "https://images.unsplash.com/photo-1706741921247-0069d59ff55a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxicmlkYWwlMjB3ZWFyfGVufDB8fHx8MTc2MTMyNjAyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1580421383958-5a3c06575a5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxicmlkYWwlMjB3ZWFyfGVufDB8fHx8MTc2MTMyNjAyNXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "bridal wear"
     },
     {
       "id": "popular-bridal-makeup",
       "description": "A bride getting her makeup done.",
-      "imageUrl": "https://images.unsplash.com/photo-1684868268327-7e5590bcfbd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYxMzc5Njk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1600685890506-593fdf55949b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYxMzc5Njk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "bridal makeup"
     },
     {
-      "id": "popular-groom-studio",
-      "description": "A groom posing in a studio.",
-      "imageUrl": "https://images.unsplash.com/photo-1595513279524-fa90ad188c98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxncm9vbSUyMHN0dWRpb3xlbnwwfHx8fDE3NjE0MTQ3MjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "groom studio"
+      "id": "popular-groom-makeup",
+      "description": "A groom getting his makeup done.",
+      "imageUrl": "https://images.unsplash.com/photo-1684867570683-93a966539191?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxncm9vbSUyMG1ha2V1cHxlbnwwfHx8fDE3NjE0MTQ5NjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "groom makeup"
     },
     {
       "id": "popular-photographers",
       "description": "A wedding photographer in action.",
-      "imageUrl": "https://images.unsplash.com/photo-1596287452369-00ca2af24024?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3ZWRkaW5nJTIwcGhvdG9ncmFwaGVyc3xlbnwwfHx8fDE3NjE0MTQ3MjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1654553051254-45493cd4daf3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3ZWRkaW5nJTIwcGhvdG9ncmFwaGVyc3xlbnwwfHx8fDE3NjE0MTQ3MjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding photographers"
     },
     {
       "id": "popular-catering-service",
       "description": "A wedding catering service setup.",
-      "imageUrl": "https://images.unsplash.com/photo-1562249004-8aa16dc0202b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXRlcmluZyUyMHNlcnZpY2V8ZW58MHx8fHwxNzYxNDE0NzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1687054181595-3ea89ff6f37e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXRlcmluZyUyMHNlcnZpY2V8ZW58MHx8fHwxNzYxNDE0NzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "catering service"
     },
     {
       "id": "popular-venues",
       "description": "A beautiful wedding venue.",
-      "imageUrl": "https://images.unsplash.com/photo-1524824267900-2fa9cbf7a506?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwdmVudWV8ZW58MHx8fHwxNzYxNDE0NzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1505944357431-27579db47558?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3ZWRkaW5nJTIwdmVudWV8ZW58MHx8fHwxNzYxNDE0NzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding venue"
     },
     {
       "id": "popular-groom-wear",
       "description": "A collection of groom wear.",
-      "imageUrl": "https://images.unsplash.com/photo-1710381010385-4e3a03f989ee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxncm9vbSUyMHdlYXJ8ZW58MHx8fHwxNzYxNDE0NzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1710381010473-86799f3e438f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxncm9vbSUyMHdlYXJ8ZW58MHx8fHwxNzYxNDE0NzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "groom wear"
     },
     {
       "id": "popular-henna-artists",
-      "description": "A bride with intricate henna designs.",
-      "imageUrl": "https://images.unsplash.com/photo-1599387796068-1440b0d6a267?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZW5uYSUyMGRlc2lnbnxlbnwwfHx8fDE3NjE0MTQ3MjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A bride with intricate henna designs, showing only hands.",
+      "imageUrl": "https://images.unsplash.com/photo-1623217509141-6f735087b50c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoZW5uYSUyMGRlc2lnbnxlbnwwfHx8fDE3NjE0MTQ5NjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "henna design"
     },
     {
       "id": "popular-jewellery",
       "description": "A collection of wedding jewellery.",
-      "imageUrl": "https://images.unsplash.com/photo-1607007790046-4a558c42850a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwamV3ZWxsZXJ5fGVufDB8fHx8MTc2MTQxNDcyNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1643229064900-becdea80c4ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3ZWRkaW5nJTIwamV3ZWxsZXJ5fGVufDB8fHx8MTc2MTQxNDcyNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding jewellery"
     }
   ]
