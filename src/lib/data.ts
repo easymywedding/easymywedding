@@ -3,20 +3,20 @@ export const weddingThemes = [
     id: 'theme-1',
     name: 'Traditional Temple Wedding',
     description: 'Embrace the divine rituals and heritage of Kerala.',
-    imageId: 'theme-traditional'
+    imageId: 'theme-traditional',
   },
   {
     id: 'theme-2',
     name: 'Modern Backwater Bliss',
     description: 'A contemporary celebration amidst serene backwaters.',
-    imageId: 'theme-modern'
+    imageId: 'theme-modern',
   },
   {
     id: 'theme-3',
     name: 'Coastal Beach Ceremony',
     description: 'Say "I do" with the sound of waves and a golden sunset.',
-    imageId: 'theme-beach'
-  }
+    imageId: 'theme-beach',
+  },
 ];
 
 export interface Vendor {
@@ -40,7 +40,11 @@ export const vendors: Vendor[] = [
     priceRange: '₹50,000 - ₹1,50,000',
     contact: 'contact@pixelperfect.com',
     imageId: 'vendor-photographer-1',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 9), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 18)]
+    bookedDays: [
+      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8),
+      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 9),
+      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 18),
+    ],
   },
   {
     id: 'vendor-2',
@@ -49,7 +53,11 @@ export const vendors: Vendor[] = [
     priceRange: '₹800 - ₹2,500 per plate',
     contact: 'info@sadhyadelights.in',
     imageId: 'vendor-caterer-1',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 10), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 11), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 25)]
+    bookedDays: [
+      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 10),
+      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 11),
+      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 25),
+    ],
   },
   {
     id: 'vendor-3',
@@ -58,21 +66,41 @@ export const vendors: Vendor[] = [
     priceRange: '₹2,00,000 - ₹5,00,000 per day',
     contact: 'bookings@riverfront.com',
     imageId: 'vendor-venue-1',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 16), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 28), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 29)]
+    bookedDays: [
+      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15),
+      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 16),
+      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 28),
+      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 29),
+    ],
   },
   {
     id: 'vendor-4',
-    name: 'Anu\'s Bridal Makeovers',
+    name: "Anu's Bridal Makeovers",
     service: 'Makeup Artistry',
     priceRange: '₹25,000 - ₹75,000',
     contact: 'anu@makeovers.com',
     imageId: 'vendor-makeup-1',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 18), new Date(nextMonth.getFullYear(), nextMonth.getMonth() + 1, 5)]
-  }
+    bookedDays: [
+      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8),
+      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 18),
+      new Date(nextMonth.getFullYear(), nextMonth.getMonth() + 1, 5),
+    ],
+  },
 ];
 
 export const featuredVendors = vendors.slice(0, 3);
 
+export const popularSearches = [
+  { name: 'Bridal Wear', imageId: 'popular-bridal-wears' },
+  { name: 'Bridal Makeup Artists', imageId: 'popular-bridal-makeup' },
+  { name: 'Groom Makeup', imageId: 'popular-groom-makeup' },
+  { name: 'Photographers', imageId: 'popular-photographers' },
+  { name: 'Catering Service', imageId: 'popular-catering-service' },
+  { name: 'Auditorium / Venues', imageId: 'popular-venues' },
+  { name: 'Groom Wear', imageId: 'popular-groom-wear' },
+  { name: 'Mehndi / Henna Artists', imageId: 'popular-henna-artists' },
+  { name: 'Jewellery / Rentals', imageId: 'popular-jewellery' },
+];
 
 export const vendorMenu = [
   {
@@ -106,7 +134,10 @@ export const vendorMenu = [
     title: 'Photographers',
     items: [
       { title: 'Photographers', href: '/vendors/photographers' },
-      { title: 'Pre Wedding Shoot', href: '/vendors/pre-wedding-photographers' },
+      {
+        title: 'Pre Wedding Shoot',
+        href: '/vendors/pre-wedding-photographers',
+      },
     ],
     viewAll: { title: 'View All Photography', href: '/vendors/photography' },
   },
@@ -145,12 +176,58 @@ export const vendorMenu = [
     viewAll: { title: 'View All', href: '/vendors/invites-gifts' },
   },
 ].reduce((acc, curr) => {
-    const columnLimit = 3;
-    const last = acc[acc.length - 1];
-    if (!last || last.length === columnLimit) {
-      acc.push([curr]);
-    } else {
-      last.push(curr);
-    }
-    return acc;
-}, [] as { title: string, items: { title: string, href: string }[], viewAll?: { title: string, href: string } }[][]).flat();
+  const columnLimit = 3;
+  const last = acc[acc.length - 1];
+  if (!last || last.length === columnLimit) {
+    acc.push([curr]);
+  } else {
+    last.push(curr);
+  }
+  return acc;
+}, [] as { title: string; items: { title: string; href: string }[]; viewAll?: { title: string; href: string } }[][]).flat();
+
+
+export const vendorCategoriesPage = [
+  {
+    title: 'Venues',
+    description: 'Banquet Halls, Marriage Garden / Lawn...',
+    href: '/vendors/venues',
+    imageId: 'category-venues',
+    bgColor: '#E6E6FA', // Lavender
+  },
+  {
+    title: 'Photographers',
+    description: 'Photographers, Pre-Wedding Shoot',
+    href: '/vendors/photographers',
+    imageId: 'category-photographers',
+    bgColor: '#FAE6E6', // Soft Pink
+  },
+  {
+    title: 'Makeup',
+    description: 'Bridal Makeup, Family Makeup',
+    href: '/vendors/makeup',
+    imageId: 'category-makeup',
+    bgColor: '#FADEE6', // Lighter Pink
+  },
+  {
+    title: 'Pre Wedding Shoot',
+    description: 'Pre Wedding Shoot Locations, Pre Wed...',
+    href: '/vendors/pre-wedding-shoot',
+    imageId: 'category-pre-wedding',
+    bgColor: '#E6F0FA', // Soft Blue
+  },
+  {
+    title: 'Planning & Decor',
+    description: 'Wedding Planners, Decorators',
+    href: '/vendors/planning-decor',
+    imageId: 'category-planning-decor',
+    bgColor: '#FAEFE6', // Soft Orange
+  },
+  {
+    title: 'Bridal Wear',
+    description: 'Bridal Lehengas, Kanjeevaram / Silk Sa...',
+    href: '/vendors/bridal-wear',
+    imageId: 'category-bridal-wear',
+    bgColor: '#F0FAE6', // Soft Green
+  },
+];

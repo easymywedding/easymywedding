@@ -44,7 +44,7 @@ import {
   Search,
   Hand,
 } from 'lucide-react';
-import { featuredVendors, weddingThemes } from '@/lib/data';
+import { featuredVendors, weddingThemes, popularSearches } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
 import Autoplay from 'embla-carousel-autoplay';
 import React from 'react';
@@ -78,18 +78,6 @@ const keralaCities = [
   'Palakkad',
   'Alappuzha',
   'Kottayam',
-];
-
-const popularSearches = [
-  { name: 'Bridal Wear', imageId: 'popular-bridal-wear' },
-  { name: 'Bridal Makeup Artists', imageId: 'popular-bridal-makeup' },
-  { name: 'Groom Makeup', imageId: 'popular-groom-makeup' },
-  { name: 'Photographers', imageId: 'popular-photographers' },
-  { name: 'Catering Service', imageId: 'popular-catering-service' },
-  { name: 'Auditorium / Venues', imageId: 'popular-venues' },
-  { name: 'Groom Wear', imageId: 'popular-groom-wear' },
-  { name: 'Mehndi Henna Artists', imageId: 'popular-henna-artists' },
-  { name: 'Jewellery / Rentals', imageId: 'popular-jewellery' },
 ];
 
 export default function Home() {
