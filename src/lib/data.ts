@@ -91,16 +91,17 @@ export const vendors: Vendor[] = [
 export const featuredVendors = vendors.slice(0, 3);
 
 export const popularSearches = [
-  { name: 'Bridal Wear', imageId: 'popular-bridal-wears' },
-  { name: 'Bridal Makeup Artists', imageId: 'popular-bridal-makeup' },
-  { name: 'Groom Makeup', imageId: 'popular-groom-makeup' },
-  { name: 'Photographers', imageId: 'popular-photographers' },
-  { name: 'Catering Service', imageId: 'popular-catering-service' },
-  { name: 'Auditorium / Venues', imageId: 'popular-venues' },
-  { name: 'Groom Wear', imageId: 'popular-groom-wear' },
-  { name: 'Mehndi / Henna Artists', imageId: 'popular-henna-artists' },
-  { name: 'Jewellery / Rentals', imageId: 'popular-jewellery' },
+  { name: 'Bridal Wear', imageId: 'popular-bridal-wears', href: '/vendors/bridal-wear' },
+  { name: 'Bridal Makeup Artists', imageId: 'popular-bridal-makeup', href: '/vendors/makeup' },
+  { name: 'Groom Makeup', imageId: 'popular-groom-makeup', href: '/vendors/makeup' },
+  { name: 'Photographers', imageId: 'popular-photographers', href: '/vendors/photographers' },
+  { name: 'Catering Service', imageId: 'popular-catering-service', href: '/vendors/catering' },
+  { name: 'Auditorium / Venues', imageId: 'popular-venues', href: '/vendors/venues' },
+  { name: 'Groom Wear', imageId: 'popular-groom-wear', href: '/vendors/groom-wear' },
+  { name: 'Mehndi / Henna Artists', imageId: 'popular-henna-artists', href: '/vendors/henna' },
+  { name: 'Jewellery / Rentals', imageId: 'popular-jewellery', href: '/vendors/jewellery' },
 ];
+
 
 export const vendorMenu = [
   {

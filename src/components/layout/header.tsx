@@ -1,3 +1,4 @@
+'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { NilavilakkuIcon } from '@/components/icons/nilavilakku-icon';
@@ -59,40 +60,36 @@ export function Header() {
           <NavigationMenuList>
             <NavigationMenuItem>
               <Link href="/" legacyBehavior passHref>
-                <NavigationMenuLink className={cn('text-muted-foreground transition-colors hover:text-foreground', 'h-10 w-max inline-flex items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium')}>
+                <NavigationMenuLink
+                  className={cn(
+                    'text-muted-foreground transition-colors hover:text-foreground',
+                    'h-10 w-max inline-flex items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium'
+                  )}
+                >
                   Home
                 </NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuTrigger className='text-muted-foreground bg-transparent hover:text-foreground'>Vendors</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <div className="grid w-[600px] grid-cols-4 gap-x-2 p-4">
-                  {vendorMenu.map((group) => (
-                    <div key={group.title} className="flex flex-col space-y-2">
-                       <h3 className="font-medium text-amber-800 px-3">{group.title}</h3>
-                       {group.items.map((item) => (
-                         <Link key={item.title} href={item.href} legacyBehavior passHref>
-                           <a className="px-3 py-1 text-sm text-muted-foreground hover:text-foreground hover:bg-accent rounded-md">
-                            {item.title}
-                           </a>
-                         </Link>
-                       ))}
-                       {group.viewAll && (
-                         <Link href={group.viewAll.href} legacyBehavior passHref>
-                            <a className="px-3 py-1 text-sm font-semibold text-amber-800 hover:underline">
-                              {group.viewAll.title}
-                            </a>
-                         </Link>
-                       )}
-                    </div>
-                  ))}
-                </div>
-              </NavigationMenuContent>
+              <Link href="/vendors" legacyBehavior passHref>
+                <NavigationMenuLink
+                  className={cn(
+                    'text-muted-foreground transition-colors hover:text-foreground',
+                    'h-10 w-max inline-flex items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium'
+                  )}
+                >
+                  Vendors
+                </NavigationMenuLink>
+              </Link>
             </NavigationMenuItem>
             <NavigationMenuItem>
-               <Link href="/wedding-tips" legacyBehavior passHref>
-                <NavigationMenuLink className={cn('text-muted-foreground transition-colors hover:text-foreground', 'h-10 w-max inline-flex items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium')}>
+              <Link href="/wedding-tips" legacyBehavior passHref>
+                <NavigationMenuLink
+                  className={cn(
+                    'text-muted-foreground transition-colors hover:text-foreground',
+                    'h-10 w-max inline-flex items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium'
+                  )}
+                >
                   Wedding Tips
                 </NavigationMenuLink>
               </Link>
