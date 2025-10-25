@@ -17,10 +17,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import { Calendar as CalendarIcon, Mail } from 'lucide-react';
+import { Calendar as CalendarIcon, Mail, MessageCircle } from 'lucide-react';
 import type { Vendor } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
-import { WhatsappIcon } from '@/components/icons/whatsapp-icon';
 
 interface VendorCardProps {
   vendor: Vendor;
@@ -107,7 +106,7 @@ export function VendorCard({ vendor }: VendorCardProps) {
             rel="noopener noreferrer"
             aria-label={`Contact ${vendor.name} on WhatsApp`}
           >
-            <WhatsappIcon className="h-5 w-5" />
+            <MessageCircle className="h-5 w-5" />
           </a>
         </Button>
         <Button asChild size="icon" className="shrink-0">
