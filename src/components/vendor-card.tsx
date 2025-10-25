@@ -36,7 +36,7 @@ export function VendorCard({ vendor }: VendorCardProps) {
   };
 
   return (
-    <Card className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-lg">
+    <Card className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-lg group">
       <CardHeader className="p-0 relative">
         <div className="overflow-hidden">
         {vendorImage && (

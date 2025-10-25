@@ -22,7 +22,8 @@ export const weddingThemes = [
 export interface Vendor {
   id: string;
   name: string;
-  service: 'Photography' | 'Catering' | 'Venue' | 'Makeup Artistry';
+  service: string;
+  categorySlug: string;
   priceRange: string;
   contact: string;
   imageId: string;
@@ -37,6 +38,7 @@ export const vendors: Vendor[] = [
     id: 'vendor-1',
     name: 'Pixel Perfect Snaps',
     service: 'Photography',
+    categorySlug: 'photographers',
     priceRange: '₹50,000 - ₹1,50,000',
     contact: 'contact@pixelperfect.com',
     imageId: 'vendor-photographer-1',
@@ -50,6 +52,7 @@ export const vendors: Vendor[] = [
     id: 'vendor-2',
     name: 'Sadhya Delights',
     service: 'Catering',
+    categorySlug: 'catering',
     priceRange: '₹800 - ₹2,500 per plate',
     contact: 'info@sadhyadelights.in',
     imageId: 'vendor-caterer-1',
@@ -63,6 +66,7 @@ export const vendors: Vendor[] = [
     id: 'vendor-3',
     name: 'The Riverfront Palace',
     service: 'Venue',
+    categorySlug: 'venues',
     priceRange: '₹2,00,000 - ₹5,00,000 per day',
     contact: 'bookings@riverfront.com',
     imageId: 'vendor-venue-1',
@@ -77,6 +81,7 @@ export const vendors: Vendor[] = [
     id: 'vendor-4',
     name: "Anu's Bridal Makeovers",
     service: 'Makeup Artistry',
+    categorySlug: 'makeup',
     priceRange: '₹25,000 - ₹75,000',
     contact: 'anu@makeovers.com',
     imageId: 'vendor-makeup-1',
@@ -86,22 +91,97 @@ export const vendors: Vendor[] = [
       new Date(nextMonth.getFullYear(), nextMonth.getMonth() + 1, 5),
     ],
   },
+  {
+    id: 'vendor-5',
+    name: 'Dream Decorators',
+    service: 'Decorators',
+    categorySlug: 'decorators',
+    priceRange: 'Starting from ₹1,00,000',
+    contact: 'contact@dreamdecorators.com',
+    imageId: 'category-decor',
+    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 12)],
+  },
+  {
+    id: 'vendor-6',
+    name: 'Elegant Events',
+    service: 'Wedding Planners',
+    categorySlug: 'planners',
+    priceRange: '10-15% of budget',
+    contact: 'contact@elegantevents.com',
+    imageId: 'category-planners',
+    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 22)],
+  },
+  {
+    id: 'vendor-7',
+    name: 'Lens Queen',
+    service: 'Photography',
+    categorySlug: 'photographers',
+    priceRange: '₹80,000 - ₹2,00,000',
+    contact: 'contact@lensqueen.com',
+    imageId: 'category-photographers',
+    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 5)],
+  },
+  {
+    id: 'vendor-8',
+    name: 'The Cake Story',
+    service: 'Wedding Cakes',
+    categorySlug: 'cakes',
+    priceRange: '₹5,000 - ₹25,000',
+    contact: 'orders@thecakestory.com',
+    imageId: 'category-cakes',
+    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 18)],
+  },
 ];
 
 export const featuredVendors = vendors.slice(0, 3);
 
 export const popularSearches = [
-  { name: 'Bridal Wear', imageId: 'popular-bridal-wears', href: '/vendors/bridal-wear' },
-  { name: 'Bridal Makeup Artists', imageId: 'popular-bridal-makeup', href: '/vendors/makeup' },
-  { name: 'Groom Makeup', imageId: 'popular-groom-makeup', href: '/vendors/makeup' },
-  { name: 'Photographers', imageId: 'popular-photographers', href: '/vendors/photographers' },
-  { name: 'Catering Service', imageId: 'popular-catering-service', href: '/vendors/catering' },
-  { name: 'Auditorium / Venues', imageId: 'popular-venues', href: '/vendors/venues' },
-  { name: 'Groom Wear', imageId: 'popular-groom-wear', href: '/vendors/groom-wear' },
-  { name: 'Mehndi / Henna Artists', imageId: 'popular-henna-artists', href: '/vendors/henna' },
-  { name: 'Jewellery / Rentals', imageId: 'popular-jewellery', href: '/vendors/jewellery' },
+  {
+    name: 'Bridal Wear',
+    imageId: 'popular-bridal-wear',
+    href: '/vendors/fashion',
+  },
+  {
+    name: 'Bridal Makeup',
+    imageId: 'popular-bridal-makeup',
+    href: '/vendors/makeup',
+  },
+  {
+    name: 'Groom Makeup',
+    imageId: 'popular-groom-makeup',
+    href: '/vendors/makeup',
+  },
+  {
+    name: 'Photographers',
+    imageId: 'popular-photographers',
+    href: '/vendors/photographers',
+  },
+  {
+    name: 'Catering Service',
+    imageId: 'popular-catering-service',
+    href: '/vendors/catering',
+  },
+  {
+    name: 'Auditorium / Venues',
+    imageId: 'popular-venues',
+    href: '/vendors/venues',
+  },
+  {
+    name: 'Groom Wear',
+    imageId: 'popular-groom-wear',
+    href: '/vendors/fashion',
+  },
+  {
+    name: 'Mehndi / Henna Artists',
+    imageId: 'popular-henna-artists',
+    href: '/vendors/henna',
+  },
+  {
+    name: 'Jewellery / Rentals',
+    imageId: 'popular-jewellery',
+    href: '/vendors/rental-jewellery',
+  },
 ];
-
 
 export const vendorMenu = [
   {
