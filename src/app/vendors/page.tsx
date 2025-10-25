@@ -24,7 +24,7 @@ export default function VendorsPage() {
           return (
             <Link key={category.title} href={category.href} className="group">
               <Card
-                className="relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 h-80 hover:shadow-2xl hover:-translate-y-1"
+                className="relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 h-80 hover:shadow-2xl"
               >
                 {categoryImage && (
                   <Image
@@ -32,22 +32,22 @@ export default function VendorsPage() {
                     alt={categoryImage.description}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
                     data-ai-hint={categoryImage.imageHint}
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
-                <div className="absolute bottom-0 left-0 p-6 flex flex-col justify-end h-full w-full text-white">
-                  <div>
+                <div className="absolute inset-0 bg-black/40 transition-all duration-300 group-hover:bg-black/60" />
+                <div className="absolute inset-0 p-6 flex flex-col justify-end text-white">
                     <h2 className="font-headline text-3xl font-bold">
                       {category.title}
                     </h2>
+                  <div className="mt-4 transition-all duration-300 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0">
                     <p className="text-neutral-200 mt-1 max-w-xs">
                       {category.description}
                     </p>
-                  </div>
-                  <div className="mt-4 flex items-center font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    Explore <ChevronRight className="h-5 w-5 ml-1" />
+                    <div className="mt-4 flex items-center font-semibold text-primary">
+                      Explore <ChevronRight className="h-5 w-5 ml-1 transition-transform duration-300 group-hover:translate-x-1" />
+                    </div>
                   </div>
                 </div>
               </Card>
