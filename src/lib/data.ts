@@ -60,6 +60,12 @@ export interface Vendor {
     price: string;
     features: string[];
   }[];
+  reviewsData: {
+    name: string;
+    rating: number;
+    review: string;
+    avatarId: string;
+  }[];
 }
 
 
@@ -88,8 +94,8 @@ export const vendors: Vendor[] = [
     reviews: 120,
     location: 'Kochi, Kerala',
     experience: '8+ years',
-    about: 'Pixel Perfect Snaps specializes in capturing the essence of your special day with a blend of traditional and candid photography. Our team is passionate about telling your love story through breathtaking visuals.',
-    galleryImageIds: ['vendor-photographer-1', 'vendor-photographer-2', 'vendor-photographer-3', 'category-pre-wedding'],
+    about: 'Pixel Perfect Snaps specializes in capturing the essence of your special day with a blend of traditional and candid photography. Our team is passionate about telling your love story through breathtaking visuals. We use top-of-the-line equipment to ensure every shot is crisp, vibrant, and full of emotion. From the grandest ceremonies to the quietest, most intimate moments, we are dedicated to preserving the memories you will cherish for a lifetime.',
+    galleryImageIds: ['vendor-photographer-1', 'vendor-photographer-2', 'vendor-photographer-3', 'category-pre-wedding', 'gallery-photographer-1', 'gallery-photographer-2', 'gallery-photographer-3', 'gallery-photographer-4', 'gallery-photographer-5', 'gallery-photographer-6', 'gallery-photographer-7', 'gallery-photographer-8'],
     plans: [
       {
         name: 'Essential',
@@ -114,6 +120,12 @@ export const vendors: Vendor[] = [
         ],
       },
     ],
+    reviewsData: [
+      { name: 'Anjali & Rohan', rating: 5, review: 'Absolutely stunning photos! They captured our day perfectly. Highly recommend!', avatarId: 'avatar-1' },
+      { name: 'Priya V.', rating: 5, review: 'The team was so professional and made us feel comfortable. The pictures are better than we could have ever imagined.', avatarId: 'avatar-2' },
+      { name: 'Sameer K.', rating: 4, review: 'Great work and very professional. There was a slight delay in getting the final album, but the quality was worth the wait.', avatarId: 'avatar-3' },
+      { name: 'Deepa & Arjun', rating: 5, review: 'Their candid shots are magical. They have a real eye for capturing emotion. Thank you, Pixel Perfect!', avatarId: 'avatar-4' },
+    ]
   },
   {
     id: 'vendor-7',
@@ -130,8 +142,8 @@ export const vendors: Vendor[] = [
     reviews: 95,
     location: 'Thiruvananthapuram, Kerala',
     experience: '10+ years',
-    about: 'Led by award-winning photographer Anjali Menon, Lens Queen offers a cinematic and artistic approach to wedding photography, creating timeless memories you will cherish forever.',
-    galleryImageIds: ['category-photographers', 'popular-photographers', 'vendor-photographer-1', 'vendor-photographer-2'],
+    about: 'Led by award-winning photographer Anjali Menon, Lens Queen offers a cinematic and artistic approach to wedding photography, creating timeless memories you will cherish forever. Our vision is to craft a visual narrative that is both epic and deeply personal. We believe in quality over quantity, focusing on creating art pieces from your wedding day that you will be proud to display.',
+    galleryImageIds: ['category-photographers', 'popular-photographers', 'vendor-photographer-1', 'vendor-photographer-2', 'gallery-photographer-1', 'gallery-photographer-2', 'gallery-photographer-3', 'gallery-photographer-4', 'gallery-photographer-5', 'gallery-photographer-6', 'gallery-photographer-7', 'gallery-photographer-8'],
      plans: [
       {
         name: 'Artistic Candid',
@@ -156,6 +168,11 @@ export const vendors: Vendor[] = [
         ],
       },
     ],
+    reviewsData: [
+      { name: 'Nisha R.', rating: 5, review: 'Anjali is a true artist! Our wedding photos look like they are from a magazine. We are so happy we chose her.', avatarId: 'avatar-5' },
+      { name: 'Rahul & Meera', rating: 5, review: 'Working with Lens Queen was a dream. The team is incredibly talented and professional. The final film brought tears to our eyes.', avatarId: 'avatar-6' },
+      { name: 'Karthik P.', rating: 4, review: 'Beautiful, artistic photos. Communication was a bit slow at times, but the final product was excellent.', avatarId: 'avatar-7' },
+    ]
   },
   {
     id: 'vendor-ph-3',
@@ -174,8 +191,8 @@ export const vendors: Vendor[] = [
     reviews: 80,
     location: 'Kozhikode, Kerala',
     experience: '6+ years',
-    about: 'We focus on capturing the unseen moments and raw emotions of your wedding day. Our style is modern, vibrant, and full of life.',
-    galleryImageIds: ['vendor-photographer-2', 'category-pre-wedding', 'vendor-photographer-3', 'popular-photographers'],
+    about: 'We focus on capturing the unseen moments and raw emotions of your wedding day. Our style is modern, vibrant, and full of life. We love to play with light and angles to create unique and dynamic shots that reflect the energy of your celebration.',
+    galleryImageIds: ['vendor-photographer-2', 'category-pre-wedding', 'vendor-photographer-3', 'popular-photographers', 'gallery-photographer-1', 'gallery-photographer-2', 'gallery-photographer-3', 'gallery-photographer-4', 'gallery-photographer-5', 'gallery-photographer-6', 'gallery-photographer-7', 'gallery-photographer-8'],
      plans: [
       {
         name: 'Candid Moments',
@@ -198,6 +215,10 @@ export const vendors: Vendor[] = [
         ],
       },
     ],
+    reviewsData: [
+        { name: 'Fatima S.', rating: 5, review: 'So much fun to work with! They captured the fun and laughter of our wedding perfectly. The photos are so vibrant!', avatarId: 'avatar-1' },
+        { name: 'Aditya Nair', rating: 5, review: 'Creative Clicks delivered exactly what they promised. The candid photos are our absolute favorite. Highly recommended!', avatarId: 'avatar-2' },
+    ]
   },
   {
     id: 'vendor-ph-4',
@@ -216,8 +237,8 @@ export const vendors: Vendor[] = [
     reviews: 110,
     location: 'Kochi, Kerala',
     experience: '7+ years',
-    about: 'Specializing in cinematic wedding films and breathtaking aerial shots, we bring a movie-like quality to your wedding story. Our state-of-the-art equipment ensures stunning visuals.',
-    galleryImageIds: ['vendor-photographer-3', 'gallery-drone-1', 'gallery-drone-2', 'gallery-video-1'],
+    about: 'Specializing in cinematic wedding films and breathtaking aerial shots, we bring a movie-like quality to your wedding story. Our state-of-the-art equipment, including 4K cameras and professional drones, ensures stunning visuals that will stand the test of time.',
+    galleryImageIds: ['vendor-photographer-3', 'gallery-drone-1', 'gallery-drone-2', 'gallery-video-1', 'gallery-photographer-1', 'gallery-photographer-2', 'gallery-photographer-3', 'gallery-photographer-4', 'gallery-photographer-5', 'gallery-photographer-6', 'gallery-photographer-7', 'gallery-photographer-8'],
      plans: [
       {
         name: 'Highlight Reel',
@@ -241,6 +262,10 @@ export const vendors: Vendor[] = [
         ],
       },
     ],
+    reviewsData: [
+        { name: 'George & Maria', rating: 5, review: 'The wedding film is just like a movie! The drone shots are incredible. Worth every penny.', avatarId: 'avatar-3' },
+        { name: 'Vikram Menon', rating: 5, review: 'Absolutely professional and incredibly talented videographers. They exceeded all our expectations.', avatarId: 'avatar-4' },
+    ]
   },
   {
     id: 'vendor-ph-5',
@@ -256,8 +281,8 @@ export const vendors: Vendor[] = [
     reviews: 75,
     location: 'Munnar, Kerala',
     experience: '5+ years',
-    about: 'Let\'s create a beautiful visual prologue to your wedding. We specialize in creative and romantic pre-wedding shoots in stunning locations across Kerala.',
-    galleryImageIds: ['category-pre-wedding', 'gallery-prewed-1', 'gallery-prewed-2', 'gallery-prewed-3'],
+    about: 'Let\'s create a beautiful visual prologue to your wedding. We specialize in creative and romantic pre-wedding shoots in stunning locations across Kerala, from the tea gardens of Munnar to the beaches of Varkala.',
+    galleryImageIds: ['category-pre-wedding', 'gallery-prewed-1', 'gallery-prewed-2', 'gallery-prewed-3', 'gallery-photographer-1', 'gallery-photographer-2', 'gallery-photographer-3', 'gallery-photographer-4', 'gallery-photographer-5', 'gallery-photographer-6', 'gallery-photographer-7', 'gallery-photographer-8'],
      plans: [
       {
         name: 'Half-Day Romance',
@@ -281,6 +306,9 @@ export const vendors: Vendor[] = [
         ],
       },
     ],
+    reviewsData: [
+      { name: 'Sneha & Jay', rating: 5, review: 'Our pre-wedding shoot in Munnar was magical. The team at Shutter Stories made it so easy and fun!', avatarId: 'avatar-5' },
+    ]
   },
   {
     id: 'vendor-ph-6',
@@ -298,8 +326,8 @@ export const vendors: Vendor[] = [
     reviews: 150,
     location: 'Thrissur, Kerala',
     experience: '15+ years',
-    about: 'With decades of experience, we master the art of traditional wedding photography, ensuring every ritual and family portrait is perfectly captured.',
-    galleryImageIds: ['vendor-photographer-1', 'theme-traditional', 'popular-bridal-wear', 'popular-groom-wear'],
+    about: 'With decades of experience, we master the art of traditional wedding photography, ensuring every ritual and family portrait is perfectly captured. We understand the importance of documenting family history and create timeless, classic portraits.',
+    galleryImageIds: ['vendor-photographer-1', 'theme-traditional', 'popular-bridal-wear', 'popular-groom-wear', 'gallery-photographer-1', 'gallery-photographer-2', 'gallery-photographer-3', 'gallery-photographer-4', 'gallery-photographer-5', 'gallery-photographer-6', 'gallery-photographer-7', 'gallery-photographer-8'],
      plans: [
       {
         name: 'Ceremony Special',
@@ -322,6 +350,9 @@ export const vendors: Vendor[] = [
         ],
       },
     ],
+    reviewsData: [
+       { name: 'Mr. & Mrs. Nair', rating: 5, review: 'Very reliable and professional. They captured all the important family moments perfectly. The album is beautiful.', avatarId: 'avatar-6' },
+    ]
   },
   
   // Catering
@@ -344,8 +375,8 @@ export const vendors: Vendor[] = [
     reviews: 250,
     location: 'All Kerala',
     experience: '20+ years',
-    about: 'Sadhya Delights is renowned for providing the most authentic and delicious Kerala Sadhya. We use traditional recipes passed down through generations to give your guests an unforgettable culinary experience.',
-    galleryImageIds: ['vendor-caterer-1', 'theme-traditional', 'popular-catering-service', 'gallery-sadhya-1'],
+    about: 'Sadhya Delights is renowned for providing the most authentic and delicious Kerala Sadhya. We use traditional recipes passed down through generations to give your guests an unforgettable culinary experience. Our service includes full setup with banana leaves, water, and all necessary arrangements to ensure a hassle-free feast.',
+    galleryImageIds: ['vendor-caterer-1', 'theme-traditional', 'popular-catering-service', 'gallery-sadhya-1', 'gallery-catering-1', 'gallery-catering-2', 'gallery-catering-3', 'gallery-catering-4', 'gallery-catering-5', 'gallery-catering-6'],
     plans: [
       {
         name: 'Classic Sadhya',
@@ -368,6 +399,10 @@ export const vendors: Vendor[] = [
         ],
       },
     ],
+    reviewsData: [
+        { name: 'Suresh Kumar', rating: 5, review: 'The best sadhya I have ever had at a wedding. Every single dish was perfect. Our guests are still talking about it!', avatarId: 'avatar-7' },
+        { name: 'Lakshmi & Anand', rating: 5, review: 'Sadhya Delights was the highlight of our wedding. Incredibly professional service and absolutely divine food.', avatarId: 'avatar-1' },
+    ]
   },
   {
     id: 'vendor-ca-2',
@@ -386,8 +421,8 @@ export const vendors: Vendor[] = [
     reviews: 180,
     location: 'Kozhikode, Kerala',
     experience: '12+ years',
-    about: 'From authentic Malabar Biryani to Continental delights, we offer a wide range of cuisines to satisfy every palate at your wedding.',
-    galleryImageIds: ['category-catering', 'popular-catering-service', 'vendor-caterer-1', 'gallery-sadhya-1'],
+    about: 'From authentic Malabar Biryani to Continental delights, we offer a wide range of cuisines to satisfy every palate at your wedding. Our executive chef works with you to create a custom menu that reflects your tastes and preferences. We also specialize in live cooking stations and interactive dessert bars.',
+    galleryImageIds: ['category-catering', 'popular-catering-service', 'vendor-caterer-1', 'gallery-sadhya-1', 'gallery-catering-1', 'gallery-catering-2', 'gallery-catering-3', 'gallery-catering-4', 'gallery-catering-5', 'gallery-catering-6'],
      plans: [
       {
         name: 'Malabar Special',
@@ -400,6 +435,9 @@ export const vendors: Vendor[] = [
         features: ['5 Starters (Live Counter)', 'Choice of 2 Main Courses (Indian/Continental)', 'Salad Bar', 'Assorted Breads', 'Dessert Buffet with 5 options'],
       },
     ],
+    reviewsData: [
+        { name: 'Imran & Ayesha', rating: 5, review: 'The biryani was phenomenal! Malabar Feasts handled our large reception with ease. Excellent service and food.', avatarId: 'avatar-2' },
+    ]
   },
   
   // Venues
@@ -418,8 +456,8 @@ export const vendors: Vendor[] = [
     reviews: 85,
     location: 'Kumarakom, Kerala',
     experience: '10+ years',
-    about: 'Host your dream wedding on the serene backwaters of Kumarakom. Our resort offers stunning views, luxurious accommodations, and world-class amenities for an unforgettable celebration.',
-    galleryImageIds: ['category-venues', 'gallery-venue-1', 'gallery-venue-2', 'theme-modern'],
+    about: 'Host your dream wedding on the serene backwaters of Kumarakom. Our resort offers stunning views, luxurious accommodations, and world-class amenities for an unforgettable celebration. We offer both indoor and outdoor spaces, allowing for beautiful ceremonies by the water and grand receptions in our banquet halls.',
+    galleryImageIds: ['category-venues', 'gallery-venue-1', 'gallery-venue-2', 'theme-modern', 'gallery-venue-5', 'gallery-venue-6', 'gallery-venue-7', 'gallery-venue-8', 'gallery-venue-9', 'gallery-venue-10'],
     plans: [
       {
         name: 'Intimate Ceremony',
@@ -442,6 +480,10 @@ export const vendors: Vendor[] = [
         ],
       },
     ],
+    reviewsData: [
+        { name: 'Thomas & Grace', rating: 5, review: 'The most beautiful place to get married in Kerala. The staff at Backwater Bliss were incredible and took care of everything.', avatarId: 'avatar-3' },
+        { name: 'Dr. Aparna', rating: 5, review: 'Our wedding was like a fairy tale. The location is breathtaking and the service is five-star. Highly recommended.', avatarId: 'avatar-4' },
+    ]
   },
   {
     id: 'vendor-venue-2',
@@ -457,8 +499,8 @@ export const vendors: Vendor[] = [
     reviews: 150,
     location: 'Thrissur, Kerala',
     experience: '15+ years',
-    about: 'A magnificent, fully air-conditioned hall in the heart of Thrissur, perfect for large traditional weddings. We offer ample parking and customizable stage setups.',
-    galleryImageIds: ['popular-venues', 'gallery-venue-3', 'gallery-venue-4', 'category-decor'],
+    about: 'A magnificent, fully air-conditioned hall in the heart of Thrissur, perfect for large traditional weddings. We offer ample parking, customizable stage setups, and a list of preferred vendors to make your planning easier. Our hall can comfortably accommodate over 1000 guests.',
+    galleryImageIds: ['popular-venues', 'gallery-venue-3', 'gallery-venue-4', 'category-decor', 'gallery-venue-5', 'gallery-venue-6', 'gallery-venue-7', 'gallery-venue-8', 'gallery-venue-9', 'gallery-venue-10'],
     plans: [
       {
         name: 'Hall Rental - Half Day',
@@ -481,6 +523,9 @@ export const vendors: Vendor[] = [
         ],
       },
     ],
+    reviewsData: [
+        { name: 'Varun Menon', rating: 4, review: 'A very spacious and convenient hall for a large wedding. The management was helpful. The included decor is very basic, so budget for your own.', avatarId: 'avatar-5' },
+    ]
   },
 
   // Makeup Artists
@@ -499,8 +544,8 @@ export const vendors: Vendor[] = [
     reviews: 210,
     location: 'Kochi, Kerala',
     experience: '7+ years',
-    about: 'Celebrity makeup artist Lekha specializes in creating flawless, long-lasting bridal looks. From traditional to contemporary, she customizes the makeup to suit your style and personality.',
-    galleryImageIds: ['category-makeup', 'popular-bridal-makeup', 'gallery-mua-1', 'gallery-mua-2'],
+    about: 'Celebrity makeup artist Lekha specializes in creating flawless, long-lasting bridal looks. From traditional to contemporary, she customizes the makeup to suit your style and personality. She only uses internationally acclaimed brands to ensure you look your best on your special day without any skin concerns.',
+    galleryImageIds: ['category-makeup', 'popular-bridal-makeup', 'gallery-mua-1', 'gallery-mua-2', 'gallery-mua-4', 'gallery-mua-5', 'gallery-mua-6', 'gallery-mua-7', 'gallery-mua-8', 'gallery-mua-9'],
     plans: [
       {
         name: 'Bridal Makeup HD',
@@ -523,6 +568,10 @@ export const vendors: Vendor[] = [
         ],
       },
     ],
+    reviewsData: [
+        { name: 'Ananya S.', rating: 5, review: 'Lekha is a magician! She made me look and feel like a princess on my wedding day. Her work is flawless.', avatarId: 'avatar-6' },
+        { name: 'Swathi Pillai', rating: 5, review: 'Couldn\'t have asked for a better makeup artist. She is so friendly and professional. The makeup lasted all day perfectly.', avatarId: 'avatar-7' },
+    ]
   },
   {
     id: 'vendor-mua-2',
@@ -538,8 +587,8 @@ export const vendors: Vendor[] = [
     reviews: 90,
     location: 'Thiruvananthapuram, Kerala',
     experience: '10+ years',
-    about: 'We ensure the entire family looks their best. Specializing in natural-looking makeup for grooms and elegant looks for family members.',
-    galleryImageIds: ['popular-groom-makeup', 'gallery-mua-3', 'popular-groom-wear', 'vendor-photographer-1'],
+    about: 'We ensure the entire family looks their best. Specializing in natural-looking makeup for grooms and elegant looks for family members. We believe in enhancing natural features rather than covering them up, ensuring everyone looks polished and camera-ready.',
+    galleryImageIds: ['popular-groom-makeup', 'gallery-mua-3', 'popular-groom-wear', 'vendor-photographer-1', 'gallery-mua-4', 'gallery-mua-5', 'gallery-mua-6', 'gallery-mua-7', 'gallery-mua-8', 'gallery-mua-9'],
     plans: [
       {
         name: 'Groom Styling',
@@ -562,6 +611,9 @@ export const vendors: Vendor[] = [
         ],
       },
     ],
+    reviewsData: [
+        { name: 'The Varma Family', rating: 5, review: 'Excellent service for our son\'s wedding. The team was punctual and did a great job on everyone, from the groom to the grandmothers.', avatarId: 'avatar-1' },
+    ]
   },
 ];
 
@@ -792,7 +844,7 @@ vendors.forEach((vendor) => {
     vendor.location = keralaCities[Math.floor(Math.random() * keralaCities.length)];
     vendor.experience = `${Math.floor(Math.random() * 10) + 2}+ years`;
     vendor.about = `Providing excellent ${vendor.service.toLowerCase()} services in ${vendor.location}. We are committed to making your special day unforgettable. Contact us for more details about our packages.`;
-    vendor.galleryImageIds = [vendor.imageId, 'popular-venues', 'theme-modern', 'theme-beach'];
+    vendor.galleryImageIds = [vendor.imageId, 'popular-venues', 'theme-modern', 'theme-beach', 'gallery-photographer-1', 'gallery-photographer-2', 'gallery-photographer-3', 'gallery-photographer-4', 'gallery-photographer-5', 'gallery-photographer-6', 'gallery-photographer-7', 'gallery-photographer-8'];
     vendor.plans = [
       {
         name: 'Standard',
@@ -805,5 +857,9 @@ vendors.forEach((vendor) => {
         features: ['Extended service package', 'Covers multiple events', 'Premium add-ons', 'Dedicated support'],
       },
     ];
+    vendor.reviewsData = [
+        { name: 'Test User', rating: 5, review: 'A wonderful experience from start to finish. Highly professional and delivered beyond our expectations!', avatarId: 'avatar-1' },
+        { name: 'Another Customer', rating: 4, review: 'Good service and friendly staff. Would recommend to others looking for reliable vendors.', avatarId: 'avatar-2' },
+    ]
   }
 });

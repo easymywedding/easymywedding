@@ -335,6 +335,204 @@
       "description": "A handsome Indian groom in traditional wedding attire.",
       "imageUrl": "https://images.unsplash.com/photo-1629230559981-54625b031267?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBncm9vbXxlbnwwfHx8fDE3NjIwMjYzOTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "indian groom"
+    },
+    {
+      "id": "avatar-1",
+      "description": "Avatar of a smiling woman.",
+      "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTQ5MDEzNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar-2",
+      "description": "Avatar of a smiling man.",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE0NzAyMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar-3",
+      "description": "Avatar of a person.",
+      "imageUrl": "https://images.unsplash.com/photo-1590086782792-42dd2350140d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE0Mzg3NjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "avatar-4",
+      "description": "Avatar of a smiling woman.",
+      "imageUrl": "https://images.unsplash.com/photo-1557053908-4793c484d06f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTQ5MDEzNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar-5",
+      "description": "Avatar of a smiling man.",
+      "imageUrl": "https://images.unsplash.com/photo-1636377985931-898218afd306?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE0NzAyMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar-6",
+      "description": "Avatar of a person.",
+      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYxNDM4NzYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "avatar-7",
+      "description": "Avatar of a smiling woman.",
+      "imageUrl": "https://images.unsplash.com/photo-1557053908-4793c484d06f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTQ5MDEzNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "gallery-photographer-1",
+      "description": "A bride and groom sharing a happy moment.",
+      "imageUrl": "https://images.unsplash.com/photo-1597157639143-52467b2c5443?w=800",
+      "imageHint": "wedding couple"
+    },
+    {
+      "id": "gallery-photographer-2",
+      "description": "Detailed shot of a bride's hands with henna.",
+      "imageUrl": "https://images.unsplash.com/photo-1556614697-e4e00b2233f6?w=800",
+      "imageHint": "wedding henna"
+    },
+    {
+      "id": "gallery-photographer-3",
+      "description": "A groom looking at his bride lovingly.",
+      "imageUrl": "https://images.unsplash.com/photo-1583939013334-31b5a3952968?w=800",
+      "imageHint": "wedding couple"
+    },
+    {
+      "id": "gallery-photographer-4",
+      "description": "Wedding rings on a decorative surface.",
+      "imageUrl": "https://images.unsplash.com/photo-1593102237209-5d55994a5957?w=800",
+      "imageHint": "wedding rings"
+    },
+    {
+      "id": "gallery-photographer-5",
+      "description": "A wide shot of a wedding ceremony.",
+      "imageUrl": "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=800",
+      "imageHint": "wedding ceremony"
+    },
+    {
+      "id": "gallery-photographer-6",
+      "description": "A bride getting her final makeup touches.",
+      "imageUrl": "https://images.unsplash.com/photo-1627993355489-0036b107e324?w=800",
+      "imageHint": "bridal makeup"
+    },
+    {
+      "id": "gallery-photographer-7",
+      "description": "Candid photo of guests laughing.",
+      "imageUrl": "https://images.unsplash.com/photo-1522881193457-33ae84c5458e?w=800",
+      "imageHint": "wedding guests"
+    },
+    {
+      "id": "gallery-photographer-8",
+      "description": "A couple's grand entrance to the reception.",
+      "imageUrl": "https://images.unsplash.com/photo-1532712938310-34cb39825785?w=800",
+      "imageHint": "wedding reception"
+    },
+    {
+      "id": "gallery-catering-1",
+      "description": "A beautifully arranged buffet table.",
+      "imageUrl": "https://images.unsplash.com/photo-1555243896-c709b02b2790?w=800",
+      "imageHint": "catering buffet"
+    },
+    {
+      "id": "gallery-catering-2",
+      "description": "A chef preparing food at a live station.",
+      "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",
+      "imageHint": "live station"
+    },
+    {
+      "id": "gallery-catering-3",
+      "description": "Elegant table setting for a wedding dinner.",
+      "imageUrl": "https://images.unsplash.com/photo-1550966871-3cc1b71d9f2d?w=800",
+      "imageHint": "table setting"
+    },
+    {
+      "id": "gallery-catering-4",
+      "description": "A variety of appetizers served on a platter.",
+      "imageUrl": "https://images.unsplash.com/photo-1524824267900-2fa9cbf7a506?w=800",
+      "imageHint": "wedding appetizers"
+    },
+    {
+      "id": "gallery-catering-5",
+      "description": "A traditional Kerala sadhya being served.",
+      "imageUrl": "https://images.unsplash.com/photo-1639423401513-4876b5ef35b5?w=800",
+      "imageHint": "kerala sadhya"
+    },
+    {
+      "id": "gallery-catering-6",
+      "description": "A colorful dessert table at a wedding.",
+      "imageUrl": "https://images.unsplash.com/photo-1525124576973-b364a5d89280?w=800",
+      "imageHint": "dessert table"
+    },
+    {
+      "id": "gallery-venue-5",
+      "description": "A beautiful lakeside wedding mandap.",
+      "imageUrl": "https://images.unsplash.com/photo-1616021697333-e954e3d64e9a?w=800",
+      "imageHint": "wedding mandap"
+    },
+    {
+      "id": "gallery-venue-6",
+      "description": "An aerial view of a resort wedding venue.",
+      "imageUrl": "https://images.unsplash.com/photo-1582236873531-2e16d5d540d5?w=800",
+      "imageHint": "resort venue"
+    },
+    {
+      "id": "gallery-venue-7",
+      "description": "Interior of a grand ballroom decorated for a wedding.",
+      "imageUrl": "https://images.unsplash.com/photo-1511795409834-ef04bbd51622?w=800",
+      "imageHint": "ballroom wedding"
+    },
+    {
+      "id": "gallery-venue-8",
+      "description": "A garden wedding setup with floral arches.",
+      "imageUrl": "https://images.unsplash.com/photo-1565285750381-196918549f4e?w=800",
+      "imageHint": "garden wedding"
+    },
+    {
+      "id": "gallery-venue-9",
+      "description": "A luxurious suite for the bride and groom.",
+      "imageUrl": "https://images.unsplash.com/photo-1560185893-a55de8537e2?w=800",
+      "imageHint": "bridal suite"
+    },
+    {
+      "id": "gallery-venue-10",
+      "description": "A poolside area decorated for a cocktail party.",
+      "imageUrl": "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800",
+      "imageHint": "cocktail party"
+    },
+    {
+      "id": "gallery-mua-4",
+      "description": "A bride showing off her intricate hairstyle.",
+      "imageUrl": "https://images.unsplash.com/photo-1619451429249-1d48347f9f35?w=800",
+      "imageHint": "bridal hairstyle"
+    },
+    {
+      "id": "gallery-mua-5",
+      "description": "A makeup artist's tools and products.",
+      "imageUrl": "https://images.unsplash.com/photo-1599849503463-2e2a3c75f75d?w=800",
+      "imageHint": "makeup tools"
+    },
+    {
+      "id": "gallery-mua-6",
+      "description": "A groom looking sharp after styling.",
+      "imageUrl": "https://images.unsplash.com/photo-1629230559981-54625b031267?w=800",
+      "imageHint": "groom styling"
+    },
+    {
+      "id": "gallery-mua-7",
+      "description": "A bride's stunning eye makeup.",
+      "imageUrl": "https://images.unsplash.com/photo-1616021697333-e954e3d64e9a?w=800",
+      "imageHint": "eye makeup"
+    },
+    {
+      "id": "gallery-mua-8",
+      "description": "A happy bride smiling for the camera.",
+      "imageUrl": "https://images.unsplash.com/photo-1594911042398-3a4df3b48227?w=800",
+      "imageHint": "happy bride"
+    },
+    {
+      "id": "gallery-mua-9",
+      "description": "Mother of the bride getting her makeup done.",
+      "imageUrl": "https://images.unsplash.com/photo-1556760544-4f738000122e?w=800",
+      "imageHint": "family makeup"
     }
   ]
 }

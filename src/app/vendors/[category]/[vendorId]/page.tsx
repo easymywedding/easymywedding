@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
   Carousel,
   CarouselContent,
@@ -32,6 +32,10 @@ import {
 } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { useState } from 'react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Separator } from '@/components/ui/separator';
+
+const INITIAL_VISIBLE_PHOTOS = 10;
 
 export default function VendorDetailPage({
   params,
@@ -42,6 +46,11 @@ export default function VendorDetailPage({
   const vendor = vendors.find((v) => v.id === vendorId) as Vendor | undefined;
 
   const [date, setDate] = useState<Date | undefined>();
+  const [visiblePhotos, setVisiblePhotos] = useState(INITIAL_VISIBLE_PHOTOS);
+
+  const showMorePhotos = () => {
+    setVisiblePhotos(vendor?.galleryImageIds.length || INITIAL_VISIBLE_PHOTOS);
+  };
 
   if (!vendor) {
     notFound();
@@ -87,39 +96,43 @@ export default function VendorDetailPage({
         </div>
       </header>
 
-      {/* Gallery */}
-      <section className="mb-12">
-        <Carousel className="w-full">
-          <CarouselContent>
-            {vendor.galleryImageIds.map((id, index) => {
-              const img = getImageById(id);
-              return (
-                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                  <div className="p-1">
+      {/* Main Content Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="lg:col-span-2 space-y-12">
+
+          {/* Photo Gallery */}
+          <section>
+            <h2 className="font-headline text-3xl font-bold mb-6">Gallery</h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {vendor.galleryImageIds.slice(0, visiblePhotos).map((id, index) => {
+                const img = getImageById(id);
+                return (
+                  <div key={index} className="relative aspect-square overflow-hidden rounded-lg shadow-md">
                     {img && (
                       <Image
                         src={img.imageUrl}
                         alt={`${vendor.name} gallery image ${index + 1}`}
-                        width={600}
-                        height={400}
-                        className="rounded-lg object-cover aspect-video"
+                        fill
+                        className="object-cover transition-transform duration-300 hover:scale-105"
                         data-ai-hint={img.imageHint}
+                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                       />
                     )}
                   </div>
-                </CarouselItem>
-              );
-            })}
-          </CarouselContent>
-          <CarouselPrevious className="hidden sm:flex" />
-          <CarouselNext className="hidden sm:flex" />
-        </Carousel>
-      </section>
+                );
+              })}
+            </div>
+            {visiblePhotos < vendor.galleryImageIds.length && (
+                <div className="mt-8 text-center">
+                    <Button onClick={showMorePhotos} variant="outline">View More</Button>
+                </div>
+            )}
+          </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        <div className="lg:col-span-2">
+          <Separator />
+          
           {/* About Section */}
-          <section className="mb-12">
+          <section>
             <h2 className="font-headline text-3xl font-bold mb-4">
               About {vendor.name}
             </h2>
@@ -127,6 +140,8 @@ export default function VendorDetailPage({
               {vendor.about}
             </p>
           </section>
+
+          <Separator />
 
           {/* Plans Section */}
           <section>
@@ -157,6 +172,58 @@ export default function VendorDetailPage({
                 </Card>
               ))}
             </div>
+          </section>
+
+          <Separator />
+
+           {/* Customer Reviews Section */}
+          <section>
+             <h2 className="font-headline text-3xl font-bold mb-6">
+                What Our Customers Say
+              </h2>
+              <Carousel
+                opts={{ align: "start", loop: true }}
+                className="w-full"
+              >
+                <CarouselContent>
+                  {vendor.reviewsData.map((review, index) => {
+                    const avatarImg = getImageById(review.avatarId);
+                    return (
+                    <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/2">
+                      <div className="p-2 h-full">
+                        <Card className="h-full flex flex-col justify-between">
+                          <CardContent className="p-6">
+                            <div className="flex items-center mb-4">
+                              <Avatar className="h-12 w-12 mr-4">
+                                {avatarImg && <AvatarImage src={avatarImg.imageUrl} alt={review.name} data-ai-hint={avatarImg.imageHint} />}
+                                <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
+                              </Avatar>
+                              <div>
+                                <CardTitle className="text-lg">{review.name}</CardTitle>
+                                <div className="flex items-center">
+                                  {Array.from({ length: 5 }).map((_, i) => (
+                                    <Star
+                                      key={i}
+                                      className={`h-4 w-4 ${
+                                        i < review.rating
+                                          ? 'text-accent fill-accent'
+                                          : 'text-muted-foreground/50'
+                                      }`}
+                                    />
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                            <p className="text-muted-foreground italic">"{review.review}"</p>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </CarouselItem>
+                  )})}
+                </CarouselContent>
+                 <CarouselPrevious className="hidden sm:flex" />
+                <CarouselNext className="hidden sm:flex" />
+              </Carousel>
           </section>
         </div>
 
