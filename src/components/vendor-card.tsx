@@ -40,7 +40,7 @@ export function VendorCard({ vendor }: VendorCardProps) {
         </CardHeader>
         <CardContent className="p-6 flex-grow">
           <p className="text-sm font-semibold text-primary">{vendor.service}</p>
-          <CardTitle className="font-headline text-2xl mt-1">
+          <CardTitle className="font-headline text-2xl mt-1 leading-tight">
             {vendor.name}
           </CardTitle>
           <CardDescription className="mt-2">{vendor.priceRange}</CardDescription>

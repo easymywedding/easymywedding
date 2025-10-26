@@ -320,7 +320,7 @@ export const vendors: Vendor[] = [
     ],
   },
   
-  // Catering (Only one vendor detailed for brevity)
+  // Catering
   {
     id: 'vendor-2',
     name: 'Sadhya Delights',
@@ -395,11 +395,168 @@ export const vendors: Vendor[] = [
       },
     ],
   },
-  // Other vendors would follow the same detailed structure...
-  // For brevity, the rest of the vendors will have placeholder details.
-  // This function would be too long otherwise.
-  // ... (rest of the vendors with placeholder details) ...
+  
+  // Venues
+  {
+    id: 'vendor-venue-1',
+    name: 'Backwater Bliss Resort',
+    service: 'Resort & Spa',
+    categorySlug: 'venues',
+    priceRange: '₹3,00,000 - ₹10,00,000',
+    contact: 'bookings@backwaterbliss.com',
+    whatsapp: '919988776655',
+    imageId: 'category-venues',
+    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 16)],
+    rating: 4.8,
+    reviews: 85,
+    location: 'Kumarakom, Kerala',
+    experience: '10+ years',
+    about: 'Host your dream wedding on the serene backwaters of Kumarakom. Our resort offers stunning views, luxurious accommodations, and world-class amenities for an unforgettable celebration.',
+    galleryImageIds: ['category-venues', 'gallery-venue-1', 'gallery-venue-2', 'theme-modern'],
+    plans: [
+      {
+        name: 'Intimate Ceremony',
+        price: '3,50,000',
+        features: [
+          'Lakeside mandap setup for up to 50 guests',
+          'One-night stay for the couple in a luxury villa',
+          'Welcome drinks and snacks for guests',
+          'Basic floral decoration',
+        ],
+      },
+      {
+        name: 'Grand Celebration',
+        price: '8,00,000',
+        features: [
+          'Full-day access to banquet hall & lawns (300+ guests)',
+          'Customized multi-cuisine buffet',
+          'Two-night stay for the couple and family (2 rooms)',
+          'Complete themed decoration',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'vendor-venue-2',
+    name: 'The Grand Palace Hall',
+    service: 'Convention Center',
+    categorySlug: 'venues',
+    priceRange: '₹1,50,000 - ₹5,00,000',
+    contact: 'contact@grandpalace.com',
+    whatsapp: '919988776654',
+    imageId: 'popular-venues',
+    bookedDays: [],
+    rating: 4.6,
+    reviews: 150,
+    location: 'Thrissur, Kerala',
+    experience: '15+ years',
+    about: 'A magnificent, fully air-conditioned hall in the heart of Thrissur, perfect for large traditional weddings. We offer ample parking and customizable stage setups.',
+    galleryImageIds: ['popular-venues', 'gallery-venue-3', 'gallery-venue-4', 'category-decor'],
+    plans: [
+      {
+        name: 'Hall Rental - Half Day',
+        price: '1,75,000',
+        features: [
+          '5-hour hall access',
+          'Seating for up to 800 guests',
+          'Basic stage and lighting setup',
+          'Use of green rooms',
+        ],
+      },
+      {
+        name: 'Hall Rental - Full Day',
+        price: '3,00,000',
+        features: [
+          '12-hour hall access',
+          'All Half Day features included',
+          'Generator backup',
+          'Support staff for coordination',
+        ],
+      },
+    ],
+  },
+
+  // Makeup Artists
+  {
+    id: 'vendor-mua-1',
+    name: 'Gloss & Glam by Lekha',
+    service: 'Bridal Makeup Artist',
+    categorySlug: 'makeup',
+    priceRange: '₹25,000 - ₹75,000',
+    contact: 'lekha.mua@gmail.com',
+    whatsapp: '919112233445',
+    imageId: 'category-makeup',
+    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 9), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 18)],
+    rating: 4.9,
+    reviews: 210,
+    location: 'Kochi, Kerala',
+    experience: '7+ years',
+    about: 'Celebrity makeup artist Lekha specializes in creating flawless, long-lasting bridal looks. From traditional to contemporary, she customizes the makeup to suit your style and personality.',
+    galleryImageIds: ['category-makeup', 'popular-bridal-makeup', 'gallery-mua-1', 'gallery-mua-2'],
+    plans: [
+      {
+        name: 'Bridal Makeup HD',
+        price: '30,000',
+        features: [
+          'HD Makeup for the Bride',
+          'Hair Styling & Saree Draping',
+          'High-quality products (MAC, Huda Beauty)',
+          'At-venue service',
+        ],
+      },
+      {
+        name: 'Complete Bridal Package',
+        price: '65,000',
+        features: [
+          'HD Makeup for Wedding and Reception',
+          'Includes trial makeup session',
+          'Makeup for 2 family members (e.g., mother, sister)',
+          'Advanced hair styling & accessories',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'vendor-mua-2',
+    name: 'Timeless Beauty',
+    service: 'Groom & Family Makeup',
+    categorySlug: 'makeup',
+    priceRange: '₹15,000 - ₹50,000',
+    contact: 'info@timelessbeauty.com',
+    whatsapp: '919112233446',
+    imageId: 'popular-groom-makeup',
+    bookedDays: [],
+    rating: 4.7,
+    reviews: 90,
+    location: 'Thiruvananthapuram, Kerala',
+    experience: '10+ years',
+    about: 'We ensure the entire family looks their best. Specializing in natural-looking makeup for grooms and elegant looks for family members.',
+    galleryImageIds: ['popular-groom-makeup', 'gallery-mua-3', 'popular-groom-wear', 'vendor-photographer-1'],
+    plans: [
+      {
+        name: 'Groom Styling',
+        price: '15,000',
+        features: [
+          'Natural Makeup for the Groom',
+          'Hair Styling and Beard Grooming',
+          'Touch-ups before ceremony',
+          'Skincare prep',
+        ],
+      },
+      {
+        name: 'Family Package',
+        price: '40,000',
+        features: [
+          'Groom Styling included',
+          'Light makeup and hair for up to 4 family members',
+          'Coordinated looks',
+          'At-venue service for all',
+        ],
+      },
+    ],
+  },
 ];
+
 
 export const featuredVendors = vendors.slice(0, 3);
 
@@ -563,7 +720,7 @@ export const vendorCategoriesPage = [
     imageId: 'category-cakes',
   },
   {
-    title: 'Wedding Cards',
+    title: 'Wedding cards',
     description: 'Digital Invites, Luxury Cards...',
     href: '/vendors/cards',
     imageId: 'category-cards',

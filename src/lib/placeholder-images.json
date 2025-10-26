@@ -293,6 +293,48 @@
       "description": "A close-up of a delicious sadhya meal on a banana leaf.",
       "imageUrl": "https://images.unsplash.com/photo-1639423401513-4876b5ef35b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrZXJhbGElMjBzYWRoeWF8ZW58MHx8fHwxNzYyMDI1NDg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kerala sadhya"
+    },
+    {
+      "id": "gallery-venue-1",
+      "description": "A luxurious resort wedding venue by the water.",
+      "imageUrl": "https://images.unsplash.com/photo-1542665952-145c2dbd72c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZXNvcnQlMjB3ZWRkaW5nfGVufDB8fHx8MTc2MjAyNjE0OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "resort wedding"
+    },
+    {
+      "id": "gallery-venue-2",
+      "description": "An interior shot of a beautiful wedding resort.",
+      "imageUrl": "https://images.unsplash.com/photo-1587899806879-0343343a2933?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZXNvcnQlMjB3ZWRkaW5nfGVufDB8fHx8MTc2MjAyNjE0OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "resort wedding"
+    },
+    {
+      "id": "gallery-venue-3",
+      "description": "A large, empty convention hall set up for an event.",
+      "imageUrl": "https://images.unsplash.com/photo-1558292133-5c4d3485121c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb252ZW50aW9uJTIwaGFsbHxlbnwwfHx8fDE3NjIwMjYyMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "convention hall"
+    },
+    {
+      "id": "gallery-venue-4",
+      "description": "Chairs set up inside a convention center for a wedding.",
+      "imageUrl": "https://images.unsplash.com/photo-1511795409834-ef04bbd51622?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlbXB0eSUyMHdlZGRpbmclMjBoYWxsfGVufDB8fHx8MTc2MjAyNjI3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding hall"
+    },
+    {
+      "id": "gallery-mua-1",
+      "description": "A close-up of a South Indian bride's beautiful makeup.",
+      "imageUrl": "https://images.unsplash.com/photo-1693026211298-65ac2243fadc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxicmlkYWwlMjB3ZWFyfGVufDB8fHx8MTc2MTMyNjAyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian bride"
+    },
+    {
+      "id": "gallery-mua-2",
+      "description": "A makeup artist applying makeup to a bride.",
+      "imageUrl": "https://images.unsplash.com/photo-1627993355489-0036b107e324?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYyMDI2MzYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bridal makeup"
+    },
+    {
+      "id": "gallery-mua-3",
+      "description": "A handsome Indian groom in traditional wedding attire.",
+      "imageUrl": "https://images.unsplash.com/photo-1629230559981-54625b031267?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBncm9vbXxlbnwwfHx8fDE3NjIwMjYzOTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian groom"
     }
   ]
 }
