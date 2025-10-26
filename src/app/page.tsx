@@ -124,23 +124,25 @@ export default function Home() {
                     className="md:basis-1/3 lg:basis-1/5"
                   >
                     <div className="p-1">
-                      <Card className="overflow-hidden group">
-                        {searchImage && (
-                          <Image
-                            src={searchImage.imageUrl}
-                            alt={searchImage.description}
-                            width={400}
-                            height={500}
-                            className="object-cover w-full h-80 transition-transform duration-300 group-hover:scale-105"
-                            data-ai-hint={searchImage.imageHint}
-                          />
-                        )}
-                        <CardContent className="p-4">
-                          <p className="text-center font-semibold">
-                            {search.name}
-                          </p>
-                        </CardContent>
-                      </Card>
+                      <Link href={search.href} className="block group">
+                        <Card className="overflow-hidden">
+                          {searchImage && (
+                            <Image
+                              src={searchImage.imageUrl}
+                              alt={searchImage.description}
+                              width={400}
+                              height={500}
+                              className="object-cover w-full h-80 transition-transform duration-300 group-hover:scale-105"
+                              data-ai-hint={searchImage.imageHint}
+                            />
+                          )}
+                          <CardContent className="p-4">
+                            <p className="text-center font-semibold">
+                              {search.name}
+                            </p>
+                          </CardContent>
+                        </Card>
+                      </Link>
                     </div>
                   </CarouselItem>
                 );
