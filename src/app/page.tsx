@@ -44,7 +44,7 @@ export default function Home() {
           muted
           playsInline
           preload="auto"
-          className="absolute top-0 left-0 w-full h-full object-cover"
+          className="absolute top-0 left-0 w-full h-full object-cover z-0"
         >
           <source
             src="https://player.vimeo.com/external/3063495.sd.mp4?s=48e8e057f857e29d8b8c01f1a09f167b1b96e2a5&profile_id=164&oauth2_token_id=57447761"
