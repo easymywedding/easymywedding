@@ -251,6 +251,48 @@
       "description": "Intricate henna design on a bride's hands.",
       "imageUrl": "https://images.unsplash.com/photo-1556614697-e4e00b2233f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxoZW5uYSUyMGFydHxlbnwwfHx8fDE3NjE0MjE0Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "henna art"
+    },
+    {
+      "id": "gallery-drone-1",
+      "description": "Aerial drone shot of a beach wedding ceremony.",
+      "imageUrl": "https://images.unsplash.com/photo-1582236873531-2e16d5d540d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3ZWRkaW5nJTIwZHJvbmV8ZW58MHx8fHwxNzYyMDI1MjQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding drone"
+    },
+    {
+      "id": "gallery-drone-2",
+      "description": "Top-down drone view of a couple on a boat.",
+      "imageUrl": "https://images.unsplash.com/photo-1558236209-645b882d3b3c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3ZWRkaW5nJTIwZHJvbmV8ZW58MHx8fHwxNzYyMDI1MjQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding drone"
+    },
+    {
+      "id": "gallery-video-1",
+      "description": "Videographer capturing a wedding.",
+      "imageUrl": "https://images.unsplash.com/photo-1542749365-513b632906c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwdmlkZW9ncmFwaHl8ZW58MHx8fHwxNzYyMDI1MzA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding videography"
+    },
+    {
+      "id": "gallery-prewed-1",
+      "description": "Couple in a romantic pre-wedding pose in a tea plantation.",
+      "imageUrl": "https://images.unsplash.com/photo-1645484553255-22538a531704?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrZXJhbGElMjBjb3VwbGV8ZW58MHx8fHwxNzYyMDI1Mzc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kerala couple"
+    },
+    {
+      "id": "gallery-prewed-2",
+      "description": "Couple sharing a moment by the backwaters.",
+      "imageUrl": "https://images.unsplash.com/photo-1627885436352-60145c1a8a25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxrZXJhbGElMjBjb3VwbGV8ZW58MHx8fHwxNzYyMDI1Mzc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kerala couple"
+    },
+    {
+      "id": "gallery-prewed-3",
+      "description": "A happy couple laughing together outdoors.",
+      "imageUrl": "https://images.unsplash.com/photo-1601836159679-a17858c89a9f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxpbmRpYW4lMjBjb3VwbGV8ZW58MHx8fHwxNzYyMDI1NDE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian couple"
+    },
+    {
+      "id": "gallery-sadhya-1",
+      "description": "A close-up of a delicious sadhya meal on a banana leaf.",
+      "imageUrl": "https://images.unsplash.com/photo-1639423401513-4876b5ef35b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrZXJhbGElMjBzYWRoeWF8ZW58MHx8fHwxNzYyMDI1NDg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kerala sadhya"
     }
   ]
 }
