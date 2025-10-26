@@ -25,7 +25,10 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import {
-  ArrowRight
+  ArrowRight,
+  ClipboardList,
+  Gift,
+  PiggyBank
 } from 'lucide-react';
 import { featuredVendors, weddingThemes, popularSearches, vendorCategories, keralaCities } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
@@ -251,6 +254,55 @@ export default function Home() {
                 View All Vendors <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us Section */}
+      <section className="bg-card py-16 md:py-24">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">
+              Why Choose Ease My Wedding?
+            </h2>
+            <p className="mt-4 text-muted-foreground text-lg">
+              The simplest way to plan your perfect Kerala wedding.
+            </p>
+          </div>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <Card className="text-center p-8">
+              <div className="flex justify-center mb-4">
+                <div className="p-4 bg-primary/10 rounded-full">
+                  <PiggyBank className="w-10 h-10 text-primary" />
+                </div>
+              </div>
+              <CardTitle className="font-headline text-2xl">Save More</CardTitle>
+              <CardDescription className="mt-2">
+                Find the best vendors that fit your budget. Compare prices and services to get the most value without compromising on quality.
+              </CardDescription>
+            </Card>
+            <Card className="text-center p-8">
+              <div className="flex justify-center mb-4">
+                <div className="p-4 bg-primary/10 rounded-full">
+                  <ClipboardList className="w-10 h-10 text-primary" />
+                </div>
+              </div>
+              <CardTitle className="font-headline text-2xl">Do More</CardTitle>
+              <CardDescription className="mt-2">
+                Manage all your bookings in one place. Our platform streamlines communication and planning, giving you more time to enjoy the process.
+              </CardDescription>
+            </Card>
+            <Card className="text-center p-8">
+              <div className="flex justify-center mb-4">
+                <div className="p-4 bg-primary/10 rounded-full">
+                  <Gift className="w-10 h-10 text-primary" />
+                </div>
+              </div>
+              <CardTitle className="font-headline text-2xl">Experience More</CardTitle>
+              <CardDescription className="mt-2">
+                From traditional themes to modern trends, discover unique ideas to make your wedding an unforgettable experience for everyone.
+              </CardDescription>
+            </Card>
           </div>
         </div>
       </section>
