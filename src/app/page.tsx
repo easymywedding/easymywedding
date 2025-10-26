@@ -34,44 +34,22 @@ import Autoplay from 'embla-carousel-autoplay';
 import React from 'react';
 
 export default function Home() {
-  const heroImages = [
-    getImageById('hero-hindu-wedding'),
-    getImageById('hero-christian-wedding'),
-    getImageById('hero-muslim-wedding'),
-    getImageById('theme-beach'),
-  ].filter(Boolean);
+  const heroImage = getImageById('hero-hindu-wedding');
 
   return (
     <div>
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[80vh] w-full text-white">
-        <Carousel
-          opts={{
-            align: 'start',
-            loop: true,
-          }}
-          plugins={[
-            Autoplay({
-              delay: 5000,
-            }),
-          ]}
-          className="w-full h-full"
-        >
-          <CarouselContent className="h-full">
-            {heroImages.map((image) => image && (
-              <CarouselItem key={image.id} className="h-full relative">
-                <Image
-                  src={image.imageUrl}
-                  alt={image.description}
-                  fill
-                  className="object-cover"
-                  priority={heroImages.indexOf(image) === 0}
-                  data-ai-hint={image.imageHint}
-                />
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
+        {heroImage && (
+           <Image
+            src={heroImage.imageUrl}
+            alt={heroImage.description}
+            fill
+            className="object-cover"
+            priority
+            data-ai-hint={heroImage.imageHint}
+          />
+        )}
         <div className="absolute inset-0 bg-black/50" />
         <div className="absolute inset-0 z-10 max-w-4xl p-4 text-center flex flex-col items-center justify-center h-full mx-auto">
           <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold !leading-tight tracking-tighter">
