@@ -13,8 +13,6 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from '@/components/ui/carousel';
 import { Input } from '@/components/ui/input';
 import {
@@ -36,21 +34,44 @@ import Autoplay from 'embla-carousel-autoplay';
 import React from 'react';
 
 export default function Home() {
-  const heroImage = getImageById('hero-hindu-wedding');
+  const heroImages = [
+    getImageById('hero-hindu-wedding'),
+    getImageById('hero-christian-wedding'),
+    getImageById('hero-muslim-wedding'),
+    getImageById('theme-beach'),
+  ].filter(Boolean);
 
   return (
     <div>
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[80vh] w-full text-white">
-        {heroImage && (
-           <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            fill
-            className="object-cover z-0"
-            priority
-          />
-        )}
+        <Carousel
+          opts={{
+            align: 'start',
+            loop: true,
+          }}
+          plugins={[
+            Autoplay({
+              delay: 5000,
+            }),
+          ]}
+          className="w-full h-full"
+        >
+          <CarouselContent className="h-full">
+            {heroImages.map((image) => image && (
+              <CarouselItem key={image.id} className="h-full">
+                <Image
+                  src={image.imageUrl}
+                  alt={image.description}
+                  fill
+                  className="object-cover"
+                  priority={heroImages.indexOf(image) === 0}
+                  data-ai-hint={image.imageHint}
+                />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
         <div className="absolute inset-0 bg-black/50" />
         <div className="absolute inset-0 z-10 max-w-4xl p-4 text-center flex flex-col items-center justify-center h-full mx-auto">
           <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold !leading-tight tracking-tighter">
@@ -61,34 +82,35 @@ export default function Home() {
             Discover the best vendors and themes to make your special day a
             masterpiece of tradition and elegance.
           </p>
-          <div className="mt-8 w-full max-w-3xl mx-auto bg-white rounded-md shadow-lg">
-            <div className="flex flex-col md:flex-row items-center">
-              <Select>
-                <SelectTrigger className="w-full md:w-auto flex-1 h-14 bg-white border-0 rounded-l-md text-foreground focus:ring-0 text-left px-4">
-                  <SelectValue placeholder="Select vendor type" />
-                </SelectTrigger>
-                <SelectContent>
-                  {vendorCategories.map((category) => (
-                    <SelectItem key={category.name} value={category.name}>
-                      {category.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <div className="w-px h-8 bg-border hidden md:block" />
-              <Select>
-                <SelectTrigger className="w-full md:w-auto flex-1 h-14 bg-white border-0 rounded-none text-foreground focus:ring-0 text-left px-4">
-                  <SelectValue placeholder="Select city" />
-                </SelectTrigger>
-                <SelectContent>
-                  {keralaCities.map((city) => (
-                    <SelectItem key={city} value={city}>
-                      {city}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Button size="lg" className="rounded-r-md rounded-l-none h-14 w-full md:w-auto px-8 bg-pink-600 hover:bg-pink-700 text-white">
+          <div className="mt-8 w-full max-w-3xl mx-auto bg-white/90 backdrop-blur-sm rounded-lg shadow-lg p-2">
+            <div className="flex flex-col md:flex-row items-center gap-2">
+              <div className="w-full md:flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <Select>
+                  <SelectTrigger className="w-full h-12 bg-white border-border rounded-md text-foreground focus:ring-primary focus:ring-2 text-left px-4">
+                    <SelectValue placeholder="Select vendor type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {vendorCategories.map((category) => (
+                      <SelectItem key={category.name} value={category.name}>
+                        {category.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Select>
+                  <SelectTrigger className="w-full h-12 bg-white border-border rounded-md text-foreground focus:ring-primary focus:ring-2 text-left px-4">
+                    <SelectValue placeholder="Select city" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {keralaCities.map((city) => (
+                      <SelectItem key={city} value={city}>
+                        {city}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <Button size="lg" className="h-12 w-full md:w-auto px-8">
                 Get Started
               </Button>
             </div>
@@ -149,8 +171,6 @@ export default function Home() {
                 );
               })}
             </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
           </Carousel>
         </div>
       </section>
@@ -270,33 +290,27 @@ export default function Home() {
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="text-center p-8">
-              <div className="flex justify-center mb-4">
-                <div className="p-4 bg-primary/10 rounded-full">
-                  <PiggyBank className="w-10 h-10 text-primary" />
-                </div>
+            <Card className="text-center p-8 flex flex-col items-center">
+              <div className="p-4 bg-primary/10 rounded-full mb-4">
+                <PiggyBank className="w-10 h-10 text-primary" />
               </div>
               <CardTitle className="font-headline text-2xl">Save More</CardTitle>
               <CardDescription className="mt-2">
                 Find the best vendors that fit your budget. Compare prices and services to get the most value without compromising on quality.
               </CardDescription>
             </Card>
-            <Card className="text-center p-8">
-              <div className="flex justify-center mb-4">
-                <div className="p-4 bg-primary/10 rounded-full">
-                  <ClipboardList className="w-10 h-10 text-primary" />
-                </div>
+            <Card className="text-center p-8 flex flex-col items-center">
+              <div className="p-4 bg-primary/10 rounded-full mb-4">
+                <ClipboardList className="w-10 h-10 text-primary" />
               </div>
               <CardTitle className="font-headline text-2xl">Do More</CardTitle>
               <CardDescription className="mt-2">
                 Manage all your bookings in one place. Our platform streamlines communication and planning, giving you more time to enjoy the process.
               </CardDescription>
             </Card>
-            <Card className="text-center p-8">
-              <div className="flex justify-center mb-4">
-                <div className="p-4 bg-primary/10 rounded-full">
-                  <Gift className="w-10 h-10 text-primary" />
-                </div>
+            <Card className="text-center p-8 flex flex-col items-center">
+              <div className="p-4 bg-primary/10 rounded-full mb-4">
+                <Gift className="w-10 h-10 text-primary" />
               </div>
               <CardTitle className="font-headline text-2xl">Experience More</CardTitle>
               <CardDescription className="mt-2">
@@ -308,15 +322,7 @@ export default function Home() {
       </section>
 
       {/* Vendor Categories Section */}
-      <section
-        className="py-16 md:py-24"
-        style={
-          {
-            '--primary-hsl': '325 82% 56%',
-            '--primary-foreground-hsl': '325 82% 96%',
-          } as React.CSSProperties
-        }
-      >
+      <section className="py-16 md:py-24">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">
@@ -333,12 +339,10 @@ export default function Home() {
                   className="group hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center p-6 bg-card h-full"
                 >
                   <div
-                    className="p-4 rounded-full transition-colors group-hover:bg-primary/20"
-                    style={{ backgroundColor: 'hsla(var(--primary-hsl), 0.1)' }}
+                    className="p-4 rounded-full bg-primary/10 transition-colors group-hover:bg-primary/20"
                   >
                     <category.icon
-                      className="w-10 h-10"
-                      style={{ color: 'hsl(var(--primary-hsl))' }}
+                      className="w-10 h-10 text-primary"
                     />
                   </div>
                   <CardHeader className="p-4">

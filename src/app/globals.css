@@ -10,8 +10,8 @@
     --card-foreground: 30 10% 20%;
     --popover: 20 100% 96%;
     --popover-foreground: 30 10% 20%;
-    --primary: 26 100% 50%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 325 82% 56%;
+    --primary-foreground: 325 82% 96%;
     --secondary: 340 30% 90%;
     --secondary-foreground: 30 10% 20%;
     --muted: 30 30% 94%;
@@ -22,8 +22,8 @@
     --destructive-foreground: 0 0% 100%;
     --border: 30 30% 88%;
     --input: 30 30% 88%;
-    --ring: 26 100% 50%;
-    --chart-1: 26 100% 50%;
+    --ring: 325 82% 56%;
+    --chart-1: 325 82% 56%;
     --chart-2: 45 100% 50%;
     --chart-3: 220 60% 50%;
     --chart-4: 270 60% 70%;
@@ -46,8 +46,8 @@
     --card-foreground: 210 40% 98%;
     --popover: 224 71% 4%;
     --popover-foreground: 210 40% 98%;
-    --primary: 26 100% 50%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 325 82% 56%;
+    --primary-foreground: 325 82% 96%;
     --secondary: 217 33% 17%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217 33% 17%;
@@ -58,8 +58,8 @@
     --destructive-foreground: 210 40% 98%;
     --border: 217 33% 17%;
     --input: 217 33% 17%;
-    --ring: 26 100% 50%;
-    --chart-1: 26 100% 50%;
+    --ring: 325 82% 56%;
+    --chart-1: 325 82% 56%;
     --chart-2: 45 100% 50%;
     --chart-3: 220 70% 60%;
     --chart-4: 270 70% 65%;
