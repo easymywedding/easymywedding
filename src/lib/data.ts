@@ -45,6 +45,7 @@ export interface Vendor {
   priceRange: string;
   contact: string;
   whatsapp: string;
+  instagram?: string;
   imageId: string;
   bookedDays: Date[];
   // New detailed fields
@@ -76,6 +77,7 @@ export const vendors: Vendor[] = [
     priceRange: '₹50,000 - ₹1,50,000',
     contact: 'contact@pixelperfect.com',
     whatsapp: '919876543210',
+    instagram: 'pixelperfectsnaps',
     imageId: 'vendor-photographer-1',
     bookedDays: [
       new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8),
@@ -121,6 +123,7 @@ export const vendors: Vendor[] = [
     priceRange: '₹80,000 - ₹2,00,000',
     contact: 'contact@lensqueen.com',
     whatsapp: '919876543216',
+    instagram: 'lensqueen_anjali',
     imageId: 'category-photographers',
     bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 5)],
     rating: 4.8,
@@ -162,6 +165,7 @@ export const vendors: Vendor[] = [
     priceRange: '₹75,000 - ₹1,80,000',
     contact: 'hello@creativeclicks.co',
     whatsapp: '919123456781',
+    instagram: 'creativeclicks.co',
     imageId: 'vendor-photographer-2',
     bookedDays: [
       new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 20),
@@ -329,6 +333,7 @@ export const vendors: Vendor[] = [
     priceRange: '₹800 - ₹2,500 per plate',
     contact: 'info@sadhyadelights.in',
     whatsapp: '919876543211',
+    instagram: 'sadhyadelights',
     imageId: 'vendor-caterer-1',
     bookedDays: [
       new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 10),
@@ -372,6 +377,7 @@ export const vendors: Vendor[] = [
     priceRange: '₹1,200 - ₹3,000 per plate',
     contact: 'malabar@feasts.com',
     whatsapp: '918765432109',
+    instagram: 'malabarfeasts',
     imageId: 'category-catering',
     bookedDays: [
         new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15),
@@ -405,6 +411,7 @@ export const vendors: Vendor[] = [
     priceRange: '₹3,00,000 - ₹10,00,000',
     contact: 'bookings@backwaterbliss.com',
     whatsapp: '919988776655',
+    instagram: 'backwaterbliss',
     imageId: 'category-venues',
     bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 16)],
     rating: 4.8,
@@ -485,6 +492,7 @@ export const vendors: Vendor[] = [
     priceRange: '₹25,000 - ₹75,000',
     contact: 'lekha.mua@gmail.com',
     whatsapp: '919112233445',
+    instagram: 'glossandglamlekha',
     imageId: 'category-makeup',
     bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 9), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 18)],
     rating: 4.9,

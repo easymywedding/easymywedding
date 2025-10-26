@@ -13,6 +13,7 @@ import {
   MessageCircle,
   Star,
   Mail,
+  Instagram,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -202,6 +203,19 @@ export default function VendorDetailPage({
                   <Mail className="mr-2 h-4 w-4" /> Send an Inquiry
                 </a>
               </Button>
+              {vendor.instagram && (
+                <Button asChild variant="secondary" className="w-full">
+                  <a
+                    href={`https://instagram.com/${vendor.instagram}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Follow ${vendor.name} on Instagram`}
+                  >
+                    <Instagram className="mr-2 h-4 w-4" /> Check us on
+                    Instagram
+                  </a>
+                </Button>
+              )}
               <Button
                 asChild
                 variant="secondary"
