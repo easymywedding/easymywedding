@@ -33,23 +33,25 @@ import Autoplay from 'embla-carousel-autoplay';
 import React from 'react';
 
 export default function Home() {
-  const heroImage = getImageById('hero-hindu-wedding');
 
   return (
     <div>
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[80vh] w-full text-white">
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            fill
-            sizes="100vw"
-            className="object-cover"
-            priority
-            data-ai-hint={heroImage.imageHint}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="absolute top-0 left-0 w-full h-full object-cover"
+        >
+          <source
+            src="https://player.vimeo.com/external/3063495.sd.mp4?s=48e8e057f857e29d8b8c01f1a09f167b1b96e2a5&profile_id=164&oauth2_token_id=57447761"
+            type="video/mp4"
           />
-        )}
+          Your browser does not support the video tag.
+        </video>
         <div className="absolute inset-0 bg-black/50" />
         <div className="absolute inset-0 z-10 max-w-4xl p-4 text-center flex flex-col items-center justify-center h-full mx-auto">
           <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold !leading-tight tracking-tighter">
