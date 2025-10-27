@@ -1,5 +1,6 @@
+
 'use client';
-import { vendorCategoriesPage, vendors, Vendor } from '@/lib/data';
+import { vendorCategories, vendors, Vendor } from '@/lib/data';
 import { VendorCard } from '@/components/vendor-card';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -12,8 +13,8 @@ export default function VendorCategoryPage({
 }) {
   const { category: categorySlug } = params;
 
-  const categoryDetails = vendorCategoriesPage.find(
-    (cat) => cat.href === `/vendors/${categorySlug}`
+  const categoryDetails = vendorCategories.find(
+    (cat) => cat.slug === categorySlug
   );
 
   const filteredVendors = vendors.filter(
@@ -38,10 +39,10 @@ export default function VendorCategoryPage({
 
       <div className="text-center max-w-2xl mx-auto mb-12">
         <h1 className="font-headline text-4xl md:text-5xl font-bold">
-          {categoryDetails.title}
+          {categoryDetails.name}
         </h1>
         <p className="mt-4 text-muted-foreground text-lg">
-          {`Browse through the best ${categoryDetails.title.toLowerCase()} for your special day.`}
+          {`Browse through the best ${categoryDetails.name.toLowerCase()} for your special day.`}
         </p>
       </div>
 

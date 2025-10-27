@@ -1127,7 +1127,7 @@ export const popularSearches = [
   {
     name: 'Jewellery / Rentals',
     imageId: 'popular-jewellery',
-    href: '/vendors/rental-jewellery',
+    href: '/vendors/jewellery',
   },
 ];
 
