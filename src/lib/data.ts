@@ -14,7 +14,7 @@ import {
   Music,
   Hand,
   PersonStanding,
-  Woman,
+  Brush,
 } from 'lucide-react';
 
 export const weddingThemes = [
@@ -1249,7 +1249,7 @@ export const vendorCategories = [
   { name: 'Decorators', icon: Palette, slug: 'decorators' },
   { name: 'Catering', icon: Utensils, slug: 'catering' },
   { name: 'Photographers', icon: Camera, slug: 'photographers' },
-  { name: 'Makeup Artists', icon: Woman, slug: 'makeup' },
+  { name: 'Makeup Artists', icon: Brush, slug: 'makeup' },
   { name: 'Jewellery', icon: Gem, slug: 'jewellery' },
   { name: 'Bridal Wear', icon: Shirt, slug: 'bridal-wear' },
   { name: 'Groom Wear', icon: PersonStanding, slug: 'groom-wear' },
