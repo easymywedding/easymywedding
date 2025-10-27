@@ -48,6 +48,7 @@ export default function VendorsPage() {
         rentalHref: category.rentalHref,
       });
     } else {
+      // Direct navigation for categories without options
       router.push(category.href);
     }
   };
@@ -75,8 +76,9 @@ export default function VendorsPage() {
         {vendorCategoriesPage.map((category) => {
           const categoryImage = getImageById(category.imageId);
           return (
-            <div
+            <Link
               key={category.title}
+              href={category.href}
               className="group"
               onClick={(e) => handleCategoryClick(e, category)}
             >
@@ -107,7 +109,7 @@ export default function VendorsPage() {
                   </div>
                 </div>
               </Card>
-            </div>
+            </Link>
           );
         })}
       </div>

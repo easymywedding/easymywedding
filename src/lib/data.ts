@@ -5,7 +5,6 @@ import {
   Palette,
   Utensils,
   Camera,
-  MicVocal,
   Gem,
   Shirt,
   Sparkles,
@@ -14,6 +13,8 @@ import {
   Car,
   Music,
   Hand,
+  PersonStanding,
+  Woman,
 } from 'lucide-react';
 
 export const weddingThemes = [
@@ -685,7 +686,7 @@ export const vendors: Vendor[] = [
     id: 'vendor-fashion-1',
     name: 'Kalyani Silks',
     service: 'Bridal Wear',
-    categorySlug: 'fashion',
+    categorySlug: 'bridal-wear',
     priceRange: '₹20,000 - ₹2,00,000',
     contact: 'support@kalyanisilks.com',
     whatsapp: '919696969696',
@@ -712,6 +713,39 @@ export const vendors: Vendor[] = [
     ],
     reviewsData: [
       { name: 'Reshma Jacob', rating: 5, review: 'Found my dream wedding saree at Kalyani Silks. The collection is amazing, and the staff was so helpful!', avatarId: 'avatar-3' },
+    ],
+  },
+    {
+    id: 'vendor-fashion-2',
+    name: 'The Groom\'s Corner',
+    service: 'Groom Wear',
+    categorySlug: 'groom-wear',
+    priceRange: '₹15,000 - ₹1,00,000',
+    contact: 'contact@groomscorner.com',
+    whatsapp: '919696969697',
+    instagram: 'thegroomscorner',
+    imageId: 'popular-groom-wear',
+    bookedDays: [],
+    rating: 4.8,
+    reviews: 250,
+    location: 'Kochi, Kerala',
+    experience: '10+ years',
+    about: 'Specializing in bespoke suits, classic sherwanis, and elegant kurtas for the modern groom. We believe that the groom should look just as stunning as the bride. Our expert stylists will help you curate the perfect look for all your wedding functions, with an emphasis on fit, fabric, and fine details.',
+    galleryImageIds: ['popular-groom-wear', 'gallery-fashion-2', 'gallery-fashion-5', 'gallery-fashion-7', 'gallery-fashion-1', 'gallery-fashion-3', 'gallery-fashion-4', 'gallery-fashion-6', 'gallery-fashion-8'],
+    plans: [
+      {
+        name: 'Bespoke Wedding Suit',
+        price: 'Starts at ₹40,000',
+        features: ['Custom-tailored 3-piece suit', 'Premium Italian fabrics', 'Multiple fitting sessions', 'Includes shirt and accessories consultation'],
+      },
+      {
+        name: 'Royal Sherwani',
+        price: 'Starts at ₹30,000',
+        features: ['Hand-embroidered sherwanis', 'Rich fabrics like silk and brocade', 'Includes matching stole and footwear', 'Custom fitting and alterations'],
+      },
+    ],
+    reviewsData: [
+      { name: 'Arjun Nair', rating: 5, review: 'The best place for groom\'s wear in Kochi! They made a fantastic suit for my reception. The fit was perfect.', avatarId: 'avatar-4' },
     ],
   },
   {
@@ -783,8 +817,8 @@ export const vendors: Vendor[] = [
   {
     id: 'vendor-rent-dress-1',
     name: 'The Bridal Closet',
-    service: 'Rental Wedding Dress',
-    categorySlug: 'rental-dress',
+    service: 'Rental Bridal Wear',
+    categorySlug: 'rental-bridal-wear',
     priceRange: '₹8,000 - ₹40,000',
     contact: 'hello@bridalcloset.rent',
     whatsapp: '919393939393',
@@ -795,7 +829,7 @@ export const vendors: Vendor[] = [
     reviews: 65,
     location: 'Kochi & Thiruvananthapuram',
     experience: '4+ years',
-    about: 'Wear a designer lehenga or a premium Kanjeevaram for a fraction of the price. The Bridal Closet offers a curated collection of bridal and groom wear for rent. All outfits are dry-cleaned and altered to your size for the perfect fit.',
+    about: 'Wear a designer lehenga or a premium Kanjeevaram for a fraction of the price. The Bridal Closet offers a curated collection of bridal wear for rent. All outfits are dry-cleaned and altered to your size for the perfect fit.',
     galleryImageIds: ['category-rental-dress', 'gallery-rental-dress-1', 'gallery-rental-dress-2', 'gallery-rental-dress-3', 'gallery-rental-dress-4', 'gallery-rental-dress-5', 'gallery-rental-dress-6'],
     plans: [
       {
@@ -804,13 +838,46 @@ export const vendors: Vendor[] = [
         features: ['Choose from top designers', 'Includes blouse and dupatta', 'Alterations included', 'Security deposit applies'],
       },
       {
-        name: 'Groom Sherwani Rental',
+        name: 'Kanjeevaram Saree Rental',
         price: '₹10,000 for 4 days',
-        features: ['Includes Sherwani, pyjama, and stole', 'Variety of colors and styles', 'Alterations included', 'Security deposit applies'],
+        features: ['Premium silk sarees', 'Includes ready-made blouse', 'Alterations included', 'Security deposit applies'],
       },
     ],
     reviewsData: [
-      { name: 'Anju & Krish', rating: 5, review: 'Renting our wedding outfits was a great decision. We got to wear amazing designer clothes without the huge cost. The process was smooth.', avatarId: 'avatar-6' },
+      { name: 'Anju', rating: 5, review: 'Renting my wedding lehenga was a great decision. I got to wear an amazing designer piece without the huge cost. The process was smooth.', avatarId: 'avatar-6' },
+    ],
+  },
+    {
+    id: 'vendor-rent-groom-1',
+    name: 'Dapper Gents Rentals',
+    service: 'Rental Groom Wear',
+    categorySlug: 'rental-groom-wear',
+    priceRange: '₹5,000 - ₹20,000',
+    contact: 'support@dapperents.com',
+    whatsapp: '919393939394',
+    instagram: 'dappergents_rentals',
+    imageId: 'gallery-fashion-5',
+    bookedDays: [],
+    rating: 4.6,
+    reviews: 55,
+    location: 'All major cities',
+    experience: '3+ years',
+    about: 'Look sharp on your wedding day with our premium collection of groom wear for rent. From classic tuxedos to royal sherwanis, we have the perfect outfit for every function. All our suits and traditional wear are from top brands and maintained in pristine condition.',
+    galleryImageIds: ['gallery-fashion-5', 'gallery-fashion-2', 'gallery-fashion-7', 'gallery-rental-dress-1', 'gallery-rental-dress-2', 'gallery-rental-dress-3', 'gallery-rental-dress-4', 'gallery-rental-dress-5', 'gallery-rental-dress-6'],
+    plans: [
+      {
+        name: 'Classic Tuxedo Rental',
+        price: '₹8,000 for 3 days',
+        features: ['Includes jacket, trousers, shirt, and bowtie', 'Standard alterations included', 'Multiple brands available', 'Security deposit required'],
+      },
+      {
+        name: 'Designer Sherwani Rental',
+        price: '₹12,000 for 3 days',
+        features: ['Choose from a range of designer sherwanis', 'Includes matching stole and churidar', 'Dry-cleaned and ready to wear', 'Security deposit required'],
+      },
+    ],
+    reviewsData: [
+      { name: 'Krish', rating: 5, review: 'The tuxedo was a perfect fit and looked brand new. Renting was so easy and affordable. Highly recommend Dapper Gents!', avatarId: 'avatar-1' },
     ],
   },
   {
@@ -986,7 +1053,7 @@ export const popularSearches = [
   {
     name: 'Bridal Wear',
     imageId: 'popular-bridal-wear',
-    href: '/vendors/fashion',
+    href: '/vendors/bridal-wear',
   },
   {
     name: 'Bridal Makeup',
@@ -1016,7 +1083,7 @@ export const popularSearches = [
   {
     name: 'Groom Wear',
     imageId: 'popular-groom-wear',
-    href: '/vendors/fashion',
+    href: '/vendors/groom-wear',
   },
   {
     name: 'Mehndi / Henna Artists',
@@ -1039,37 +1106,47 @@ export const vendorMenu = [
   {
     title: 'Photographers',
     href: '/vendors/photographers',
-    description: 'Photographers, Videographers, Pre-Wedding Shoot',
+    description: 'Candid, Traditional, Drone, Pre-Wedding.',
   },
   {
     title: 'Makeup & Henna',
     href: '/vendors/makeup',
-    description: 'Bridal Makeup, Family Makeup, Henna Artists',
+    description: 'Bridal & Groom Makeup, Henna Artists.',
   },
   {
     title: 'Planning & Decor',
     href: '/vendors/planners',
-    description: 'Wedding Planners and Decorators',
+    description: 'Full-service Planners and Decorators.',
   },
   {
     title: 'Bridal Wear',
-    href: '/vendors/fashion',
-    description: 'Lehengas, Kanjeevaram Sarees, Gowns',
+    href: '/vendors/bridal-wear',
+    description: 'Lehengas, Sarees, Gowns & Rentals.',
   },
   {
     title: 'Groom Wear',
-    href: '/vendors/fashion',
-    description: 'Sherwanis, Wedding Suits, Tuxedos',
+    href: '/vendors/groom-wear',
+    description: 'Sherwanis, Suits, Tuxedos & Rentals.',
+  },
+  {
+    title: 'Jewellery',
+    href: '/vendors/jewellery',
+    description: 'Purchase or Rent stunning jewellery.',
   },
   {
     title: 'Food & Catering',
     href: '/vendors/catering',
-    description: 'Catering Services, Wedding Cakes, Bartenders',
+    description: 'Sadhya, Multi-cuisine, Wedding Cakes.',
   },
   {
-    title: 'Invites & Gifts',
+    title: 'Invites & Cars',
     href: '/vendors/cards',
-    description: 'Invitation Cards and Wedding Favors',
+    description: 'Invitation Cards and Luxury Car Rentals.',
+  },
+  {
+    title: 'Entertainment',
+    href: '/vendors/entertainment',
+    description: 'DJs, Live Bands, and Traditional Artists.',
   },
 ];
 
@@ -1119,12 +1196,20 @@ export const vendorCategoriesPage = [
     rentalHref: '/vendors/rental-jewellery',
   },
   {
-    title: 'Fashion',
-    description: 'Bridal Wear, Groom Wear, Accessories...',
-    href: '/vendors/fashion',
+    title: 'Bridal Wear',
+    description: 'Sarees, Lehengas, Gowns...',
+    href: '/vendors/bridal-wear',
     imageId: 'category-bridal-wear',
     hasOptions: true,
-    rentalHref: '/vendors/rental-dress',
+    rentalHref: '/vendors/rental-bridal-wear',
+  },
+    {
+    title: 'Groom Wear',
+    description: 'Sherwanis, Suits, Tuxedos...',
+    href: '/vendors/groom-wear',
+    imageId: 'popular-groom-wear',
+    hasOptions: true,
+    rentalHref: '/vendors/rental-groom-wear',
   },
   {
     title: 'Wedding Cakes',
@@ -1159,21 +1244,23 @@ export const vendorCategoriesPage = [
 ];
 
 export const vendorCategories = [
-  { name: 'Wedding Venues / Auditoriums', icon: Building, slug: 'venues' },
-  { name: 'Wedding Planner / Manager or choreography', icon: Users, slug: 'planners' },
-  { name: 'Decoration & stage design', icon: Palette, slug: 'decorators' },
-  { name: 'Food & Caterings', icon: Utensils, slug: 'catering' },
-  { name: 'Photo & Videography', icon: Camera, slug: 'photographers' },
-  { name: 'Beauty & Grooming', icon: MicVocal, slug: 'makeup' },
-  { name: 'Gold & Diamonds', icon: Gem, slug: 'jewellery' },
-  { name: 'Fashion & Jewellers', icon: Shirt, slug: 'fashion' },
-  { name: 'Rental Jewellers', icon: Sparkles, slug: 'rental-jewellery' },
-  { name: 'Rental wedding dress', icon: Shirt, slug: 'rental-dress' },
+  { name: 'Wedding Venues', icon: Building, slug: 'venues' },
+  { name: 'Wedding Planners', icon: Users, slug: 'planners' },
+  { name: 'Decorators', icon: Palette, slug: 'decorators' },
+  { name: 'Catering', icon: Utensils, slug: 'catering' },
+  { name: 'Photographers', icon: Camera, slug: 'photographers' },
+  { name: 'Makeup Artists', icon: Woman, slug: 'makeup' },
+  { name: 'Jewellery', icon: Gem, slug: 'jewellery' },
+  { name: 'Bridal Wear', icon: Shirt, slug: 'bridal-wear' },
+  { name: 'Groom Wear', icon: PersonStanding, slug: 'groom-wear' },
+  { name: 'Rental Jewellery', icon: Sparkles, slug: 'rental-jewellery' },
+  { name: 'Rental Bridal Wear', icon: Shirt, slug: 'rental-bridal-wear' },
+  { name: 'Rental Groom Wear', icon: PersonStanding, slug: 'rental-groom-wear' },
   { name: 'Wedding Cakes', icon: Cake, slug: 'cakes' },
-  { name: 'Wedding cards', icon: Mail, slug: 'cards' },
+  { name: 'Wedding Cards', icon: Mail, slug: 'cards' },
   { name: 'Rental Cars', icon: Car, slug: 'cars' },
   { name: 'Entertainment', icon: Music, slug: 'entertainment' },
-  { name: 'Mehndi / Henna Artists', icon: Hand, slug: 'henna' },
+  { name: 'Mehndi Artists', icon: Hand, slug: 'henna' },
 ];
 
 export const keralaCities = [
