@@ -615,8 +615,370 @@ export const vendors: Vendor[] = [
         { name: 'The Varma Family', rating: 5, review: 'Excellent service for our son\'s wedding. The team was punctual and did a great job on everyone, from the groom to the grandmothers.', avatarId: 'avatar-1' },
     ]
   },
+  {
+    id: 'vendor-planner-1',
+    name: 'Dream Weavers',
+    service: 'Wedding Planner',
+    categorySlug: 'planners',
+    priceRange: '₹1,00,000 onwards',
+    contact: 'contact@dreamweavers.com',
+    whatsapp: '919898989898',
+    instagram: 'dreamweavers_ker',
+    imageId: 'category-planners',
+    bookedDays: [],
+    rating: 4.9,
+    reviews: 75,
+    location: 'Kochi, Kerala',
+    experience: '12+ years',
+    about: 'From concept to execution, we take care of every detail to create a seamless and stress-free wedding experience. Our team of experienced planners specializes in crafting personalized weddings that reflect your unique style and story. We manage vendors, budgets, timelines, and all the logistics, so you can enjoy your special day.',
+    galleryImageIds: ['category-planners', 'gallery-planner-1', 'gallery-planner-2', 'gallery-planner-3', 'gallery-planner-4', 'gallery-planner-5', 'gallery-planner-6', 'gallery-planner-7', 'gallery-planner-8', 'gallery-planner-9'],
+    plans: [
+      {
+        name: 'Day-of Coordination',
+        price: '1,20,000',
+        features: ['On-the-day event management', 'Vendor coordination', 'Timeline management', 'Point of contact for all guests'],
+      },
+      {
+        name: 'Full Service Planning',
+        price: '3,50,000',
+        features: ['End-to-end wedding planning', 'Vendor selection and negotiation', 'Budget management', 'Theme and design creation', 'Guest management'],
+      },
+    ],
+    reviewsData: [
+      { name: 'Aparna & Sidharth', rating: 5, review: 'Hiring Dream Weavers was the best decision we made! Our wedding was flawless, and we didn\'t have to worry about a thing.', avatarId: 'avatar-1' },
+    ],
+  },
+  {
+    id: 'vendor-decor-1',
+    name: 'Floral Fantasies',
+    service: 'Decorator',
+    categorySlug: 'decorators',
+    priceRange: '₹80,000 - ₹5,00,000',
+    contact: 'designs@floralfantasies.com',
+    whatsapp: '919797979797',
+    instagram: 'floralfantasies_in',
+    imageId: 'category-decor',
+    bookedDays: [],
+    rating: 4.8,
+    reviews: 130,
+    location: 'Thrissur, Kerala',
+    experience: '15+ years',
+    about: 'We transform venues into magical spaces with our stunning floral and thematic decorations. Specializing in both traditional and modern designs, our team works with you to bring your vision to life. From grand stage setups to intricate table centerpieces, we use the freshest flowers and highest quality materials.',
+    galleryImageIds: ['category-decor', 'gallery-decor-1', 'gallery-decor-2', 'gallery-decor-3', 'gallery-decor-4', 'gallery-decor-5', 'gallery-decor-6', 'gallery-decor-7', 'gallery-decor-8', 'gallery-decor-9'],
+    plans: [
+      {
+        name: 'Mandap & Stage Decor',
+        price: '1,00,000',
+        features: ['Custom mandap design', 'Stage backdrop and lighting', 'Aisle decoration', 'Welcome gate floral arrangement'],
+      },
+      {
+        name: 'Complete Venue Styling',
+        price: '2,50,000',
+        features: ['All mandap & stage features', 'Reception hall decoration', 'Table centerpieces', 'Lighting design for the entire venue', 'Thematic props and elements'],
+      },
+    ],
+    reviewsData: [
+      { name: 'Megha & Ben', rating: 5, review: 'The decorations were breathtaking! It was more beautiful than we ever imagined. Thank you, Floral Fantasies!', avatarId: 'avatar-2' },
+    ],
+  },
+  {
+    id: 'vendor-fashion-1',
+    name: 'Kalyani Silks',
+    service: 'Bridal Wear',
+    categorySlug: 'fashion',
+    priceRange: '₹20,000 - ₹2,00,000',
+    contact: 'support@kalyanisilks.com',
+    whatsapp: '919696969696',
+    instagram: 'kalyanisilks',
+    imageId: 'category-bridal-wear',
+    bookedDays: [],
+    rating: 4.7,
+    reviews: 500,
+    location: 'Kottayam, Kerala',
+    experience: '40+ years',
+    about: 'A trusted name in bridal fashion for generations. We offer an exquisite collection of Kanjeevaram sarees, lehengas, and gowns for the bride and her family. Our experienced staff provide personalized service to help you find the perfect outfit for every ceremony.',
+    galleryImageIds: ['category-bridal-wear', 'gallery-fashion-1', 'gallery-fashion-2', 'gallery-fashion-3', 'gallery-fashion-4', 'gallery-fashion-5', 'gallery-fashion-6', 'gallery-fashion-7', 'gallery-fashion-8'],
+    plans: [
+      {
+        name: 'Bridal Kanjeevaram',
+        price: 'Starts at ₹30,000',
+        features: ['Pure silk sarees', 'Handwoven designs', 'Wide range of colors', 'In-house blouse tailoring'],
+      },
+      {
+        name: 'Reception Gowns',
+        price: 'Starts at ₹25,000',
+        features: ['Designer gowns', 'Custom fittings', 'Variety of styles from modern to classic', 'Matching accessories available'],
+      },
+    ],
+    reviewsData: [
+      { name: 'Reshma Jacob', rating: 5, review: 'Found my dream wedding saree at Kalyani Silks. The collection is amazing, and the staff was so helpful!', avatarId: 'avatar-3' },
+    ],
+  },
+  {
+    id: 'vendor-jewel-1',
+    name: 'Golden Treasures',
+    service: 'Gold & Diamonds',
+    categorySlug: 'jewellery',
+    priceRange: 'As per market rate',
+    contact: 'sales@goldentreasures.com',
+    whatsapp: '919595959595',
+    instagram: 'goldentreasures',
+    imageId: 'category-gold-diamonds',
+    bookedDays: [],
+    rating: 4.8,
+    reviews: 350,
+    location: 'Kochi, Kerala',
+    experience: '25+ years',
+    about: 'Crafting timeless pieces of art in gold and diamonds. We specialize in traditional Kerala wedding jewellery as well as modern diamond collections. All our jewellery is BIS hallmarked and IGI certified, ensuring purity and trust. We also offer custom design services to create your dream wedding set.',
+    galleryImageIds: ['category-gold-diamonds', 'gallery-jewel-1', 'gallery-jewel-2', 'gallery-jewel-3', 'gallery-jewel-4', 'gallery-jewel-5', 'gallery-jewel-6', 'gallery-jewel-7', 'gallery-jewel-8'],
+    plans: [
+      {
+        name: 'Traditional Gold Set',
+        price: 'Based on weight + making charges',
+        features: ['Includes Manga Mala, Kasu Mala, etc.', '916 Purity Gold', 'Intricate craftsmanship', 'Lifetime maintenance'],
+      },
+      {
+        name: 'Modern Diamond Set',
+        price: 'Starts at ₹2,00,000',
+        features: ['VVS-EF quality diamonds', 'Certified by IGI', 'Contemporary designs', 'Matching earrings, necklace, and bracelet'],
+      },
+    ],
+    reviewsData: [
+      { name: 'The Menon Family', rating: 5, review: 'We have been customers for years. Their designs and quality are unmatched. Purchased my daughter\'s entire wedding set from here.', avatarId: 'avatar-4' },
+    ],
+  },
+  {
+    id: 'vendor-rent-jewel-1',
+    name: 'Sparkle Rentals',
+    service: 'Rental Jewellery',
+    categorySlug: 'rental-jewellery',
+    priceRange: '₹5,000 - ₹30,000',
+    contact: 'rent@sparkle.com',
+    whatsapp: '919494949494',
+    instagram: 'sparklerentals',
+    imageId: 'category-rental-jewellery',
+    bookedDays: [],
+    rating: 4.6,
+    reviews: 90,
+    location: 'All Kerala',
+    experience: '5+ years',
+    about: 'Look like a queen without spending a fortune. We provide a vast collection of stunning bridal jewellery for rent, from antique temple sets to sparkling diamond replicas. All our pieces are hygienically cleaned and polished before every use.',
+    galleryImageIds: ['category-rental-jewellery', 'gallery-rental-jewel-1', 'gallery-rental-jewel-2', 'gallery-rental-jewel-3', 'gallery-rental-jewel-4', 'gallery-rental-jewel-5', 'gallery-rental-jewel-6'],
+    plans: [
+      {
+        name: 'Temple Jewellery Set',
+        price: '₹8,000 for 3 days',
+        features: ['Full bridal set', 'Includes necklaces, earrings, bangles', 'Security deposit required', 'Doorstep delivery available'],
+      },
+      {
+        name: 'Diamond Replica Set',
+        price: '₹12,000 for 3 days',
+        features: ['American Diamond set', 'Necklace, earrings, bracelet', 'Security deposit required', 'Perfect for receptions'],
+      },
+    ],
+    reviewsData: [
+      { name: 'Neethu', rating: 5, review: 'The jewellery was stunning and looked so real! It was the perfect solution for my wedding. Great service.', avatarId: 'avatar-5' },
+    ],
+  },
+  {
+    id: 'vendor-rent-dress-1',
+    name: 'The Bridal Closet',
+    service: 'Rental Wedding Dress',
+    categorySlug: 'rental-dress',
+    priceRange: '₹8,000 - ₹40,000',
+    contact: 'hello@bridalcloset.rent',
+    whatsapp: '919393939393',
+    instagram: 'thebridalcloset_rent',
+    imageId: 'category-rental-dress',
+    bookedDays: [],
+    rating: 4.7,
+    reviews: 65,
+    location: 'Kochi & Thiruvananthapuram',
+    experience: '4+ years',
+    about: 'Wear a designer lehenga or a premium Kanjeevaram for a fraction of the price. The Bridal Closet offers a curated collection of bridal and groom wear for rent. All outfits are dry-cleaned and altered to your size for the perfect fit.',
+    galleryImageIds: ['category-rental-dress', 'gallery-rental-dress-1', 'gallery-rental-dress-2', 'gallery-rental-dress-3', 'gallery-rental-dress-4', 'gallery-rental-dress-5', 'gallery-rental-dress-6'],
+    plans: [
+      {
+        name: 'Designer Lehenga Rental',
+        price: '₹15,000 for 4 days',
+        features: ['Choose from top designers', 'Includes blouse and dupatta', 'Alterations included', 'Security deposit applies'],
+      },
+      {
+        name: 'Groom Sherwani Rental',
+        price: '₹10,000 for 4 days',
+        features: ['Includes Sherwani, pyjama, and stole', 'Variety of colors and styles', 'Alterations included', 'Security deposit applies'],
+      },
+    ],
+    reviewsData: [
+      { name: 'Anju & Krish', rating: 5, review: 'Renting our wedding outfits was a great decision. We got to wear amazing designer clothes without the huge cost. The process was smooth.', avatarId: 'avatar-6' },
+    ],
+  },
+  {
+    id: 'vendor-cake-1',
+    name: 'Cakewalk Creations',
+    service: 'Wedding Cakes',
+    categorySlug: 'cakes',
+    priceRange: '₹5,000 - ₹50,000',
+    contact: 'orders@cakewalk.com',
+    whatsapp: '919292929292',
+    instagram: 'cakewalkcreations',
+    imageId: 'category-cakes',
+    bookedDays: [],
+    rating: 4.9,
+    reviews: 180,
+    location: 'Kozhikode, Kerala',
+    experience: '8+ years',
+    about: 'Your dream wedding cake, brought to life. We specialize in creating bespoke wedding cakes that are as delicious as they are beautiful. From elegant multi-tiered designs to modern dessert tables, we use only the finest ingredients to create a sweet centerpiece for your celebration.',
+    galleryImageIds: ['category-cakes', 'gallery-cake-1', 'gallery-cake-2', 'gallery-cake-3', 'gallery-cake-4', 'gallery-cake-5', 'gallery-cake-6', 'gallery-cake-7', 'gallery-cake-8'],
+    plans: [
+      {
+        name: 'Classic Tiered Cake',
+        price: 'Starts at ₹8,000 (3kg)',
+        features: ['Choose your flavor', 'Custom design and colors', 'Fresh flower decoration', 'Delivery and setup'],
+      },
+      {
+        name: 'Dessert Table',
+        price: 'Starts at ₹20,000',
+        features: ['Includes a small cake', 'Assortment of cupcakes, macarons, etc.', 'Themed to match your wedding', 'Setup and styling included'],
+      },
+    ],
+    reviewsData: [
+      { name: 'Sonia & Raj', rating: 5, review: 'The cake was absolutely divine! It was the most beautiful and tasty wedding cake I have ever had.', avatarId: 'avatar-7' },
+    ],
+  },
+  {
+    id: 'vendor-card-1',
+    name: 'The Invite Co.',
+    service: 'Wedding Cards',
+    categorySlug: 'cards',
+    priceRange: '₹100 - ₹1,000 per card',
+    contact: 'invites@theinvite.co',
+    whatsapp: '919191919191',
+    instagram: 'theinviteco',
+    imageId: 'category-cards',
+    bookedDays: [],
+    rating: 4.7,
+    reviews: 110,
+    location: 'All Kerala',
+    experience: '10+ years',
+    about: 'First impressions matter. We design and print exquisite wedding invitations that set the perfect tone for your celebration. Choose from our wide range of designs or work with our designers to create a custom invitation that tells your story.',
+    galleryImageIds: ['category-cards', 'gallery-card-1', 'gallery-card-2', 'gallery-card-3', 'gallery-card-4', 'gallery-card-5', 'gallery-card-6'],
+    plans: [
+      {
+        name: 'Luxury Boxed Invites',
+        price: '₹450 per invite',
+        features: ['Hard-cover box', 'Includes multiple inserts for events', 'Foil and embossed printing', 'Minimum order 100 pcs'],
+      },
+      {
+        name: 'Elegant Digital Invites',
+        price: '₹10,000 for a package',
+        features: ['Animated video invite', 'Image invites for WhatsApp', 'Custom Google Maps link', 'Unlimited sharing'],
+      },
+    ],
+    reviewsData: [
+      { name: 'Rahul\'s Father', rating: 5, review: 'The invitation cards were very elegant and of high quality. We received many compliments from our guests.', avatarId: 'avatar-1' },
+    ],
+  },
+  {
+    id: 'vendor-car-1',
+    name: 'Royal Rides',
+    service: 'Rental Cars',
+    categorySlug: 'cars',
+    priceRange: '₹10,000 - ₹40,000 per day',
+    contact: 'booking@royalrides.com',
+    whatsapp: '919090909090',
+    instagram: 'royalrideskerala',
+    imageId: 'category-cars',
+    bookedDays: [],
+    rating: 4.8,
+    reviews: 50,
+    location: 'Kochi, Thrissur, Trivandrum',
+    experience: '6+ years',
+    about: 'Arrive in style on your special day. We offer a fleet of luxury and vintage cars for weddings, including Rolls Royce, Mercedes Benz, and classic Ambassadors. All cars come with a professional, uniformed chauffeur.',
+    galleryImageIds: ['category-cars', 'gallery-car-1', 'gallery-car-2', 'gallery-car-3', 'gallery-car-4', 'gallery-car-5'],
+    plans: [
+      {
+        name: 'Vintage Classic',
+        price: '₹18,000 for 8 hours',
+        features: ['Choose from our vintage collection', 'Includes chauffeur and fuel', 'Floral decoration for the car', '80km limit'],
+      },
+      {
+        name: 'Modern Luxury',
+        price: '₹25,000 for 8 hours',
+        features: ['Mercedes S-Class or similar', 'Includes chauffeur and fuel', 'Minimalist decoration', '80km limit'],
+      },
+    ],
+    reviewsData: [
+      { name: 'John P.', rating: 5, review: 'The vintage car was a showstopper at our wedding. Excellent service from Royal Rides.', avatarId: 'avatar-2' },
+    ],
+  },
+  {
+    id: 'vendor-entertain-1',
+    name: 'RhythmScapes',
+    service: 'Entertainment',
+    categorySlug: 'entertainment',
+    priceRange: '₹40,000 - ₹1,50,000',
+    contact: 'gigs@rhythmscapes.com',
+    whatsapp: '918989898989',
+    instagram: 'rhythmscapesband',
+    imageId: 'category-entertainment',
+    bookedDays: [],
+    rating: 4.9,
+    reviews: 88,
+    location: 'All Kerala',
+    experience: '9+ years',
+    about: 'We bring the energy to your wedding! From soulful live bands for your reception to high-energy DJs for the after-party, we provide complete entertainment solutions. We also arrange traditional art forms like Kathakali and Mohiniyattam for a cultural touch.',
+    galleryImageIds: ['category-entertainment', 'gallery-entertainment-1', 'gallery-entertainment-2', 'gallery-entertainment-3', 'gallery-entertainment-4', 'gallery-entertainment-5'],
+    plans: [
+      {
+        name: 'Live Fusion Band',
+        price: '₹75,000 for 2 hours',
+        features: ['5-piece band (Vocals, Guitar, Keys, Bass, Drums)', 'Plays mix of English, Hindi, and Malayalam songs', 'Includes sound system', 'Professional sound engineer'],
+      },
+      {
+        name: 'DJ & Dance Floor',
+        price: '₹50,000 for 3 hours',
+        features: ['Professional DJ playing your choice of music', 'High-quality sound system', 'LED dance floor and party lights', 'MC services on request'],
+      },
+    ],
+    reviewsData: [
+      { name: 'Team Alpha', rating: 5, review: 'RhythmScapes was the life of our sangeet party! The band was incredible, and the DJ kept everyone on the dance floor all night.', avatarId: 'avatar-3' },
+    ],
+  },
+  {
+    id: 'vendor-henna-1',
+    name: 'Henna Hues by Fathima',
+    service: 'Mehndi / Henna',
+    categorySlug: 'henna',
+    priceRange: '₹5,000 - ₹25,000',
+    contact: 'fathima.henna@gmail.com',
+    whatsapp: '918888888888',
+    instagram: 'hennahues_fathima',
+    imageId: 'category-henna',
+    bookedDays: [],
+    rating: 4.9,
+    reviews: 250,
+    location: 'Malappuram, Kerala',
+    experience: '10+ years',
+    about: 'Intricate and beautiful mehndi designs for the bride and her family. Fathima specializes in both traditional and modern Arabic designs, using 100% natural and organic henna paste for a deep, rich stain. She is known for her speed, precision, and unique designs.',
+    galleryImageIds: ['category-henna', 'gallery-henna-1', 'gallery-henna-2', 'gallery-henna-3', 'gallery-henna-4', 'gallery-henna-5', 'gallery-henna-6'],
+    plans: [
+      {
+        name: 'Bridal Henna',
+        price: 'Starts at ₹8,000',
+        features: ['Intricate designs for both hands (up to elbows)', 'Designs for feet', 'Includes bride\'s and groom\'s initials', 'Uses organic henna paste'],
+      },
+      {
+        name: 'Family & Guests Package',
+        price: '₹15,000 onwards',
+        features: ['Bridal henna included', 'Henna for up to 15 guests (simple designs)', 'Ideal for a Mehndi party', 'Additional artists available'],
+      },
+    ],
+    reviewsData: [
+      { name: 'Aisha', rating: 5, review: 'Fathima is an amazing artist! My bridal mehndi was so beautiful and the color was so dark. Everyone loved it.', avatarId: 'avatar-4' },
+    ],
+  },
 ];
-
 
 export const featuredVendors = vendors.slice(0, 3);
 
@@ -835,31 +1197,3 @@ export const keralaCities = [
   'Alappuzha',
   'Kottayam',
 ];
-
-// Add placeholder data for vendors that are not fully detailed
-vendors.forEach((vendor) => {
-  if (!vendor.rating) {
-    vendor.rating = 4.5 + Math.random() * 0.5;
-    vendor.reviews = Math.floor(Math.random() * 100) + 20;
-    vendor.location = keralaCities[Math.floor(Math.random() * keralaCities.length)];
-    vendor.experience = `${Math.floor(Math.random() * 10) + 2}+ years`;
-    vendor.about = `Providing excellent ${vendor.service.toLowerCase()} services in ${vendor.location}. We are committed to making your special day unforgettable. Contact us for more details about our packages.`;
-    vendor.galleryImageIds = [vendor.imageId, 'popular-venues', 'theme-modern', 'theme-beach', 'gallery-photographer-1', 'gallery-photographer-2', 'gallery-photographer-3', 'gallery-photographer-4', 'gallery-photographer-5', 'gallery-photographer-6', 'gallery-photographer-7', 'gallery-photographer-8'];
-    vendor.plans = [
-      {
-        name: 'Standard',
-        price: 'Contact for price',
-        features: ['Basic service package', 'Covers main event', 'High-quality service'],
-      },
-      {
-        name: 'Premium',
-        price: 'Contact for price',
-        features: ['Extended service package', 'Covers multiple events', 'Premium add-ons', 'Dedicated support'],
-      },
-    ];
-    vendor.reviewsData = [
-        { name: 'Test User', rating: 5, review: 'A wonderful experience from start to finish. Highly professional and delivered beyond our expectations!', avatarId: 'avatar-1' },
-        { name: 'Another Customer', rating: 4, review: 'Good service and friendly staff. Would recommend to others looking for reliable vendors.', avatarId: 'avatar-2' },
-    ]
-  }
-});

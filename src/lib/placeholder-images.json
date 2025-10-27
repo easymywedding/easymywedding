@@ -243,7 +243,7 @@
     {
       "id": "category-entertainment",
       "description": "A live band performing at a wedding reception.",
-      "imageUrl": "https://images.unsplash.com/photo-1541107105007-78dc46003215?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsaXZlJTIwYmFuZHxlbnwwfHx8fDE3NjEzMDMzMDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1541107105007-78dc46003215?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpdmUlMjBiYW5kfGVufDB8fHx8MTc2MTMwMzMwNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "live band"
     },
     {
@@ -533,6 +533,462 @@
       "description": "Mother of the bride getting her makeup done.",
       "imageUrl": "https://images.unsplash.com/photo-1556760544-4f738000122e?w=800",
       "imageHint": "family makeup"
+    },
+    {
+      "id": "gallery-planner-1",
+      "description": "A wedding planner coordinating with vendors on a call.",
+      "imageUrl": "https://images.unsplash.com/photo-1556761175-b413da4b248b?w=800",
+      "imageHint": "wedding planner"
+    },
+    {
+      "id": "gallery-planner-2",
+      "description": "A beautifully set up wedding reception table.",
+      "imageUrl": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800",
+      "imageHint": "reception table"
+    },
+    {
+      "id": "gallery-planner-3",
+      "description": "A detailed timeline for a wedding day.",
+      "imageUrl": "https://images.unsplash.com/photo-1505075697603-9029d273fb6a?w=800",
+      "imageHint": "wedding schedule"
+    },
+    {
+      "id": "gallery-planner-4",
+      "description": "A vibrant sangeet ceremony planned by professionals.",
+      "imageUrl": "https://images.unsplash.com/photo-1611735341352-880c441a1c6a?w=800",
+      "imageHint": "sangeet ceremony"
+    },
+    {
+      "id": "gallery-planner-5",
+      "description": "A mood board for a wedding theme.",
+      "imageUrl": "https://images.unsplash.com/photo-1522125670776-63518332155f?w=800",
+      "imageHint": "wedding moodboard"
+    },
+    {
+      "id": "gallery-planner-6",
+      "description": "A planner adjusting decorations.",
+      "imageUrl": "https://images.unsplash.com/photo-1520854221256-17452cc3315f?w=800",
+      "imageHint": "wedding setup"
+    },
+    {
+      "id": "gallery-planner-7",
+      "description": "Elegant guest seating arrangements.",
+      "imageUrl": "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=800",
+      "imageHint": "guest seating"
+    },
+    {
+      "id": "gallery-planner-8",
+      "description": "A stunning wedding cake as part of the plan.",
+      "imageUrl": "https://images.unsplash.com/photo-1616688329633-5c6ce84742a7?w=800",
+      "imageHint": "wedding cake"
+    },
+    {
+      "id": "gallery-planner-9",
+      "description": "A happy couple celebrating, stress-free.",
+      "imageUrl": "https://images.unsplash.com/photo-1532712938310-34cb39825785?w=800",
+      "imageHint": "happy couple"
+    },
+    {
+      "id": "gallery-decor-1",
+      "description": "A magnificent floral mandap for a wedding ceremony.",
+      "imageUrl": "https://images.unsplash.com/photo-1616021697333-e954e3d64e9a?w=800",
+      "imageHint": "floral mandap"
+    },
+    {
+      "id": "gallery-decor-2",
+      "description": "Elegant table centerpiece with candles and flowers.",
+      "imageUrl": "https://images.unsplash.com/photo-1550966871-3cc1b71d9f2d?w=800",
+      "imageHint": "table centerpiece"
+    },
+    {
+      "id": "gallery-decor-3",
+      "description": "A beautifully lit wedding stage with luxurious drapery.",
+      "imageUrl": "https://images.unsplash.com/photo-1595436805731-10652dcd9de8?w=800",
+      "imageHint": "wedding stage"
+    },
+    {
+      "id": "gallery-decor-4",
+      "description": "A welcome entrance decorated with traditional marigold flowers.",
+      "imageUrl": "https://images.unsplash.com/photo-1604940564640-798175051936?w=800",
+      "imageHint": "marigold decor"
+    },
+    {
+      "id": "gallery-decor-5",
+      "description": "Fairy lights creating a magical ambiance for an evening event.",
+      "imageUrl": "https://images.unsplash.com/photo-1506801368948-4228b3687352?w=800",
+      "imageHint": "fairy lights"
+    },
+    {
+      "id": "gallery-decor-6",
+      "description": "A beach wedding aisle decorated with pampas grass.",
+      "imageUrl": "https://images.unsplash.com/photo-1590074192008-3e4335a4d5c0?w=800",
+      "imageHint": "beach aisle"
+    },
+    {
+      "id": "gallery-decor-7",
+      "description": "Elaborate floral backdrop for photos.",
+      "imageUrl": "https://images.unsplash.com/photo-1565285750381-196918549f4e?w=800",
+      "imageHint": "floral backdrop"
+    },
+    {
+      "id": "gallery-decor-8",
+      "description": "A decorated swing for the bride.",
+      "imageUrl": "https://images.unsplash.com/photo-1615562715372-72b770f9d32c?w=800",
+      "imageHint": "decorated swing"
+    },
+    {
+      "id": "gallery-decor-9",
+      "description": "A ceiling adorned with flowers and chandeliers.",
+      "imageUrl": "https://images.unsplash.com/photo-1587899806879-0343343a2933?w=800",
+      "imageHint": "ceiling decor"
+    },
+    {
+      "id": "gallery-fashion-1",
+      "description": "A bride in a stunning red and gold Kanjeevaram saree.",
+      "imageUrl": "https://images.unsplash.com/photo-1693026211298-65ac2243fadc?w=800",
+      "imageHint": "kanjeevaram saree"
+    },
+    {
+      "id": "gallery-fashion-2",
+      "description": "A groom in an elegant ivory sherwani.",
+      "imageUrl": "https://images.unsplash.com/photo-1629230559981-54625b031267?w=800",
+      "imageHint": "groom sherwani"
+    },
+    {
+      "id": "gallery-fashion-3",
+      "description": "A white Christian wedding gown with a long veil.",
+      "imageUrl": "https://images.unsplash.com/photo-1606166387425-236239459318?w=800",
+      "imageHint": "wedding gown"
+    },
+    {
+      "id": "gallery-fashion-4",
+      "description": "Close up of intricate embroidery on a bridal lehenga.",
+      "imageUrl": "https://images.unsplash.com/photo-1581338834647-b2fb00373246?w=800",
+      "imageHint": "bridal lehenga"
+    },
+    {
+      "id": "gallery-fashion-5",
+      "description": "A groom wearing a classic black tuxedo.",
+      "imageUrl": "https://images.unsplash.com/photo-1594938384950-38627a69a037?w=800",
+      "imageHint": "groom tuxedo"
+    },
+    {
+      "id": "gallery-fashion-6",
+      "description": "A collection of colorful sarees for bridesmaids.",
+      "imageUrl": "https://images.unsplash.com/photo-1610484830359-52d943a57e93?w=800",
+      "imageHint": "bridesmaid sarees"
+    },
+    {
+      "id": "gallery-fashion-7",
+      "description": "Traditional Kerala mundu and veshti for men.",
+      "imageUrl": "https://images.unsplash.com/photo-1645484553255-22538a531704?w=800",
+      "imageHint": "kerala mundu"
+    },
+    {
+      "id": "gallery-fashion-8",
+      "description": "A bride trying on different bridal outfits.",
+      "imageUrl": "https://images.unsplash.com/photo-1591995876472-8854a5530267?w=800",
+      "imageHint": "bridal shopping"
+    },
+    {
+      "id": "gallery-jewel-1",
+      "description": "A traditional gold Manga Mala necklace.",
+      "imageUrl": "https://images.unsplash.com/photo-1650455221359-3aebf920bcc5?w=800",
+      "imageHint": "gold necklace"
+    },
+    {
+      "id": "gallery-jewel-2",
+      "description": "A stunning diamond necklace and earring set.",
+      "imageUrl": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800",
+      "imageHint": "diamond set"
+    },
+    {
+      "id": "gallery-jewel-3",
+      "description": "A bride adorned with heavy temple jewellery.",
+      "imageUrl": "https://images.unsplash.com/photo-1619451429249-1d48347f9f35?w=800",
+      "imageHint": "temple jewellery"
+    },
+    {
+      "id": "gallery-jewel-4",
+      "description": "Close up of intricate gold bangles.",
+      "imageUrl": "https://images.unsplash.com/photo-1611894987747-06d570ca883c?w=800",
+      "imageHint": "gold bangles"
+    },
+    {
+      "id": "gallery-jewel-5",
+      "description": "A pair of elegant wedding rings.",
+      "imageUrl": "https://images.unsplash.com/photo-1593102237209-5d55994a5957?w=800",
+      "imageHint": "wedding rings"
+    },
+    {
+      "id": "gallery-jewel-6",
+      "description": "A display of gold coins (Kasu Mala).",
+      "imageUrl": "https://images.unsplash.com/photo-1643229064899-d5f7fbdb1e1f?w=800",
+      "imageHint": "kasu mala"
+    },
+    {
+      "id": "gallery-jewel-7",
+      "description": "A polki jewellery set with uncut diamonds.",
+      "imageUrl": "https://images.unsplash.com/photo-1630573549926-e5652654a3a8?w=800",
+      "imageHint": "polki jewellery"
+    },
+    {
+      "id": "gallery-jewel-8",
+      "description": "A jeweler inspecting a diamond.",
+      "imageUrl": "https://images.unsplash.com/photo-1605100804763-2b8c02b65b5c?w=800",
+      "imageHint": "jewellery making"
+    },
+    {
+      "id": "gallery-rental-jewel-1",
+      "description": "A full bridal rental jewellery set displayed.",
+      "imageUrl": "https://images.unsplash.com/photo-1557176595-c6fce4b961e7?w=800",
+      "imageHint": "rental jewellery"
+    },
+    {
+      "id": "gallery-rental-jewel-2",
+      "description": "A bride wearing a rented antique necklace.",
+      "imageUrl": "https://images.unsplash.com/photo-1619451429249-1d48347f9f35?w=800",
+      "imageHint": "antique necklace"
+    },
+    {
+      "id": "gallery-rental-jewel-3",
+      "description": "A collection of rental jhumkas and earrings.",
+      "imageUrl": "https://images.unsplash.com/photo-1611894987747-06d570ca883c?w=800",
+      "imageHint": "rental earrings"
+    },
+    {
+      "id": "gallery-rental-jewel-4",
+      "description": "A person trying on a rental necklace.",
+      "imageUrl": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800",
+      "imageHint": "jewellery trial"
+    },
+    {
+      "id": "gallery-rental-jewel-5",
+      "description": "A sparkling American Diamond rental set.",
+      "imageUrl": "https://images.unsplash.com/photo-1584377334015-3b1a2963a51f?w=800",
+      "imageHint": "diamond replica"
+    },
+    {
+      "id": "gallery-rental-jewel-6",
+      "description": "A rental set being carefully packed.",
+      "imageUrl": "https://images.unsplash.com/photo-1580974976752-3a0557a37443?w=800",
+      "imageHint": "jewellery packing"
+    },
+    {
+      "id": "gallery-rental-dress-1",
+      "description": "A collection of rental lehengas on display.",
+      "imageUrl": "https://images.unsplash.com/photo-1649899240929-a19a0dcf02fb?w=800",
+      "imageHint": "rental lehengas"
+    },
+    {
+      "id": "gallery-rental-dress-2",
+      "description": "A groom trying on a rental sherwani.",
+      "imageUrl": "https://images.unsplash.com/photo-1629230559981-54625b031267?w=800",
+      "imageHint": "rental sherwani"
+    },
+    {
+      "id": "gallery-rental-dress-3",
+      "description": "A beautiful rental gown for a reception.",
+      "imageUrl": "https://images.unsplash.com/photo-1591995876472-8854a5530267?w=800",
+      "imageHint": "rental gown"
+    },
+    {
+      "id": "gallery-rental-dress-4",
+      "description": "A tailor doing alterations on a rental dress.",
+      "imageUrl": "https://images.unsplash.com/photo-1596495764348-356839358bcd?w=800",
+      "imageHint": "dress alteration"
+    },
+    {
+      "id": "gallery-rental-dress-5",
+      "description": "A bride happily posing in her rented bridal saree.",
+      "imageUrl": "https://images.unsplash.com/photo-1693026211298-65ac2243fadc?w=800",
+      "imageHint": "rental saree"
+    },
+    {
+      "id": "gallery-rental-dress-6",
+      "description": "Rows of rental outfits ready for customers.",
+      "imageUrl": "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800",
+      "imageHint": "clothing rack"
+    },
+    {
+      "id": "gallery-cake-1",
+      "description": "A magnificent 5-tier wedding cake with floral decorations.",
+      "imageUrl": "https://images.unsplash.com/photo-1616688329633-5c6ce84742a7?w=800",
+      "imageHint": "tiered cake"
+    },
+    {
+      "id": "gallery-cake-2",
+      "description": "A baker putting finishing touches on a wedding cake.",
+      "imageUrl": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=800",
+      "imageHint": "cake decorating"
+    },
+    {
+      "id": "gallery-cake-3",
+      "description": "A rustic naked wedding cake with berries.",
+      "imageUrl": "https://images.unsplash.com/photo-1517448061542-ad488589b2ce?w=800",
+      "imageHint": "naked cake"
+    },
+    {
+      "id": "gallery-cake-4",
+      "description": "A colorful dessert table with cupcakes, macarons, and a small cake.",
+      "imageUrl": "https://images.unsplash.com/photo-1525124576973-b364a5d89280?w=800",
+      "imageHint": "dessert table"
+    },
+    {
+      "id": "gallery-cake-5",
+      "description": "A slice of delicious wedding cake on a plate.",
+      "imageUrl": "https://images.unsplash.com/photo-1550617931-43f68344d412?w=800",
+      "imageHint": "cake slice"
+    },
+    {
+      "id": "gallery-cake-6",
+      "description": "A couple cutting their wedding cake.",
+      "imageUrl": "https://images.unsplash.com/photo-1542826438-63fed8935414?w=800",
+      "imageHint": "cake cutting"
+    },
+    {
+      "id": "gallery-cake-7",
+      "description": "Chocolate wedding cake with intricate designs.",
+      "imageUrl": "https://images.unsplash.com/photo-1574085733398-559324657158?w=800",
+      "imageHint": "chocolate cake"
+    },
+    {
+      "id": "gallery-cake-8",
+      "description": "A selection of wedding cake flavor samples.",
+      "imageUrl": "https://images.unsplash.com/photo-1623930491866-5436f569a9d2?w=800",
+      "imageHint": "cake samples"
+    },
+    {
+      "id": "gallery-card-1",
+      "description": "A luxurious boxed wedding invitation with a wax seal.",
+      "imageUrl": "https://images.unsplash.com/photo-1674665004895-db6eb5d7c7b7?w=800",
+      "imageHint": "boxed invite"
+    },
+    {
+      "id": "gallery-card-2",
+      "description": "A simple and elegant floral wedding invitation.",
+      "imageUrl": "https://images.unsplash.com/photo-1588264889535-18fee363649d?w=800",
+      "imageHint": "floral invitation"
+    },
+    {
+      "id": "gallery-card-3",
+      "description": "An animated digital wedding invitation on a phone screen.",
+      "imageUrl": "https://images.unsplash.com/photo-1632149597398-f62175590b6c?w=800",
+      "imageHint": "digital invite"
+    },
+    {
+      "id": "gallery-card-4",
+      "description": "A printing press creating foil-stamped invitations.",
+      "imageUrl": "https://images.unsplash.com/photo-1502404758704-51d95469279a?w=800",
+      "imageHint": "invitation printing"
+    },
+    {
+      "id": "gallery-card-5",
+      "description": "A collection of different paper samples for invitations.",
+      "imageUrl": "https://images.unsplash.com/photo-1580130353923-7ac465f1c293?w=800",
+      "imageHint": "paper samples"
+    },
+    {
+      "id": "gallery-card-6",
+      "description": "A save-the-date card with a couple's photo.",
+      "imageUrl": "https://images.unsplash.com/photo-1590899661449-36795b542898?w=800",
+      "imageHint": "save the date"
+    },
+    {
+      "id": "gallery-car-1",
+      "description": "A classic white vintage car decorated with flowers for a wedding.",
+      "imageUrl": "https://images.unsplash.com/photo-1592514313074-794923c98162?w=800",
+      "imageHint": "vintage car"
+    },
+    {
+      "id": "gallery-car-2",
+      "description": "A modern luxury black sedan for wedding transportation.",
+      "imageUrl": "https://images.unsplash.com/photo-1595152772183-112349da3418?w=800",
+      "imageHint": "luxury car"
+    },
+    {
+      "id": "gallery-car-3",
+      "description": "A 'Just Married' sign on the back of a wedding car.",
+      "imageUrl": "https://images.unsplash.com/photo-1523371696700-91e21249c0ed?w=800",
+      "imageHint": "just married"
+    },
+    {
+      "id": "gallery-car-4",
+      "description": "A chauffeur opening the door of a wedding car for the bride.",
+      "imageUrl": "https://images.unsplash.com/photo-1610418938165-7132dfe80965?w=800",
+      "imageHint": "wedding chauffeur"
+    },
+    {
+      "id": "gallery-car-5",
+      "description": "A couple posing with their decorated wedding car.",
+      "imageUrl": "https://images.unsplash.com/photo-1550794149-743a29916668?w=800",
+      "imageHint": "couple car"
+    },
+    {
+      "id": "gallery-entertainment-1",
+      "description": "A live band performing on stage at a wedding reception.",
+      "imageUrl": "https://images.unsplash.com/photo-1541107105007-78dc46003215?w=800",
+      "imageHint": "live band"
+    },
+    {
+      "id": "gallery-entertainment-2",
+      "description": "A DJ mixing music at a sangeet party.",
+      "imageUrl": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800",
+      "imageHint": "wedding DJ"
+    },
+    {
+      "id": "gallery-entertainment-3",
+      "description": "A Kathakali artist performing for wedding guests.",
+      "imageUrl": "https://images.unsplash.com/photo-1606550579040-41315b637a7b?w=800",
+      "imageHint": "kathakali performance"
+    },
+    {
+      "id": "gallery-entertainment-4",
+      "description": "Guests dancing on a lit dance floor.",
+      "imageUrl": "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=800",
+      "imageHint": "dance floor"
+    },
+    {
+      "id": "gallery-entertainment-5",
+      "description": "A saxophone player performing during a dinner.",
+      "imageUrl": "https://images.unsplash.com/photo-1584986224239-1a4a1599544a?w=800",
+      "imageHint": "saxophone player"
+    },
+    {
+      "id": "gallery-henna-1",
+      "description": "Extremely detailed and intricate bridal henna on hands and arms.",
+      "imageUrl": "https://images.unsplash.com/photo-1556614697-e4e00b2233f6?w=800",
+      "imageHint": "intricate henna"
+    },
+    {
+      "id": "gallery-henna-2",
+      "description": "A close-up of beautiful henna designs on a bride's feet.",
+      "imageUrl": "https://images.unsplash.com/photo-1589957639535-badc17a94371?w=800",
+      "imageHint": "henna feet"
+    },
+    {
+      "id": "gallery-henna-3",
+      "description": "An Arabic style henna design on a hand.",
+      "imageUrl": "https://images.unsplash.com/photo-1605704287463-fde955ca964a?w=800",
+      "imageHint": "arabic henna"
+    },
+    {
+      "id": "gallery-henna-4",
+      "description": "A henna artist applying paste to a client's hand.",
+      "imageUrl": "https://images.unsplash.com/photo-1607511598585-cf35e877047f?w=800",
+      "imageHint": "henna application"
+    },
+    {
+      "id": "gallery-henna-5",
+      "description": "Simple and elegant henna designs for wedding guests.",
+      "imageUrl": "https://images.unsplash.com/photo-1716672042560-c59ebb0805e6?w=800",
+      "imageHint": "guest henna"
+    },
+    {
+      "id": "gallery-henna-6",
+      "description": "Natural henna cones ready to be used.",
+      "imageUrl": "https://images.unsplash.com/photo-1589957639535-badc17a94371?w=800",
+      "imageHint": "henna cones"
     }
   ]
 }
