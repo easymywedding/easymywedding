@@ -1227,6 +1227,7 @@ export const vendorCategoriesPage = [
     description: 'Domestic & International Packages',
     href: '/vendors/honeymoon',
     imageId: 'category-honeymoon',
+
   },
 ];
 

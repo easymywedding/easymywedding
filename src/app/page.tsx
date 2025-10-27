@@ -215,34 +215,37 @@ export default function Home() {
             {featuredVendors.map((vendor) => {
               const vendorImage = getImageById(vendor.imageId);
               return (
-                <Card
+                <Link
                   key={vendor.id}
-                  className="overflow-hidden hover:shadow-2xl transition-shadow duration-300 group"
+                  href={`/vendors/${vendor.categorySlug}/${vendor.id}`}
+                  className="group"
                 >
-                  <div className="overflow-hidden">
-                    {vendorImage && (
-                      <Image
-                        src={vendorImage.imageUrl}
-                        alt={vendorImage.description}
-                        width={400}
-                        height={300}
-                        className="object-cover w-full h-52 transition-transform duration-300 group-hover:scale-105"
-                        data-ai-hint={vendorImage.imageHint}
-                      />
-                    )}
-                  </div>
-                  <CardContent className="p-4">
-                    <CardTitle className="font-headline text-xl">
-                      {vendor.name}
-                    </CardTitle>
-                    <p className="text-sm font-semibold text-primary mt-1">
-                      {vendor.service}
-                    </p>
-                    <p className="text-sm text-muted-foreground mt-2">
-                      {vendor.priceRange}
-                    </p>
-                  </CardContent>
-                </Card>
+                  <Card className="overflow-hidden hover:shadow-2xl transition-shadow duration-300 group">
+                    <div className="overflow-hidden">
+                      {vendorImage && (
+                        <Image
+                          src={vendorImage.imageUrl}
+                          alt={vendorImage.description}
+                          width={400}
+                          height={300}
+                          className="object-cover w-full h-52 transition-transform duration-300 group-hover:scale-105"
+                          data-ai-hint={vendorImage.imageHint}
+                        />
+                      )}
+                    </div>
+                    <CardContent className="p-4">
+                      <CardTitle className="font-headline text-xl">
+                        {vendor.name}
+                      </CardTitle>
+                      <p className="text-sm font-semibold text-primary mt-1">
+                        {vendor.service}
+                      </p>
+                      <p className="text-sm text-muted-foreground mt-2">
+                        {vendor.priceRange}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </Link>
               );
             })}
           </div>
