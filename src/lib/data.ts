@@ -1097,6 +1097,112 @@ export const popularSearches = [
   },
 ];
 
+const allCategories = [
+  {
+    title: 'Venues',
+    href: '/vendors/venues',
+    description: 'Banquet Halls, Resorts, and more.',
+    icon: Building,
+    slug: 'venues',
+    imageId: 'category-venues',
+  },
+  {
+    title: 'Photographers',
+    href: '/vendors/photographers',
+    description: 'Candid, Traditional, Drone, Pre-Wedding.',
+    icon: Camera,
+    slug: 'photographers',
+    imageId: 'category-photographers',
+  },
+  {
+    title: 'Makeup Artists',
+    href: '/vendors/makeup',
+    description: 'Bridal & Groom Makeup.',
+    icon: Brush,
+    slug: 'makeup',
+    imageId: 'category-makeup',
+  },
+  {
+    title: 'Planners & Decorators',
+    href: '/vendors/planners',
+    description: 'Full-service Planners and Decorators.',
+    icon: Users,
+    slug: 'planners', // or decorators
+    imageId: 'category-planners',
+  },
+  {
+    title: 'Bridal Wear',
+    href: '/vendors/bridal-wear',
+    description: 'Lehengas, Sarees, Gowns & Rentals.',
+    icon: Shirt,
+    slug: 'bridal-wear',
+    imageId: 'category-bridal-wear',
+    hasOptions: true,
+    rentalHref: '/vendors/rental-bridal-wear',
+  },
+  {
+    title: 'Groom Wear',
+    href: '/vendors/groom-wear',
+    description: 'Sherwanis, Suits, Tuxedos & Rentals.',
+    icon: PersonStanding,
+    slug: 'groom-wear',
+    imageId: 'popular-groom-wear',
+    hasOptions: true,
+    rentalHref: '/vendors/rental-groom-wear',
+  },
+  {
+    title: 'Jewellery',
+    href: '/vendors/jewellery',
+    description: 'Purchase or Rent stunning jewellery.',
+    icon: Gem,
+    slug: 'jewellery',
+    imageId: 'category-gold-diamonds',
+    hasOptions: true,
+    rentalHref: '/vendors/rental-jewellery',
+  },
+  {
+    title: 'Food & Catering',
+    href: '/vendors/catering',
+    description: 'Sadhya, Multi-cuisine, Wedding Cakes.',
+    icon: Utensils,
+    slug: 'catering',
+    imageId: 'category-catering',
+  },
+  {
+    title: 'Invites & Cars',
+    href: '/vendors/cards',
+    description: 'Invitation Cards and Luxury Car Rentals.',
+    icon: Mail,
+    slug: 'cards', // or cars
+    imageId: 'category-cards',
+  },
+  {
+    title: 'Entertainment',
+    href: '/vendors/entertainment',
+    description: 'DJs, Live Bands, and Traditional Artists.',
+    icon: Music,
+    slug: 'entertainment',
+    imageId: 'category-entertainment',
+  },
+  {
+    title: 'Henna Artists',
+    href: '/vendors/henna',
+    description: 'Traditional, Arabic, Modern Designs.',
+    icon: Hand,
+    slug: 'henna',
+    imageId: 'category-henna'
+  },
+  {
+    title: 'Wedding Cakes',
+    href: '/vendors/cakes',
+    description: 'Custom Cakes, Tiered Cakes, Desserts.',
+    icon: Cake,
+    slug: 'cakes',
+    imageId: 'category-cakes'
+  },
+];
+
+
 export const vendorMenu = [
   {
     title: 'Venues',
