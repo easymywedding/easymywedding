@@ -1073,7 +1073,6 @@ export const vendorMenu = [
   },
 ];
 
-
 export const vendorCategoriesPage = [
   {
     title: 'Wedding Venues',
@@ -1112,28 +1111,20 @@ export const vendorCategoriesPage = [
     imageId: 'category-makeup',
   },
   {
-    title: 'Gold & Diamonds',
+    title: 'Jewellery',
     description: 'Wedding Bands, Necklaces, Custom...',
     href: '/vendors/jewellery',
     imageId: 'category-gold-diamonds',
+    hasOptions: true,
+    rentalHref: '/vendors/rental-jewellery',
   },
   {
-    title: 'Fashion & Jewellers',
+    title: 'Fashion',
     description: 'Bridal Wear, Groom Wear, Accessories...',
     href: '/vendors/fashion',
     imageId: 'category-bridal-wear',
-  },
-  {
-    title: 'Rental Jewellers',
-    description: 'Antique, Modern, Temple Jewellery...',
-    href: '/vendors/rental-jewellery',
-    imageId: 'category-rental-jewellery',
-  },
-  {
-    title: 'Rental Wedding Dress',
-    description: 'Sarees, Lehengas, Gowns, Sherwanis...',
-    href: '/vendors/rental-dress',
-    imageId: 'category-rental-dress',
+    hasOptions: true,
+    rentalHref: '/vendors/rental-dress',
   },
   {
     title: 'Wedding Cakes',
