@@ -47,9 +47,6 @@ export default function VendorsPage() {
         purchaseHref: category.href,
         rentalHref: category.rentalHref,
       });
-    } else {
-      // Direct navigation for categories without options
-      router.push(category.href);
     }
   };
 

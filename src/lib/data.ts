@@ -1231,6 +1231,11 @@ export const vendorCategoriesPage = [
 ];
 
 export const vendorMenu = [
+    {
+    title: 'All Categories',
+    href: '/vendors',
+    description: 'Browse all our vendor categories.',
+  },
   {
     title: 'Venues',
     href: '/vendors/venues',
