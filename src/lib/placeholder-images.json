@@ -253,6 +253,12 @@
       "imageHint": "henna art"
     },
     {
+      "id": "category-honeymoon",
+      "description": "A couple on a beach in the Maldives for their honeymoon.",
+      "imageUrl": "https://images.unsplash.com/photo-1517448061542-ad488589b2ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWxkaXZlcyUyMGhvbWV5bW9vbnxlbnwwfHx8fDE3NjIxOTQ0MDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "honeymoon maldives"
+    },
+    {
       "id": "gallery-drone-1",
       "description": "Aerial drone shot of a beach wedding ceremony.",
       "imageUrl": "https://images.unsplash.com/photo-1582236873531-2e16d5d540d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3ZWRkaW5nJTIwZHJvbmV8ZW58MHx8fHwxNzYyMDI1MjQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -989,6 +995,36 @@
       "description": "Natural henna cones ready to be used.",
       "imageUrl": "https://images.unsplash.com/photo-1589957639535-badc17a94371?w=800",
       "imageHint": "henna cones"
+    },
+    {
+      "id": "gallery-honeymoon-1",
+      "description": "A couple enjoying a sunset on a tropical beach.",
+      "imageUrl": "https://images.unsplash.com/photo-1533104816931-20fa69146200?w=800",
+      "imageHint": "honeymoon beach"
+    },
+    {
+      "id": "gallery-honeymoon-2",
+      "description": "Luxurious overwater bungalows in the Maldives.",
+      "imageUrl": "https://images.unsplash.com/photo-1590523277543-a94d2e422f34?w=800",
+      "imageHint": "maldives resort"
+    },
+    {
+      "id": "gallery-honeymoon-3",
+      "description": "A couple having a romantic dinner with a view of the Eiffel Tower.",
+      "imageUrl": "https://images.unsplash.com/photo-1569470553757-75951635332c?w=800",
+      "imageHint": "paris dinner"
+    },
+    {
+      "id": "gallery-honeymoon-4",
+      "description": "Exploring ancient ruins in Rome.",
+      "imageUrl": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800",
+      "imageHint": "rome travel"
+    },
+    {
+      "id": "gallery-honeymoon-5",
+      "description": "A map and passports ready for a honeymoon trip.",
+      "imageUrl": "https://images.unsplash.com/photo-1504992963429-56f9b16895f3?w=800",
+      "imageHint": "travel planning"
     }
   ]
 }

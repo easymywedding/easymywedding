@@ -15,6 +15,7 @@ import {
   Hand,
   PersonStanding,
   Brush,
+  Plane,
 } from 'lucide-react';
 
 export const weddingThemes = [
@@ -1045,6 +1046,39 @@ export const vendors: Vendor[] = [
       { name: 'Aisha', rating: 5, review: 'Fathima is an amazing artist! My bridal mehndi was so beautiful and the color was so dark. Everyone loved it.', avatarId: 'avatar-4' },
     ],
   },
+  {
+    id: 'vendor-honeymoon-1',
+    name: 'Exotic Escapes',
+    service: 'Honeymoon Packages',
+    categorySlug: 'honeymoon',
+    priceRange: '₹80,000 - ₹4,00,000',
+    contact: 'travel@exoticescapes.com',
+    whatsapp: '918787878787',
+    instagram: 'exoticescapes.in',
+    imageId: 'category-honeymoon',
+    bookedDays: [],
+    rating: 4.8,
+    reviews: 150,
+    location: 'Packages for Maldives, Bali, Europe',
+    experience: '10+ years',
+    about: 'Crafting unforgettable honeymoon experiences tailored to you. From relaxing on a private beach in the Maldives to exploring the romantic streets of Paris, we handle all the details so you can focus on making memories. Our packages include flights, luxury accommodations, and unique experiences.',
+    galleryImageIds: ['category-honeymoon', 'gallery-honeymoon-1', 'gallery-honeymoon-2', 'gallery-honeymoon-3', 'gallery-honeymoon-4', 'gallery-honeymoon-5'],
+    plans: [
+      {
+        name: 'Maldives Bliss',
+        price: '₹1,50,000 per couple',
+        features: ['5 Days, 4 Nights in a Water Villa', 'All-inclusive meals and drinks', 'Return speedboat transfers', 'Snorkeling and water sports'],
+      },
+      {
+        name: 'European Romance',
+        price: '₹3,50,000 per couple',
+        features: ['10 Days, 9 Nights (Paris, Rome, Venice)', '4-star hotel stays with breakfast', 'All inter-city travel', 'Guided tours and experiences'],
+      },
+    ],
+    reviewsData: [
+      { name: 'Riya & Sameer', rating: 5, review: 'Our honeymoon in Bali was perfectly planned by Exotic Escapes. It was a dream trip with no stress at all. Highly recommend!', avatarId: 'avatar-5' },
+    ],
+  },
 ];
 
 export const featuredVendors = vendors.slice(0, 3);
@@ -1094,165 +1128,6 @@ export const popularSearches = [
     name: 'Jewellery / Rentals',
     imageId: 'popular-jewellery',
     href: '/vendors/rental-jewellery',
-  },
-];
-
-const allCategories = [
-  {
-    title: 'Venues',
-    href: '/vendors/venues',
-    description: 'Banquet Halls, Resorts, and more.',
-    icon: Building,
-    slug: 'venues',
-    imageId: 'category-venues',
-  },
-  {
-    title: 'Photographers',
-    href: '/vendors/photographers',
-    description: 'Candid, Traditional, Drone, Pre-Wedding.',
-    icon: Camera,
-    slug: 'photographers',
-    imageId: 'category-photographers',
-  },
-  {
-    title: 'Makeup Artists',
-    href: '/vendors/makeup',
-    description: 'Bridal & Groom Makeup.',
-    icon: Brush,
-    slug: 'makeup',
-    imageId: 'category-makeup',
-  },
-  {
-    title: 'Planners & Decorators',
-    href: '/vendors/planners',
-    description: 'Full-service Planners and Decorators.',
-    icon: Users,
-    slug: 'planners', // or decorators
-    imageId: 'category-planners',
-  },
-  {
-    title: 'Bridal Wear',
-    href: '/vendors/bridal-wear',
-    description: 'Lehengas, Sarees, Gowns & Rentals.',
-    icon: Shirt,
-    slug: 'bridal-wear',
-    imageId: 'category-bridal-wear',
-    hasOptions: true,
-    rentalHref: '/vendors/rental-bridal-wear',
-  },
-  {
-    title: 'Groom Wear',
-    href: '/vendors/groom-wear',
-    description: 'Sherwanis, Suits, Tuxedos & Rentals.',
-    icon: PersonStanding,
-    slug: 'groom-wear',
-    imageId: 'popular-groom-wear',
-    hasOptions: true,
-    rentalHref: '/vendors/rental-groom-wear',
-  },
-  {
-    title: 'Jewellery',
-    href: '/vendors/jewellery',
-    description: 'Purchase or Rent stunning jewellery.',
-    icon: Gem,
-    slug: 'jewellery',
-    imageId: 'category-gold-diamonds',
-    hasOptions: true,
-    rentalHref: '/vendors/rental-jewellery',
-  },
-  {
-    title: 'Food & Catering',
-    href: '/vendors/catering',
-    description: 'Sadhya, Multi-cuisine, Wedding Cakes.',
-    icon: Utensils,
-    slug: 'catering',
-    imageId: 'category-catering',
-  },
-  {
-    title: 'Invites & Cars',
-    href: '/vendors/cards',
-    description: 'Invitation Cards and Luxury Car Rentals.',
-    icon: Mail,
-    slug: 'cards', // or cars
-    imageId: 'category-cards',
-  },
-  {
-    title: 'Entertainment',
-    href: '/vendors/entertainment',
-    description: 'DJs, Live Bands, and Traditional Artists.',
-    icon: Music,
-    slug: 'entertainment',
-    imageId: 'category-entertainment',
-  },
-  {
-    title: 'Henna Artists',
-    href: '/vendors/henna',
-    description: 'Traditional, Arabic, Modern Designs.',
-    icon: Hand,
-    slug: 'henna',
-    imageId: 'category-henna'
-  },
-  {
-    title: 'Wedding Cakes',
-    href: '/vendors/cakes',
-    description: 'Custom Cakes, Tiered Cakes, Desserts.',
-    icon: Cake,
-    slug: 'cakes',
-    imageId: 'category-cakes'
-  },
-];
-
-
-export const vendorMenu = [
-  {
-    title: 'Venues',
-    href: '/vendors/venues',
-    description: 'Banquet Halls, Resorts, and more.',
-  },
-  {
-    title: 'Photographers',
-    href: '/vendors/photographers',
-    description: 'Candid, Traditional, Drone, Pre-Wedding.',
-  },
-  {
-    title: 'Makeup & Henna',
-    href: '/vendors/makeup',
-    description: 'Bridal & Groom Makeup, Henna Artists.',
-  },
-  {
-    title: 'Planning & Decor',
-    href: '/vendors/planners',
-    description: 'Full-service Planners and Decorators.',
-  },
-  {
-    title: 'Bridal Wear',
-    href: '/vendors/bridal-wear',
-    description: 'Lehengas, Sarees, Gowns & Rentals.',
-  },
-  {
-    title: 'Groom Wear',
-    href: '/vendors/groom-wear',
-    description: 'Sherwanis, Suits, Tuxedos & Rentals.',
-  },
-  {
-    title: 'Jewellery',
-    href: '/vendors/jewellery',
-    description: 'Purchase or Rent stunning jewellery.',
-  },
-  {
-    title: 'Food & Catering',
-    href: '/vendors/catering',
-    description: 'Sadhya, Multi-cuisine, Wedding Cakes.',
-  },
-  {
-    title: 'Invites & Cars',
-    href: '/vendors/cards',
-    description: 'Invitation Cards and Luxury Car Rentals.',
-  },
-  {
-    title: 'Entertainment',
-    href: '/vendors/entertainment',
-    description: 'DJs, Live Bands, and Traditional Artists.',
   },
 ];
 
@@ -1347,7 +1222,72 @@ export const vendorCategoriesPage = [
     href: '/vendors/henna',
     imageId: 'category-henna',
   },
+  {
+    title: 'Honeymoon Packages',
+    description: 'Domestic & International Packages',
+    href: '/vendors/honeymoon',
+    imageId: 'category-honeymoon',
+  },
 ];
+
+export const vendorMenu = [
+  {
+    title: 'Venues',
+    href: '/vendors/venues',
+    description: 'Banquet Halls, Resorts, and more.',
+  },
+  {
+    title: 'Photographers',
+    href: '/vendors/photographers',
+    description: 'Candid, Traditional, Drone, Pre-Wedding.',
+  },
+  {
+    title: 'Makeup & Henna',
+    href: '/vendors/makeup',
+    description: 'Bridal & Groom Makeup, Henna Artists.',
+  },
+  {
+    title: 'Planning & Decor',
+    href: '/vendors/planners',
+    description: 'Full-service Planners and Decorators.',
+  },
+  {
+    title: 'Bridal Wear',
+    href: '/vendors/bridal-wear',
+    description: 'Sarees, Lehengas, Gowns & Rentals.',
+  },
+  {
+    title: 'Groom Wear',
+    href: '/vendors/groom-wear',
+    description: 'Sherwanis, Suits, Tuxedos & Rentals.',
+  },
+  {
+    title: 'Jewellery',
+    href: '/vendors/jewellery',
+    description: 'Purchase or Rent stunning jewellery.',
+  },
+  {
+    title: 'Food & Catering',
+    href: '/vendors/catering',
+    description: 'Sadhya, Multi-cuisine, Wedding Cakes.',
+  },
+  {
+    title: 'Invites & Cars',
+    href: '/vendors/cards',
+    description: 'Invitation Cards and Luxury Car Rentals.',
+  },
+  {
+    title: 'Entertainment',
+    href: '/vendors/entertainment',
+    description: 'DJs, Live Bands, and Traditional Artists.',
+  },
+    {
+    title: 'Honeymoon',
+    href: '/vendors/honeymoon',
+    description: 'Plan your dream getaway.',
+  },
+];
+
 
 export const vendorCategories = [
   { name: 'Wedding Venues', icon: Building, slug: 'venues' },
@@ -1364,6 +1304,7 @@ export const vendorCategories = [
   { name: 'Rental Cars', icon: Car, slug: 'cars' },
   { name: 'Entertainment', icon: Music, slug: 'entertainment' },
   { name: 'Mehndi Artists', icon: Hand, slug: 'henna' },
+  { name: 'Honeymoon', icon: Plane, slug: 'honeymoon' },
 ];
 
 export const keralaCities = [
