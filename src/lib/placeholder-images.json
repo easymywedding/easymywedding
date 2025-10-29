@@ -61,10 +61,22 @@
       "imageHint": "wedding food"
     },
     {
+      "id": "vendor-caterer-2",
+      "description": "A chef preparing a meal for a wedding.",
+      "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",
+      "imageHint": "wedding chef"
+    },
+    {
       "id": "vendor-venue-1",
       "description": "An elegant wedding venue.",
       "imageUrl": "https://images.unsplash.com/photo-1524824267900-2fa9cbf7a506?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwdmVudWV8ZW58MHx8fHwxNzYxNDE0NzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding venue"
+    },
+    {
+      "id": "vendor-venue-2",
+      "description": "An beautiful wedding resort.",
+      "imageUrl": "https://images.unsplash.com/photo-1587899806879-0343343a2933?w=800",
+      "imageHint": "wedding resort"
     },
     {
       "id": "vendor-makeup-1",
@@ -73,28 +85,58 @@
       "imageHint": "bridal makeup"
     },
     {
-      "id": "vendor-cake-2",
+      "id": "vendor-makeup-2",
+      "description": "A makeup artist's tools.",
+      "imageUrl": "https://images.unsplash.com/photo-1599849503463-2e2a3c75f75d?w=800",
+      "imageHint": "makeup tools"
+    },
+    {
+      "id": "vendor-cake-1",
       "description": "A beautiful wedding cake.",
       "imageUrl": "https://images.unsplash.com/photo-1655762755958-cc0e10095c24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3ZWRkaW5nJTIwY2FrZXxlbnwwfHx8fDE3NjE0MTU2NDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding cake"
     },
     {
-      "id": "vendor-card-2",
+      "id": "vendor-cake-2",
+      "description": "A baker decorating a wedding cake.",
+      "imageUrl": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=800",
+      "imageHint": "cake decorating"
+    },
+    {
+      "id": "vendor-card-1",
       "description": "An elegant wedding invitation.",
       "imageUrl": "https://images.unsplash.com/photo-1646577132148-bab82662f86c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwaW52aXRhdGlvbnxlbnwwfHx8fDE3NjEzMzg3OTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding invitation"
     },
     {
-      "id": "vendor-car-2",
+      "id": "vendor-card-2",
+      "description": "A digital wedding invite on a phone.",
+      "imageUrl": "https://images.unsplash.com/photo-1632149597398-f62175590b6c?w=800",
+      "imageHint": "digital invite"
+    },
+    {
+      "id": "vendor-car-1",
       "description": "A decorated vintage wedding car.",
       "imageUrl": "https://images.unsplash.com/photo-1523371696700-91e21249c0ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3ZWRkaW5nJTIwY2FyfGVufDB8fHx8MTc2MTQyMTQ3OXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding car"
     },
     {
-      "id": "vendor-entertainment-2",
+      "id": "vendor-car-2",
+      "description": "A modern luxury wedding car.",
+      "imageUrl": "https://images.unsplash.com/photo-1595152772183-112349da3418?w=800",
+      "imageHint": "luxury car"
+    },
+    {
+      "id": "vendor-entertainment-1",
       "description": "A DJ setup at a wedding reception.",
       "imageUrl": "https://images.unsplash.com/photo-1439539698758-ba2680ecadb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwREp8ZW58MHx8fHwxNzYxNDIyNjk1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding DJ"
+    },
+    {
+      "id": "vendor-entertainment-2",
+      "description": "A live band playing at a wedding.",
+      "imageUrl": "https://images.unsplash.com/photo-1541107105007-78dc46003215?w=800",
+      "imageHint": "live band"
     },
     {
       "id": "popular-bridal-wear",
