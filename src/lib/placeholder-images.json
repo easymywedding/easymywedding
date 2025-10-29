@@ -1049,6 +1049,126 @@
       "description": "A poolside wedding setup in Trivandrum.",
       "imageUrl": "https://images.unsplash.com/photo-1759954644796-0ed43f06715b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwb29sc2lkZSUyMHdlZGRpbmd8ZW58MHx8fHwxNzYxNzY5NDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "poolside wedding"
+    },
+    {
+      "id": "venue-clt-1",
+      "description": "Luxury hotel lobby in Calicut.",
+      "imageUrl": "https://images.unsplash.com/photo-1750087021912-584d47472002?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYWxpY3V0JTIwaG90ZWx8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "calicut hotel"
+    },
+    {
+      "id": "venue-clt-2",
+      "description": "Ballroom setup in Calicut hotel.",
+      "imageUrl": "https://images.unsplash.com/photo-1741358709321-97b429e0b857?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYWxpY3V0JTIwYmFsbHJvb218ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "calicut ballroom"
+    },
+    {
+      "id": "venue-tsr-1",
+      "description": "Beach resort view in Thrissur.",
+      "imageUrl": "https://images.unsplash.com/photo-1696713750591-7d3be40f8fc2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0aHJpc3N1ciUyMHJlc29ydHxlbnwwfHx8fDE3NjE3Njk5NzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "thrissur resort"
+    },
+    {
+      "id": "venue-tsr-2",
+      "description": "Sunset wedding setup at Nattika beach.",
+      "imageUrl": "https://images.unsplash.com/photo-1576694667642-6f289dd54187?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiZWFjaCUyMHdlZGRpbmd8ZW58MHx8fHwxNzYxNzU1NDYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beach wedding"
+    },
+    {
+      "id": "mua-tvm-1",
+      "description": "Bridal makeup artist from Trivandrum.",
+      "imageUrl": "https://images.unsplash.com/photo-1684868265715-03e19a3e0e00?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYxNjQ2ODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bridal makeup"
+    },
+    {
+      "id": "planner-kochi-1",
+      "description": "Wedding planner from Kochi.",
+      "imageUrl": "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3ZWRkaW5nJTIwcGxhbm5lcnxlbnwwfHx8fDE3NjE3Njk5NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding planner"
+    },
+    {
+      "id": "decor-kochi-1",
+      "description": "Luxury decor by Kochi decorator.",
+      "imageUrl": "https://images.unsplash.com/photo-1595436805731-10652dcd9de8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3ZWRkaW5nJTIwZGVjb3J8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding decor"
+    },
+    {
+      "id": "fashion-kochi-1",
+      "description": "Designer bridal wear from Kochi boutique.",
+      "imageUrl": "https://images.unsplash.com/photo-1706741921247-0069d59ff55a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxicmlkYWwlMjB3ZWFyfGVufDB8fHx8MTc2MTc2OTk3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bridal wear"
+    },
+    {
+      "id": "fashion-tvm-1",
+      "description": "Groom wear from Trivandrum store.",
+      "imageUrl": "https://images.unsplash.com/photo-1724856604249-ca73680262e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncm9vbSUyMHdlYXJ8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "groom wear"
+    },
+    {
+      "id": "jewel-kochi-1",
+      "description": "Diamond jewellery from Kochi store.",
+      "imageUrl": "https://images.unsplash.com/photo-1648564585735-19491888545c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGlhbW9uZCUyMGpld2VsbGVyeXxlbnwwfHx8fDE3NjE3Njk5NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "diamond jewellery"
+    },
+    {
+      "id": "jewel-rent-clt-1",
+      "description": "Rental jewellery from Calicut.",
+      "imageUrl": "https://images.unsplash.com/photo-1726734448646-f484b6f19919?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZW50YWwlMjBqZXdlbGxlcnl8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rental jewellery"
+    },
+    {
+      "id": "fashion-rent-kochi-1",
+      "description": "Rental designer wear from Kochi.",
+      "imageUrl": "https://images.unsplash.com/photo-1583333001978-8c57d752ce5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyZW50YWwlMjBkcmVzc3xlbnwwfHx8fDE3NjE3Njk5NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rental dress"
+    },
+    {
+      "id": "fashion-rent-kochi-2",
+      "description": "Rental groom suit from Kochi.",
+      "imageUrl": "https://images.unsplash.com/photo-1625502709763-f5f3880c17ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cmVudGFsJTIwc3VpdHxlbnwwfHx8fDE3NjE3Njk5NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rental suit"
+    },
+    {
+      "id": "cake-kochi-1",
+      "description": "Modern wedding cake from Kochi.",
+      "imageUrl": "https://images.unsplash.com/photo-1604702433171-33756f3f3825?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwY2FrZXxlbnwwfHx8fDE3NjE2NzY4NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding cake"
+    },
+    {
+      "id": "card-kochi-1",
+      "description": "Digital wedding invite from Kochi.",
+      "imageUrl": "https://images.unsplash.com/photo-1758844899170-2acb3c2aad45?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkaWdpdGFsJTIwaW52aXRlfGVufDB8fHx8MTc2MTc2OTk3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital invite"
+    },
+    {
+      "id": "car-kochi-1",
+      "description": "Luxury wedding car in Kochi.",
+      "imageUrl": "https://images.unsplash.com/photo-1523371696700-91e21249c0ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3ZWRkaW5nJTIwY2FyfGVufDB8fHx8MTc2MTcyMzg1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding car"
+    },
+    {
+      "id": "entertainment-kochi-1",
+      "description": "String quartet from Kochi.",
+      "imageUrl": "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdHJpbmclMjBxdWFydGV0fGVufDB8fHx8MTc2MTc0NTQ4NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "string quartet"
+    },
+    {
+      "id": "henna-kochi-1",
+      "description": "Mehndi artist from Kochi.",
+      "imageUrl": "https://images.unsplash.com/photo-1694158126913-d8292e675908?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtZWhuZGklMjBhcnRpc3R8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mehndi artist"
+    },
+    {
+      "id": "honeymoon-kerala-1",
+      "description": "Honeymoon package within Kerala.",
+      "imageUrl": "https://images.unsplash.com/photo-1737227009063-09eb2441deed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxrZXJhbGElMjBob25leW1vb258ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kerala honeymoon"
+    },
+    {
+      "id": "catering-kochi-1",
+      "description": "Catering service in Kochi.",
+      "imageUrl": "https://images.unsplash.com/photo-1573470571028-a0ca7a723959?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxrb2NoaSUyMGNhdGVyaW5nfGVufDB8fHx8MTc2MTc2OTk3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kochi catering"
     }
   ]
 }
