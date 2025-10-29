@@ -31,10 +31,25 @@ import {
 import { featuredVendors, weddingThemes, popularSearches, vendorCategories, keralaCities } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
 import Autoplay from 'embla-carousel-autoplay';
-import React from 'react';
+import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function Home() {
   const heroImage = getImageById('hero-hindu-wedding');
+  const router = useRouter();
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [selectedCity, setSelectedCity] = useState('');
+
+  const handleSearch = () => {
+    if (selectedCategory || selectedCity) {
+      const query = new URLSearchParams({
+        category: selectedCategory,
+        city: selectedCity,
+      }).toString();
+      router.push(`/search?${query}`);
+    }
+  };
+
 
   return (
     <div>
@@ -63,19 +78,19 @@ export default function Home() {
           <div className="mt-8 w-full max-w-3xl mx-auto bg-white/90 backdrop-blur-sm rounded-lg shadow-lg p-2">
             <div className="flex flex-col md:flex-row items-center gap-2">
               <div className="w-full md:flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <Select>
+                <Select onValueChange={setSelectedCategory}>
                   <SelectTrigger className="w-full h-12 bg-white border-border rounded-md text-foreground focus:ring-primary focus:ring-2 text-left px-4">
                     <SelectValue placeholder="Select vendor type" />
                   </SelectTrigger>
                   <SelectContent>
                     {vendorCategories.map((category) => (
-                      <SelectItem key={category.name} value={category.name}>
+                      <SelectItem key={category.slug} value={category.slug}>
                         {category.name}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
-                <Select>
+                <Select onValueChange={setSelectedCity}>
                   <SelectTrigger className="w-full h-12 bg-white border-border rounded-md text-foreground focus:ring-primary focus:ring-2 text-left px-4">
                     <SelectValue placeholder="Select city" />
                   </SelectTrigger>
@@ -88,7 +103,7 @@ export default function Home() {
                   </SelectContent>
                 </Select>
               </div>
-              <Button size="lg" className="h-12 w-full md:w-auto px-8">
+              <Button size="lg" className="h-12 w-full md:w-auto px-8" onClick={handleSearch}>
                 Get Started
               </Button>
             </div>
@@ -340,3 +355,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
