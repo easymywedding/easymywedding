@@ -83,7 +83,7 @@ export default function Home() {
                     <SelectValue placeholder="Select vendor type" />
                   </SelectTrigger>
                   <SelectContent>
-                    {vendorCategories.map((category) => (
+                    {vendorCategories.filter(vc => !vc.hidden).map((category) => (
                       <SelectItem key={category.slug} value={category.slug}>
                         {category.name}
                       </SelectItem>
@@ -329,7 +329,7 @@ export default function Home() {
             </p>
           </div>
           <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-            {vendorCategories.map((category) => (
+            {vendorCategories.filter(vc => !vc.hidden).map((category) => (
               <Link key={category.name} href={`/vendors/${category.slug}`} className="group">
                 <Card
                   className="group hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center p-6 bg-card h-full"

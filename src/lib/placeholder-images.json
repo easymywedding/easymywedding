@@ -1025,6 +1025,30 @@
       "description": "A map and passports ready for a honeymoon trip.",
       "imageUrl": "https://images.unsplash.com/photo-1504992963429-56f9b16895f3?w=800",
       "imageHint": "travel planning"
+    },
+    {
+      "id": "venue-kochi-1",
+      "description": "A modern convention center in Kochi at night.",
+      "imageUrl": "https://images.unsplash.com/photo-1709028481142-0decee3dba1c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxrb2NoaSUyMHZlbnVlfGVufDB8fHx8MTc2MTc2OTQ1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kochi venue"
+    },
+    {
+      "id": "venue-kochi-2",
+      "description": "Interior of a large hall in Kochi.",
+      "imageUrl": "https://images.unsplash.com/photo-1708580889339-ab098893f6b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxrb2NoaSUyMGhhbGx8ZW58MHx8fHwxNzYxNzY5NDUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kochi hall"
+    },
+    {
+      "id": "venue-tvm-1",
+      "description": "A 5-star hotel exterior in Trivandrum.",
+      "imageUrl": "https://images.unsplash.com/photo-1661777997156-ccac1c9876e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0cml2YW5kcnVtJTIwaG90ZWx8ZW58MHx8fHwxNzYxNzY5NDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "trivandrum hotel"
+    },
+    {
+      "id": "venue-tvm-2",
+      "description": "A poolside wedding setup in Trivandrum.",
+      "imageUrl": "https://images.unsplash.com/photo-1759954644796-0ed43f06715b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwb29sc2lkZSUyMHdlZGRpbmd8ZW58MHx8fHwxNzYxNzY5NDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "poolside wedding"
     }
   ]
 }
