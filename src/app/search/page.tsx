@@ -23,24 +23,13 @@ function SearchResults() {
     return categoryMatch && cityMatch;
   });
 
-  const getTitle = () => {
-    if (categoryDetails && city) {
-      return `Showing ${categoryDetails.name} in ${city}`;
-    }
-    if (categoryDetails) {
-      return `Showing all ${categoryDetails.name}`;
-    }
-    if (city) {
-      return `Showing all vendors in ${city}`;
-    }
-    return 'All Vendors';
-  };
+  const title = `Showing ${categoryDetails ? `${categoryDetails.name} ` : ''}${categoryDetails && city ? 'in ' : ''}${city || ''}`;
 
   return (
     <div className="container py-12 md:py-16">
       <div className="text-center max-w-2xl mx-auto mb-12">
         <h1 className="font-headline text-4xl md:text-5xl font-bold">
-          {getTitle()}
+          {categorySlug || city ? title : 'All Vendors'}
         </h1>
         <p className="mt-4 text-muted-foreground text-lg">
           {`Found ${filteredVendors.length} vendor(s) matching your criteria.`}
@@ -76,5 +65,3 @@ export default function SearchPage() {
         </Suspense>
     )
 }
-
-    

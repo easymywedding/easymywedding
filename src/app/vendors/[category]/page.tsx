@@ -1,6 +1,7 @@
 
 'use client';
-import { vendorCategories, vendors, Vendor } from '@/lib/data';
+import { vendorCategories, vendors } from '@/lib/data';
+import type { Vendor } from '@/lib/types';
 import { VendorCard } from '@/components/vendor-card';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';

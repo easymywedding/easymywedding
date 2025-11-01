@@ -10,7 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import type { Vendor } from '@/lib/data';
+import type { Vendor } from '@/lib/types';
 import { getImageById } from '@/lib/placeholder-images';
 import Link from 'next/link';
 

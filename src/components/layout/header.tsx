@@ -67,9 +67,9 @@ export function Header() {
               </Link>
             </NavigationMenuItem>
             <NavigationMenuItem>
-                <Link href="/vendors" legacyBehavior passHref>
-                  <NavigationMenuTrigger>Vendors</NavigationMenuTrigger>
-                </Link>
+              <Link href="/vendors" legacyBehavior passHref>
+                <NavigationMenuTrigger>Vendors</NavigationMenuTrigger>
+              </Link>
               <NavigationMenuContent>
                 <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
                   {vendorMenu.map((component) => (

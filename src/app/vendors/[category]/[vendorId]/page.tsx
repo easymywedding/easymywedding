@@ -1,6 +1,7 @@
 
 'use client';
-import { vendors, Vendor } from '@/lib/data';
+import { vendors } from '@/lib/data';
+import type { Vendor } from '@/lib/types';
 import { getImageById } from '@/lib/placeholder-images';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
