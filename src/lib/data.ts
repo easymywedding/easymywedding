@@ -73,11 +73,11 @@ export interface Vendor {
 
 const today = new Date();
 const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, 1);
-const twoMonths = new Date(today.getFullYear(), today.getMonth() + 2, 1);
 
-const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
-  // Base Photographers
+export const vendors: Vendor[] = [
+  // Photographers
   {
+    id: 'vendor-photographers-1',
     name: 'Pixel Perfect Snaps',
     service: 'Photography',
     categorySlug: 'photographers',
@@ -85,6 +85,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'contact@pixelperfect.com',
     whatsapp: '919876543210',
     instagram: 'pixelperfectsnaps',
+    imageId: 'vendor-photographer-1',
+    location: 'Kochi',
     bookedDays: [
       new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8),
       new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 9),
@@ -107,6 +109,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     ]
   },
   {
+    id: 'vendor-photographers-2',
     name: 'Lens Queen',
     service: 'Photography',
     categorySlug: 'photographers',
@@ -114,6 +117,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'contact@lensqueen.com',
     whatsapp: '919876543216',
     instagram: 'lensqueen_anjali',
+    imageId: 'category-photographers',
+    location: 'Thiruvananthapuram',
     bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 5)],
     rating: 4.8,
     reviews: 95,
@@ -123,8 +128,59 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
      plans: [ { name: 'Artistic Candid', price: '90,000', features: ['1 Day Full Coverage','Lead by Anjali Menon','200+ Artistically Edited Photos','Designer Online Gallery','Consultation on theme & style'],}, { name: 'Cinematic Story', price: '1,80,000', features: ['2 Day Full Coverage','All Artistic Candid features','Cinematic Wedding Film (10-15 mins)','Drone Videography','Premium Lay-flat Album'],},],
     reviewsData: [ { name: 'Nisha R.', rating: 5, review: 'Anjali is a true artist! Our wedding photos look like they are from a magazine. We are so happy we chose her.', avatarId: 'avatar-5' }, { name: 'Rahul & Meera', rating: 5, review: 'Working with Lens Queen was a dream. The team is incredibly talented and professional. The final film brought tears to our eyes.', avatarId: 'avatar-6' }, { name: 'Karthik P.', rating: 4, review: 'Beautiful, artistic photos. Communication was a bit slow at times, but the final product was excellent.', avatarId: 'avatar-7' },]
   },
-   // Base Catering
   {
+    id: 'vendor-photographers-3',
+    name: 'Candid Moments',
+    service: 'Photography',
+    categorySlug: 'photographers',
+    priceRange: '₹60,000 - ₹1,80,000',
+    contact: 'info@candidmoments.com',
+    whatsapp: '919876543217',
+    instagram: 'candidmoments_studio',
+    imageId: 'vendor-photographer-2',
+    location: 'Kozhikode',
+    bookedDays: [],
+    rating: 4.7,
+    reviews: 80,
+    experience: '6+ years',
+    about: 'We specialize in candid wedding photography, capturing the real, unposed moments of your big day. Based in Kozhikode, we serve all of North Kerala.',
+    galleryImageIds: ['vendor-photographer-2', 'gallery-photographer-1', 'gallery-photographer-3', 'gallery-photographer-5', 'gallery-photographer-7'],
+    plans: [
+      { name: 'Candid Special', price: '80,000', features: ['1 Day Candid Coverage', '200 Edited Images', 'Online Gallery'] },
+      { name: 'Full Story', price: '1,50,000', features: ['2 Day Full Coverage', 'Candid + Traditional Photos', 'Wedding Film (5 mins)', 'Photo Album'] }
+    ],
+    reviewsData: [
+      { name: 'Fathima & Asif', rating: 5, review: 'The photos are so natural and beautiful. They perfectly captured the vibe of our wedding.', avatarId: 'avatar-1' }
+    ]
+  },
+  {
+    id: 'vendor-photographers-4',
+    name: 'Thrissur Shooters',
+    service: 'Photography',
+    categorySlug: 'photographers',
+    priceRange: '₹40,000 - ₹1,20,000',
+    contact: 'thrissur@shooters.com',
+    whatsapp: '919876543218',
+    instagram: 'thrissurshooters',
+    imageId: 'vendor-photographer-3',
+    location: 'Thrissur',
+    bookedDays: [],
+    rating: 4.6,
+    reviews: 70,
+    experience: '5+ years',
+    about: 'Affordable and professional wedding photography services based in the cultural capital, Thrissur. We cover all types of events.',
+    galleryImageIds: ['vendor-photographer-3', 'gallery-photographer-2', 'gallery-photographer-4', 'gallery-photographer-6', 'gallery-photographer-8'],
+    plans: [
+      { name: 'Budget Friendly', price: '50,000', features: ['1 Day Event Coverage', '100 Edited Photos', 'Digital Delivery'] },
+      { name: 'Complete Package', price: '90,000', features: ['Wedding + Reception', '150 Photos + Highlight Video', 'Small Album'] }
+    ],
+    reviewsData: [
+      { name: 'Joseph & Maria', rating: 4, review: 'Good value for money. The team was friendly and delivered on time.', avatarId: 'avatar-2' }
+    ]
+  },
+   // Catering
+  {
+    id: 'vendor-catering-1',
     name: 'Sadhya Delights',
     service: 'Catering',
     categorySlug: 'catering',
@@ -132,6 +188,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'info@sadhyadelights.in',
     whatsapp: '919876543211',
     instagram: 'sadhyadelights',
+    imageId: 'vendor-caterer-1',
+    location: 'All Kerala',
     bookedDays: [ new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 10), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 11), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 25),],
     rating: 4.9,
     reviews: 250,
@@ -142,6 +200,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Suresh Kumar', rating: 5, review: 'The best sadhya I have ever had at a wedding. Every single dish was perfect. Our guests are still talking about it!', avatarId: 'avatar-7' }, { name: 'Lakshmi & Anand', rating: 5, review: 'Sadhya Delights was the highlight of our wedding. Incredibly professional service and absolutely divine food.', avatarId: 'avatar-1' },]
   },
   {
+    id: 'vendor-catering-2',
     name: 'Malabar Feasts',
     service: 'Multi-Cuisine Catering',
     categorySlug: 'catering',
@@ -149,6 +208,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'malabar@feasts.com',
     whatsapp: '918765432109',
     instagram: 'malabarfeasts',
+    imageId: 'category-catering',
+    location: 'Kozhikode',
     bookedDays: [ new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15),],
     rating: 4.7,
     reviews: 180,
@@ -158,8 +219,34 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Malabar Special', price: '1,300 /plate', features: ['Welcome Drink', '3 Starters (2 Non-Veg, 1 Veg)', 'Mutton Biryani', '2 Veg Curries, Breads', '2 Desserts'],}, { name: 'Global Fusion', price: '2,500 /plate', features: ['5 Starters (Live Counter)', 'Choice of 2 Main Courses (Indian/Continental)', 'Salad Bar', 'Assorted Breads', 'Dessert Buffet with 5 options'],},],
     reviewsData: [ { name: 'Imran & Ayesha', rating: 5, review: 'The biryani was phenomenal! Malabar Feasts handled our large reception with ease. Excellent service and food.', avatarId: 'avatar-2' },]
   },
-   // Base Venues
   {
+    id: 'vendor-catering-3',
+    name: 'Cochin Caterers',
+    service: 'Multi-Cuisine Catering',
+    categorySlug: 'catering',
+    priceRange: '₹1,000 - ₹2,800 per plate',
+    contact: 'info@cochincaterers.com',
+    whatsapp: '918765432110',
+    instagram: 'cochincaterers',
+    imageId: 'catering-kochi-1',
+    location: 'Kochi',
+    bookedDays: [],
+    rating: 4.8,
+    reviews: 200,
+    experience: '15+ years',
+    about: 'Based in Kochi, we provide premium catering services for weddings and corporate events. Our specialty is fusion cuisine, blending Kerala flavors with global tastes.',
+    galleryImageIds: ['catering-kochi-1', 'gallery-catering-1', 'gallery-catering-3', 'gallery-catering-5'],
+    plans: [
+      { name: 'Reception Buffet', price: '1,800 /plate', features: ['4 Starters', '4 Main Courses', 'Live Pasta Counter', '3 Desserts'] },
+      { name: 'Christian Wedding Menu', price: '2,200 /plate', features: ['Appetizers', 'Fish Molly, Mutton Stew', 'Appam, Rice', 'Dessert Spread'] }
+    ],
+    reviewsData: [
+      { name: 'Sandra & Tom', rating: 5, review: 'The food was a hit! Everyone loved the fusion dishes. The live pasta counter was a great touch.', avatarId: 'avatar-4' }
+    ]
+  },
+   // Venues
+  {
+    id: 'vendor-venues-1',
     name: 'Backwater Bliss Resort',
     service: 'Resort & Spa',
     categorySlug: 'venues',
@@ -167,6 +254,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'bookings@backwaterbliss.com',
     whatsapp: '919988776655',
     instagram: 'backwaterbliss',
+    imageId: 'category-venues',
+    location: 'Alappuzha',
     bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 16)],
     rating: 4.8,
     reviews: 85,
@@ -177,12 +266,15 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Thomas & Grace', rating: 5, review: 'The most beautiful place to get married in Kerala. The staff at Backwater Bliss were incredible and took care of everything.', avatarId: 'avatar-3' }, { name: 'Dr. Aparna', rating: 5, review: 'Our wedding was like a fairy tale. The location is breathtaking and the service is five-star. Highly recommended.', avatarId: 'avatar-4' },]
   },
   {
+    id: 'vendor-venues-2',
     name: 'The Grand Palace Hall',
     service: 'Convention Center',
     categorySlug: 'venues',
     priceRange: '₹1,50,000 - ₹5,00,000',
     contact: 'contact@grandpalace.com',
     whatsapp: '919988776654',
+    imageId: 'popular-venues',
+    location: 'Thrissur',
     bookedDays: [],
     rating: 4.6,
     reviews: 150,
@@ -192,8 +284,33 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Hall Rental - Half Day', price: '1,75,000', features: ['5-hour hall access','Seating for up to 800 guests','Basic stage and lighting setup','Use of green rooms',],},{ name: 'Hall Rental - Full Day', price: '3,00,000', features: ['12-hour hall access','All Half Day features included','Generator backup','Support staff for coordination',],},],
     reviewsData: [ { name: 'Varun Menon', rating: 4, review: 'A very spacious and convenient hall for a large wedding. The management was helpful. The included decor is very basic, so budget for your own.', avatarId: 'avatar-5' },]
   },
-  // Base Makeup
   {
+    id: 'vendor-venues-3',
+    name: 'Le Meridian Kochi',
+    service: '5-Star Hotel',
+    categorySlug: 'venues',
+    priceRange: '₹5,00,000 - ₹20,00,000',
+    contact: 'events@lemeridiankochi.com',
+    whatsapp: '919988776653',
+    imageId: 'venue-kochi-1',
+    location: 'Kochi',
+    bookedDays: [],
+    rating: 4.9,
+    reviews: 110,
+    experience: '20+ years',
+    about: 'Celebrate in style at one of Kochi\'s most iconic hotels. With multiple banquet halls and a stunning poolside venue, we cater to both grand and intimate weddings.',
+    galleryImageIds: ['venue-kochi-1', 'venue-kochi-2', 'gallery-venue-1', 'gallery-venue-5', 'gallery-venue-7', 'gallery-venue-9'],
+    plans: [
+      { name: 'Grand Ballroom', price: 'Starts at 10,00,000', features: ['Accommodates 1000+ guests', 'World-class catering', 'Luxurious ambiance', 'Valet service'] },
+      { name: 'Poolside Affair', price: 'Starts at 5,00,000', features: ['For up to 200 guests', 'Chic, modern setting', 'Gourmet snacks and cocktails', 'Live music arrangement'] }
+    ],
+    reviewsData: [
+      { name: 'Rohan Pillai', rating: 5, review: 'Unmatched luxury and service. Our wedding reception was a huge success. The food was exceptional.', avatarId: 'avatar-6' }
+    ]
+  },
+  // Makeup
+  {
+    id: 'vendor-makeup-1',
     name: 'Gloss & Glam by Lekha',
     service: 'Bridal Makeup Artist',
     categorySlug: 'makeup',
@@ -201,6 +318,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'lekha.mua@gmail.com',
     whatsapp: '919112233445',
     instagram: 'glossandglamlekha',
+    imageId: 'category-makeup',
+    location: 'All Kerala',
     bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 9), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 18)],
     rating: 4.9,
     reviews: 210,
@@ -211,12 +330,15 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Ananya S.', rating: 5, review: 'Lekha is a magician! She made me look and feel like a princess on my wedding day. Her work is flawless.', avatarId: 'avatar-6' }, { name: 'Swathi Pillai', rating: 5, review: 'Couldn\'t have asked for a better makeup artist. She is so friendly and professional. The makeup lasted all day perfectly.', avatarId: 'avatar-7' },]
   },
   {
+    id: 'vendor-makeup-2',
     name: 'Timeless Beauty',
     service: 'Groom & Family Makeup',
     categorySlug: 'makeup',
     priceRange: '₹15,000 - ₹50,000',
     contact: 'info@timelessbeauty.com',
     whatsapp: '919112233446',
+    imageId: 'popular-groom-makeup',
+    location: 'Kochi',
     bookedDays: [],
     rating: 4.7,
     reviews: 90,
@@ -226,8 +348,34 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Groom Styling', price: '15,000', features: ['Natural Makeup for the Groom','Hair Styling and Beard Grooming','Touch-ups before ceremony','Skincare prep',],},{ name: 'Family Package', price: '40,000', features: ['Groom Styling included','Light makeup and hair for up to 4 family members','Coordinated looks','At-venue service for all',],},],
     reviewsData: [ { name: 'The Varma Family', rating: 5, review: 'Excellent service for our son\'s wedding. The team was punctual and did a great job on everyone, from the groom to the grandmothers.', avatarId: 'avatar-1' },]
   },
-  // Base planners
   {
+    id: 'vendor-makeup-3',
+    name: 'Faces by Remya',
+    service: 'Bridal Makeup Artist',
+    categorySlug: 'makeup',
+    priceRange: '₹20,000 - ₹60,000',
+    contact: 'remya@faces.com',
+    whatsapp: '919112233447',
+    instagram: 'facesbyremya',
+    imageId: 'mua-tvm-1',
+    location: 'Thiruvananthapuram',
+    bookedDays: [],
+    rating: 4.8,
+    reviews: 150,
+    experience: '8+ years',
+    about: 'Remya is a popular makeup artist in Trivandrum known for her traditional bridal looks. She is an expert in airbrush makeup, ensuring a perfect finish.',
+    galleryImageIds: ['mua-tvm-1', 'gallery-mua-1', 'gallery-mua-2', 'gallery-mua-5', 'gallery-mua-7', 'gallery-mua-9'],
+    plans: [
+      { name: 'Airbrush Bridal Makeup', price: '35,000', features: ['Airbrush makeup for a flawless finish', 'Hairdo and Saree Draping', 'Premium products'] },
+      { name: 'Engagement Makeup', price: '20,000', features: ['HD makeup', 'Hair styling', 'At-venue service'] }
+    ],
+    reviewsData: [
+      { name: 'Sreeja', rating: 5, review: 'Remya did my wedding makeup and it was absolutely perfect. The airbrush finish was amazing.', avatarId: 'avatar-3' }
+    ]
+  },
+  // Planners
+  {
+    id: 'vendor-planners-1',
     name: 'Dream Weavers',
     service: 'Wedding Planner',
     categorySlug: 'planners',
@@ -235,6 +383,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'contact@dreamweavers.com',
     whatsapp: '919898989898',
     instagram: 'dreamweavers_ker',
+    imageId: 'category-planners',
+    location: 'All Kerala',
     bookedDays: [],
     rating: 4.9,
     reviews: 75,
@@ -245,6 +395,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Aparna & Sidharth', rating: 5, review: 'Hiring Dream Weavers was the best decision we made! Our wedding was flawless, and we didn\'t have to worry about a thing.', avatarId: 'avatar-1' },],
   },
   {
+    id: 'vendor-planners-2',
     name: 'Marigold Events',
     service: 'Wedding Planner',
     categorySlug: 'planners',
@@ -252,6 +403,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'marigold@events.com',
     whatsapp: '919898989897',
     instagram: 'marigoldevents_kerala',
+    imageId: 'planner-kochi-1',
+    location: 'Kochi',
     bookedDays: [],
     rating: 4.8,
     reviews: 60,
@@ -261,8 +414,9 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Traditional Wedding Package', price: '2,00,000', features: ['Full planning for traditional ceremonies','Sourcing of all ritual items','Sadhya vendor management','Decor consultation'],},],
     reviewsData: [ { name: 'The Pillai Family', rating: 5, review: 'Marigold Events perfectly understood our vision for a traditional wedding. They were incredibly organized.', avatarId: 'avatar-2' },],
   },
-  // Base Decorators
+  // Decorators
   {
+    id: 'vendor-decorators-1',
     name: 'Floral Fantasies',
     service: 'Decorator',
     categorySlug: 'decorators',
@@ -270,6 +424,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'designs@floralfantasies.com',
     whatsapp: '919797979797',
     instagram: 'floralfantasies_in',
+    imageId: 'category-decor',
+    location: 'All Kerala',
     bookedDays: [],
     rating: 4.8,
     reviews: 130,
@@ -280,6 +436,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Megha & Ben', rating: 5, review: 'The decorations were breathtaking! It was more beautiful than we ever imagined. Thank you, Floral Fantasies!', avatarId: 'avatar-2' },],
   },
   {
+    id: 'vendor-decorators-2',
     name: 'Aura Designs',
     service: 'Decorator',
     categorySlug: 'decorators',
@@ -287,6 +444,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'aura@designs.com',
     whatsapp: '919797979796',
     instagram: 'auradesigns_kerala',
+    imageId: 'decor-kochi-1',
+    location: 'Kochi',
     bookedDays: [],
     rating: 4.9,
     reviews: 90,
@@ -296,8 +455,9 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Luxury Reception Decor', price: '3,00,000', features: ['Elaborate stage design','Customized lighting','Premium floral arrangements','Elegant table scapes'],},],
     reviewsData: [ { name: 'Rohan', rating: 5, review: 'Aura turned our reception hall into a dreamscape. Absolutely stunning work and very professional team.', avatarId: 'avatar-3' },],
   },
-  // Base Bridal Wear
+  // Bridal Wear
   {
+    id: 'vendor-bridal-wear-1',
     name: 'Kalyani Silks',
     service: 'Bridal Wear',
     categorySlug: 'bridal-wear',
@@ -305,6 +465,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'support@kalyanisilks.com',
     whatsapp: '919696969696',
     instagram: 'kalyanisilks',
+    imageId: 'category-bridal-wear',
+    location: 'Thrissur',
     bookedDays: [],
     rating: 4.7,
     reviews: 500,
@@ -315,6 +477,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Reshma Jacob', rating: 5, review: 'Found my dream wedding saree at Kalyani Silks. The collection is amazing, and the staff was so helpful!', avatarId: 'avatar-3' },],
   },
   {
+    id: 'vendor-bridal-wear-2',
     name: 'Label\'M',
     service: 'Bridal Wear',
     categorySlug: 'bridal-wear',
@@ -322,6 +485,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'contact@labelm.com',
     whatsapp: '919696969695',
     instagram: 'labelmdesigners',
+    imageId: 'fashion-kochi-1',
+    location: 'Kochi',
     bookedDays: [],
     rating: 4.9,
     reviews: 120,
@@ -331,8 +496,9 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Bespoke Bridal Gown', price: 'Starts at ₹80,000', features: ['Custom designed from sketch','Imported fabrics','Hand embroidery','Multiple fitting sessions'],},],
     reviewsData: [ { name: 'Anjali Menon', rating: 5, review: 'My wedding gown from Label\'M was a dream come true. The craftsmanship is exquisite.', avatarId: 'avatar-4' },],
   },
-  // Base Groom Wear
+  // Groom Wear
   {
+    id: 'vendor-groom-wear-1',
     name: 'The Groom\'s Corner',
     service: 'Groom Wear',
     categorySlug: 'groom-wear',
@@ -340,6 +506,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'contact@groomscorner.com',
     whatsapp: '919696969697',
     instagram: 'thegroomscorner',
+    imageId: 'popular-groom-wear',
+    location: 'Kochi',
     bookedDays: [],
     rating: 4.8,
     reviews: 250,
@@ -350,6 +518,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Arjun Nair', rating: 5, review: 'The best place for groom\'s wear in Kochi! They made a fantastic suit for my reception. The fit was perfect.', avatarId: 'avatar-4' },],
   },
   {
+    id: 'vendor-groom-wear-2',
     name: 'His Attire',
     service: 'Groom Wear',
     categorySlug: 'groom-wear',
@@ -357,6 +526,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'contact@hisattire.com',
     whatsapp: '919696969694',
     instagram: 'hisattire.tvm',
+    imageId: 'fashion-tvm-1',
+    location: 'Thiruvananthapuram',
     bookedDays: [],
     rating: 4.7,
     reviews: 180,
@@ -366,8 +537,9 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Custom Sherwani', price: 'Starts at ₹35,000', features: ['Bespoke sherwani','Fabric selection consultation','Custom embroidery','Delivered in 4 weeks'],},],
     reviewsData: [ { name: 'Vijay', rating: 5, review: 'Great collection and excellent tailoring. Got my reception suit and engagement kurta from here.', avatarId: 'avatar-5' },],
   },
-  // Base Jewellery
+  // Jewellery
   {
+    id: 'vendor-jewellery-1',
     name: 'Golden Treasures',
     service: 'Gold & Diamonds',
     categorySlug: 'jewellery',
@@ -375,6 +547,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'sales@goldentreasures.com',
     whatsapp: '919595959595',
     instagram: 'goldentreasures',
+    imageId: 'category-gold-diamonds',
+    location: 'Thrissur',
     bookedDays: [],
     rating: 4.8,
     reviews: 350,
@@ -385,6 +559,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'The Menon Family', rating: 5, review: 'We have been customers for years. Their designs and quality are unmatched. Purchased my daughter\'s entire wedding set from here.', avatarId: 'avatar-4' },],
   },
   {
+    id: 'vendor-jewellery-2',
     name: 'Diya Diamonds',
     service: 'Gold & Diamonds',
     categorySlug: 'jewellery',
@@ -392,6 +567,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'sales@diyadiamonds.com',
     whatsapp: '919595959594',
     instagram: 'diyadiamonds',
+    imageId: 'jewel-kochi-1',
+    location: 'Kochi',
     bookedDays: [],
     rating: 4.9,
     reviews: 200,
@@ -401,8 +578,9 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Solitaire Engagement Rings', price: 'Starts at ₹75,000', features: ['GIA certified diamonds','Choice of cut and setting','Custom design options','Lifetime buyback guarantee'],},],
     reviewsData: [ { name: 'Rohan', rating: 5, review: 'Bought my wife\'s engagement ring from Diya. The service was excellent, and the ring is stunning.', avatarId: 'avatar-6' },],
   },
-  // Base Rental Jewellery
+  // Rental Jewellery
   {
+    id: 'vendor-rental-jewellery-1',
     name: 'Sparkle Rentals',
     service: 'Rental Jewellery',
     categorySlug: 'rental-jewellery',
@@ -410,6 +588,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'rent@sparkle.com',
     whatsapp: '919494949494',
     instagram: 'sparklerentals',
+    imageId: 'category-rental-jewellery',
+    location: 'All Kerala',
     bookedDays: [],
     rating: 4.6,
     reviews: 90,
@@ -420,6 +600,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Neethu', rating: 5, review: 'The jewellery was stunning and looked so real! It was the perfect solution for my wedding. Great service.', avatarId: 'avatar-5' },],
   },
   {
+    id: 'vendor-rental-jewellery-2',
     name: 'The Queen\'s Collection',
     service: 'Rental Jewellery',
     categorySlug: 'rental-jewellery',
@@ -427,6 +608,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'contact@queenscollection.com',
     whatsapp: '919494949493',
     instagram: 'thequeenscollection_rent',
+    imageId: 'jewel-rent-clt-1',
+    location: 'Kozhikode',
     bookedDays: [],
     rating: 4.7,
     reviews: 75,
@@ -436,8 +619,9 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Kundan & Polki Set', price: '₹15,000 for 3 days', features: ['Heavy choker, long chain, earrings, matha patti','High-quality replica','Security deposit required'],},],
     reviewsData: [ { name: 'Shahina', rating: 5, review: 'The Kundan set I rented was gorgeous and looked so expensive. Everyone complimented it!', avatarId: 'avatar-1' },],
   },
-  // Base Rental Bridal
+  // Rental Bridal Wear
   {
+    id: 'vendor-rental-bridal-wear-1',
     name: 'The Bridal Closet',
     service: 'Rental Bridal Wear',
     categorySlug: 'rental-bridal-wear',
@@ -445,6 +629,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'hello@bridalcloset.rent',
     whatsapp: '919393939393',
     instagram: 'thebridalcloset_rent',
+    imageId: 'category-rental-dress',
+    location: 'Kochi',
     bookedDays: [],
     rating: 4.7,
     reviews: 65,
@@ -455,6 +641,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Anju', rating: 5, review: 'Renting my wedding lehenga was a great decision. I got to wear an amazing designer piece without the huge cost. The process was smooth.', avatarId: 'avatar-6' },],
   },
   {
+    id: 'vendor-rental-bridal-wear-2',
     name: 'Flyrobe Kerala',
     service: 'Rental Bridal Wear',
     categorySlug: 'rental-bridal-wear',
@@ -462,6 +649,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'kerala@flyrobe.com',
     whatsapp: '919393939392',
     instagram: 'flyrobekerala',
+    imageId: 'fashion-rent-kochi-1',
+    location: 'All Kerala',
     bookedDays: [],
     rating: 4.6,
     reviews: 110,
@@ -471,8 +660,9 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Sabyasachi Lehenga Rental', price: '₹25,000 for 4 days', features: ['Authentic Sabyasachi lehenga','Custom fit service','Security deposit required','Pan-Kerala delivery'],},],
     reviewsData: [ { name: 'Pooja', rating: 5, review: 'I never thought I could afford to wear a Sabyasachi on my wedding day. Flyrobe made it possible! I felt like a celebrity.', avatarId: 'avatar-2' },],
   },
-  // Base Rental Groom
+  // Rental Groom Wear
   {
+    id: 'vendor-rental-groom-wear-1',
     name: 'Dapper Gents Rentals',
     service: 'Rental Groom Wear',
     categorySlug: 'rental-groom-wear',
@@ -480,6 +670,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'support@dapperents.com',
     whatsapp: '919393939394',
     instagram: 'dappergents_rentals',
+    imageId: 'gallery-fashion-5',
+    location: 'All Kerala',
     bookedDays: [],
     rating: 4.6,
     reviews: 55,
@@ -490,6 +682,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Krish', rating: 5, review: 'The tuxedo was a perfect fit and looked brand new. Renting was so easy and affordable. Highly recommend Dapper Gents!', avatarId: 'avatar-1' },],
   },
   {
+    id: 'vendor-rental-groom-wear-2',
     name: 'The Suit Project',
     service: 'Rental Groom Wear',
     categorySlug: 'rental-groom-wear',
@@ -497,6 +690,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'contact@suitproject.com',
     whatsapp: '919393939391',
     instagram: 'thesuitproject',
+    imageId: 'fashion-rent-kochi-2',
+    location: 'Kochi',
     bookedDays: [],
     rating: 4.8,
     reviews: 80,
@@ -506,8 +701,9 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Designer Tuxedo Rental', price: '₹10,000 for 3 days', features: ['Brands like Armani, Hugo Boss','Includes all accessories','Expert tailoring for perfect fit','Security deposit required'],},],
     reviewsData: [ { name: 'Alex', rating: 5, review: 'Felt like a million bucks in the Armani tux I rented. The service and fit were impeccable.', avatarId: 'avatar-3' },],
   },
-  // Base Cakes
+  // Cakes
   {
+    id: 'vendor-cakes-1',
     name: 'Cakewalk Creations',
     service: 'Wedding Cakes',
     categorySlug: 'cakes',
@@ -515,6 +711,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'orders@cakewalk.com',
     whatsapp: '919292929292',
     instagram: 'cakewalkcreations',
+    imageId: 'category-cakes',
+    location: 'All Kerala',
     bookedDays: [],
     rating: 4.9,
     reviews: 180,
@@ -525,6 +723,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Sonia & Raj', rating: 5, review: 'The cake was absolutely divine! It was the most beautiful and tasty wedding cake I have ever had.', avatarId: 'avatar-7' },],
   },
   {
+    id: 'vendor-cakes-2',
     name: 'The Cake Studio',
     service: 'Wedding Cakes',
     categorySlug: 'cakes',
@@ -532,6 +731,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'orders@thecakestudio.com',
     whatsapp: '919292929291',
     instagram: 'thecakestudiokochi',
+    imageId: 'cake-kochi-1',
+    location: 'Kochi',
     bookedDays: [],
     rating: 4.8,
     reviews: 150,
@@ -541,8 +742,9 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Modern Geometric Cake', price: 'Starts at ₹12,000 (3kg)', features: ['Contemporary design','Edible gold leaf details','Premium flavors like Belgian Chocolate Truffle','Delivery and setup'],},],
     reviewsData: [ { name: 'Ria', rating: 5, review: 'The cake was a work of art! Too beautiful to eat, but so delicious. The Cake Studio is the best in Kochi.', avatarId: 'avatar-1' },],
   },
-  // Base Cards
+  // Cards
   {
+    id: 'vendor-cards-1',
     name: 'The Invite Co.',
     service: 'Wedding Cards',
     categorySlug: 'cards',
@@ -550,6 +752,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'invites@theinvite.co',
     whatsapp: '919191919191',
     instagram: 'theinviteco',
+    imageId: 'category-cards',
+    location: 'All Kerala',
     bookedDays: [],
     rating: 4.7,
     reviews: 110,
@@ -560,6 +764,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Rahul\'s Father', rating: 5, review: 'The invitation cards were very elegant and of high quality. We received many compliments from our guests.', avatarId: 'avatar-1' },],
   },
   {
+    id: 'vendor-cards-2',
     name: 'Paperless Weddings',
     service: 'Wedding Cards',
     categorySlug: 'cards',
@@ -567,6 +772,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'hello@paperless.com',
     whatsapp: '919191919190',
     instagram: 'paperlessweddings',
+    imageId: 'card-kochi-1',
+    location: 'Kochi',
     bookedDays: [],
     rating: 4.9,
     reviews: 80,
@@ -576,8 +783,9 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Wedding Website & Invite', price: '₹15,000', features: ['Personalized wedding website with gallery, story, event details','Matching video invite','Online RSVP management','1 year hosting'],},],
     reviewsData: [ { name: 'Nina & Sid', rating: 5, review: 'The wedding website was so convenient for our guests, especially those from abroad. The design was beautiful!', avatarId: 'avatar-2' },],
   },
-  // Base Cars
+  // Cars
   {
+    id: 'vendor-cars-1',
     name: 'Royal Rides',
     service: 'Rental Cars',
     categorySlug: 'cars',
@@ -585,6 +793,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'booking@royalrides.com',
     whatsapp: '919090909090',
     instagram: 'royalrideskerala',
+    imageId: 'category-cars',
+    location: 'All Kerala',
     bookedDays: [],
     rating: 4.8,
     reviews: 50,
@@ -595,6 +805,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'John P.', rating: 5, review: 'The vintage car was a showstopper at our wedding. Excellent service from Royal Rides.', avatarId: 'avatar-2' },],
   },
   {
+    id: 'vendor-cars-2',
     name: 'Kochi Luxury Cars',
     service: 'Rental Cars',
     categorySlug: 'cars',
@@ -602,6 +813,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'booking@kochiluxury.com',
     whatsapp: '919090909089',
     instagram: 'kochiluxurycars',
+    imageId: 'car-kochi-1',
+    location: 'Kochi',
     bookedDays: [],
     rating: 4.9,
     reviews: 65,
@@ -611,8 +824,9 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'BMW 5 Series', price: '₹20,000 for 8 hours', features: ['Latest model','Chauffeur included','Complimentary decoration','100km limit'],},],
     reviewsData: [ { name: 'Varun', rating: 5, review: 'Rented a BMW for my wedding day. The car was spotless and the chauffeur was very professional. Made my entry grand!', avatarId: 'avatar-3' },],
   },
-  // Base Entertainment
+  // Entertainment
   {
+    id: 'vendor-entertainment-1',
     name: 'RhythmScapes',
     service: 'Entertainment',
     categorySlug: 'entertainment',
@@ -620,6 +834,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'gigs@rhythmscapes.com',
     whatsapp: '918989898989',
     instagram: 'rhythmscapesband',
+    imageId: 'category-entertainment',
+    location: 'All Kerala',
     bookedDays: [],
     rating: 4.9,
     reviews: 88,
@@ -630,6 +846,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Team Alpha', rating: 5, review: 'RhythmScapes was the life of our sangeet party! The band was incredible, and the DJ kept everyone on the dance floor all night.', avatarId: 'avatar-3' },],
   },
   {
+    id: 'vendor-entertainment-2',
     name: 'Cochin Strings',
     service: 'Entertainment',
     categorySlug: 'entertainment',
@@ -637,6 +854,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'cochinstrings@email.com',
     whatsapp: '918989898988',
     instagram: 'cochinstrings',
+    imageId: 'entertainment-kochi-1',
+    location: 'Kochi',
     bookedDays: [],
     rating: 4.8,
     reviews: 70,
@@ -646,8 +865,9 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'String Quartet for Ceremony', price: '₹40,000 for 90 minutes', features: ['4 professional musicians (2 Violins, Viola, Cello)','Custom song requests for bridal entry','Adds an elegant atmosphere'],},],
     reviewsData: [ { name: 'Dr. Elizabeth', rating: 5, review: 'Cochin Strings played at our church ceremony. It was absolutely beautiful and made the moment so much more special.', avatarId: 'avatar-4' },],
   },
-  // Base Henna
+  // Henna
   {
+    id: 'vendor-henna-1',
     name: 'Henna Hues by Fathima',
     service: 'Mehndi / Henna',
     categorySlug: 'henna',
@@ -655,6 +875,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'fathima.henna@gmail.com',
     whatsapp: '918888888888',
     instagram: 'hennahues_fathima',
+    imageId: 'category-henna',
+    location: 'Kozhikode',
     bookedDays: [],
     rating: 4.9,
     reviews: 250,
@@ -665,6 +887,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Aisha', rating: 5, review: 'Fathima is an amazing artist! My bridal mehndi was so beautiful and the color was so dark. Everyone loved it.', avatarId: 'avatar-4' },],
   },
   {
+    id: 'vendor-henna-2',
     name: 'Kochi Mehndi Arts',
     service: 'Mehndi / Henna',
     categorySlug: 'henna',
@@ -672,6 +895,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'kochimehndi@arts.com',
     whatsapp: '918888888887',
     instagram: 'kochimehndiarts',
+    imageId: 'henna-kochi-1',
+    location: 'Kochi',
     bookedDays: [],
     rating: 4.8,
     reviews: 180,
@@ -681,8 +906,9 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     plans: [ { name: 'Portrait Henna', price: 'Starts at ₹15,000', features: ['Detailed portraits of the bride and groom','Telling your love story through henna','Organic henna for best results'],},],
     reviewsData: [ { name: 'Smrithi', rating: 5, review: 'I got my love story done on my hands! The artists were so talented and patient. It was the most unique mehndi ever.', avatarId: 'avatar-5' },],
   },
-  // Base Honeymoon
+  // Honeymoon
   {
+    id: 'vendor-honeymoon-1',
     name: 'Exotic Escapes',
     service: 'Honeymoon Packages',
     categorySlug: 'honeymoon',
@@ -690,6 +916,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'travel@exoticescapes.com',
     whatsapp: '918787878787',
     instagram: 'exoticescapes.in',
+    imageId: 'category-honeymoon',
+    location: 'All Kerala',
     bookedDays: [],
     rating: 4.8,
     reviews: 150,
@@ -700,6 +928,7 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Riya & Sameer', rating: 5, review: 'Our honeymoon in Bali was perfectly planned by Exotic Escapes. It was a dream trip with no stress at all. Highly recommend!', avatarId: 'avatar-5' },],
   },
   {
+    id: 'vendor-honeymoon-2',
     name: 'Kerala Trails',
     service: 'Honeymoon Packages',
     categorySlug: 'honeymoon',
@@ -707,6 +936,8 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     contact: 'info@keralatrails.com',
     whatsapp: '918787878786',
     instagram: 'keralatrails',
+    imageId: 'honeymoon-kerala-1',
+    location: 'All Kerala',
     bookedDays: [],
     rating: 4.7,
     reviews: 200,
@@ -717,102 +948,6 @@ const baseVendors: Omit<Vendor, 'id' | 'location' | 'imageId'>[] = [
     reviewsData: [ { name: 'Prakash', rating: 5, review: 'A beautifully organized trip. We didn\'t have to worry about a thing. Kerala is truly a paradise.', avatarId: 'avatar-6' },],
   },
 ];
-
-export const keralaCities = [
-  'Thiruvananthapuram',
-  'Kochi',
-  'Kozhikode',
-  'Thrissur',
-  'Malappuram',
-  'Kannur',
-  'Kollam',
-  'Palakkad',
-  'Alappuzha',
-  'Kottayam',
-];
-
-const imageIds: Record<string, string[]> = {
-    photographers: ['vendor-photographer-1', 'vendor-photographer-2', 'vendor-photographer-3', 'category-photographers'],
-    catering: ['vendor-caterer-1', 'vendor-caterer-2', 'category-catering', 'popular-catering-service'],
-    venues: ['vendor-venue-1', 'vendor-venue-2', 'category-venues', 'popular-venues'],
-    makeup: ['vendor-makeup-1', 'vendor-makeup-2', 'category-makeup', 'popular-bridal-makeup'],
-    planners: ['category-planners', 'planner-kochi-1'],
-    decorators: ['category-decor', 'decor-kochi-1'],
-    'bridal-wear': ['category-bridal-wear', 'fashion-kochi-1'],
-    'groom-wear': ['popular-groom-wear', 'fashion-tvm-1'],
-    jewellery: ['category-gold-diamonds', 'jewel-kochi-1'],
-    'rental-jewellery': ['category-rental-jewellery', 'jewel-rent-clt-1'],
-    'rental-bridal-wear': ['category-rental-dress', 'fashion-rent-kochi-1'],
-    'rental-groom-wear': ['gallery-fashion-5', 'fashion-rent-kochi-2'],
-    cakes: ['category-cakes', 'cake-kochi-1'],
-    cards: ['category-cards', 'card-kochi-1'],
-    cars: ['category-cars', 'car-kochi-1'],
-    entertainment: ['category-entertainment', 'entertainment-kochi-1'],
-    henna: ['category-henna', 'henna-kochi-1'],
-    honeymoon: ['category-honeymoon', 'honeymoon-kerala-1'],
-};
-
-
-export const vendors: Vendor[] = [];
-let vendorIdCounter = 1;
-
-baseVendors.forEach((baseVendor, index) => {
-    const categoryImages = imageIds[baseVendor.categorySlug] || ['hero-hindu-wedding'];
-    
-    // Create a vendor for each city
-    keralaCities.forEach((city, cityIndex) => {
-        vendors.push({
-            ...baseVendor,
-            id: `vendor-${baseVendor.categorySlug}-${vendorIdCounter++}`,
-            location: city,
-            imageId: categoryImages[(cityIndex % categoryImages.length)],
-        });
-    });
-
-    // Create a second vendor for each city
-    keralaCities.forEach((city, cityIndex) => {
-        // Use the second base vendor of the category if it exists
-        const secondBaseVendor = baseVendors[index + 1] && baseVendors[index + 1].categorySlug === baseVendor.categorySlug 
-            ? baseVendors[index + 1]
-            : baseVendor;
-
-        vendors.push({
-            ...secondBaseVendor,
-            id: `vendor-${secondBaseVendor.categorySlug}-${vendorIdCounter++}`,
-            name: `${secondBaseVendor.name} (${city})`,
-            location: city,
-            imageId: categoryImages[((cityIndex + 1) % categoryImages.length)],
-        });
-    });
-});
-
-
-// Add "All Kerala" vendors to ensure coverage
-baseVendors.forEach((baseVendor, index) => {
-    const categoryImages = imageIds[baseVendor.categorySlug] || ['hero-hindu-wedding'];
-    vendors.push({
-        ...baseVendor,
-        id: `vendor-${baseVendor.categorySlug}-${vendorIdCounter++}`,
-        location: 'All Kerala',
-        imageId: categoryImages[0],
-        name: `${baseVendor.name} (All Kerala)`
-    });
-
-    const secondBaseVendor = baseVendors[index + 1] && baseVendors[index + 1].categorySlug === baseVendor.categorySlug 
-        ? baseVendors[index + 1]
-        : null;
-
-    if (secondBaseVendor) {
-         vendors.push({
-            ...secondBaseVendor,
-            id: `vendor-${secondBaseVendor.categorySlug}-${vendorIdCounter++}`,
-            location: 'All Kerala',
-            imageId: categoryImages[1] || categoryImages[0],
-            name: `${secondBaseVendor.name} (All Kerala)`
-        });
-    }
-});
-
 
 export const featuredVendors = vendors.slice(0, 3);
 
@@ -863,6 +998,20 @@ export const popularSearches = [
     href: '/vendors/jewellery',
   },
 ];
+
+export const keralaCities = [
+  'Thiruvananthapuram',
+  'Kochi',
+  'Kozhikode',
+  'Thrissur',
+  'Malappuram',
+  'Kannur',
+  'Kollam',
+  'Palakkad',
+  'Alappuzha',
+  'Kottayam',
+];
+
 
 export const vendorCategoriesPage = [
   {
