@@ -9,7 +9,7 @@ export interface Vendor {
   whatsapp: string;
   instagram?: string;
   imageId: string;
-  bookedDays: Date[];
+  bookedDays: string[]; // Storing dates as ISO strings
   rating: number;
   reviews: number;
   location: string;
@@ -27,4 +27,9 @@ export interface Vendor {
     review: string;
     avatarId: string;
   }[];
+}
+
+export interface UserProfile {
+    id: string;
+    favoriteVendorIds?: string[];
 }

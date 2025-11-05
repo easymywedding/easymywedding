@@ -1,9 +1,8 @@
-
 'use client';
 import { vendors } from '@/lib/data';
 import type { Vendor } from '@/lib/types';
 import { getImageById } from '@/lib/placeholder-images';
-import { notFound } from 'next/navigation';
+import { notFound, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -15,6 +14,7 @@ import {
   Star,
   Mail,
   Instagram,
+  Heart
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -31,10 +31,23 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Calendar } from '@/components/ui/calendar';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc, setDoc, updateDoc, arrayUnion, arrayRemove } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
 
 const INITIAL_VISIBLE_PHOTOS = 10;
 
@@ -45,6 +58,55 @@ export default function VendorDetailPage({
 }) {
   const { vendorId } = params;
   const vendor = vendors.find((v) => v.id === vendorId) as Vendor | undefined;
+
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const { toast } = useToast();
+  const router = useRouter();
+
+  const userDocRef = useMemoFirebase(
+    () => (user ? doc(firestore, 'users', user.uid) : null),
+    [firestore, user]
+  );
+  const { data: userData } = useDoc<{ favoriteVendorIds?: string[] }>(userDocRef);
+  
+  const [isFavorite, setIsFavorite] = useState(false);
+  const [showLoginDialog, setShowLoginDialog] = useState(false);
+
+  useEffect(() => {
+    if (userData && userData.favoriteVendorIds) {
+      setIsFavorite(userData.favoriteVendorIds.includes(vendorId));
+    } else {
+        setIsFavorite(false);
+    }
+  }, [userData, vendorId]);
+
+
+  const handleFavoriteToggle = async () => {
+    if (!user) {
+      setShowLoginDialog(true);
+      return;
+    }
+    if (!userDocRef) return;
+
+    try {
+      if (isFavorite) {
+        await updateDoc(userDocRef, {
+          favoriteVendorIds: arrayRemove(vendorId),
+        });
+        toast({ title: 'Removed from favorites.' });
+      } else {
+        await setDoc(userDocRef, {
+            favoriteVendorIds: arrayUnion(vendorId)
+        }, { merge: true });
+        toast({ title: 'Added to favorites!' });
+      }
+    } catch (error) {
+      console.error("Error updating favorites:", error);
+      toast({ variant: 'destructive', title: 'Could not update favorites.' });
+    }
+  };
+
 
   const [date, setDate] = useState<Date | undefined>();
   const [visiblePhotos, setVisiblePhotos] = useState(INITIAL_VISIBLE_PHOTOS);
@@ -64,8 +126,9 @@ export default function VendorDetailPage({
   };
 
   return (
+    <>
     <div className="container py-12 md:py-16">
-      <div className="mb-8">
+      <div className="mb-8 flex justify-between items-center">
         <Link
           href={`/vendors/${vendor.categorySlug}`}
           className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
@@ -73,6 +136,10 @@ export default function VendorDetailPage({
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back to {vendor.service}
         </Link>
+        <Button variant="outline" onClick={handleFavoriteToggle}>
+            <Heart className={`mr-2 h-4 w-4 ${isFavorite ? 'fill-red-500 text-red-500' : ''}`} />
+            {isFavorite ? 'Favorited' : 'Add to Favorites'}
+        </Button>
       </div>
 
       {/* Header */}
@@ -250,14 +317,14 @@ export default function VendorDetailPage({
                     selected={date}
                     onSelect={setDate}
                     initialFocus
-                    modifiers={{ booked: vendor.bookedDays }}
+                    modifiers={{ booked: vendor.bookedDays.map(d => new Date(d)) }}
                     modifiersStyles={{ booked: bookedStyle }}
                     disabled={(date) =>
                       vendor.bookedDays.some(
                         (bookedDate) =>
-                          date.getFullYear() === bookedDate.getFullYear() &&
-                          date.getMonth() === bookedDate.getMonth() &&
-                          date.getDate() === bookedDate.getDate()
+                          date.getFullYear() === new Date(bookedDate).getFullYear() &&
+                          date.getMonth() === new Date(bookedDate).getMonth() &&
+                          date.getDate() === new Date(bookedDate).getDate()
                       )
                     }
                   />
@@ -303,5 +370,22 @@ export default function VendorDetailPage({
         </aside>
       </div>
     </div>
+    <AlertDialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Login Required</AlertDialogTitle>
+            <AlertDialogDescription>
+              Please log in to add this vendor to your favorites list.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Close</AlertDialogCancel>
+            <AlertDialogAction onClick={() => router.push('/login')}>
+              Login
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }
