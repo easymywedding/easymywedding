@@ -168,7 +168,7 @@ export default function RegisterPage() {
                         className="resize-none"
                         {...field}
                       />
-FormControl>
+                    </FormControl>
                     <FormDescription>
                       This will be displayed on your public vendor profile.
                     </FormDescription>
