@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "Vendor": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Vendor",
+      "type": "object",
+      "description": "Represents a wedding vendor.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Vendor entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the vendor."
+        },
+        "service": {
+          "type": "string",
+          "description": "The service offered by the vendor."
+        },
+        "contactInformation": {
+          "type": "string",
+          "description": "Contact details for the vendor (e.g., phone, email)."
+        },
+        "priceRange": {
+          "type": "string",
+          "description": "The price range for the vendor's services."
+        },
+        "availabilityCalendar": {
+          "type": "string",
+          "description": "Reference to AvailabilityCalendar. (Relationship: Vendor 1:1 AvailabilityCalendar)"
+        },
+        "photoUrls": {
+          "type": "array",
+          "description": "Photo URLs of the vendors products.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "service",
+        "contactInformation",
+        "priceRange",
+        "availabilityCalendar"
+      ]
+    },
+    "AvailabilityCalendar": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AvailabilityCalendar",
+      "type": "object",
+      "description": "Represents the availability of a vendor.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the AvailabilityCalendar entity."
+        },
+        "vendorId": {
+          "type": "string",
+          "description": "Reference to Vendor. (Relationship: Vendor 1:1 AvailabilityCalendar)"
+        },
+        "availableDates": {
+          "type": "array",
+          "description": "An array of dates when the vendor is available.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bookedDates": {
+          "type": "array",
+          "description": "An array of dates when the vendor is booked.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "vendorId",
+        "availableDates",
+        "bookedDates"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a registered user of the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "favoriteVendorIds": {
+          "type": "array",
+          "description": "References to Vendors favorited by the user. (Relationship: User 1:N Vendor)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/vendors/{vendorId}",
+        "definition": {
+          "entityName": "Vendor",
+          "schema": {
+            "$ref": "#/backend/entities/Vendor"
+          },
+          "description": "Stores wedding vendor details. Includes vendor profile information, services offered, contact details, and photo URLs.",
+          "params": [
+            {
+              "name": "vendorId",
+              "description": "The unique identifier for the vendor."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/availabilityCalendars/{availabilityCalendarId}",
+        "definition": {
+          "entityName": "AvailabilityCalendar",
+          "schema": {
+            "$ref": "#/backend/entities/AvailabilityCalendar"
+          },
+          "description": "Stores vendor availability calendars. Each document contains available and booked dates for a specific vendor.",
+          "params": [
+            {
+              "name": "availabilityCalendarId",
+              "description": "The unique identifier for the availability calendar."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user information, including a list of favorite vendor IDs.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore structure is designed to support the 'Ease My Wedding' application, focusing on vendor listings and user favorites. It emphasizes authorization independence and efficient data retrieval. Vendors and AvailabilityCalendars are stored in top-level collections. User favorite vendors are stored within the user's document. This design eliminates the need for complex security rules that rely on `get()` calls, ensuring atomic operations and better scalability. The structure facilitates QAPs by isolating vendor data and user-specific data. The User document includes an array of favorite vendor IDs, enabling efficient retrieval of a user's favorite vendors without needing to query across the entire vendor collection."
+  }
+}

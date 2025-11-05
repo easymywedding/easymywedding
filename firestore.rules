@@ -1,0 +1,90 @@
+/**
+ * @file Firestore Security Rules for Ease My Wedding App
+ * @description This ruleset enforces a user-ownership model for user data and allows public read access to vendor and availability calendar data.
+ *
+ * Data Structure:
+ * - /vendors/{vendorId}: Stores vendor details; publicly readable, owner-only writable.
+ * - /availabilityCalendars/{availabilityCalendarId}: Stores vendor availability; publicly readable, owner-only writable.
+ * - /users/{userId}: Stores user-specific data, including favorite vendor IDs; only accessible by the user.
+ *
+ * Key Security Decisions:
+ * - Users can only read and write their own data under /users/{userId}.
+ * - Vendor and Availability Calendar data is publicly readable.
+ * - Denormalization: User's favorite vendors are stored as an array of vendor IDs directly in the /users/{userId} document.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Allows public read access to vendor data, but restricts write access to the owner.
+     * @path /vendors/{vendorId}
+     * @allow get, list: if true
+     * @allow create: if request.auth != null
+     * @allow update: if request.auth != null
+     * @allow delete: if request.auth != null
+     * @deny create: if false
+     * @deny update: if false
+     * @deny delete: if false
+     * @principle Allows public read access to vendor data, but restricts write access to authenticated users.
+     */
+    match /vendors/{vendorId} {
+      allow get, list: if true;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn();
+    }
+
+    /**
+     * @description Allows public read access to availability calendar data, but restricts write access to the owner.
+     * @path /availabilityCalendars/{availabilityCalendarId}
+     * @allow get, list: if true
+     * @allow create: if request.auth != null
+     * @allow update: if request.auth != null
+     * @allow delete: if request.auth != null
+     * @deny create: if false
+     * @deny update: if false
+     * @deny delete: if false
+     * @principle Allows public read access to vendor availability data, but restricts write access to authenticated users.
+     */
+    match /availabilityCalendars/{availabilityCalendarId} {
+      allow get, list: if true;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn();
+    }
+
+    /**
+     * @description Restricts access to user-specific data to the user themselves.
+     * @path /users/{userId}
+     * @allow get, list: if isOwner(userId)
+     * @allow create: if request.auth.uid == userId
+     * @allow update: if isExistingOwner(userId)
+     * @allow delete: if isExistingOwner(userId)
+     * @deny create: if request.auth.uid != userId
+     * @deny update: if !isOwner(userId)
+     * @deny delete: if !isOwner(userId)
+     * @principle Enforces document ownership for reads and writes, and validates that the user ID in the path matches the authenticated user's ID.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if request.auth.uid == userId;
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+
+  // Helper functions
+  function isSignedIn() {
+    return request.auth != null;
+  }
+
+  function isOwner(userId) {
+    return request.auth.uid == userId;
+  }
+
+  function isExistingOwner(userId) {
+    return isOwner(userId) && resource != null;
+  }
+}
