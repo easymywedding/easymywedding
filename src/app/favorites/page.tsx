@@ -63,9 +63,9 @@ export default function FavoritesPage() {
   if (!user) {
     return (
       <div className="container py-12 md:py-16 text-center">
-        <h1 className="font-headline text-4xl font-bold">Please log in</h1>
+        <h1 className="font-headline text-4xl font-bold">Your favorite list is empty</h1>
         <p className="text-muted-foreground mt-4">
-          You need to be logged in to view your favorite vendors.
+          Kindly login to add vendors to your favorite list.
         </p>
         <Button asChild className="mt-6">
             <Link href="/login">Login</Link>

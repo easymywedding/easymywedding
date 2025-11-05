@@ -107,15 +107,13 @@ export function Header() {
                 </NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
-            {user && (
-                <NavigationMenuItem>
-                    <Link href="/favorites" legacyBehavior passHref>
-                        <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                            Favorites
-                        </NavigationMenuLink>
-                    </Link>
-                </NavigationMenuItem>
-            )}
+            <NavigationMenuItem>
+                <Link href="/favorites" legacyBehavior passHref>
+                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                        Favorites
+                    </NavigationMenuLink>
+                </Link>
+            </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
 
