@@ -107,20 +107,10 @@ export function Header() {
                 </NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
-            {user && (
-               <NavigationMenuItem>
-               <Link href="/favorites" legacyBehavior passHref>
-                 <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    <Heart className="mr-2 h-4 w-4" />
-                   Favorites
-                 </NavigationMenuLink>
-               </Link>
-             </NavigationMenuItem>
-            )}
           </NavigationMenuList>
         </NavigationMenu>
 
-        <div className="flex flex-1 items-center justify-end gap-4">
+        <div className="flex flex-1 items-center justify-end gap-2">
           <div className="relative hidden sm:block">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
@@ -129,6 +119,14 @@ export function Header() {
               className="pl-9 w-40 md:w-64"
             />
           </div>
+          {user && (
+            <Button variant="ghost" size="icon" asChild>
+              <Link href="/favorites">
+                <Heart className="h-5 w-5" />
+                <span className="sr-only">Favorites</span>
+              </Link>
+            </Button>
+          )}
           {isUserLoading ? (
             <div className="h-8 w-16 bg-muted rounded-md animate-pulse" />
           ) : user ? (
