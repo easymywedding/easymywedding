@@ -65,8 +65,8 @@ export default function LoginPage() {
 
   useEffect(() => {
     // This check is to prevent crashing on server-side rendering or if window is not available
-    if (typeof window !== 'undefined') {
-      window.recaptchaVerifier = new RecaptchaVerifier(
+    if (typeof window !== 'undefined' && !(window as any).recaptchaVerifier) {
+      (window as any).recaptchaVerifier = new RecaptchaVerifier(
         auth,
         'recaptcha-container',
         {
@@ -134,7 +134,7 @@ export default function LoginPage() {
   async function onPhoneSubmit(values: z.infer<typeof phoneFormSchema>) {
     setIsSubmitting(true);
     try {
-      const appVerifier = window.recaptchaVerifier;
+      const appVerifier = (window as any).recaptchaVerifier;
       // Make sure to include the country code
       const phoneNumber = `+91${values.phone}`;
       const confirmation = await signInWithPhoneNumber(
@@ -151,8 +151,8 @@ export default function LoginPage() {
     } catch (error) {
       handleAuthError(error);
       // Reset reCAPTCHA if it fails, e.g., due to invalid phone number
-      if (window.recaptchaVerifier) {
-        window.recaptchaVerifier.render().then((widgetId) => {
+      if ((window as any).recaptchaVerifier) {
+        (window as any).recaptchaVerifier.render().then((widgetId: any) => {
           // @ts-ignore
           window.grecaptcha.reset(widgetId);
         });
