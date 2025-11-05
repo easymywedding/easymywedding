@@ -57,7 +57,6 @@ export default function LoginPage() {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSignUp, setIsSignUp] = useState(false);
-  const [authMethod, setAuthMethod] = useState('email');
   const [confirmationResult, setConfirmationResult] =
     useState<ConfirmationResult | null>(null);
   const [showOtpForm, setShowOtpForm] = useState(false);
@@ -65,16 +64,19 @@ export default function LoginPage() {
   const auth = getAuth();
 
   useEffect(() => {
-    window.recaptchaVerifier = new RecaptchaVerifier(
-      auth,
-      'recaptcha-container',
-      {
-        size: 'invisible',
-        callback: (response: any) => {
-          // reCAPTCHA solved, allow signInWithPhoneNumber.
-        },
-      }
-    );
+    // This check is to prevent crashing on server-side rendering or if window is not available
+    if (typeof window !== 'undefined') {
+      window.recaptchaVerifier = new RecaptchaVerifier(
+        auth,
+        'recaptcha-container',
+        {
+          size: 'invisible',
+          callback: (response: any) => {
+            // reCAPTCHA solved, allow signInWithPhoneNumber.
+          },
+        }
+      );
+    }
   }, [auth]);
 
   const emailForm = useForm<z.infer<typeof emailFormSchema>>({
@@ -148,6 +150,13 @@ export default function LoginPage() {
       });
     } catch (error) {
       handleAuthError(error);
+      // Reset reCAPTCHA if it fails, e.g., due to invalid phone number
+      if (window.recaptchaVerifier) {
+        window.recaptchaVerifier.render().then((widgetId) => {
+          // @ts-ignore
+          window.grecaptcha.reset(widgetId);
+        });
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -204,6 +213,12 @@ export default function LoginPage() {
       title: 'Authentication Failed',
       description: errorMessage,
     });
+  }
+  
+  const handleTabChange = () => {
+    setShowOtpForm(false);
+    phoneForm.reset();
+    otpForm.reset();
   }
 
   const renderEmailForm = () => (
@@ -356,7 +371,7 @@ export default function LoginPage() {
             <Tabs
               defaultValue="email"
               className="w-full"
-              onValueChange={setAuthMethod}
+              onValueChange={handleTabChange}
             >
               <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="email">Email</TabsTrigger>

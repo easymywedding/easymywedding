@@ -1,6 +1,6 @@
 'use client';
 import { useUser, useDoc, useMemoFirebase, useFirestore } from '@/firebase';
-import { doc, collection, query, where, getDocs } from 'firebase/firestore';
+import { doc } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 import { vendors as allVendors } from '@/lib/data';
 import type { Vendor } from '@/lib/types';
@@ -25,6 +25,7 @@ export default function FavoritesPage() {
     if (isUserLoading) return;
     if (!user) {
         setIsLoading(false);
+        setFavoriteVendors([]);
         return;
     }
     
