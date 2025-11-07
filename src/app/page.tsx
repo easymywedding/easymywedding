@@ -13,6 +13,8 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
 } from '@/components/ui/carousel';
 import { Input } from '@/components/ui/input';
 import {
@@ -33,6 +35,7 @@ import { getImageById } from '@/lib/placeholder-images';
 import Autoplay from 'embla-carousel-autoplay';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { VendorCard } from '@/components/vendor-card';
 
 export default function Home() {
   const heroImage = getImageById('hero-hindu-wedding');
@@ -226,44 +229,33 @@ export default function Home() {
               Handpicked professionals to bring your wedding vision to life.
             </p>
           </div>
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredVendors.map((vendor) => {
-              const vendorImage = getImageById(vendor.imageId);
-              return (
-                <Link
+          <Carousel
+            opts={{
+              align: 'start',
+              loop: true,
+            }}
+            plugins={[
+              Autoplay({
+                delay: 3500,
+              }),
+            ]}
+            className="w-full mt-12"
+          >
+            <CarouselContent className="-ml-4">
+              {featuredVendors.map((vendor) => (
+                <CarouselItem
                   key={vendor.id}
-                  href={`/vendors/${vendor.categorySlug}/${vendor.id}`}
-                  className="group"
+                  className="pl-4 md:basis-1/2 lg:basis-1/3"
                 >
-                  <Card className="overflow-hidden hover:shadow-2xl transition-shadow duration-300 group">
-                    <div className="overflow-hidden">
-                      {vendorImage && (
-                        <Image
-                          src={vendorImage.imageUrl}
-                          alt={vendorImage.description}
-                          width={400}
-                          height={300}
-                          className="object-cover w-full h-52 transition-transform duration-300 group-hover:scale-105"
-                          data-ai-hint={vendorImage.imageHint}
-                        />
-                      )}
-                    </div>
-                    <CardContent className="p-4">
-                      <CardTitle className="font-headline text-xl">
-                        {vendor.name}
-                      </CardTitle>
-                      <p className="text-sm font-semibold text-primary mt-1">
-                        {vendor.service}
-                      </p>
-                      <p className="text-sm text-muted-foreground mt-2">
-                        {vendor.priceRange}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </Link>
-              );
-            })}
-          </div>
+                  <div className="p-1">
+                    <VendorCard vendor={vendor} />
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden sm:flex" />
+            <CarouselNext className="hidden sm:flex" />
+          </Carousel>
           <div className="mt-12 text-center">
             <Button size="lg" variant="outline" asChild>
               <Link href="/vendors">
@@ -355,5 +347,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
