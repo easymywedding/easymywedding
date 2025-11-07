@@ -105,7 +105,7 @@ export function Header() {
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <Link href="/wedding-tips" legacyBehavior passHref>
+               <Link href="/wedding-tips" legacyBehavior passHref>
                 <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                   Wedding Tips
                 </NavigationMenuLink>
