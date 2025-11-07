@@ -248,6 +248,44 @@ export default function VendorDetailPage({
           </section>
 
           <Separator />
+          
+          {/* Similar Vendors Section */}
+          {similarVendors.length > 0 && (
+              <section>
+                <div className="text-center max-w-2xl mx-auto">
+                    <h2 className="font-headline text-3xl md:text-4xl font-bold">
+                    Similar Vendors
+                    </h2>
+                    <p className="mt-4 text-muted-foreground text-lg">
+                    Explore other professionals in the {vendor.service.toLowerCase()} category.
+                    </p>
+                </div>
+                <Carousel
+                    opts={{
+                    align: 'start',
+                    loop: true,
+                    }}
+                    className="w-full mt-12"
+                >
+                    <CarouselContent className="-ml-4">
+                    {similarVendors.map((vendor) => (
+                        <CarouselItem
+                        key={vendor.id}
+                        className="pl-4 md:basis-1/2 lg:basis-1/2"
+                        >
+                        <div className="p-1">
+                            <VendorCard vendor={vendor} />
+                        </div>
+                        </CarouselItem>
+                    ))}
+                    </CarouselContent>
+                    <CarouselPrevious className="hidden sm:flex" />
+                    <CarouselNext className="hidden sm:flex" />
+                </Carousel>
+            </section>
+          )}
+
+          <Separator />
 
            {/* Customer Reviews Section */}
           <section>
@@ -376,43 +414,6 @@ export default function VendorDetailPage({
           </div>
         </aside>
       </div>
-
-       {/* Similar Vendors Section */}
-      {similarVendors.length > 0 && (
-          <section className="py-16 md:py-24 border-t mt-16">
-            <div className="text-center max-w-2xl mx-auto">
-                <h2 className="font-headline text-3xl md:text-4xl font-bold">
-                Similar Vendors
-                </h2>
-                <p className="mt-4 text-muted-foreground text-lg">
-                Explore other professionals in the {vendor.service.toLowerCase()} category.
-                </p>
-            </div>
-            <Carousel
-                opts={{
-                align: 'start',
-                loop: true,
-                }}
-                className="w-full mt-12"
-            >
-                <CarouselContent className="-ml-4">
-                {similarVendors.map((vendor) => (
-                    <CarouselItem
-                    key={vendor.id}
-                    className="pl-4 md:basis-1/2 lg:basis-1/3"
-                    >
-                    <div className="p-1">
-                        <VendorCard vendor={vendor} />
-                    </div>
-                    </CarouselItem>
-                ))}
-                </CarouselContent>
-                <CarouselPrevious className="hidden sm:flex" />
-                <CarouselNext className="hidden sm:flex" />
-            </Carousel>
-        </section>
-      )}
-
     </div>
     <AlertDialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
         <AlertDialogContent>
