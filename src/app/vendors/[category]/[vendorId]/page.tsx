@@ -56,7 +56,7 @@ export default function VendorDetailPage({
 }: {
   params: { category: string; vendorId: string };
 }) {
-  const { vendorId } = params;
+  const { vendorId, category } = params;
   const vendor = vendors.find((v) => v.id === vendorId) as Vendor | undefined;
 
   const { user } = useUser();
@@ -124,6 +124,10 @@ export default function VendorDetailPage({
     color: 'hsl(var(--destructive-foreground))',
     opacity: '0.8',
   };
+
+  const similarVendors = vendors
+    .filter((v) => v.categorySlug === category && v.id !== vendorId)
+    .slice(0, 3);
 
   return (
     <>
@@ -295,8 +299,8 @@ export default function VendorDetailPage({
           </section>
         </div>
 
-        {/* Contact & Booking Card */}
-        <aside className="lg:col-span-1">
+        {/* Sidebar */}
+        <aside className="lg:col-span-1 space-y-8">
           <Card className="sticky top-24 shadow-lg">
             <CardHeader>
               <CardTitle className="font-headline text-2xl">
@@ -367,6 +371,39 @@ export default function VendorDetailPage({
               </Button>
             </CardContent>
           </Card>
+          
+          {similarVendors.length > 0 && (
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Similar Vendors</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    {similarVendors.map(similarVendor => {
+                        const img = getImageById(similarVendor.imageId);
+                        return (
+                            <Link key={similarVendor.id} href={`/vendors/${similarVendor.categorySlug}/${similarVendor.id}`} className="flex items-center gap-4 group">
+                                {img && (
+                                    <Image 
+                                        src={img.imageUrl}
+                                        alt={img.description}
+                                        width={80}
+                                        height={80}
+                                        className="rounded-lg object-cover w-20 h-20"
+                                        data-ai-hint={img.imageHint}
+                                    />
+                                )}
+                                <div className='flex-1'>
+                                    <p className="font-semibold group-hover:underline">{similarVendor.name}</p>
+                                    <p className="text-sm text-muted-foreground">{similarVendor.location}</p>
+                                    <p className="text-sm text-muted-foreground">{similarVendor.priceRange}</p>
+                                </div>
+                            </Link>
+                        )
+                    })}
+                </CardContent>
+            </Card>
+          )}
+
         </aside>
       </div>
     </div>
