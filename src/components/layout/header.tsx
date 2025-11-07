@@ -82,14 +82,16 @@ export function Header() {
         <NavigationMenu className="hidden md:flex">
           <NavigationMenuList>
             <NavigationMenuItem>
-              <Link href="/" legacyBehavior passHref>
+              <Link href="/" passHref>
                 <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                   Home
                 </NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuTrigger>Vendors</NavigationMenuTrigger>
+              <Link href="/vendors" passHref>
+                <NavigationMenuTrigger>Vendors</NavigationMenuTrigger>
+              </Link>
               <NavigationMenuContent>
                 <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
                   {vendorMenu.map((component) => (
@@ -105,14 +107,14 @@ export function Header() {
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-               <Link href="/wedding-tips" legacyBehavior passHref>
+               <Link href="/wedding-tips" passHref>
                 <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                   Wedding Tips
                 </NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <Link href="/favorites" legacyBehavior passHref>
+              <Link href="/favorites" passHref>
                 <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                   Favorites
                 </NavigationMenuLink>
