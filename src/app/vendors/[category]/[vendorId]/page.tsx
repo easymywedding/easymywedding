@@ -14,7 +14,8 @@ import {
   Star,
   Mail,
   Instagram,
-  Heart
+  Heart,
+  Edit,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -41,6 +42,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Calendar } from '@/components/ui/calendar';
 import { useState, useEffect } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -49,6 +51,7 @@ import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, setDoc, updateDoc, arrayUnion, arrayRemove } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { VendorCard } from '@/components/vendor-card';
+import { ReviewForm } from '@/components/review-form';
 
 const INITIAL_VISIBLE_PHOTOS = 10;
 
@@ -73,6 +76,7 @@ export default function VendorDetailPage({
   
   const [isFavorite, setIsFavorite] = useState(false);
   const [showLoginDialog, setShowLoginDialog] = useState(false);
+  const [showReviewDialog, setShowReviewDialog] = useState(false);
 
   useEffect(() => {
     if (userData && userData.favoriteVendorIds) {
@@ -114,6 +118,16 @@ export default function VendorDetailPage({
 
   const showMorePhotos = () => {
     setVisiblePhotos(vendor?.galleryImageIds.length || INITIAL_VISIBLE_PHOTOS);
+  };
+
+  const handleReviewSubmit = (reviewData: { rating: number; review: string }) => {
+    console.log("New Review Submitted:", reviewData);
+    // Here you would typically handle the form submission, e.g., save to a database.
+    toast({
+      title: 'Review Submitted!',
+      description: 'Thank you for your feedback.',
+    });
+    setShowReviewDialog(false);
   };
 
   if (!vendor) {
@@ -409,6 +423,28 @@ export default function VendorDetailPage({
                     <MessageCircle className="mr-2 h-4 w-4" /> Chat on WhatsApp
                   </a>
                 </Button>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className='font-headline text-2xl'>Review this vendor</CardTitle>
+                <CardDescription>Share your experience with the community.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                 <Dialog open={showReviewDialog} onOpenChange={setShowReviewDialog}>
+                    <DialogTrigger asChild>
+                        <Button className='w-full'>
+                            <Edit className='mr-2 h-4 w-4'/> Write a Review
+                        </Button>
+                    </DialogTrigger>
+                    <DialogContent className='sm:max-w-md'>
+                        <DialogHeader>
+                            <DialogTitle>Review {vendor.name}</DialogTitle>
+                        </DialogHeader>
+                        <ReviewForm onSubmit={handleReviewSubmit} />
+                    </DialogContent>
+                 </Dialog>
               </CardContent>
             </Card>
           </div>
