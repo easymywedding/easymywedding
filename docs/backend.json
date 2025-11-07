@@ -110,7 +110,9 @@
     "providers": [
       "password",
       "anonymous",
-      "phone"
+      "phone",
+      "google.com",
+      "facebook.com"
     ]
   },
   "firestore": {
