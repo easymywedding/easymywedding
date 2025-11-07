@@ -124,6 +124,7 @@ export const vendors: Vendor[] = [
       { name: 'Anna & Thomas', rating: 5, review: 'From our pre-wedding shoot to the final album, everything was perfect. Thank you Eternal Frames for the beautiful memories!', avatarId: 'avatar-4' }
     ]
   },
+   // Caterers
   {
     id: 'vendor-caterers-1',
     name: 'Taste of Tradition',
@@ -152,6 +153,59 @@ export const vendors: Vendor[] = [
     ]
   },
   {
+    id: 'vendor-caterers-2',
+    name: 'Kochi Kitchen Stories',
+    service: 'Catering',
+    categorySlug: 'catering',
+    priceRange: '₹1,200 - ₹3,000 per plate',
+    contact: 'hello@kochikitchen.com',
+    whatsapp: '918877665544',
+    instagram: 'kochi_kitchen_stories',
+    imageId: 'catering-kochi-1',
+    location: 'Kochi',
+    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 10).toISOString()],
+    rating: 4.7,
+    reviews: 180,
+    experience: '10+ years',
+    about: 'Fusing global trends with local flavors, Kochi Kitchen Stories offers bespoke catering solutions for modern weddings. We specialize in fusion cuisine, interactive food stations, and elegant presentations that will wow your guests.',
+    galleryImageIds: ['gallery-catering-1', 'gallery-catering-2', 'gallery-catering-3', 'gallery-catering-4', 'gallery-catering-5', 'gallery-catering-6'],
+    plans: [
+      { name: 'Fusion Feast', price: '1,500/plate', features: ['4 Starters, 4 Main Courses', 'Live Appam & Stew Counter', 'Curated Dessert Bar', 'Signature Mocktails'] },
+      { name: 'The Global Table', price: '2,500/plate', features: ['Pan-Asian & Continental Menu', 'Live Sushi & Grill Stations', 'Artisanal Cheese Board', 'International Dessert Selection'] }
+    ],
+    reviewsData: [
+      { name: 'Alan & Maria', rating: 5, review: 'The food was out of this world! So creative and delicious. Our guests loved the live sushi station.', avatarId: 'avatar-6' },
+      { name: 'Sunitha R.', rating: 4, review: 'Great presentation and taste. A bit on the expensive side, but the quality is undeniable.', avatarId: 'avatar-1' }
+    ]
+  },
+  {
+    id: 'vendor-caterers-3',
+    name: 'Malabar Culinary Co.',
+    service: 'Catering',
+    categorySlug: 'catering',
+    priceRange: '₹700 - ₹1,800 per plate',
+    contact: 'inquire@malabarcatering.com',
+    whatsapp: '917766554433',
+    instagram: 'malabar_culinary',
+    imageId: 'category-catering',
+    location: 'Kozhikode',
+    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 25).toISOString()],
+    rating: 4.8,
+    reviews: 210,
+    experience: '15+ years',
+    about: 'Specializing in the rich and diverse flavors of Malabar cuisine. From authentic Kozhikodan Biryani to traditional snacks and sweets, we bring the heart of Malabar to your wedding celebration. Our passion is preserving authentic recipes.',
+    galleryImageIds: ['gallery-catering-1', 'gallery-catering-2', 'gallery-catering-3', 'gallery-catering-4', 'gallery-catering-5', 'gallery-catering-6'],
+    plans: [
+      { name: 'Kozhikodan Biryani Feast', price: '850/plate', features: ['Mutton or Chicken Biryani', '3 Non-Veg & 3 Veg Sides', 'Dates Pickle, Raitha, Pappadam', 'Suleimani & Fruit Salad'] },
+      { name: 'Malabar Hi-Tea', price: '700/plate', features: ['Assortment of 10+ Malabar snacks', 'Live Tea/Coffee Counter', 'Unnakaya, Samosa, Pazham Pori', 'Perfect for evening functions'] }
+    ],
+    reviewsData: [
+      { name: 'Faizal K.', rating: 5, review: 'The best biryani I have ever had at a wedding. Truly authentic taste. All our guests from abroad loved it!', avatarId: 'avatar-2' },
+      { name: 'Aiswarya & Ben', rating: 5, review: 'We hired them for our evening reception, and the snacks were a massive hit. Professional service and amazing food.', avatarId: 'avatar-4' }
+    ]
+  },
+  // Venues
+  {
     id: 'vendor-venues-1',
     name: 'Backwater Ripples',
     service: 'Venue',
@@ -179,6 +233,59 @@ export const vendors: Vendor[] = [
     ]
   },
   {
+    id: 'vendor-venues-2',
+    name: 'Le Méridien Kochi',
+    service: 'Venue',
+    categorySlug: 'venues',
+    priceRange: '₹5,00,000 - ₹15,00,000',
+    contact: 'reservations.kochi@lemeridien.com',
+    whatsapp: '919876543211',
+    instagram: 'lemeridienkochi',
+    imageId: 'venue-kochi-1',
+    location: 'Kochi',
+    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 20).toISOString()],
+    rating: 4.9,
+    reviews: 220,
+    experience: '20+ years',
+    about: 'Experience unparalleled luxury and service at Le Méridien Kochi. Our versatile event spaces, including a grand ballroom and serene poolside lawns, can be transformed to create the wedding of your dreams. Our culinary team offers world-class cuisine, and our dedicated event planners ensure a seamless celebration.',
+    galleryImageIds: ['gallery-venue-1', 'gallery-venue-2', 'gallery-venue-5', 'gallery-venue-6', 'gallery-venue-7', 'gallery-venue-8', 'gallery-venue-9', 'gallery-venue-10'],
+    plans: [
+      { name: 'Oman Hall', price: '8,00,000 onwards', features: ['Largest pillar-less hall in Kochi', 'Capacity for 2500 guests', 'State-of-the-art AV equipment', 'Customizable menu options'] },
+      { name: 'Poolside Lawn', price: '5,00,000 onwards', features: ['Romantic outdoor setting', 'Ideal for cocktails and receptions', 'Capacity for 300 guests', 'Live music and entertainment arrangements'] }
+    ],
+    reviewsData: [
+      { name: 'David & Sarah', rating: 5, review: 'Absolutely flawless execution. The staff went above and beyond to make our day special. A truly 5-star experience.', avatarId: 'avatar-2' },
+      { name: 'Priya M.', rating: 5, review: 'The grandeur of the venue is unmatched in Kochi. Perfect for a large, extravagant wedding.', avatarId: 'avatar-4' }
+    ]
+  },
+  {
+    id: 'vendor-venues-3',
+    name: 'The Raviz Kovalam',
+    service: 'Venue',
+    categorySlug: 'venues',
+    priceRange: '₹6,00,000 - ₹20,00,000',
+    contact: 'events.kovalam@theraviz.com',
+    whatsapp: '919876543212',
+    instagram: 'theravizkovalam',
+    imageId: 'venue-tvm-1',
+    location: 'Thiruvananthapuram',
+    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 12).toISOString()],
+    rating: 4.9,
+    reviews: 250,
+    experience: '18+ years',
+    about: 'Perched on a clifftop with panoramic views of the Arabian Sea, The Raviz Kovalam offers a spectacular setting for a destination wedding. Our iconic property combines traditional architecture with modern luxury, providing a unique and unforgettable experience for you and your guests.',
+    galleryImageIds: ['gallery-venue-1', 'gallery-venue-2', 'gallery-venue-5', 'gallery-venue-6', 'gallery-venue-7', 'gallery-venue-8', 'gallery-venue-9', 'gallery-venue-10'],
+    plans: [
+      { name: 'Chessboard Lawn', price: '7,00,000 onwards', features: ['Clifftop venue with ocean views', 'Capacity for 600 guests', 'Perfect for sunset ceremonies', 'World-class catering'] },
+      { name: 'Pandhal Kollam Hall', price: '10,00,000 onwards', features: ['Luxurious indoor hall', 'Capacity for 1000 guests', 'Advanced lighting and sound', 'Dedicated wedding planner'] }
+    ],
+    reviewsData: [
+      { name: 'Arjun & Sneha', rating: 5, review: 'A fairytale wedding venue. The view from the clifftop is breathtaking. The service was impeccable.', avatarId: 'avatar-3' },
+      { name: 'The Menon Family', rating: 5, review: 'We hosted a 3-day wedding here, and it was perfect. The Raviz team handled everything flawlessly.', avatarId: 'avatar-5' }
+    ]
+  },
+  // Makeup Artists
+  {
     id: 'vendor-makeup-1',
     name: 'Glamour by Geetha',
     service: 'Makeup Artist',
@@ -203,6 +310,137 @@ export const vendors: Vendor[] = [
       { name: 'Reshma S.', rating: 5, review: 'Geetha is a magician! She made me look like a dream. The makeup stayed perfect all day, even through all the tears and dancing.', avatarId: 'avatar-1' },
       { name: 'Dr. Aparna', rating: 5, review: 'Extremely professional and hygienic. She understood my skin type and what I wanted perfectly. So happy with her work!', avatarId: 'avatar-2' },
       { name: 'Neethu & Family', rating: 5, review: 'She did makeup for me, my mother, and my sister. We all looked so beautiful. She is so sweet and patient. 10/10 recommend!', avatarId: 'avatar-4' }
+    ]
+  },
+  {
+    id: 'vendor-makeup-2',
+    name: 'Faces by Remya',
+    service: 'Makeup Artist',
+    categorySlug: 'makeup',
+    priceRange: '₹30,000 - ₹80,000',
+    contact: 'facesbyremya@gmail.com',
+    whatsapp: '919876543213',
+    instagram: 'facesbyremya',
+    imageId: 'mua-tvm-1',
+    location: 'Kochi',
+    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 1).toISOString()],
+    rating: 4.8,
+    reviews: 250,
+    experience: '12+ years',
+    about: 'Remya is a celebrated makeup artist known for her versatility and ability to create stunning transformations. She excels in both traditional and contemporary bridal makeup, ensuring each bride looks unique and feels confident. She is an expert in Christian and Hindu bridal looks.',
+    galleryImageIds: ['gallery-mua-1', 'gallery-mua-2', 'gallery-mua-3', 'gallery-mua-4', 'gallery-mua-5', 'gallery-mua-6', 'gallery-mua-7', 'gallery-mua-8', 'gallery-mua-9'],
+    plans: [
+      { name: 'Christian Bridal Makeup', price: '30,000', features: ['Elegant & Natural HD Makeup', 'Hair Styling (Updos, Curls)', 'Saree/Gown Draping Assistance', 'Complimentary trial'] },
+      { name: 'Hindu Bridal Makeup', price: '40,000', features: ['Traditional look with HD Makeup', 'Intricate Hair Styling with Flowers', 'Saree Draping', 'Jewellery Setting Assistance'] }
+    ],
+    reviewsData: [
+      { name: 'Jessica J.', rating: 5, review: 'Remya did my makeup for my wedding, and I looked absolutely flawless. She is a true professional.', avatarId: 'avatar-1' },
+      { name: 'Parvathy', rating: 5, review: 'I loved my traditional bridal look. Remya is very skilled and uses the best products.', avatarId: 'avatar-4' }
+    ]
+  },
+  {
+    id: 'vendor-makeup-3',
+    name: 'Unni\'s Makeover Studio',
+    service: 'Makeup Artist',
+    categorySlug: 'makeup',
+    priceRange: '₹20,000 - ₹60,000',
+    contact: 'unni.makeover@gmail.com',
+    whatsapp: '919876543214',
+    instagram: 'unnismakeover',
+    imageId: 'popular-groom-makeup',
+    location: 'All Kerala',
+    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 16).toISOString()],
+    rating: 4.7,
+    reviews: 180,
+    experience: '7+ years',
+    about: 'Unni\'s Makeover Studio is known for creating modern, fresh, and minimalist bridal looks. We also have a dedicated team for groom styling and makeup, ensuring the couple looks perfectly coordinated. We believe in enhancing natural beauty.',
+    galleryImageIds: ['gallery-mua-1', 'gallery-mua-2', 'gallery-mua-3', 'gallery-mua-4', 'gallery-mua-5', 'gallery-mua-6', 'gallery-mua-7', 'gallery-mua-8', 'gallery-mua-9'],
+    plans: [
+      { name: 'Groom Styling & Makeup', price: '20,000', features: ['Natural-look makeup', 'Hair styling', 'Beard grooming', 'Outfit assistance'] },
+      { name: 'Couple Package (Bride+Groom)', price: '55,000', features: ['HD Bridal Makeup for Bride', 'Groom Styling & Makeup', 'Coordinated look consultation', 'On-site service'] }
+    ],
+    reviewsData: [
+      { name: 'Nikhil & Anju', rating: 5, review: 'Unni and his team did an amazing job for both of us. We looked great together. Highly recommended for couples!', avatarId: 'avatar-3' },
+      { name: 'Varun', rating: 5, review: 'As a groom, I was hesitant about makeup, but Unni made it look so natural and fresh. Felt very confident.', avatarId: 'avatar-2' }
+    ]
+  },
+  // Planners
+  {
+    id: 'vendor-planners-1',
+    name: 'EventMakers Kochi',
+    service: 'Wedding Planner',
+    categorySlug: 'planners',
+    priceRange: '₹1,50,000 - ₹5,00,000',
+    contact: 'contact@eventmakers.com',
+    whatsapp: '919876543215',
+    instagram: 'eventmakers_kochi',
+    imageId: 'planner-kochi-1',
+    location: 'Kochi',
+    bookedDays: [],
+    rating: 4.9,
+    reviews: 150,
+    experience: '10+ years',
+    about: 'From concept to execution, EventMakers Kochi provides end-to-end wedding planning services. Our experienced team handles everything from vendor management to on-day coordination, ensuring a stress-free experience for you. We specialize in large-scale and destination weddings.',
+    galleryImageIds: ['gallery-planner-1', 'gallery-planner-2', 'gallery-planner-3', 'gallery-planner-4', 'gallery-planner-5', 'gallery-planner-6', 'gallery-planner-7', 'gallery-planner-8', 'gallery-planner-9'],
+    plans: [
+      { name: 'Full Wedding Planning', price: '3,00,000 onwards', features: ['Complete Vendor Management', 'Budget Planning & Tracking', 'Decor Design & Execution', 'On-the-day Coordination (Full Team)'] },
+      { name: 'Day-of Coordination', price: '1,50,000 onwards', features: ['Final vendor coordination', 'Timeline creation', 'On-site management on the wedding day', 'Ideal for those who have planned but need execution help'] }
+    ],
+    reviewsData: [
+      { name: 'The Iyer Family', rating: 5, review: 'Hiring EventMakers was the best decision we made. They took care of every single detail. Our daughter\'s wedding was flawless.', avatarId: 'avatar-7' },
+      { name: 'Rohit & Megha', rating: 5, review: 'Stress-free wedding planning is real, thanks to this team! They are professional, creative, and just amazing.', avatarId: 'avatar-6' }
+    ]
+  },
+  {
+    id: 'vendor-planners-2',
+    name: 'Dream-a-Day',
+    service: 'Wedding Planner',
+    categorySlug: 'planners',
+    priceRange: '₹1,00,000 - ₹4,00,000',
+    contact: 'plan@dreamaday.com',
+    whatsapp: '919876543216',
+    instagram: 'dreamaday_planners',
+    imageId: 'category-planners',
+    location: 'All Kerala',
+    bookedDays: [],
+    rating: 4.8,
+    reviews: 120,
+    experience: '8+ years',
+    about: 'We specialize in creating personalized and intimate wedding experiences. Whether you\'re planning a grand celebration or a small gathering, our team will work closely with you to bring your unique vision to life.',
+    galleryImageIds: ['gallery-planner-1', 'gallery-planner-2', 'gallery-planner-3', 'gallery-planner-4', 'gallery-planner-5', 'gallery-planner-6', 'gallery-planner-7', 'gallery-planner-8', 'gallery-planner-9'],
+    plans: [
+      { name: 'Intimate Wedding (50-100 guests)', price: '1,20,000', features: ['Venue & Vendor Selection', 'Decor & Theme Ideation', 'Catering Management', 'Day-of Coordination'] },
+      { name: 'Consultation Package', price: '50,000', features: ['Vendor recommendations', 'Budgeting guidance', 'Timeline creation', '4 consultation sessions'] }
+    ],
+    reviewsData: [
+      { name: 'Anu & Sam', rating: 5, review: 'They perfectly understood our vision for a small, elegant wedding. Everything was beautiful and well-organized.', avatarId: 'avatar-1' },
+      { name: 'George K.', rating: 4, review: 'The consultation package was very helpful. Gave us the right direction to plan our own wedding.', avatarId: 'avatar-2' }
+    ]
+  },
+  {
+    id: 'vendor-planners-3',
+    name: 'Celebrate In Style',
+    service: 'Wedding Planner',
+    categorySlug: 'planners',
+    priceRange: '₹2,00,000 - ₹8,00,000',
+    contact: 'info@celebrateinstyle.com',
+    whatsapp: '919876543217',
+    instagram: 'celebrateinstyle_weddings',
+    imageId: 'gallery-planner-3',
+    location: 'Thiruvananthapuram',
+    bookedDays: [],
+    rating: 4.9,
+    reviews: 180,
+    experience: '15+ years',
+    about: 'With a focus on luxury and grandeur, Celebrate In Style designs and executes high-end weddings. Our expertise lies in creating opulent decor, managing celebrity appearances, and ensuring a seamless, world-class experience.',
+    galleryImageIds: ['gallery-planner-1', 'gallery-planner-2', 'gallery-planner-3', 'gallery-planner-4', 'gallery-planner-5', 'gallery-planner-6', 'gallery-planner-7', 'gallery-planner-8', 'gallery-planner-9'],
+    plans: [
+      { name: 'Luxury Wedding Experience', price: '5,00,000 onwards', features: ['End-to-end planning & execution', 'International vendor sourcing', 'Hospitality & Logistics Management', 'Themed Entertainment Design'] },
+      { name: 'Decor & Design', price: '3,00,000 onwards', features: ['Conceptualization of wedding theme', '3D visualization of decor', 'Execution with premium materials', 'Includes lighting design'] }
+    ],
+    reviewsData: [
+      { name: 'The Pillai Family', rating: 5, review: 'They delivered a wedding that was beyond our wildest dreams. Truly a luxury experience. Every detail was magnificent.', avatarId: 'avatar-5' },
+      { name: 'Sheela', rating: 5, review: 'The decor was breathtaking. It felt like a movie set. Highly recommend them for their design expertise.', avatarId: 'avatar-1' }
     ]
   }
   // ... (rest of the vendors with dates converted to ISO strings)
