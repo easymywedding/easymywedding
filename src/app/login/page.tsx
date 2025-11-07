@@ -473,6 +473,14 @@ const renderSocials = () => (
               {renderSocials()}
             </>
           )}
+           <div className="mt-6 text-center text-sm">
+            <p>
+              Are you a vendor?{' '}
+              <Button asChild variant="link" className="p-0 h-auto">
+                <Link href="/vendor-login">Vendor Login</Link>
+              </Button>
+            </p>
+          </div>
         </CardContent>
       </Card>
       <div id="recaptcha-container"></div>
