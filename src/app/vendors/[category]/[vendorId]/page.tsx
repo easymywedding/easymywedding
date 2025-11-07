@@ -301,109 +301,110 @@ export default function VendorDetailPage({
 
         {/* Sidebar */}
         <aside className="lg:col-span-1 space-y-8">
-          <Card className="sticky top-24 shadow-lg">
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl">
-                Interested? Get in touch!
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant="outline" className="w-full">
-                    <CalendarIcon className="mr-2 h-4 w-4" />
-                    Check Availability
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0">
-                  <Calendar
-                    mode="single"
-                    selected={date}
-                    onSelect={setDate}
-                    initialFocus
-                    modifiers={{ booked: vendor.bookedDays.map(d => new Date(d)) }}
-                    modifiersStyles={{ booked: bookedStyle }}
-                    disabled={(date) =>
-                      vendor.bookedDays.some(
-                        (bookedDate) =>
-                          date.getFullYear() === new Date(bookedDate).getFullYear() &&
-                          date.getMonth() === new Date(bookedDate).getMonth() &&
-                          date.getDate() === new Date(bookedDate).getDate()
-                      )
-                    }
-                  />
-                </PopoverContent>
-              </Popover>
-              <Button asChild className="w-full">
-                <a
-                  href={`mailto:${vendor.contact}`}
-                  aria-label={`Contact ${vendor.name}`}
-                >
-                  <Mail className="mr-2 h-4 w-4" /> Send an Inquiry
-                </a>
-              </Button>
-              {vendor.instagram && (
-                <Button asChild variant="secondary" className="w-full">
+          <div className="sticky top-24 space-y-8">
+            <Card className="shadow-lg">
+              <CardHeader>
+                <CardTitle className="font-headline text-2xl">
+                  Interested? Get in touch!
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button variant="outline" className="w-full">
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      Check Availability
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0">
+                    <Calendar
+                      mode="single"
+                      selected={date}
+                      onSelect={setDate}
+                      initialFocus
+                      modifiers={{ booked: vendor.bookedDays.map(d => new Date(d)) }}
+                      modifiersStyles={{ booked: bookedStyle }}
+                      disabled={(date) =>
+                        vendor.bookedDays.some(
+                          (bookedDate) =>
+                            date.getFullYear() === new Date(bookedDate).getFullYear() &&
+                            date.getMonth() === new Date(bookedDate).getMonth() &&
+                            date.getDate() === new Date(bookedDate).getDate()
+                        )
+                      }
+                    />
+                  </PopoverContent>
+                </Popover>
+                <Button asChild className="w-full">
                   <a
-                    href={`https://instagram.com/${vendor.instagram}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Follow ${vendor.name} on Instagram`}
+                    href={`mailto:${vendor.contact}`}
+                    aria-label={`Contact ${vendor.name}`}
                   >
-                    <Instagram className="mr-2 h-4 w-4" /> Check us on
-                    Instagram
+                    <Mail className="mr-2 h-4 w-4" /> Send an Inquiry
                   </a>
                 </Button>
-              )}
-              <Button
-                asChild
-                variant="secondary"
-                className="w-full bg-green-500 hover:bg-green-600 text-white"
-              >
-                <a
-                  href={`https://wa.me/${vendor.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Contact ${vendor.name} on WhatsApp`}
+                {vendor.instagram && (
+                  <Button asChild variant="secondary" className="w-full">
+                    <a
+                      href={`https://instagram.com/${vendor.instagram}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Follow ${vendor.name} on Instagram`}
+                    >
+                      <Instagram className="mr-2 h-4 w-4" /> Check us on
+                      Instagram
+                    </a>
+                  </Button>
+                )}
+                <Button
+                  asChild
+                  variant="secondary"
+                  className="w-full bg-green-500 hover:bg-green-600 text-white"
                 >
-                  <MessageCircle className="mr-2 h-4 w-4" /> Chat on WhatsApp
-                </a>
-              </Button>
-            </CardContent>
-          </Card>
-          
-          {similarVendors.length > 0 && (
-            <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline text-2xl">Similar Vendors</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    {similarVendors.map(similarVendor => {
-                        const img = getImageById(similarVendor.imageId);
-                        return (
-                            <Link key={similarVendor.id} href={`/vendors/${similarVendor.categorySlug}/${similarVendor.id}`} className="flex items-center gap-4 group">
-                                {img && (
-                                    <Image 
-                                        src={img.imageUrl}
-                                        alt={img.description}
-                                        width={80}
-                                        height={80}
-                                        className="rounded-lg object-cover w-20 h-20"
-                                        data-ai-hint={img.imageHint}
-                                    />
-                                )}
-                                <div className='flex-1'>
-                                    <p className="font-semibold group-hover:underline">{similarVendor.name}</p>
-                                    <p className="text-sm text-muted-foreground">{similarVendor.location}</p>
-                                    <p className="text-sm text-muted-foreground">{similarVendor.priceRange}</p>
-                                </div>
-                            </Link>
-                        )
-                    })}
-                </CardContent>
+                  <a
+                    href={`https://wa.me/${vendor.whatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Contact ${vendor.name} on WhatsApp`}
+                  >
+                    <MessageCircle className="mr-2 h-4 w-4" /> Chat on WhatsApp
+                  </a>
+                </Button>
+              </CardContent>
             </Card>
-          )}
-
+            
+            {similarVendors.length > 0 && (
+              <Card>
+                  <CardHeader>
+                      <CardTitle className="font-headline text-2xl">Similar Vendors</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                      {similarVendors.map(similarVendor => {
+                          const img = getImageById(similarVendor.imageId);
+                          return (
+                              <Link key={similarVendor.id} href={`/vendors/${similarVendor.categorySlug}/${similarVendor.id}`} className="flex items-center gap-4 group">
+                                  {img && (
+                                      <Image 
+                                          src={img.imageUrl}
+                                          alt={img.description}
+                                          width={80}
+                                          height={80}
+                                          className="rounded-lg object-cover w-20 h-20"
+                                          data-ai-hint={img.imageHint}
+                                      />
+                                  )}
+                                  <div className='flex-1'>
+                                      <p className="font-semibold group-hover:underline">{similarVendor.name}</p>
+                                      <p className="text-sm text-muted-foreground">{similarVendor.location}</p>
+                                      <p className="text-sm text-muted-foreground">{similarVendor.priceRange}</p>
+                                  </div>
+                              </Link>
+                          )
+                      })}
+                  </CardContent>
+              </Card>
+            )}
+          </div>
         </aside>
       </div>
     </div>
