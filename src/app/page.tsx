@@ -353,7 +353,7 @@ export default function Home() {
       </section>
 
       {/* Vendor Categories Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-24 bg-white">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">
