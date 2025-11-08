@@ -56,6 +56,19 @@ export default function Home() {
     }
   };
 
+  const simpleVendorCategories = [
+    { name: 'Makeup Artists', slug: 'makeup' },
+    { name: 'Bridal Wear', slug: 'bridal-wear' },
+    { name: 'Caterers', slug: 'catering' },
+    { name: 'Florists', slug: 'decorators' },
+    { name: 'Photographers', slug: 'photographers' },
+    { name: 'Transportation', slug: 'cars' },
+    { name: 'Rentals', slug: 'rental-jewellery' },
+    { name: 'Venues', slug: 'venues' },
+    { name: 'Videographers', slug: 'photographers' },
+    { name: 'Wedding Planners', slug: 'planners' },
+  ];
+
 
   return (
     <div>
@@ -190,7 +203,7 @@ export default function Home() {
               <CardHeader className="p-0">
                 <Image
                   src={getImageById('planning-tool-website')?.imageUrl || ''}
-                  alt="Couple celebrating their wedding"
+                  alt={getImageById('planning-tool-website')?.description || ''}
                   width={600}
                   height={400}
                   className="object-cover w-full h-60 group-hover:scale-105 transition-transform duration-300"
@@ -214,7 +227,7 @@ export default function Home() {
               <CardHeader className="p-0">
                 <Image
                   src={getImageById('planning-tool-checklist')?.imageUrl || ''}
-                  alt="A person checking off items on a list"
+                  alt={getImageById('planning-tool-checklist')?.description || ''}
                   width={600}
                   height={400}
                   className="object-cover w-full h-60 group-hover:scale-105 transition-transform duration-300"
@@ -238,7 +251,7 @@ export default function Home() {
               <CardHeader className="p-0">
                 <Image
                   src={getImageById('planning-tool-real-weddings')?.imageUrl || ''}
-                  alt="A photo album showing wedding pictures"
+                  alt={getImageById('planning-tool-real-weddings')?.description || ''}
                   width={600}
                   height={400}
                   className="object-cover w-full h-60 group-hover:scale-105 transition-transform duration-300"
@@ -358,33 +371,33 @@ export default function Home() {
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">
-              Vendor Categories
+              Build your vendor team
             </h2>
-            <p className="mt-4 text-muted-foreground text-lg">
-              Find exactly who you're looking for.
-            </p>
           </div>
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-            {vendorCategories.filter(vc => !vc.hidden).map((category) => (
-              <Link key={category.name} href={`/vendors/${category.slug}`} className="group">
-                <Card
-                  className="group hover:shadow-lg transition-shadow duration-300 flex flex-col items-center text-center p-6 bg-card h-full"
-                >
-                  <div
-                    className="p-4 rounded-full bg-primary/10 transition-colors group-hover:bg-primary/20"
-                  >
-                    <category.icon
-                      className="w-10 h-10 text-primary"
-                    />
-                  </div>
-                  <CardHeader className="p-4">
-                    <CardTitle className="text-lg font-semibold leading-tight text-card-foreground">
-                      {category.name}
-                    </CardTitle>
-                  </CardHeader>
-                </Card>
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
+            {simpleVendorCategories.map((category) => (
+              <Link
+                key={category.slug}
+                href={`/vendors/${category.slug}`}
+                className="category-button relative group block bg-white p-6 rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
+              >
+                <div className="relative z-10">
+                  <span className="font-semibold text-lg text-foreground group-hover:text-black">
+                    {category.name}
+                  </span>
+                </div>
               </Link>
             ))}
+             <Link
+                href={`/vendors`}
+                className="category-button relative group block bg-white p-6 rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
+              >
+                <div className="relative z-10">
+                  <span className="font-semibold text-lg text-foreground group-hover:text-black">
+                    View All
+                  </span>
+                </div>
+              </Link>
           </div>
         </div>
       </section>

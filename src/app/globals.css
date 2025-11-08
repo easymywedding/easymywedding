@@ -88,4 +88,37 @@
   .text-left .flex {
     justify-content: flex-start;
   }
+
+  .category-button::before,
+  .category-button::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    border-radius: 9999px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 0;
+  }
+
+  .category-button::before {
+    background-color: #ff8c00; /* Orange */
+    transform-origin: top left;
+  }
+
+  .category-button::after {
+    background-color: #ff69b4; /* Pink */
+    transform-origin: bottom right;
+  }
+
+  .category-button:hover::before,
+  .category-button:hover::after {
+    opacity: 0.7;
+  }
+  
+  .category-button:hover span {
+    text-decoration: underline;
+  }
 }
