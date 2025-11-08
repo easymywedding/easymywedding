@@ -353,36 +353,32 @@ export default function Home() {
       </section>
 
       {/* Vendor Categories Section */}
-      <section className="py-16 md:py-24 bg-white">
+      <section className="py-16 md:py-24 pattern-bg">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">
               Build your vendor team
             </h2>
           </div>
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 text-center">
+          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center">
             {vendorCategories.filter(cat => !cat.hidden).map((category) => (
               <Link
                 key={category.slug}
                 href={`/vendors/${category.slug}`}
-                className="category-button relative group block bg-card p-6 rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
+                className="group block bg-background/80 backdrop-blur-sm p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="relative z-10">
-                  <span className="font-semibold text-lg text-foreground transition-colors duration-300">
-                    {category.name}
-                  </span>
-                </div>
+                <span className="font-semibold text-lg text-foreground">
+                  {category.name}
+                </span>
               </Link>
             ))}
              <Link
                 href={`/vendors`}
-                className="category-button relative group block bg-card p-6 rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
+                className="group block bg-background/80 backdrop-blur-sm p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="relative z-10">
-                  <span className="font-semibold text-lg text-foreground transition-colors duration-300">
-                    View All
-                  </span>
-                </div>
+                <span className="font-semibold text-lg text-foreground">
+                  View All
+                </span>
               </Link>
           </div>
         </div>

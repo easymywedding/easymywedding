@@ -113,4 +113,12 @@
   .category-button:hover span {
     color: hsl(var(--primary));
   }
+  .pattern-bg {
+    background-color: hsl(var(--secondary));
+    background-image:
+      radial-gradient(hsl(var(--muted)) 1px, transparent 1px),
+      radial-gradient(hsl(var(--muted)) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+  }
 }
