@@ -94,18 +94,14 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 250%;
-    height: 250%;
+    width: 0;
+    height: 0;
     border-radius: 9999px;
     transform: translate(-50%, -50%);
     opacity: 0;
-    transition: opacity 0.6s ease-in-out, width 0.6s ease-in-out, height 0.6s ease-in-out;
+    transition: opacity 0.3s ease-in-out, width 0.3s ease-in-out, height 0.3s ease-in-out;
     z-index: 0;
-    background-image: 
-      radial-gradient(circle, hsl(var(--primary) / 0.5) 1px, transparent 1px),
-      radial-gradient(circle, hsl(var(--accent) / 0.5) 1px, transparent 1px);
-    background-size: 30px 30px, 40px 40px;
-    background-position: 0 0, 15px 15px;
+    background-color: hsl(var(--primary) / 0.1);
   }
 
   .category-button:hover::before {
@@ -115,6 +111,6 @@
   }
   
   .category-button:hover span {
-    text-decoration: underline;
+    color: hsl(var(--primary));
   }
 }

@@ -56,20 +56,6 @@ export default function Home() {
     }
   };
 
-  const simpleVendorCategories = [
-    { name: 'Makeup Artists', slug: 'makeup' },
-    { name: 'Bridal Wear', slug: 'bridal-wear' },
-    { name: 'Caterers', slug: 'catering' },
-    { name: 'Florists', slug: 'decorators' },
-    { name: 'Photographers', slug: 'photographers' },
-    { name: 'Transportation', slug: 'cars' },
-    { name: 'Rentals', slug: 'rental-jewellery' },
-    { name: 'Venues', slug: 'venues' },
-    { name: 'Videographers', slug: 'photographers' },
-    { name: 'Wedding Planners', slug: 'planners' },
-  ];
-
-
   return (
     <div>
       {/* Hero Section */}
@@ -374,15 +360,15 @@ export default function Home() {
               Build your vendor team
             </h2>
           </div>
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
-            {simpleVendorCategories.map((category) => (
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 text-center">
+            {vendorCategories.filter(cat => !cat.hidden).map((category) => (
               <Link
                 key={category.slug}
                 href={`/vendors/${category.slug}`}
-                className="category-button relative group block bg-white p-6 rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
+                className="category-button relative group block bg-card p-6 rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
               >
                 <div className="relative z-10">
-                  <span className="font-semibold text-lg text-foreground group-hover:text-black">
+                  <span className="font-semibold text-lg text-foreground transition-colors duration-300">
                     {category.name}
                   </span>
                 </div>
@@ -390,10 +376,10 @@ export default function Home() {
             ))}
              <Link
                 href={`/vendors`}
-                className="category-button relative group block bg-white p-6 rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
+                className="category-button relative group block bg-card p-6 rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
               >
                 <div className="relative z-10">
-                  <span className="font-semibold text-lg text-foreground group-hover:text-black">
+                  <span className="font-semibold text-lg text-foreground transition-colors duration-300">
                     View All
                   </span>
                 </div>
