@@ -37,6 +37,24 @@
       "imageHint": "beach wedding"
     },
     {
+      "id": "planning-tool-website",
+      "description": "A happy couple celebrating their wedding, representing a wedding website.",
+      "imageUrl": "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwY291cGxlfGVufDB8fHx8MTc2MjI4MDc0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding couple"
+    },
+    {
+      "id": "planning-tool-checklist",
+      "description": "A person writing on a checklist, symbolizing planning tools.",
+      "imageUrl": "https://images.unsplash.com/photo-1566493729913-a60268311453?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwbGFubmluZyUyMGNoZWNrbGlzdHxlbnwwfHx8fDE3NjIyODA3NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "planning checklist"
+    },
+    {
+      "id": "planning-tool-real-weddings",
+      "description": "A beautifully laid out wedding photo album, representing real wedding stories.",
+      "imageUrl": "https://images.unsplash.com/photo-1627993355489-0036b107e324?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYyMDI2MzYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding album"
+    },
+    {
       "id": "vendor-photographer-1",
       "description": "A photographer capturing a wedding moment.",
       "imageUrl": "https://images.unsplash.com/photo-1661668724998-fd8c24e1cd1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwcGhvdG9ncmFwaGVyfGVufDB8fHx8MTc2MTMyNDAzOHww&ixlib=rb-4.1.0&q=80&w=1080",
@@ -1197,7 +1215,7 @@
     {
       "id": "henna-kochi-1",
       "description": "Mehndi artist from Kochi.",
-      "imageUrl": "https://images.unsplash.com/photo-1694158126913-d8292e675908?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtZWhuZGklMjBhcnRpc3R8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1694158126913-d8292e675908?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtZWhuZGklMjBhcnRpc3R8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "mehndi artist"
     },
     {

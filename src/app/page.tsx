@@ -28,6 +28,9 @@ import {
   ArrowRight,
   ClipboardList,
   Gift,
+  Globe,
+  LayoutList,
+  BookOpen,
   PiggyBank
 } from 'lucide-react';
 import { featuredVendors, weddingThemes, popularSearches, vendorCategories, keralaCities } from '@/lib/data';
@@ -171,49 +174,90 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Wedding Themes Section */}
+      {/* Wedding Planning Tools Section */}
       <section className="bg-card py-16 md:py-24">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">
-              Curated Wedding Themes
+              Your Wedding, Your Way
             </h2>
             <p className="mt-4 text-muted-foreground text-lg">
-              Inspiration for every couple, from timeless traditions to modern
-              chic.
+              Everything you need to plan your perfect wedding with ease.
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-            {weddingThemes.map((theme) => {
-              const themeImage = getImageById(theme.imageId);
-              return (
-                <Card
-                  key={theme.id}
-                  className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300"
-                >
-                  <CardHeader className="p-0">
-                    {themeImage && (
-                      <Image
-                        src={themeImage.imageUrl}
-                        alt={themeImage.description}
-                        width={600}
-                        height={400}
-                        className="object-cover w-full h-60 group-hover:scale-105 transition-transform duration-300"
-                        data-ai-hint={themeImage.imageHint}
-                      />
-                    )}
-                  </CardHeader>
-                  <CardContent className="p-6">
-                    <CardTitle className="font-headline text-2xl text-primary">
-                      {theme.name}
-                    </CardTitle>
-                    <CardDescription className="mt-2">
-                      {theme.description}
-                    </CardDescription>
-                  </CardContent>
-                </Card>
-              );
-            })}
+            <Card className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300">
+              <CardHeader className="p-0">
+                <Image
+                  src={getImageById('planning-tool-website')?.imageUrl || ''}
+                  alt="Couple celebrating their wedding"
+                  width={600}
+                  height={400}
+                  className="object-cover w-full h-60 group-hover:scale-105 transition-transform duration-300"
+                  data-ai-hint={getImageById('planning-tool-website')?.imageHint}
+                />
+              </CardHeader>
+              <CardContent className="p-6">
+                <CardTitle className="font-headline text-2xl flex items-center gap-2">
+                  <Globe className="w-6 h-6 text-primary" />
+                  Build Your Wedding Website
+                </CardTitle>
+                <CardDescription className="mt-2">
+                  Share your story, event details, and gift registry with a beautiful, free website.
+                </CardDescription>
+                <Button asChild className="mt-4" variant="outline">
+                  <Link href="#">Get Started <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                </Button>
+              </CardContent>
+            </Card>
+            <Card className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300">
+              <CardHeader className="p-0">
+                <Image
+                  src={getImageById('planning-tool-checklist')?.imageUrl || ''}
+                  alt="A person checking off items on a list"
+                  width={600}
+                  height={400}
+                  className="object-cover w-full h-60 group-hover:scale-105 transition-transform duration-300"
+                  data-ai-hint={getImageById('planning-tool-checklist')?.imageHint}
+                />
+              </CardHeader>
+              <CardContent className="p-6">
+                <CardTitle className="font-headline text-2xl flex items-center gap-2">
+                  <LayoutList className="w-6 h-6 text-primary" />
+                  Planning Tools & Checklist
+                </CardTitle>
+                <CardDescription className="mt-2">
+                  Stay organized with our comprehensive checklist, budget planner, and guest list manager.
+                </CardDescription>
+                <Button asChild className="mt-4" variant="outline">
+                   <Link href="#">Explore Tools <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                </Button>
+              </CardContent>
+            </Card>
+             <Card className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300">
+              <CardHeader className="p-0">
+                <Image
+                  src={getImageById('planning-tool-real-weddings')?.imageUrl || ''}
+                  alt="A photo album showing wedding pictures"
+                  width={600}
+                  height={400}
+                  className="object-cover w-full h-60 group-hover:scale-105 transition-transform duration-300"
+                  data-ai-hint={getImageById('planning-tool-real-weddings')?.imageHint}
+                />
+              </CardHeader>
+              <CardContent className="p-6">
+                <CardTitle className="font-headline text-2xl flex items-center gap-2">
+                  <BookOpen className="w-6 h-6 text-primary" />
+                  Real Wedding Stories
+                </CardTitle>
+                <CardDescription className="mt-2">
+                  Get inspired by real weddings and discover ideas and vendors from couples just like you.
+                </CardDescription>
+                 <Button asChild className="mt-4" variant="outline">
+                   <Link href="#">See Stories <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                </Button>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
