@@ -202,7 +202,7 @@ export function Header() {
                  <DropdownMenuItem asChild>
                     <Link href="/welcome">
                         <UserIcon className="mr-2 h-4 w-4" />
-                        <span>Complete Your Profile</span>
+                        <span>My Wedding Profile</span>
                     </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
