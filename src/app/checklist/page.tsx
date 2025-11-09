@@ -194,10 +194,10 @@ export default function ChecklistLandingPage() {
     try {
         await createUserWithEmailAndPassword(auth, completeData.email, completeData.password);
         toast({
-            title: 'Account Created!',
-            description: 'Welcome! You can now log in and start planning.',
+            title: 'Welcome aboard!',
+            description: 'You are now logged in and ready to start planning.',
         });
-        router.push('/login');
+        router.push('/');
     } catch (error) {
         let errorMessage = 'An unexpected error occurred.';
         if (error instanceof FirebaseError) {
