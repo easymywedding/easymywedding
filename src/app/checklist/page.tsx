@@ -12,23 +12,23 @@ import { getImageById } from '@/lib/placeholder-images';
 const checklistPreviewItems = [
   {
     text: 'Create initial guest list using our guest list tool',
-    date: '12-18 Months Out',
+    date: 'The Big Picture (12-18 Months Out)',
     imageIds: ['gallery-photographer-7'],
   },
   {
     text: 'Create your wedding website using our designer tool',
-    date: '9-12 Months Out',
+    date: 'Getting Started (9-12 Months Out)',
     imageIds: ['planning-tool-website', 'avatar-5'],
     completed: true,
   },
   {
     text: 'Download the Ease My Wedding App',
-    date: '6-9 Months Out',
+    date: 'The Details (6-9 Months Out)',
     imageIds: ['gallery-card-3'],
   },
    {
     text: 'Book your wedding photographer',
-    date: '9-12 Months Out',
+    date: 'Getting Started (9-12 Months Out)',
     imageIds: ['vendor-photographer-1', 'vendor-photographer-2'],
   },
 ];
