@@ -16,7 +16,7 @@ import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { useUser, useFirestore } from '@/firebase';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, setDoc } from 'firebase/firestore';
 import Image from 'next/image';
 import { getImageById } from '@/lib/placeholder-images';
@@ -27,6 +27,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
+import { useEffect } from 'react';
+import type { UserProfile } from '@/lib/types';
 
 const welcomeFormSchema = z.object({
   brideName: z.string().optional(),
@@ -48,6 +50,9 @@ export default function WelcomePage() {
   const firestore = useFirestore();
 
   const decorativeImage = getImageById('planning-tool-real-weddings');
+  
+  const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userData, isLoading: isUserDataLoading } = useDoc<UserProfile>(userDocRef);
 
   const form = useForm<WelcomeFormValues>({
     resolver: zodResolver(welcomeFormSchema),
@@ -55,6 +60,16 @@ export default function WelcomePage() {
       neededVendors: [],
     },
   });
+
+  useEffect(() => {
+    if (userData) {
+      form.reset({
+        ...userData,
+        weddingDate: userData.weddingDate ? new Date(userData.weddingDate) : undefined,
+      });
+    }
+  }, [userData, form]);
+
 
   const onSubmit = async (values: WelcomeFormValues) => {
     if (!user) {
@@ -90,7 +105,7 @@ export default function WelcomePage() {
     }
   };
 
-  if (isUserLoading) {
+  if (isUserLoading || isUserDataLoading) {
     return <div>Loading...</div>; // Or a proper loading skeleton
   }
 
