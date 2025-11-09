@@ -68,14 +68,13 @@ export default function WelcomePage() {
 
     try {
       const userDocRef = doc(firestore, 'users', user.uid);
-      await setDoc(
-        userDocRef,
-        {
-          ...values,
-          weddingDate: values.weddingDate ? values.weddingDate.toISOString() : null,
-        },
-        { merge: true }
-      );
+      const dataToSave: any = {
+        ...values,
+        weddingDate: values.weddingDate
+          ? values.weddingDate.toISOString()
+          : null,
+      };
+      await setDoc(userDocRef, dataToSave, { merge: true });
       toast({
         title: 'Details Saved!',
         description: 'Your wedding profile has been updated.',
@@ -118,7 +117,7 @@ export default function WelcomePage() {
       <div className="fixed inset-0 z-20 flex items-center justify-center p-4 sm:p-6 md:p-8">
         <div className="w-full max-w-6xl mx-auto rounded-xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 bg-card h-full max-h-[85vh]">
           {/* Left Decorative Panel */}
-          <div className="relative hidden lg:block h-full">
+          <div className="relative hidden lg:block">
             {decorativeImage && (
               <Image
                 src={decorativeImage.imageUrl}
