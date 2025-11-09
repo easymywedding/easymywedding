@@ -49,7 +49,7 @@ export default function WelcomePage() {
     },
   });
 
-  const decorativeImage = getImageById('gallery-prewed-3');
+  const decorativeImage = getImageById('planning-tool-website');
 
   const onSubmit = async (values: WelcomeFormValues) => {
     if (!user) {
@@ -106,33 +106,34 @@ export default function WelcomePage() {
 
   return (
     <div className="w-full min-h-screen bg-muted/40 p-4 flex items-center justify-center">
-      <div className="relative w-full h-full max-w-6xl mx-auto grid lg:grid-cols-2 rounded-xl overflow-hidden shadow-2xl bg-card" style={{maxHeight: '90vh'}}>
+      <div className="relative w-full max-w-6xl mx-auto rounded-xl overflow-hidden shadow-2xl bg-card" style={{height: '90vh'}}>
          <Button variant="ghost" size="icon" className="absolute top-4 right-4 z-30" onClick={handleSkip}>
             <X className="h-5 w-5" />
             <span className="sr-only">Skip and go to homepage</span>
         </Button>
-        {/* Left Decorative Panel */}
-        <div className="relative hidden lg:block">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 z-10"></div>
-          {decorativeImage && (
-            <Image
-              src={decorativeImage.imageUrl}
-              alt={decorativeImage.description}
-              fill
-              className="object-cover"
-              data-ai-hint={decorativeImage.imageHint}
-            />
-          )}
-          <div className="relative z-20 flex flex-col justify-center h-full p-12 text-foreground">
-            <h1 className="font-headline text-5xl font-bold text-white shadow-lg">One last step!</h1>
-            <p className="mt-4 text-lg text-white/90 shadow-md">
-              Add your wedding details for easy, enjoyable planning.
-            </p>
+        <div className="grid lg:grid-cols-2 h-full">
+          {/* Left Decorative Panel */}
+          <div className="relative hidden lg:block h-full">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 z-10"></div>
+            {decorativeImage && (
+              <Image
+                src={decorativeImage.imageUrl}
+                alt={decorativeImage.description}
+                fill
+                className="object-cover"
+                data-ai-hint={decorativeImage.imageHint}
+              />
+            )}
+            <div className="relative z-20 flex flex-col justify-center h-full p-12 text-foreground">
+              <h1 className="font-headline text-5xl font-bold text-white shadow-lg">One last step!</h1>
+              <p className="mt-4 text-lg text-white/90 shadow-md">
+                Add your wedding details for easy, enjoyable planning.
+              </p>
+            </div>
           </div>
-        </div>
 
-        {/* Right Form Panel */}
-        <div className="flex flex-col p-8 md:p-12 h-full overflow-hidden">
+          {/* Right Form Panel */}
+          <div className="flex flex-col p-8 md:p-12 h-full overflow-hidden">
             <div className="flex-shrink-0">
                 <h2 className="font-headline text-3xl font-bold">
                     About You & Your Wedding
@@ -285,10 +286,9 @@ export default function WelcomePage() {
                     </form>
                 </Form>
             </div>
+          </div>
         </div>
       </div>
     </div>
   );
 }
-
-    
