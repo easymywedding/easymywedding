@@ -199,6 +199,13 @@ export function Header() {
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
+                 <DropdownMenuItem asChild>
+                    <Link href="/welcome">
+                        <UserIcon className="mr-2 h-4 w-4" />
+                        <span>Complete Your Profile</span>
+                    </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                     <div className="grid grid-cols-3 gap-2 p-2">
                         {planningTools.map((tool) => (
@@ -218,12 +225,6 @@ export function Header() {
                       <span>Settings</span>
                     </DropdownMenuSubTrigger>
                     <DropdownMenuSubContent>
-                      <DropdownMenuItem asChild>
-                         <Link href="/welcome">
-                            <UserIcon className="mr-2 h-4 w-4" />
-                            <span>Complete Your Profile</span>
-                        </Link>
-                      </DropdownMenuItem>
                       <DropdownMenuItem asChild>
                         <Link href="/settings/privacy-policy">
                           <Shield className="mr-2 h-4 w-4" />
