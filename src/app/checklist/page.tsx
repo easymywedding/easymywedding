@@ -11,25 +11,25 @@ import { getImageById } from '@/lib/placeholder-images';
 
 const checklistPreviewItems = [
   {
-    text: 'Check if your wedding date is on an auspicious day',
-    date: '23 January Planning',
-    imageIds: ['gallery-mua-1', 'gallery-prewed-2'],
-  },
-  {
     text: 'Create initial guest list using our guest list tool',
-    date: '25 January Reception',
+    date: '12-18 Months Out',
     imageIds: ['gallery-photographer-7'],
   },
   {
     text: 'Create your wedding website using our designer tool',
-    date: '5 February Planning',
+    date: '9-12 Months Out',
     imageIds: ['planning-tool-website', 'avatar-5'],
     completed: true,
   },
   {
     text: 'Download the Ease My Wedding App',
-    date: '5 February Planning',
+    date: '6-9 Months Out',
     imageIds: ['gallery-card-3'],
+  },
+   {
+    text: 'Book your wedding photographer',
+    date: '9-12 Months Out',
+    imageIds: ['vendor-photographer-1', 'vendor-photographer-2'],
   },
 ];
 
