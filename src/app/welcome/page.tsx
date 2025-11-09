@@ -22,7 +22,7 @@ import { doc, setDoc } from 'firebase/firestore';
 import Image from 'next/image';
 import { getImageById } from '@/lib/placeholder-images';
 import { vendorCategories } from '@/lib/data';
-import { X } from 'lucide-react';
+import { X, Check, User, Mail } from 'lucide-react';
 
 const welcomeFormSchema = z.object({
   brideName: z.string().optional(),
@@ -36,6 +36,32 @@ const welcomeFormSchema = z.object({
 
 type WelcomeFormValues = z.infer<typeof welcomeFormSchema>;
 
+
+const checklistPreviewItems = [
+  {
+    text: 'Create initial guest list using our guest list tool',
+    date: 'Initial Steps (12-18 Months Out)',
+    imageIds: ['gallery-photographer-7'],
+  },
+  {
+    text: 'Create your wedding website using our designer tool',
+    date: 'Core Planning (9-12 Months Out)',
+    imageIds: ['planning-tool-website', 'avatar-5'],
+    completed: true,
+  },
+  {
+    text: 'Download the Ease My Wedding App',
+    date: 'Final Touches (6-9 Months Out)',
+    imageIds: ['gallery-card-3'],
+  },
+   {
+    text: 'Book your wedding photographer',
+    date: 'Core Planning (9-12 Months Out)',
+    imageIds: ['vendor-photographer-1', 'vendor-photographer-2'],
+  },
+];
+
+
 export default function WelcomePage() {
   const { toast } = useToast();
   const router = useRouter();
@@ -48,8 +74,6 @@ export default function WelcomePage() {
       neededVendors: [],
     },
   });
-
-  const decorativeImage = getImageById('planning-tool-website');
 
   const onSubmit = async (values: WelcomeFormValues) => {
     if (!user) {
@@ -106,34 +130,43 @@ export default function WelcomePage() {
 
   return (
     <div className="w-full min-h-screen bg-muted/40 p-4 flex items-center justify-center">
-      <div className="relative w-full max-w-6xl mx-auto rounded-xl overflow-hidden shadow-2xl bg-card" style={{height: '90vh'}}>
+      <div className="relative w-full max-w-6xl mx-auto rounded-xl overflow-hidden shadow-2xl bg-card">
          <Button variant="ghost" size="icon" className="absolute top-4 right-4 z-30" onClick={handleSkip}>
             <X className="h-5 w-5" />
             <span className="sr-only">Skip and go to homepage</span>
         </Button>
         <div className="grid lg:grid-cols-2 h-full">
           {/* Left Decorative Panel */}
-          <div className="relative hidden lg:block h-full">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 z-10"></div>
-            {decorativeImage && (
-              <Image
-                src={decorativeImage.imageUrl}
-                alt={decorativeImage.description}
-                fill
-                className="object-cover"
-                data-ai-hint={decorativeImage.imageHint}
-              />
-            )}
-            <div className="relative z-20 flex flex-col justify-center h-full p-12 text-foreground">
-              <h1 className="font-headline text-5xl font-bold text-white shadow-lg">One last step!</h1>
-              <p className="mt-4 text-lg text-white/90 shadow-md">
-                Add your wedding details for easy, enjoyable planning.
-              </p>
+          <div className="relative hidden lg:flex flex-col justify-center h-full p-12 bg-gradient-to-br from-primary/20 to-secondary/20">
+              <div className="relative z-20 text-foreground mb-12">
+                <h1 className="font-headline text-5xl font-bold text-white shadow-lg">One last step!</h1>
+                <p className="mt-4 text-lg text-white/90 shadow-md">
+                  Add your wedding details for easy, enjoyable planning.
+                </p>
+              </div>
+              <div className="relative w-full h-auto bg-white/95 backdrop-blur-sm rounded-xl shadow-2xl p-8 space-y-6">
+                {checklistPreviewItems.map((item, index) => (
+                    <div key={index} className="flex items-start gap-4">
+                        <div className={`mt-1 flex-shrink-0 h-6 w-6 rounded-full flex items-center justify-center border-2 ${item.completed ? 'bg-green-500 border-green-500 text-white' : 'border-gray-300'}`}>
+                            {item.completed && <Check className="h-4 w-4" />}
+                        </div>
+                        <div className='flex-grow'>
+                            <p className="font-medium text-foreground">{item.text}</p>
+                            <p className="text-sm text-muted-foreground">{item.date}</p>
+                        </div>
+                        <div className="flex -space-x-2">
+                            {item.imageIds.map(id => {
+                                const img = getImageById(id);
+                                return img ? <Image key={id} src={img.imageUrl} alt={img.description} data-ai-hint={img.imageHint} width={32} height={32} className="h-8 w-8 rounded-full border-2 border-white object-cover" /> : null
+                            })}
+                        </div>
+                    </div>
+                ))}
             </div>
           </div>
 
           {/* Right Form Panel */}
-          <div className="flex flex-col p-8 md:p-12 h-full overflow-hidden">
+          <div className="flex flex-col p-8 md:p-12 h-[90vh]">
             <div className="flex-shrink-0">
                 <h2 className="font-headline text-3xl font-bold">
                     About You & Your Wedding
