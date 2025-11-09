@@ -99,6 +99,29 @@
           "items": {
             "type": "string"
           }
+        },
+        "partnerName": {
+            "type": "string",
+            "description": "The name of the user's partner."
+        },
+        "guestCount": {
+            "type": "number",
+            "description": "The estimated number of wedding guests."
+        },
+        "budget": {
+            "type": "number",
+            "description": "The estimated wedding budget."
+        },
+        "city": {
+            "type": "string",
+            "description": "The city where the wedding will take place."
+        },
+        "neededVendors": {
+            "type": "array",
+            "description": "A list of vendor categories the user still needs for their wedding.",
+            "items": {
+                "type": "string"
+            }
         }
       },
       "required": [

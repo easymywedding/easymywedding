@@ -32,4 +32,9 @@ export interface Vendor {
 export interface UserProfile {
     id: string;
     favoriteVendorIds?: string[];
+    partnerName?: string;
+    guestCount?: number;
+    budget?: number;
+    city?: string;
+    neededVendors?: string[];
 }
