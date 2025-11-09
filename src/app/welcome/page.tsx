@@ -1,4 +1,3 @@
-
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -183,6 +182,7 @@ export default function WelcomePage() {
                                 <FormLabel>Phone Number</FormLabel>
                                 <FormControl>
                                     <Input type="tel" placeholder="Your contact number" {...field} />
+                               
                                 </FormControl>
                                 <FormMessage />
                                 </FormItem>
