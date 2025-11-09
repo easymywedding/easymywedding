@@ -25,7 +25,8 @@ import { vendorCategories } from '@/lib/data';
 import { X } from 'lucide-react';
 
 const welcomeFormSchema = z.object({
-  partnerName: z.string().optional(),
+  brideName: z.string().optional(),
+  groomName: z.string().optional(),
   guestCount: z.coerce.number().optional(),
   budget: z.coerce.number().optional(),
   city: z.string().optional(),
@@ -47,7 +48,7 @@ export default function WelcomePage() {
     },
   });
 
-  const decorativeImage = getImageById('planning-tool-checklist');
+  const decorativeImage = getImageById('planning-tool-website');
 
   const onSubmit = async (values: WelcomeFormValues) => {
     if (!user) {
@@ -64,7 +65,8 @@ export default function WelcomePage() {
       await setDoc(
         userDocRef,
         {
-          partnerName: values.partnerName,
+          brideName: values.brideName,
+          groomName: values.groomName,
           guestCount: values.guestCount,
           budget: values.budget,
           city: values.city,
@@ -140,12 +142,25 @@ export default function WelcomePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <FormField
                   control={form.control}
-                  name="partnerName"
+                  name="brideName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>My Partner's Name</FormLabel>
+                      <FormLabel>Bride's Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="Partner's Name" {...field} />
+                        <Input placeholder="Bride's Name" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
+                  name="groomName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Groom's Name</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Groom's Name" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

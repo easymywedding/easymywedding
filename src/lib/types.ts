@@ -1,4 +1,5 @@
 
+
 export interface Vendor {
   id: string;
   name: string;
@@ -32,7 +33,8 @@ export interface Vendor {
 export interface UserProfile {
     id: string;
     favoriteVendorIds?: string[];
-    partnerName?: string;
+    brideName?: string;
+    groomName?: string;
     guestCount?: number;
     budget?: number;
     city?: string;
