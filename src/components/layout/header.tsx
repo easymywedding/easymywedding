@@ -193,7 +193,7 @@ export function Header() {
                         {user.displayName || user.email}
                         </p>
                         <p className="text-xs leading-none text-muted-foreground">
-                        Just Said Yes
+                        your perfect choice
                         </p>
                     </div>
                   </div>
