@@ -21,12 +21,17 @@ import { doc, setDoc } from 'firebase/firestore';
 import Image from 'next/image';
 import { getImageById } from '@/lib/placeholder-images';
 import { vendorCategories } from '@/lib/data';
-import { X } from 'lucide-react';
+import { CalendarIcon, X } from 'lucide-react';
 import HomePage from '@/app/page';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
 
 const welcomeFormSchema = z.object({
   brideName: z.string().optional(),
   groomName: z.string().optional(),
+  weddingDate: z.date().optional(),
   phone: z.string().optional(),
   guestCount: z.coerce.number().optional(),
   budget: z.coerce.number().optional(),
@@ -66,13 +71,8 @@ export default function WelcomePage() {
       await setDoc(
         userDocRef,
         {
-          brideName: values.brideName,
-          groomName: values.groomName,
-          phone: values.phone,
-          guestCount: values.guestCount,
-          budget: values.budget,
-          city: values.city,
-          neededVendors: values.neededVendors,
+          ...values,
+          weddingDate: values.weddingDate ? values.weddingDate.toISOString() : null,
         },
         { merge: true }
       );
@@ -194,6 +194,49 @@ export default function WelcomePage() {
                         )}
                       />
                     </div>
+                    
+                    <FormField
+                      control={form.control}
+                      name="weddingDate"
+                      render={({ field }) => (
+                        <FormItem className="flex flex-col">
+                          <FormLabel>Wedding Date</FormLabel>
+                          <Popover>
+                            <PopoverTrigger asChild>
+                              <FormControl>
+                                <Button
+                                  variant={'outline'}
+                                  className={cn(
+                                    'w-full pl-3 text-left font-normal',
+                                    !field.value && 'text-muted-foreground'
+                                  )}
+                                >
+                                  {field.value ? (
+                                    format(field.value, 'PPP')
+                                  ) : (
+                                    <span>Pick a date</span>
+                                  )}
+                                  <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                </Button>
+                              </FormControl>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0" align="start">
+                              <Calendar
+                                mode="single"
+                                selected={field.value}
+                                onSelect={field.onChange}
+                                disabled={(date) =>
+                                  date < new Date() || date < new Date('1900-01-01')
+                                }
+                                initialFocus
+                              />
+                            </PopoverContent>
+                          </Popover>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
 
                     <FormField
                       control={form.control}
