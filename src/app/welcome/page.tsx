@@ -48,7 +48,7 @@ export default function WelcomePage() {
     },
   });
 
-  const decorativeImage = getImageById('planning-tool-website');
+  const decorativeImage = getImageById('planning-tool-real-weddings');
 
   const onSubmit = async (values: WelcomeFormValues) => {
     if (!user) {
