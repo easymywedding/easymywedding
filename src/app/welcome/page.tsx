@@ -88,6 +88,8 @@ export default function WelcomePage() {
         weddingDate: values.weddingDate
           ? values.weddingDate.toISOString()
           : null,
+        guestCount: values.guestCount || null,
+        budget: values.budget || null,
       };
       await setDoc(userDocRef, dataToSave, { merge: true });
       toast({
@@ -130,7 +132,7 @@ export default function WelcomePage() {
       <div className="fixed inset-0 z-10 bg-background/60 backdrop-blur-sm" />
 
       <div className="fixed inset-0 z-20 flex items-center justify-center p-4 sm:p-6 md:p-8">
-        <div className="w-full max-w-6xl mx-auto rounded-xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 bg-card h-full max-h-[85vh]">
+        <div className="w-full max-w-6xl mx-auto rounded-xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 bg-card max-h-[85vh]">
           {/* Left Decorative Panel */}
           <div className="relative hidden lg:block">
             {decorativeImage && (
@@ -156,7 +158,7 @@ export default function WelcomePage() {
           </div>
 
           {/* Right Form Panel */}
-          <div className="relative flex flex-col text-card-foreground overflow-hidden h-full">
+          <div className="relative flex flex-col text-card-foreground overflow-hidden h-full max-h-[85vh]">
             <Button
               variant="ghost"
               size="icon"
