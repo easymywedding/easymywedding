@@ -121,4 +121,13 @@
     background-size: 40px 40px;
     background-position: 0 0, 20px 20px;
   }
+  .clip-path-checklist-bg {
+    clip-path: ellipse(100% 80% at 90% 20%);
+  }
+
+  @media (max-width: 1024px) {
+    .clip-path-checklist-bg {
+      clip-path: ellipse(150% 80% at 90% 20%);
+    }
+  }
 }

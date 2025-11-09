@@ -1,112 +1,115 @@
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
+'use client';
 
-const checklistItems = [
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Check, User, Mail, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { getImageById } from '@/lib/placeholder-images';
+
+const checklistPreviewItems = [
   {
-    category: "12+ Months Out: Getting Started",
-    tasks: [
-      "Set a wedding budget",
-      "Create a preliminary guest list",
-      "Choose a wedding date and time",
-      "Book your venue(s)",
-      "Hire a wedding planner, if desired",
-      "Research and book your photographer and videographer",
-    ]
-  },
-  {
-    category: "9-12 Months Out: Key Bookings",
-    tasks: [
-      "Book your caterer",
-      "Book your decorator and florist",
-      "Start shopping for your wedding attire",
-      "Book the officiant",
-      "Book your entertainment (DJ/band)",
-      "Arrange transportation",
-    ]
+    text: 'Check if your wedding date is on an auspicious day',
+    date: '23 January Planning',
+    imageIds: ['gallery-mua-1', 'gallery-prewed-2'],
   },
   {
-    category: "6-9 Months Out: Details, Details",
-    tasks: [
-        "Send out Save the Dates",
-        "Book makeup and hair artists",
-        "Purchase wedding rings",
-        "Finalize the guest list",
-        "Launch your wedding website",
-        "Plan your honeymoon",
-    ]
+    text: 'Create initial guest list using our guest list tool',
+    date: '25 January Reception',
+    imageIds: ['gallery-photographer-7'],
   },
   {
-    category: "3-6 Months Out: Finalizing",
-    tasks: [
-        "Order wedding invitations",
-        "Order wedding cake",
-        "Finalize menu with caterer",
-        "Finalize decor and floral arrangements",
-        "Book accommodations for out-of-town guests",
-        "Plan your Sangeet/Mehendi ceremony",
-    ]
+    text: 'Create your wedding website using our designer tool',
+    date: '5 February Planning',
+    imageIds: ['planning-tool-website', 'avatar-5'],
+    completed: true,
   },
-    {
-    category: "1-3 Months Out: The Homestretch",
-    tasks: [
-        "Send out wedding invitations",
-        "Obtain your marriage license",
-        "Have your final dress fitting",
-        "Create a wedding day timeline",
-        "Finalize seating chart",
-        "Confirm details with all vendors",
-    ]
-  },
-    {
-    category: "The Week Of: Almost There!",
-    tasks: [
-        "Pack for your honeymoon",
-        "Delegate wedding-day tasks",
-        "Get a manicure and pedicure",
-        "Assemble a wedding day emergency kit",
-        "Enjoy your pre-wedding celebrations!",
-        "Get a good night's sleep!",
-    ]
+  {
+    text: 'Download the Ease My Wedding App',
+    date: '5 February Planning',
+    imageIds: ['gallery-card-3'],
   },
 ];
 
-export default function ChecklistPage() {
+export default function ChecklistLandingPage() {
   return (
-    <div className="container py-12 md:py-16">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-            <h1 className="font-headline text-4xl md:text-5xl font-bold">
-            Ultimate Wedding Checklist
-            </h1>
-            <p className="mt-4 text-lg text-muted-foreground">
-            Your step-by-step guide to planning a stress-free wedding.
+    <div className="relative overflow-hidden pattern-bg">
+      <div className="absolute inset-0 bg-primary/90 clip-path-checklist-bg"></div>
+      <div className="relative container grid lg:grid-cols-2 gap-12 min-h-[80vh] items-center py-16 md:py-24">
+        {/* Left Side: Form */}
+        <div className="text-background space-y-6">
+          <h1 className="font-headline text-4xl md:text-6xl font-bold">
+            Your wedding checklist
+          </h1>
+          <p className="text-lg md:text-xl text-primary-foreground/80 max-w-lg">
+            Keep your wedding plans under control with our free, customisable
+            checklist. Manage your tasks anytime and anywhere.
+          </p>
+
+          <Card className="bg-background/90 text-foreground backdrop-blur-sm p-6 md:p-8 !mt-10">
+            <h3 className="text-lg font-semibold mb-4">GET STARTED:</h3>
+            <form className="grid sm:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="name">Name and surname</Label>
+                <div className="relative">
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input id="name" placeholder="Anjali & Rohan" className="pl-9" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    className="pl-9"
+                  />
+                </div>
+              </div>
+              <div className="sm:col-span-2">
+                <Button type="submit" size="lg" className="w-full mt-2">
+                  Start planning
+                </Button>
+              </div>
+            </form>
+            <p className="text-center text-sm text-muted-foreground mt-6">
+              Already have an account?{' '}
+              <Link
+                href="/login"
+                className="font-semibold text-primary hover:underline"
+              >
+                Log in
+              </Link>
             </p>
+          </Card>
         </div>
-        <Accordion type="single" collapsible className="w-full" defaultValue="item-0">
-            {checklistItems.map((section, index) => (
-                <AccordionItem key={index} value={`item-${index}`}>
-                    <AccordionTrigger className="text-xl font-semibold text-left">{section.category}</AccordionTrigger>
-                    <AccordionContent className="text-base text-muted-foreground">
-                        <div className="space-y-4 pt-4">
-                        {section.tasks.map((task, taskIndex) => (
-                            <div key={taskIndex} className="flex items-center gap-3">
-                                <Checkbox id={`task-${index}-${taskIndex}`} className="h-5 w-5"/>
-                                <label htmlFor={`task-${index}-${taskIndex}`} className="text-base font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                                    {task}
-                                </label>
-                            </div>
-                        ))}
+
+        {/* Right Side: Visual Preview */}
+        <div className="relative hidden lg:flex justify-center items-center h-full">
+            <div className="relative w-[450px] h-auto bg-white/95 backdrop-blur-sm rounded-xl shadow-2xl p-8 space-y-6">
+                {checklistPreviewItems.map((item, index) => (
+                    <div key={index} className="flex items-start gap-4">
+                        <div className={`mt-1 flex-shrink-0 h-6 w-6 rounded-full flex items-center justify-center border-2 ${item.completed ? 'bg-green-500 border-green-500 text-white' : 'border-gray-300'}`}>
+                            {item.completed && <Check className="h-4 w-4" />}
                         </div>
-                    </AccordionContent>
-                </AccordionItem>
-            ))}
-        </Accordion>
+                        <div className='flex-grow'>
+                            <p className="font-medium text-foreground">{item.text}</p>
+                            <p className="text-sm text-muted-foreground">{item.date}</p>
+                        </div>
+                        <div className="flex -space-x-2">
+                            {item.imageIds.map(id => {
+                                const img = getImageById(id);
+                                return img ? <Image key={id} src={img.imageUrl} alt={img.description} data-ai-hint={img.imageHint} width={32} height={32} className="h-8 w-8 rounded-full border-2 border-white object-cover" /> : null
+                            })}
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
       </div>
     </div>
   );

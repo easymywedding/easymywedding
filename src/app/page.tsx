@@ -31,7 +31,8 @@ import {
   Globe,
   LayoutList,
   BookOpen,
-  PiggyBank
+  PiggyBank,
+  Check,
 } from 'lucide-react';
 import { featuredVendors, weddingThemes, popularSearches, vendorCategories, keralaCities } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
@@ -229,7 +230,7 @@ export default function Home() {
                   Stay organized with our comprehensive checklist, budget planner, and guest list manager.
                 </CardDescription>
                 <Button asChild className="mt-4" variant="outline">
-                   <Link href="#">Explore Tools <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                   <Link href="/checklist">Explore Tools <ArrowRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
               </CardContent>
             </Card>
