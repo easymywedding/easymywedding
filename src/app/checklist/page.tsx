@@ -47,9 +47,17 @@ const stepOneSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
 });
 
-const stepTwoSchema = z.object({
-  password: z.string().min(6, { message: 'Password must be at least 6 characters.' }),
-});
+const stepTwoSchema = z
+  .object({
+    password: z
+      .string()
+      .min(6, { message: 'Password must be at least 6 characters.' }),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ['confirmPassword'],
+  });
 
 
 const Step1 = () => {
@@ -129,6 +137,28 @@ const Step2 = () => {
                 </FormItem>
                 )}
             />
+             <FormField
+                control={control}
+                name="confirmPassword"
+                render={({ field }) => (
+                <FormItem>
+                    <Label htmlFor="confirmPassword">Confirm Password</Label>
+                    <div className="relative">
+                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <FormControl>
+                            <Input
+                            id="confirmPassword"
+                            type="password"
+                            placeholder="••••••••"
+                            className="pl-9"
+                            {...field}
+                            />
+                        </FormControl>
+                    </div>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
             <Button type="submit" size="lg" className="w-full mt-2">
                 Create Account & Finish
             </Button>
@@ -150,7 +180,7 @@ export default function ChecklistLandingPage() {
 
   const step2Form = useForm<z.infer<typeof stepTwoSchema>>({
     resolver: zodResolver(stepTwoSchema),
-    defaultValues: { password: '' },
+    defaultValues: { password: '', confirmPassword: '' },
   });
 
   const onStep1Submit = (data: z.infer<typeof stepOneSchema>) => {
