@@ -105,9 +105,9 @@ export default function WelcomePage() {
   }
 
   return (
-    <div className="min-h-screen flex justify-center bg-muted/40 p-4">
-      <div className="relative w-full max-w-6xl mx-auto grid lg:grid-cols-2 rounded-xl overflow-hidden shadow-2xl bg-card">
-         <Button variant="ghost" size="icon" className="absolute top-4 right-4 z-30 lg:hidden" onClick={handleSkip}>
+    <div className="w-full h-screen bg-muted/40 p-4">
+      <div className="relative w-full h-full max-w-6xl mx-auto grid lg:grid-cols-2 rounded-xl overflow-hidden shadow-2xl bg-card">
+         <Button variant="ghost" size="icon" className="absolute top-4 right-4 z-30" onClick={handleSkip}>
             <X className="h-5 w-5" />
             <span className="sr-only">Skip and go to homepage</span>
         </Button>
@@ -132,160 +132,159 @@ export default function WelcomePage() {
         </div>
 
         {/* Right Form Panel */}
-        <div className="p-8 md:p-12 overflow-y-auto">
-          <div className="flex justify-between items-start mb-8">
-              <div>
+        <div className="flex flex-col p-8 md:p-12 overflow-y-auto">
+            <div className="flex-shrink-0">
                 <h2 className="font-headline text-3xl font-bold">
                     About You & Your Wedding
                 </h2>
-                <p className="text-muted-foreground mt-2">
+                <p className="text-muted-foreground mt-2 mb-8">
                     Tell us a bit about your plans to get personalized recommendations.
                 </p>
-              </div>
-              <Button variant="ghost" className="hidden lg:inline-flex" onClick={handleSkip}>Skip for now</Button>
-          </div>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <FormField
-                  control={form.control}
-                  name="brideName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Bride's Name</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Bride's Name" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="groomName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Groom's Name</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Groom's Name" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
+            </div>
+            <div className="flex-grow overflow-y-auto pr-4 -mr-4">
+                <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <FormField
+                        control={form.control}
+                        name="brideName"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Bride's Name</FormLabel>
+                            <FormControl>
+                                <Input placeholder="Bride's Name" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                        <FormField
+                        control={form.control}
+                        name="groomName"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Groom's Name</FormLabel>
+                            <FormControl>
+                                <Input placeholder="Groom's Name" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    </div>
 
-               <FormField
-                  control={form.control}
-                  name="phone"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Phone Number</FormLabel>
-                      <FormControl>
-                        <Input type="tel" placeholder="Your contact number" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                    <FormField
+                        control={form.control}
+                        name="phone"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Phone Number</FormLabel>
+                            <FormControl>
+                                <Input type="tel" placeholder="Your contact number" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
 
-              <div className="space-y-2">
-                <h3 className="text-lg font-medium">Wedding Details</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField
-                    control={form.control}
-                    name="guestCount"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>Number of Guests</FormLabel>
-                        <FormControl>
-                            <Input type="number" placeholder="e.g., 300" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                    />
-                    <FormField
-                    control={form.control}
-                    name="budget"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>Estimated Budget (₹)</FormLabel>
-                        <FormControl>
-                            <Input type="number" placeholder="e.g., 2000000" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                    />
-                    <FormField
-                    control={form.control}
-                    name="city"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>City / Town</FormLabel>
-                        <FormControl>
-                            <Input placeholder="e.g., Malappuram" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                    />
-                </div>
-              </div>
-              
-              <div className="space-y-4">
-                 <h3 className="text-lg font-medium">Which wedding vendors do you still need?</h3>
-                <FormField
-                    control={form.control}
-                    name="neededVendors"
-                    render={() => (
-                        <FormItem>
-                         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                            {vendorCategories.filter(cat => !cat.hidden).map((item) => (
-                                <FormField
-                                key={item.slug}
-                                control={form.control}
-                                name="neededVendors"
-                                render={({ field }) => {
-                                    return (
-                                    <FormItem
+                    <div className="space-y-2">
+                        <h3 className="text-lg font-medium">Wedding Details</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <FormField
+                            control={form.control}
+                            name="guestCount"
+                            render={({ field }) => (
+                                <FormItem>
+                                <FormLabel>Number of Guests</FormLabel>
+                                <FormControl>
+                                    <Input type="number" placeholder="e.g., 300" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                                </FormItem>
+                            )}
+                            />
+                            <FormField
+                            control={form.control}
+                            name="budget"
+                            render={({ field }) => (
+                                <FormItem>
+                                <FormLabel>Estimated Budget (₹)</FormLabel>
+                                <FormControl>
+                                    <Input type="number" placeholder="e.g., 2000000" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                                </FormItem>
+                            )}
+                            />
+                            <FormField
+                            control={form.control}
+                            name="city"
+                            render={({ field }) => (
+                                <FormItem>
+                                <FormLabel>City / Town</FormLabel>
+                                <FormControl>
+                                    <Input placeholder="e.g., Malappuram" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                                </FormItem>
+                            )}
+                            />
+                        </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                        <h3 className="text-lg font-medium">Which wedding vendors do you still need?</h3>
+                        <FormField
+                            control={form.control}
+                            name="neededVendors"
+                            render={() => (
+                                <FormItem>
+                                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                    {vendorCategories.filter(cat => !cat.hidden).map((item) => (
+                                        <FormField
                                         key={item.slug}
-                                        className="flex flex-row items-start space-x-3 space-y-0"
-                                    >
-                                        <FormControl>
-                                        <Checkbox
-                                            checked={field.value?.includes(item.slug)}
-                                            onCheckedChange={(checked) => {
-                                            return checked
-                                                ? field.onChange([...(field.value || []), item.slug])
-                                                : field.onChange(
-                                                    field.value?.filter(
-                                                    (value) => value !== item.slug
-                                                    )
-                                                )
-                                            }}
+                                        control={form.control}
+                                        name="neededVendors"
+                                        render={({ field }) => {
+                                            return (
+                                            <FormItem
+                                                key={item.slug}
+                                                className="flex flex-row items-start space-x-3 space-y-0"
+                                            >
+                                                <FormControl>
+                                                <Checkbox
+                                                    checked={field.value?.includes(item.slug)}
+                                                    onCheckedChange={(checked) => {
+                                                    return checked
+                                                        ? field.onChange([...(field.value || []), item.slug])
+                                                        : field.onChange(
+                                                            field.value?.filter(
+                                                            (value) => value !== item.slug
+                                                            )
+                                                        )
+                                                    }}
+                                                />
+                                                </FormControl>
+                                                <FormLabel className="text-sm font-normal">
+                                                {item.name}
+                                                </FormLabel>
+                                            </FormItem>
+                                            )
+                                        }}
                                         />
-                                        </FormControl>
-                                        <FormLabel className="text-sm font-normal">
-                                        {item.name}
-                                        </FormLabel>
-                                    </FormItem>
-                                    )
-                                }}
-                                />
-                            ))}
-                         </div>
-                        </FormItem>
-                    )}
-                 />
-              </div>
+                                    ))}
+                                </div>
+                                </FormItem>
+                            )}
+                        />
+                    </div>
 
-              <div className="flex justify-end gap-4">
-                <Button type="submit">Save & Continue</Button>
-              </div>
-            </form>
-          </Form>
+                    <div className="flex justify-end gap-4 pt-4">
+                        <Button type="submit">Save & Continue</Button>
+                    </div>
+                    </form>
+                </Form>
+            </div>
         </div>
       </div>
     </div>
