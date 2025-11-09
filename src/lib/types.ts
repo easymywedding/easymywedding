@@ -35,6 +35,7 @@ export interface UserProfile {
     favoriteVendorIds?: string[];
     brideName?: string;
     groomName?: string;
+    phone?: string;
     guestCount?: number;
     budget?: number;
     city?: string;

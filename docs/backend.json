@@ -108,6 +108,10 @@
             "type": "string",
             "description": "The name of the groom."
         },
+        "phone": {
+            "type": "string",
+            "description": "The user's contact phone number."
+        },
         "guestCount": {
             "type": "number",
             "description": "The estimated number of wedding guests."

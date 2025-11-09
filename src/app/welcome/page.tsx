@@ -27,6 +27,7 @@ import { X } from 'lucide-react';
 const welcomeFormSchema = z.object({
   brideName: z.string().optional(),
   groomName: z.string().optional(),
+  phone: z.string().optional(),
   guestCount: z.coerce.number().optional(),
   budget: z.coerce.number().optional(),
   city: z.string().optional(),
@@ -48,7 +49,7 @@ export default function WelcomePage() {
     },
   });
 
-  const decorativeImage = getImageById('planning-tool-real-weddings');
+  const decorativeImage = getImageById('gallery-prewed-3');
 
   const onSubmit = async (values: WelcomeFormValues) => {
     if (!user) {
@@ -67,6 +68,7 @@ export default function WelcomePage() {
         {
           brideName: values.brideName,
           groomName: values.groomName,
+          phone: values.phone,
           guestCount: values.guestCount,
           budget: values.budget,
           city: values.city,
@@ -167,6 +169,20 @@ export default function WelcomePage() {
                   )}
                 />
               </div>
+
+               <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Phone Number</FormLabel>
+                      <FormControl>
+                        <Input type="tel" placeholder="Your contact number" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
               <div className="space-y-2">
                 <h3 className="text-lg font-medium">Wedding Details</h3>
