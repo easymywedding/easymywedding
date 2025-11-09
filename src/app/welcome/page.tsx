@@ -105,14 +105,10 @@ export default function WelcomePage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-muted/40 p-4 relative">
-       <Button variant="ghost" size="icon" className="absolute top-4 right-4 z-10" onClick={handleSkip}>
-            <X className="h-5 w-5" />
-            <span className="sr-only">Skip and go to homepage</span>
-        </Button>
+    <div className="min-h-screen flex items-center justify-center bg-muted/40 p-4">
       <div className="relative w-full max-w-6xl mx-auto grid lg:grid-cols-2 rounded-xl overflow-hidden shadow-2xl bg-card">
         {/* Left Decorative Panel */}
-        <div className="relative hidden lg:block">
+        <div className="relative hidden lg:block h-full">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 z-10"></div>
           {decorativeImage && (
             <Image
@@ -132,7 +128,11 @@ export default function WelcomePage() {
         </div>
 
         {/* Right Form Panel */}
-        <div className="p-8 md:p-12 overflow-y-auto">
+        <div className="relative p-8 md:p-12 overflow-y-auto">
+          <Button variant="ghost" size="icon" className="absolute top-4 right-4 z-10" onClick={handleSkip}>
+                <X className="h-5 w-5" />
+                <span className="sr-only">Skip and go to homepage</span>
+          </Button>
           <h2 className="font-headline text-3xl font-bold mb-2">
             About You & Your Wedding
           </h2>
