@@ -4,7 +4,22 @@ import { Button } from '@/components/ui/button';
 import { NilavilakkuIcon } from '@/components/icons/nilavilakku-icon';
 import { cn } from '@/lib/utils';
 import { Input } from '@/components/ui/input';
-import { Search, Heart, Settings, Shield, Trash2, LifeBuoy } from 'lucide-react';
+import {
+  Search,
+  Heart,
+  Settings,
+  Shield,
+  Trash2,
+  LifeBuoy,
+  User as UserIcon,
+  LogOut,
+  LayoutGrid,
+  Users,
+  Wallet,
+  BookOpen,
+  Globe,
+  Camera,
+} from 'lucide-react';
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -57,6 +72,15 @@ const ListItem = React.forwardRef<
   );
 });
 ListItem.displayName = 'ListItem';
+
+const planningTools = [
+    { name: 'Checklist', href: '/checklist', icon: LayoutGrid },
+    { name: 'Guests', href: '#', icon: Users },
+    { name: 'Budget', href: '#', icon: Wallet },
+    { name: 'Vendors', href: '/vendors', icon: BookOpen },
+    { name: 'Website', href: '#', icon: Globe },
+    { name: 'WedShoots', href: '#', icon: Camera },
+]
 
 export function Header() {
   const { user, isUserLoading } = useUser();
@@ -152,49 +176,79 @@ export function Header() {
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56" align="end" forceMount>
+              <DropdownMenuContent className="w-64" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal">
-                  <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">
-                      {user.displayName}
-                    </p>
-                    <p className="text-xs leading-none text-muted-foreground">
-                      {user.email}
-                    </p>
+                   <div className="flex items-center gap-3">
+                    <Avatar className="h-10 w-10">
+                        <AvatarImage
+                        src={user.photoURL ?? ''}
+                        alt={user.displayName ?? 'User'}
+                        />
+                        <AvatarFallback>
+                        {user.email?.[0].toUpperCase()}
+                        </AvatarFallback>
+                    </Avatar>
+                    <div className="flex flex-col space-y-1">
+                        <p className="text-sm font-medium leading-none">
+                        {user.displayName || user.email}
+                        </p>
+                        <p className="text-xs leading-none text-muted-foreground">
+                        Just Said Yes
+                        </p>
+                    </div>
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                  <DropdownMenuSub>
+                    <div className="grid grid-cols-3 gap-2 p-2">
+                        {planningTools.map((tool) => (
+                            <Link key={tool.name} href={tool.href}>
+                                <div className="flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent text-center">
+                                    <tool.icon className="w-5 h-5 mb-1" />
+                                    <span className="text-xs">{tool.name}</span>
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                 <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
                       <Settings className="mr-2 h-4 w-4" />
                       <span>Settings</span>
                     </DropdownMenuSubTrigger>
                     <DropdownMenuSubContent>
                       <DropdownMenuItem asChild>
+                         <Link href="/welcome">
+                            <UserIcon className="mr-2 h-4 w-4" />
+                            <span>Complete Your Profile</span>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
                         <Link href="/settings/privacy-policy">
                           <Shield className="mr-2 h-4 w-4" />
                           <span>Privacy Policy</span>
                         </Link>
                       </DropdownMenuItem>
+                       <DropdownMenuItem asChild>
+                        <Link href="/settings/customer-support">
+                           <LifeBuoy className="mr-2 h-4 w-4" />
+                          <span>Customer Support</span>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
                       <DropdownMenuItem asChild>
                         <Link href="/settings/delete-account">
                           <Trash2 className="mr-2 h-4 w-4 text-red-500" />
                           <span className="text-red-500">Delete Account</span>
                         </Link>
                       </DropdownMenuItem>
-                      <DropdownMenuItem asChild>
-                        <Link href="/settings/customer-support">
-                           <LifeBuoy className="mr-2 h-4 w-4" />
-                          <span>Customer Support</span>
-                        </Link>
-                      </DropdownMenuItem>
                     </DropdownMenuSubContent>
                   </DropdownMenuSub>
-                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={handleLogout}>
-                  Log out
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Log out</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
