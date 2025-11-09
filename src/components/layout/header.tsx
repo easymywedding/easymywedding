@@ -15,7 +15,7 @@ import {
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
 import { vendorMenu } from '@/lib/data';
-import React from 'react';
+import React, { useState } from 'react';
 import { useUser } from '@/firebase';
 import {
   DropdownMenu,
@@ -31,6 +31,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { getAuth, signOut } from 'firebase/auth';
+import { ChecklistSignupSheet } from '@/components/checklist-signup-sheet';
 
 const ListItem = React.forwardRef<
   React.ElementRef<'a'>,
@@ -60,6 +61,8 @@ ListItem.displayName = 'ListItem';
 
 export function Header() {
   const { user, isUserLoading } = useUser();
+  const [isChecklistSheetOpen, setIsChecklistSheetOpen] = useState(false);
+
 
   const handleLogout = async () => {
     const auth = getAuth();
@@ -107,11 +110,12 @@ export function Header() {
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <Link href="/checklist" legacyBehavior passHref>
-                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                  Checklist
-                </NavigationMenuLink>
-              </Link>
+                <button
+                    onClick={() => setIsChecklistSheetOpen(true)}
+                    className={navigationMenuTriggerStyle()}
+                >
+                    Checklist
+                </button>
             </NavigationMenuItem>
             <NavigationMenuItem>
               <Link href="/favorites" legacyBehavior passHref>
@@ -205,6 +209,7 @@ export function Header() {
           )}
         </div>
       </div>
+      <ChecklistSignupSheet open={isChecklistSheetOpen} onOpenChange={setIsChecklistSheetOpen} />
     </header>
   );
 }
