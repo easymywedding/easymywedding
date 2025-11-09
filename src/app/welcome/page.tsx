@@ -105,10 +105,14 @@ export default function WelcomePage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-muted/40 p-4">
+    <div className="min-h-screen flex justify-center bg-muted/40 p-4">
       <div className="relative w-full max-w-6xl mx-auto grid lg:grid-cols-2 rounded-xl overflow-hidden shadow-2xl bg-card">
+         <Button variant="ghost" size="icon" className="absolute top-4 right-4 z-30 lg:hidden" onClick={handleSkip}>
+            <X className="h-5 w-5" />
+            <span className="sr-only">Skip and go to homepage</span>
+        </Button>
         {/* Left Decorative Panel */}
-        <div className="relative hidden lg:block h-full">
+        <div className="relative hidden lg:block">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 z-10"></div>
           {decorativeImage && (
             <Image
@@ -128,17 +132,18 @@ export default function WelcomePage() {
         </div>
 
         {/* Right Form Panel */}
-        <div className="relative p-8 md:p-12 overflow-y-auto">
-          <Button variant="ghost" size="icon" className="absolute top-4 right-4 z-10" onClick={handleSkip}>
-                <X className="h-5 w-5" />
-                <span className="sr-only">Skip and go to homepage</span>
-          </Button>
-          <h2 className="font-headline text-3xl font-bold mb-2">
-            About You & Your Wedding
-          </h2>
-          <p className="text-muted-foreground mb-8">
-            Tell us a bit about your plans to get personalized recommendations.
-          </p>
+        <div className="p-8 md:p-12 overflow-y-auto">
+          <div className="flex justify-between items-start mb-8">
+              <div>
+                <h2 className="font-headline text-3xl font-bold">
+                    About You & Your Wedding
+                </h2>
+                <p className="text-muted-foreground mt-2">
+                    Tell us a bit about your plans to get personalized recommendations.
+                </p>
+              </div>
+              <Button variant="ghost" className="hidden lg:inline-flex" onClick={handleSkip}>Skip for now</Button>
+          </div>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -277,7 +282,6 @@ export default function WelcomePage() {
               </div>
 
               <div className="flex justify-end gap-4">
-                <Button type="button" variant="ghost" onClick={handleSkip}>Skip for now</Button>
                 <Button type="submit">Save & Continue</Button>
               </div>
             </form>
