@@ -109,7 +109,7 @@ export default function Home() {
                 </Select>
               </div>
               <Button size="lg" className="h-12 w-full md:w-auto px-8" onClick={handleSearch}>
-                Get Started
+                Get Start Planning
               </Button>
             </div>
           </div>
@@ -365,18 +365,18 @@ export default function Home() {
               <Link
                 key={category.slug}
                 href={`/vendors/${category.slug}`}
-                className="group block bg-background/80 backdrop-blur-sm p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                className="group relative block bg-background/80 backdrop-blur-sm p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden category-button"
               >
-                <span className="font-semibold text-lg text-foreground">
+                <span className="relative z-10 font-semibold text-lg text-foreground transition-colors duration-300">
                   {category.name}
                 </span>
               </Link>
             ))}
              <Link
                 href={`/vendors`}
-                className="group block bg-background/80 backdrop-blur-sm p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                className="group relative block bg-background/80 backdrop-blur-sm p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden category-button"
               >
-                <span className="font-semibold text-lg text-foreground">
+                <span className="relative z-10 font-semibold text-lg text-foreground transition-colors duration-300">
                   View All
                 </span>
               </Link>

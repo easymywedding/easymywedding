@@ -10,8 +10,8 @@
     --card-foreground: 30 10% 20%;
     --popover: 20 100% 96%;
     --popover-foreground: 30 10% 20%;
-    --primary: 325 82% 56%;
-    --primary-foreground: 325 82% 96%;
+    --primary: 35 55% 70%;
+    --primary-foreground: 35 55% 10%;
     --secondary: 340 30% 90%;
     --secondary-foreground: 30 10% 20%;
     --muted: 30 30% 94%;
@@ -22,8 +22,8 @@
     --destructive-foreground: 0 0% 100%;
     --border: 30 30% 88%;
     --input: 30 30% 88%;
-    --ring: 325 82% 56%;
-    --chart-1: 325 82% 56%;
+    --ring: 35 55% 70%;
+    --chart-1: 35 55% 70%;
     --chart-2: 45 100% 50%;
     --chart-3: 220 60% 50%;
     --chart-4: 270 60% 70%;
@@ -46,8 +46,8 @@
     --card-foreground: 210 40% 98%;
     --popover: 224 71% 4%;
     --popover-foreground: 210 40% 98%;
-    --primary: 325 82% 56%;
-    --primary-foreground: 325 82% 96%;
+    --primary: 35 55% 70%;
+    --primary-foreground: 35 55% 10%;
     --secondary: 217 33% 17%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217 33% 17%;
@@ -58,8 +58,8 @@
     --destructive-foreground: 210 40% 98%;
     --border: 217 33% 17%;
     --input: 217 33% 17%;
-    --ring: 325 82% 56%;
-    --chart-1: 325 82% 56%;
+    --ring: 35 55% 70%;
+    --chart-1: 35 55% 70%;
     --chart-2: 45 100% 50%;
     --chart-3: 220 70% 60%;
     --chart-4: 270 70% 65%;
@@ -101,13 +101,13 @@
     opacity: 0;
     transition: opacity 0.3s ease-in-out, width 0.3s ease-in-out, height 0.3s ease-in-out;
     z-index: 0;
-    background-color: hsl(var(--primary) / 0.1);
+    background-image: radial-gradient(circle, hsl(var(--primary) / 0.15) 0%, hsl(var(--primary) / 0.05) 70%, transparent 100%);
   }
 
   .category-button:hover::before {
     opacity: 1;
-    width: 100%;
-    height: 100%;
+    width: 150%;
+    height: 150%;
   }
   
   .category-button:hover span {
