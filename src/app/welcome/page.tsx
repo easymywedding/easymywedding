@@ -105,8 +105,8 @@ export default function WelcomePage() {
   }
 
   return (
-    <div className="w-full h-screen bg-muted/40 p-4">
-      <div className="relative w-full h-full max-w-6xl mx-auto grid lg:grid-cols-2 rounded-xl overflow-hidden shadow-2xl bg-card">
+    <div className="w-full min-h-screen bg-muted/40 p-4 flex items-center justify-center">
+      <div className="relative w-full h-full max-w-6xl mx-auto grid lg:grid-cols-2 rounded-xl overflow-hidden shadow-2xl bg-card" style={{maxHeight: '90vh'}}>
          <Button variant="ghost" size="icon" className="absolute top-4 right-4 z-30" onClick={handleSkip}>
             <X className="h-5 w-5" />
             <span className="sr-only">Skip and go to homepage</span>
@@ -132,7 +132,7 @@ export default function WelcomePage() {
         </div>
 
         {/* Right Form Panel */}
-        <div className="flex flex-col p-8 md:p-12 overflow-y-auto">
+        <div className="flex flex-col p-8 md:p-12 h-full overflow-hidden">
             <div className="flex-shrink-0">
                 <h2 className="font-headline text-3xl font-bold">
                     About You & Your Wedding
@@ -279,7 +279,7 @@ export default function WelcomePage() {
                         />
                     </div>
 
-                    <div className="flex justify-end gap-4 pt-4">
+                    <div className="flex justify-end gap-4 pt-4 flex-shrink-0">
                         <Button type="submit">Save & Continue</Button>
                     </div>
                     </form>
@@ -290,3 +290,5 @@ export default function WelcomePage() {
     </div>
   );
 }
+
+    
