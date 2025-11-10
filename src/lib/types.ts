@@ -43,6 +43,18 @@ export interface Vendor {
   }[];
 }
 
+export interface BudgetItem {
+    id: string;
+    name: string;
+    cost: number;
+}
+
+export interface BudgetCategory {
+    id: string;
+    name: string;
+    items: BudgetItem[];
+}
+
 export interface UserProfile {
     id: string;
     favoriteVendorIds?: string[];
@@ -51,7 +63,10 @@ export interface UserProfile {
     weddingDate?: string;
     phone?: string;
     guestCount?: number;
-    budget?: number;
+    budget?: {
+        totalBudget: number;
+        categories: BudgetCategory[];
+    };
     city?: string;
     neededVendors?: string[];
     checklist?: ChecklistCategory[];

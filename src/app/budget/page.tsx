@@ -1,0 +1,279 @@
+'use client';
+
+import { useState, useEffect, useMemo } from 'react';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc, setDoc } from 'firebase/firestore';
+import type { UserProfile, BudgetCategory, BudgetItem } from '@/lib/types';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Plus, Download, Printer } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+import { BudgetDashboard } from '@/components/budget/budget-dashboard';
+import { BudgetCategoryList } from '@/components/budget/budget-category-list';
+import { AddCategoryForm } from '@/components/budget/add-category-form';
+import { AddExpenseForm } from '@/components/budget/add-expense-form';
+import { EditBudgetForm } from '@/components/budget/edit-budget-form';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useRouter } from 'next/navigation';
+
+export default function BudgetPage() {
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const userDocRef = useMemoFirebase(
+    () => (user ? doc(firestore, 'users', user.uid) : null),
+    [user, firestore]
+  );
+  const { data: userData, isLoading: isUserDataLoading } = useDoc<UserProfile>(userDocRef);
+
+  const [categories, setCategories] = useState<BudgetCategory[]>([]);
+  const [totalBudget, setTotalBudget] = useState(0);
+
+  const [isAddCategoryOpen, setIsAddCategoryOpen] = useState(false);
+  const [isAddExpenseOpen, setIsAddExpenseOpen] = useState(false);
+  const [isEditBudgetOpen, setIsEditBudgetOpen] = useState(false);
+  const [editingCategory, setEditingCategory] = useState<BudgetCategory | null>(null);
+
+  useEffect(() => {
+    if (userData) {
+      setCategories(userData.budget?.categories || []);
+      setTotalBudget(userData.budget?.totalBudget || 0);
+    }
+  }, [userData]);
+
+  const totalSpent = useMemo(() => {
+    return categories.reduce((total, category) => {
+      return (
+        total +
+        category.items.reduce((catTotal, item) => catTotal + item.cost, 0)
+      );
+    }, 0);
+  }, [categories]);
+
+  const remainingBudget = totalBudget - totalSpent;
+
+  const handleSaveChanges = async (
+    newCategories: BudgetCategory[],
+    newTotalBudget: number
+  ) => {
+    if (!user || !userDocRef) {
+      toast({
+        variant: 'destructive',
+        title: 'Not logged in',
+        description: 'You must be logged in to save changes.',
+      });
+      return;
+    }
+    try {
+      await setDoc(
+        userDocRef,
+        {
+          budget: {
+            totalBudget: newTotalBudget,
+            categories: newCategories,
+          },
+        },
+        { merge: true }
+      );
+      toast({ title: 'Budget updated successfully!' });
+    } catch (error) {
+      console.error('Error updating budget:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not update budget.',
+      });
+    }
+  };
+
+  const handleSetTotalBudget = (newBudget: number) => {
+    setTotalBudget(newBudget);
+    handleSaveChanges(categories, newBudget);
+    setIsEditBudgetOpen(false);
+  };
+
+  const handleAddCategory = (name: string) => {
+    const newCategory: BudgetCategory = {
+      id: `cat_${Date.now()}`,
+      name,
+      items: [],
+    };
+    const newCategories = [...categories, newCategory];
+    setCategories(newCategories);
+    handleSaveChanges(newCategories, totalBudget);
+    setIsAddCategoryOpen(false);
+  };
+
+  const handleAddExpense = (
+    categoryId: string,
+    name: string,
+    cost: number
+  ) => {
+    const newItem: BudgetItem = {
+      id: `item_${Date.now()}`,
+      name,
+      cost,
+    };
+    const newCategories = categories.map((cat) => {
+      if (cat.id === categoryId) {
+        return { ...cat, items: [...cat.items, newItem] };
+      }
+      return cat;
+    });
+    setCategories(newCategories);
+    handleSaveChanges(newCategories, totalBudget);
+    setIsAddExpenseOpen(false);
+    setEditingCategory(null);
+  };
+  
+  const handleDeleteItem = (categoryId: string, itemId: string) => {
+    const newCategories = categories.map(category => {
+      if (category.id === categoryId) {
+        return {
+          ...category,
+          items: category.items.filter(item => item.id !== itemId)
+        };
+      }
+      return category;
+    });
+    setCategories(newCategories);
+    handleSaveChanges(newCategories, totalBudget);
+  };
+
+  const handleDeleteCategory = (categoryId: string) => {
+    const newCategories = categories.filter(category => category.id !== categoryId);
+    setCategories(newCategories);
+    handleSaveChanges(newCategories, totalBudget);
+  };
+
+
+  const openAddExpenseModal = (category: BudgetCategory) => {
+    setEditingCategory(category);
+    setIsAddExpenseOpen(true);
+  };
+
+  if (isUserLoading || isUserDataLoading) {
+    return (
+      <div className="container py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-1 space-y-8">
+            <Skeleton className="h-64 w-full" />
+            <Skeleton className="h-32 w-full" />
+          </div>
+          <div className="lg:col-span-2 space-y-4">
+            <Skeleton className="h-12 w-48" />
+            <Skeleton className="h-40 w-full" />
+            <Skeleton className="h-40 w-full" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    router.push('/login?redirect=/budget');
+    return null;
+  }
+
+  return (
+    <div className="container py-8 md:py-12">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+        <div>
+          <h1 className="font-headline text-4xl md:text-5xl font-bold">
+            Wedding Budget
+          </h1>
+          <p className="mt-2 text-muted-foreground">
+            Keep track of your expenses and stay on budget.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <Button variant="outline">
+            <Download className="mr-2" /> Download
+          </Button>
+          <Button variant="outline">
+            <Printer className="mr-2" /> Print
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <aside className="lg:col-span-1 lg:sticky top-24 space-y-8">
+          <BudgetDashboard
+            totalBudget={totalBudget}
+            totalSpent={totalSpent}
+            remainingBudget={remainingBudget}
+            categories={categories}
+            onEditBudget={() => setIsEditBudgetOpen(true)}
+          />
+        </aside>
+
+        <main className="lg:col-span-2 space-y-6">
+          <div className="flex justify-end">
+            <Dialog open={isAddCategoryOpen} onOpenChange={setIsAddCategoryOpen}>
+              <DialogTrigger asChild>
+                <Button>
+                  <Plus className="mr-2" /> New Category
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Add a New Budget Category</DialogTitle>
+                </DialogHeader>
+                <AddCategoryForm onSubmit={handleAddCategory} />
+              </DialogContent>
+            </Dialog>
+          </div>
+          <BudgetCategoryList
+            categories={categories}
+            onAddExpense={openAddExpenseModal}
+            onDeleteItem={handleDeleteItem}
+            onDeleteCategory={handleDeleteCategory}
+          />
+        </main>
+      </div>
+
+      {/* Dialog for adding an expense */}
+      <Dialog
+        open={isAddExpenseOpen}
+        onOpenChange={(isOpen) => {
+          if (!isOpen) setEditingCategory(null);
+          setIsAddExpenseOpen(isOpen);
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Add Expense to "{editingCategory?.name}"</DialogTitle>
+          </DialogHeader>
+          {editingCategory && (
+            <AddExpenseForm
+              onSubmit={(name, cost) =>
+                handleAddExpense(editingCategory.id, name, cost)
+              }
+            />
+          )}
+        </DialogContent>
+      </Dialog>
+      
+       {/* Dialog for editing the budget */}
+      <Dialog open={isEditBudgetOpen} onOpenChange={setIsEditBudgetOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Set Your Estimated Budget</DialogTitle>
+          </DialogHeader>
+          <EditBudgetForm
+            currentBudget={totalBudget}
+            onSubmit={handleSetTotalBudget}
+          />
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}

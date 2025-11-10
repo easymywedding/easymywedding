@@ -79,7 +79,7 @@ ListItem.displayName = 'ListItem';
 const planningTools = [
     { name: 'Checklist', href: '/checklist', icon: LayoutGrid, description: 'Stay on track with our ultimate checklist.' },
     { name: 'Guests', href: '#', icon: Users, description: 'Manage your guest list and RSVPs.' },
-    { name: 'Budget', href: '#', icon: Wallet, description: 'Keep your wedding expenses in check.' },
+    { name: 'Budget', href: '/budget', icon: Wallet, description: 'Keep your wedding expenses in check.' },
     { name: 'Vendors', href: '/vendors', icon: BookOpen, description: 'Find and manage your vendor team.' },
     { name: 'Website', href: '#', icon: Globe, description: 'Create your free wedding website.' },
     { name: 'WedShoots', href: '#', icon: Camera, description: 'Collect photos from your guests.' },
@@ -184,7 +184,7 @@ export function Header() {
                       alt={user.displayName ?? 'User'}
                     />
                     <AvatarFallback>
-                      {user.email?.[0].toUpperCase()}
+                      {user.displayName?.[0].toUpperCase() || user.email?.[0].toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
                 </Button>
