@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -49,7 +50,7 @@ export default function WelcomePage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
 
-  const decorativeImage = getImageById('planning-tool-real-weddings');
+  const decorativeImage = getImageById('welcome-couple-holding-hands');
   
   const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userData, isLoading: isUserDataLoading } = useDoc<UserProfile>(userDocRef);
