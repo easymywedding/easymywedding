@@ -45,7 +45,7 @@
     {
       "id": "planning-tool-checklist",
       "description": "A person writing on a checklist, symbolizing planning tools.",
-      "imageUrl": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwcGxhbm5pbmd8ZW58MHx8fHwxNzYyODc3NTk5fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwcGxhbm5pbmd8ZW58MHx8fHwxNzYyODc3NTk5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding planning"
     },
     {
@@ -57,7 +57,7 @@
     {
       "id": "welcome-couple-holding-hands",
       "description": "A bride in a white dress holding a bouquet and holding hands with the groom.",
-      "imageUrl": "https://storage.googleapis.com/stabl-vision-images/4211a7a012a694e9f7a731d102a0b168.png",
+      "imageUrl": "https://storage.googleapis.com/stabl-vision-images/49c8f0003b573a4b64f9f4a01c4021bc.png",
       "imageHint": "couple holding hands"
     },
     {
@@ -69,7 +69,7 @@
     {
       "id": "vendor-photographer-2",
       "description": "A photographer capturing a wedding moment.",
-      "imageUrl": "https://images.unsplash.com/photo-1686294588684-9607a670181c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3ZWRkaW5nJTIwcGhvdG9ncmFwaHl8ZW58MHx8fHwxNzYxNDEwNDUwfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1686294588684-9607a670181c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3ZWRkaW5nJTIwcGhvdG9ncmFwaHl8ZW58MHx8fHwxNzYxNDEwNDUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding photography"
     },
     {
@@ -105,7 +105,7 @@
     {
       "id": "vendor-makeup-1",
       "description": "A bride getting her makeup done.",
-      "imageUrl": "https://images.unsplash.com/flagged/photo-1551854716-8b811be39e7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYxMzc5Njk3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1551854716-8b811be39e7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYxMzc5Njk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "bridal makeup"
     },
     {
@@ -129,7 +129,7 @@
     {
       "id": "vendor-card-1",
       "description": "An elegant wedding invitation.",
-      "imageUrl": "https://images.unsplash.com/photo-1646577132148-bab82662f86c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwaW52aXRhdGlvbnxlbnwwfHx8fDE3NjEzMzg3OTd8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1646577132148-bab82662f86c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwaW52aXRhdGlvbnxlbnwwfHx8fDE3NjEzMzg3OTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding invitation"
     },
     {
@@ -141,7 +141,7 @@
     {
       "id": "vendor-car-1",
       "description": "A decorated vintage wedding car.",
-      "imageUrl": "https://images.unsplash.com/photo-1523371696700-91e21249c0ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3ZWRkaW5nJTIwY2FyfGVufDB8fHx8MTc2MTQyMTQ3OXww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1523371696700-91e21249c0ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3ZWRkaW5nJTIwY2FyfGVufDB8fHx8MTc2MTQyMTQ3OXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding car"
     },
     {
@@ -153,7 +153,7 @@
     {
       "id": "vendor-entertainment-1",
       "description": "A DJ setup at a wedding reception.",
-      "imageUrl": "https://images.unsplash.com/photo-1439539698758-ba2680ecadb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwREp8ZW58MHx8fHwxNzYxNDIyNjk1fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1439539698758-ba2680ecadb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwREp8ZW58MHx8fHwxNzYxNDIyNjk1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding DJ"
     },
     {
@@ -189,13 +189,13 @@
     {
       "id": "popular-catering-service",
       "description": "A wedding catering service setup.",
-      "imageUrl": "https://images.unsplash.com/photo-1562249004-42416e421324?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXRlcmluZyUyMHNlcnZpY2V8ZW58MHx8fHwxNzYxNDE0NzI0fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1562249004-42416e421324?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXRlcmluZyUyMHNlcnZpY2V8ZW58MHx8fHwxNzYxNDE0NzI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "catering service"
     },
     {
       "id": "popular-venues",
       "description": "A beautiful wedding venue.",
-      "imageUrl": "https://images.unsplash.com/photo-1613067532743-33c628bc7e1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d2VkZGluZyUyMHZlbnVlfGVufDB8fHx8MTc2MTQxNDcyNHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1613067532743-33c628bc7e1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d2VkZGluZyUyMHZlbnVlfGVufDB8fHx8MTc2MTQxNDcyNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding venue"
     },
     {
@@ -207,7 +207,7 @@
     {
       "id": "popular-henna-artists",
       "description": "Hands with intricate henna designs.",
-      "imageUrl": "https://images.unsplash.com/photo-1716672042560-c59ebb0805e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZW5uYSUyMGhhbmRzfGVufDB8fHx8MTc2MTQyMTQ4MHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1716672042560-c59ebb0805e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZW5uYSUyMGhhbmRzfGVufDB8fHx8MTc2MTQyMTQ4MHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "henna hands"
     },
     {
@@ -225,25 +225,25 @@
     {
       "id": "category-photographers",
       "description": "A wedding photographer capturing a happy couple.",
-      "imageUrl": "https://images.unsplash.com/photo-1573676048035-9c2a72b6a12a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3ZWRkaW5nJTIwcGhvdG9ncmFwaHl8ZW58MHx8fHwxNzYxNDEwNDUwfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1573676048035-9c2a72b6a12a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3ZWRkaW5nJTIwcGhvdG9ncmFwaHl8ZW58MHx8fHwxNzYxNDEwNDUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding photography"
     },
     {
       "id": "category-makeup",
       "description": "Close-up of a bride with flawless makeup.",
-      "imageUrl": "https://images.unsplash.com/photo-1707576618343-26a1b377ca7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYxMzc5Njk3fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1707576618343-26a1b377ca7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYxMzc5Njk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "bridal makeup"
     },
     {
       "id": "category-pre-wedding",
       "description": "A couple during a pre-wedding photoshoot.",
-      "imageUrl": "https://images.unsplash.com/photo-1758109622006-390faaed04b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwcmUtd2VkZGluZyUyMHNob290fGVufDB8fHx8MTc2MTQxNTE4OXww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1758109622006-390faaed04b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwcmUtd2VkZGluZyUyMHNob290fGVufDB8fHx8MTc2MTQxNTE4OXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pre-wedding shoot"
     },
     {
       "id": "category-planning-decor",
       "description": "An elegantly decorated wedding stage.",
-      "imageUrl": "https://images.unsplash.com/photo-1595436805731-10652dcd9de8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3ZWRkaW5nJTIwZGVjb3J8ZW58MHx8fHwxNzYxMzc5NDg4fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1595436805731-10652dcd9de8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3ZWRkaW5nJTIwZGVjb3J8ZW58MHx8fHwxNzYxMzc5NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding decor"
     },
     {
@@ -255,13 +255,13 @@
     {
       "id": "category-planners",
       "description": "A wedding planner organizing details.",
-      "imageUrl": "https://images.unsplash.com/photo-1560145725-18e738a9a336?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d2VkZGluZyUyMHBsYW5uZXJ8ZW58MHx8fHwxNzYxNDIxNDc5fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1560145725-18e738a9a336?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d2VkZGluZyUyMHBsYW5uZXJ8ZW58MHx8fHwxNzYxNDIxNDc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding planner"
     },
     {
       "id": "category-decor",
       "description": "Elaborate stage decoration for a wedding.",
-      "imageUrl": "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3ZWRkaW5nJTIwZGVjb3JhdGlvbnxlbnwwfHx8fDE3NjEzNzIyNzd8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3ZWRkaW5nJTIwZGVjb3JhdGlvbnxlbnwwfHx8fDE3NjEzNzIyNzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding decoration"
     },
     {
@@ -273,25 +273,25 @@
     {
       "id": "category-gold-diamonds",
       "description": "Exquisite gold and diamond wedding jewellery.",
-      "imageUrl": "https://images.unsplash.com/photo-1650455221359-3aebf920bcc5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z29sZCUyMGpld2VsbGVyeXxlbnwwfHx8fDE3NjE0MjE0Nzl8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1650455221359-3aebf920bcc5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z29sZCUyMGpld2VsbGVyeXxlbnwwfHx8fDE3NjE0MjE0Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "gold jewellery"
     },
     {
       "id": "category-rental-jewellery",
       "description": "A beautiful set of rental jewellery for a bride.",
-      "imageUrl": "https://images.unsplash.com/photo-1557176595-c6fce4b961e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyZW50YWwlMjBqZXdlbGxlcnl8ZW58MHx8fHwxNzYxMzM3NjU0fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1557176595-c6fce4b961e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyZW50YWwlMjBqZXdlbGxlcnl8ZW58MHx8fHwxNzYxMzM3NjU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "rental jewellery"
     },
     {
       "id": "category-rental-dress",
       "description": "A stunning rental wedding dress on a mannequin.",
-      "imageUrl": "https://images.unsplash.com/photo-1649899240929-a19a0dcf02fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZW50YWwlMjBkcmVzc3xlbnwwfHx8fDE3NjE0MjE0Nzl8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1649899240929-a19a0dcf02fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZW50YWwlMjBkcmVzc3xlbnwwfHx8fDE3NjE0MjE0Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "rental dress"
     },
     {
       "id": "category-cakes",
       "description": "A multi-tiered, elaborately decorated wedding cake.",
-      "imageUrl": "https://images.unsplash.com/photo-1655762755958-cc0e10095c24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3ZWRkaW5nJTIwY2FrZXxlbnwwfHx8fDE3NjE0MTU2NDV8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1655762755958-cc0e10095c24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3ZWRkaW5nJTIwY2FrZXxlbnwwfHx8fDE3NjE0MTU2NDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding cake"
     },
     {
@@ -303,49 +303,49 @@
     {
       "id": "category-cars",
       "description": "A decorated vintage car for a wedding.",
-      "imageUrl": "https://images.unsplash.com/photo-1592514313074-794923c98162?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwY2FyfGVufDB8fHx8MTc2MTQyMTQ3OXww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1592514313074-794923c98162?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwY2FyfGVufDB8fHx8MTc2MTQyMTQ3OXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding car"
     },
     {
       "id": "category-entertainment",
       "description": "A live band performing at a wedding reception.",
-      "imageUrl": "https://images.unsplash.com/photo-1541107105007-78dc46003215?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpdmUlMjBiYW5kfGVufDB8fHx8MTc2MTMwMzMwNHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1541107105007-78dc46003215?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpdmUlMjBiYW5kfGVufDB8fHx8MTc2MTMwMzMwNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "live band"
     },
     {
       "id": "category-henna",
       "description": "Intricate henna design on a bride's hands.",
-      "imageUrl": "https://images.unsplash.com/photo-1556614697-e4e00b2233f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxoZW5uYSUyMGFydHxlbnwwfHx8fDE3NjE0MjE0Nzl8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1556614697-e4e00b2233f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxoZW5uYSUyMGFydHxlbnwwfHx8fDE3NjE0MjE0Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "henna art"
     },
     {
       "id": "category-honeymoon",
       "description": "A couple on a beach in the Maldives for their honeymoon.",
-      "imageUrl": "https://images.unsplash.com/photo-1517448061542-ad488589b2ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWxkaXZlcyUyMGhvbWV5bW9vbnxlbnwwfHx8fDE3NjIxOTQ0MDF8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1517448061542-ad488589b2ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWxkaXZlcyUyMGhvbWV5bW9vbnxlbnwwfHx8fDE3NjIxOTQ0MDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "honeymoon maldives"
     },
     {
       "id": "gallery-drone-1",
       "description": "Aerial drone shot of a beach wedding ceremony.",
-      "imageUrl": "https://images.unsplash.com/photo-1582236873531-2e16d5d540d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3ZWRkaW5nJTIwZHJvbmV8ZW58MHx8fHwxNzYyMDI1MjQwfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1582236873531-2e16d5d540d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3ZWRkaW5nJTIwZHJvbmV8ZW58MHx8fHwxNzYyMDI1MjQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding drone"
     },
     {
       "id": "gallery-drone-2",
       "description": "Top-down drone view of a couple on a boat.",
-      "imageUrl": "https://images.unsplash.com/photo-1558236209-645b882d3b3c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3ZWRkaW5nJTIwZHJvbmV8ZW58MHx8fHwxNzYyMDI1MjQwfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1558236209-645b882d3b3c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3ZWRkaW5nJTIwZHJvbmV8ZW58MHx8fHwxNzYyMDI1MjQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding drone"
     },
     {
       "id": "gallery-video-1",
       "description": "Videographer capturing a wedding.",
-      "imageUrl": "https://images.unsplash.com/photo-1542749365-513b632906c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwdmlkZW9ncmFwaHl8ZW58MHx8fHwxNzYyMDI1MzA4fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1542749365-513b632906c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwdmlkZW9ncmFwaHl8ZW58MHx8fHwxNzYyMDI1MzA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding videography"
     },
     {
       "id": "gallery-prewed-1",
       "description": "Couple in a romantic pre-wedding pose in a tea plantation.",
-      "imageUrl": "https://images.unsplash.com/photo-1645484553255-22538a531704?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrZXJhbGElMjBjb3VwbGV8ZW58MHx8fHwxNzYyMDI1Mzc0fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1645484553255-22538a531704?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrZXJhbGElMjBjb3VwbGV8ZW58MHx8fHwxNzYyMDI1Mzc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kerala couple"
     },
     {
@@ -357,19 +357,19 @@
     {
       "id": "gallery-prewed-3",
       "description": "A happy couple laughing together outdoors.",
-      "imageUrl": "https://images.unsplash.com/photo-1601836159679-a17858c89a9f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxpbmRpYW4lMjBjb3VwbGV8ZW58MHx8fHwxNzYyMDI1NDE1fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1601836159679-a17858c89a9f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxpbmRpYW4lMjBjb3VwbGV8ZW58MHx8fHwxNzYyMDI1NDE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "indian couple"
     },
     {
       "id": "gallery-sadhya-1",
       "description": "A close-up of a delicious sadhya meal on a banana leaf.",
-      "imageUrl": "https://images.unsplash.com/photo-1639423401513-4876b5ef35b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrZXJhbGElMjBzYWRoeWF8ZW58MHx8fHwxNzYyMDI1NDg2fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1639423401513-4876b5ef35b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxrZXJhbGElMjBzYWRoeWF8ZW58MHx8fHwxNzYyMDI1NDg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kerala sadhya"
     },
     {
       "id": "gallery-venue-1",
       "description": "A luxurious resort wedding venue by the water.",
-      "imageUrl": "https://images.unsplash.com/photo-1542665952-145c2dbd72c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZXNvcnQlMjB3ZWRkaW5nfGVufDB8fHx8MTc2MjAyNjE0OHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1542665952-145c2dbd72c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZXNvcnQlMjB3ZWRkaW5nfGVufDB8fHx8MTc2MjAyNjE0OHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "resort wedding"
     },
     {
@@ -387,13 +387,13 @@
     {
       "id": "gallery-venue-4",
       "description": "Chairs set up inside a convention center for a wedding.",
-      "imageUrl": "https://images.unsplash.com/photo-1511795409834-ef04bbd51622?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlbXB0eSUyMHdlZGRpbmclMjBoYWxsfGVufDB8fHx8MTc2MjAyNjI3N3ww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1511795409834-ef04bbd51622?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlbXB0eSUyMHdlZGRpbmclMjBoYWxsfGVufDB8fHx8MTc2MjAyNjI3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding hall"
     },
     {
       "id": "gallery-mua-1",
       "description": "A close-up of a South Indian bride's beautiful makeup.",
-      "imageUrl": "https://images.unsplash.com/photo-1693026211298-65ac2243fadc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxicmlkYWwlMjB3ZWFyfGVufDB8fHx8MTc2MTMyNjAyNXww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1693026211298-65ac2243fadc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxicmlkYWwlMjB3ZWFyfGVufDB8fHx8MTc2MTMyNjAyNXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "indian bride"
     },
     {
@@ -405,49 +405,49 @@
     {
       "id": "gallery-mua-3",
       "description": "A handsome Indian groom in traditional wedding attire.",
-      "imageUrl": "https://images.unsplash.com/photo-1629230559981-54625b031267?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBncm9vbXxlbnwwfHx8fDE3NjIwMjYzOTZ8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1629230559981-54625b031267?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBncm9vbXxlbnwwfHx8fDE3NjIwMjYzOTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "indian groom"
     },
     {
       "id": "avatar-1",
       "description": "Avatar of a smiling woman.",
-      "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTQ5MDEzNHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTQ5MDEzNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman portrait"
     },
     {
       "id": "avatar-2",
       "description": "Avatar of a smiling man.",
-      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE0NzAyMTJ8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE0NzAyMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man portrait"
     },
     {
       "id": "avatar-3",
       "description": "Avatar of a person.",
-      "imageUrl": "https://images.unsplash.com/photo-1590086782792-42dd2350140d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE0Mzg3NjJ8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1590086782792-42dd2350140d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE0Mzg3NjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
     },
     {
       "id": "avatar-4",
       "description": "Avatar of a smiling woman.",
-      "imageUrl": "https://images.unsplash.com/photo-1557053908-4793c484d06f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTQ5MDEzNHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1557053908-4793c484d06f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTQ5MDEzNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman portrait"
     },
     {
       "id": "avatar-5",
       "description": "Avatar of a smiling man.",
-      "imageUrl": "https://images.unsplash.com/photo-1636377985931-898218afd306?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE0NzAyMTJ8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1636377985931-898218afd306?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE0NzAyMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man portrait"
     },
     {
       "id": "avatar-6",
       "description": "Avatar of a person.",
-      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYxNDM4NzYyfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYxNDM4NzYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
     },
     {
       "id": "avatar-7",
       "description": "Avatar of a smiling woman.",
-      "imageUrl": "https://images.unsplash.com/photo-1557053908-4793c484d06f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTQ5MDEzNHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1557053908-4793c484d06f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTQ5MDEzNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "woman portrait"
     },
     {
@@ -1101,67 +1101,67 @@
     {
       "id": "venue-kochi-2",
       "description": "Interior of a large hall in Kochi.",
-      "imageUrl": "https://images.unsplash.com/photo-1708580889339-ab098893f6b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxrb2NoaSUyMGhhbGx8ZW58MHx8fHwxNzYxNzY5NDUxfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1708580889339-ab098893f6b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxrb2NoaSUyMGhhbGx8ZW58MHx8fHwxNzYxNzY5NDUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kochi hall"
     },
     {
       "id": "venue-tvm-1",
       "description": "A 5-star hotel exterior in Trivandrum.",
-      "imageUrl": "https://images.unsplash.com/photo-1661777997156-ccac1c9876e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0cml2YW5kcnVtJTIwaG90ZWx8ZW58MHx8fHwxNzYxNzY5NDUyfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1661777997156-ccac1c9876e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0cml2YW5kcnVtJTIwaG90ZWx8ZW58MHx8fHwxNzYxNzY5NDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "trivandrum hotel"
     },
     {
       "id": "venue-tvm-2",
       "description": "A poolside wedding setup in Trivandrum.",
-      "imageUrl": "https://images.unsplash.com/photo-1759954644796-0ed43f06715b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwb29sc2lkZSUyMHdlZGRpbmd8ZW58MHx8fHwxNzYxNzY5NDUyfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1759954644796-0ed43f06715b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwb29sc2lkZSUyMHdlZGRpbmd8ZW58MHx8fHwxNzYxNzY5NDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "poolside wedding"
     },
     {
       "id": "venue-clt-1",
       "description": "Luxury hotel lobby in Calicut.",
-      "imageUrl": "https://images.unsplash.com/photo-1750087021912-584d47472002?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYWxpY3V0JTIwaG90ZWx8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1750087021912-584d47472002?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYWxpY3V0JTIwaG90ZWx8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "calicut hotel"
     },
     {
       "id": "venue-clt-2",
       "description": "Ballroom setup in Calicut hotel.",
-      "imageUrl": "https://images.unsplash.com/photo-1741358709321-97b429e0b857?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYWxpY3V0JTIwYmFsbHJvb218ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1741358709321-97b429e0b857?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYWxpY3V0JTIwYmFsbHJvb218ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "calicut ballroom"
     },
     {
       "id": "venue-tsr-1",
       "description": "Beach resort view in Thrissur.",
-      "imageUrl": "https://images.unsplash.com/photo-1696713750591-7d3be40f8fc2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0aHJpc3N1ciUyMHJlc29ydHxlbnwwfHx8fDE3NjE3Njk5NzR8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1696713750591-7d3be40f8fc2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0aHJpc3N1ciUyMHJlc29ydHxlbnwwfHx8fDE3NjE3Njk5NzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "thrissur resort"
     },
     {
       "id": "venue-tsr-2",
       "description": "Sunset wedding setup at Nattika beach.",
-      "imageUrl": "https://images.unsplash.com/photo-1576694667642-6f289dd54187?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiZWFjaCUyMHdlZGRpbmd8ZW58MHx8fHwxNzYxNzU1NDYwfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1576694667642-6f289dd54187?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiZWFjaCUyMHdlZGRpbmd8ZW58MHx8fHwxNzYxNzU1NDYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "beach wedding"
     },
     {
       "id": "mua-tvm-1",
       "description": "Bridal makeup artist from Trivandrum.",
-      "imageUrl": "https://images.unsplash.com/photo-1684868265715-03e19a3e0e00?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYxNjQ2ODIxfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1684868265715-03e19a3e0e00?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYxNjQ2ODIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "bridal makeup"
     },
     {
       "id": "planner-kochi-1",
       "description": "Wedding planner from Kochi.",
-      "imageUrl": "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3ZWRkaW5nJTIwcGxhbm5lcnxlbnwwfHx8fDE3NjE3Njk5NzN8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3ZWRkaW5nJTIwcGxhbm5lcnxlbnwwfHx8fDE3NjE3Njk5NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding planner"
     },
     {
       "id": "decor-kochi-1",
       "description": "Luxury decor by Kochi decorator.",
-      "imageUrl": "https://images.unsplash.com/photo-1595436805731-10652dcd9de8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3ZWRkaW5nJTIwZGVjb3J8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1595436805731-10652dcd9de8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3ZWRkaW5nJTIwZGVjb3J8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding decor"
     },
     {
       "id": "fashion-kochi-1",
       "description": "Designer bridal wear from Kochi boutique.",
-      "imageUrl": "https://images.unsplash.com/photo-1706741921247-0069d59ff55a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxicmlkYWwlMjB3ZWFyfGVufDB8fHx8MTc2MTc2OTk3M3ww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1706741921247-0069d59ff55a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxicmlkYWwlMjB3ZWFyfGVufDB8fHx8MTc2MTc2OTk3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "bridal wear"
     },
     {
@@ -1173,49 +1173,49 @@
     {
       "id": "jewel-kochi-1",
       "description": "Diamond jewellery from Kochi store.",
-      "imageUrl": "https://images.unsplash.com/photo-1648564585735-19491888545c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGlhbW9uZCUyMGpld2VsbGVyeXxlbnwwfHx8fDE3NjE3Njk5NzN8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1648564585735-19491888545c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGlhbW9uZCUyMGpld2VsbGVyeXxlbnwwfHx8fDE3NjE3Njk5NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "diamond jewellery"
     },
     {
       "id": "jewel-rent-clt-1",
       "description": "Rental jewellery from Calicut.",
-      "imageUrl": "https://images.unsplash.com/photo-1726734448646-f484b6f19919?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZW50YWwlMjBqZXdlbGxlcnl8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1726734448646-f484b6f19919?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZW50YWwlMjBqZXdlbGxlcnl8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "rental jewellery"
     },
     {
       "id": "fashion-rent-kochi-1",
       "description": "Rental designer wear from Kochi.",
-      "imageUrl": "https://images.unsplash.com/photo-1583333001978-8c57d752ce5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyZW50YWwlMjBkcmVzc3xlbnwwfHx8fDE3NjE3Njk5NzN8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1583333001978-8c57d752ce5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyZW50YWwlMjBkcmVzc3xlbnwwfHx8fDE3NjE3Njk5NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "rental dress"
     },
     {
       "id": "fashion-rent-kochi-2",
       "description": "Rental groom suit from Kochi.",
-      "imageUrl": "https://images.unsplash.com/photo-1625502709763-f5f3880c17ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cmVudGFsJTIwc3VpdHxlbnwwfHx8fDE3NjE3Njk5NzN8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1625502709763-f5f3880c17ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cmVudGFsJTIwc3VpdHxlbnwwfHx8fDE3NjE3Njk5NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "rental suit"
     },
     {
       "id": "cake-kochi-1",
       "description": "Modern wedding cake from Kochi.",
-      "imageUrl": "https://images.unsplash.com/photo-1604702433171-33756f3f3825?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwY2FrZXxlbnwwfHx8fDE3NjE2NzY4NDN8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1604702433171-33756f3f3825?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwY2FrZXxlbnwwfHx8fDE3NjE2NzY4NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding cake"
     },
     {
       "id": "card-kochi-1",
       "description": "Digital wedding invite from Kochi.",
-      "imageUrl": "https://images.unsplash.com/photo-1758844899170-2acb3c2aad45?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkaWdpdGFsJTIwaW52aXRlfGVufDB8fHx8MTc2MTc2OTk3M3ww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1758844899170-2acb3c2aad45?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkaWdpdGFsJTIwaW52aXRlfGVufDB8fHx8MTc2MTc2OTk3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "digital invite"
     },
     {
       "id": "car-kochi-1",
       "description": "Luxury wedding car in Kochi.",
-      "imageUrl": "https://images.unsplash.com/photo-1523371696700-91e21249c0ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3ZWRkaW5nJTIwY2FyfGVufDB8fHx8MTc2MTcyMzg1NHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1523371696700-91e21249c0ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3ZWRkaW5nJTIwY2FyfGVufDB8fHx8MTc2MTcyMzg1NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding car"
     },
     {
       "id": "entertainment-kochi-1",
       "description": "String quartet from Kochi.",
-      "imageUrl": "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdHJpbmclMjBxdWFydGV0fGVufDB8fHx8MTc2MTc0NTQ4NXww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdHJpbmclMjBxdWFydGV0fGVufDB8fHx8MTc2MTc0NTQ4NXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "string quartet"
     },
     {
@@ -1233,7 +1233,7 @@
     {
       "id": "catering-kochi-1",
       "description": "Catering service in Kochi.",
-      "imageUrl": "https://images.unsplash.com/photo-1573470571028-a0ca7a723959?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxrb2NoaSUyMGNhdGVyaW5nfGVufDB8fHx8MTc2MTc2OTk3M3ww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1573470571028-a0ca7a723959?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxrb2NoaSUyMGNhdGVyaW5nfGVufDB8fHx8MTc2MTc2OTk3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kochi catering"
     }
   ]
