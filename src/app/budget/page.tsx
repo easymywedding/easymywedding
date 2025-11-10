@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -22,6 +23,16 @@ import { EditBudgetForm } from '@/components/budget/edit-budget-form';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useRouter } from 'next/navigation';
 
+const defaultCategories: Omit<BudgetCategory, 'id'>[] = [
+    { name: 'Venue', items: [] },
+    { name: 'Catering', items: [] },
+    { name: 'Photography & Videography', items: [] },
+    { name: 'Attire & Beauty', items: [] },
+    { name: 'Decor & Florals', items: [] },
+    { name: 'Entertainment', items: [] },
+    { name: 'Invitations & Stationery', items: [] },
+];
+
 export default function BudgetPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
@@ -44,10 +55,25 @@ export default function BudgetPage() {
 
   useEffect(() => {
     if (userData) {
-      setCategories(userData.budget?.categories || []);
-      setTotalBudget(userData.budget?.totalBudget || 0);
+      if (userData.budget) {
+        setCategories(userData.budget.categories || []);
+        setTotalBudget(userData.budget.totalBudget || 0);
+      } else {
+        // If no budget exists, initialize with default categories
+        const initialCategories = defaultCategories.map((cat, index) => ({
+          ...cat,
+          id: `cat_default_${index}_${Date.now()}`,
+        }));
+        setCategories(initialCategories);
+        setTotalBudget(0);
+        // Optionally, save this initial state to Firestore immediately
+        if (user && userDocRef) {
+          handleSaveChanges(initialCategories, 0);
+        }
+      }
     }
-  }, [userData]);
+  }, [userData, user, userDocRef]);
+
 
   const totalSpent = useMemo(() => {
     return categories.reduce((total, category) => {
