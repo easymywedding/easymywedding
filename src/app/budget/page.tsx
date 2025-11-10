@@ -290,10 +290,10 @@ export default function BudgetPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" onClick={handleDownloadPdf}>
+          <Button variant="outline" onClick={handleDownloadPdf} disabled>
             <Download className="mr-2" /> Download
           </Button>
-          <Button variant="outline">
+          <Button variant="outline" disabled>
             <Printer className="mr-2" /> Print
           </Button>
         </div>
