@@ -1,5 +1,3 @@
-
-
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -104,7 +102,7 @@ export default function BudgetPage() {
     doc.setFont('NotoSansDevanagari');
 
     const formatCurrencyForPdf = (amount: number) => {
-      return `₹ ${amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      return `₹ ${amount.toFixed(2)}`;
     };
 
     // Add title
