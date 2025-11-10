@@ -22,16 +22,12 @@ import { AddExpenseForm } from '@/components/budget/add-expense-form';
 import { EditBudgetForm } from '@/components/budget/edit-budget-form';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useRouter } from 'next/navigation';
+import { vendorCategories } from '@/lib/data';
 
-const defaultCategories: Omit<BudgetCategory, 'id'>[] = [
-    { name: 'Venue', items: [] },
-    { name: 'Catering', items: [] },
-    { name: 'Photography & Videography', items: [] },
-    { name: 'Attire & Beauty', items: [] },
-    { name: 'Decor & Florals', items: [] },
-    { name: 'Entertainment', items: [] },
-    { name: 'Invitations & Stationery', items: [] },
-];
+const defaultCategories: Omit<BudgetCategory, 'id'>[] = vendorCategories
+    .filter(vc => !vc.hidden)
+    .map(vc => ({ name: vc.name, items: [] }));
+
 
 export default function BudgetPage() {
   const { user, isUserLoading } = useUser();
