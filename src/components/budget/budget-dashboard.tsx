@@ -12,9 +12,8 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-  ChartConfig,
 } from '@/components/ui/chart';
-import { PieChart, Pie, Cell, Tooltip } from 'recharts';
+import { PieChart, Pie, Cell } from 'recharts';
 import { Button } from '../ui/button';
 import { Edit } from 'lucide-react';
 
@@ -67,7 +66,7 @@ export function BudgetDashboard({
       color: chartColors[index % chartColors.length],
     };
     return acc;
-  }, {} as ChartConfig);
+  }, {} as any);
 
   return (
     <div className="space-y-6">
@@ -116,14 +115,14 @@ export function BudgetDashboard({
               className="mx-auto aspect-square h-[250px]"
             >
               <PieChart>
-                <Tooltip
+                <ChartTooltip
                   cursor={false}
                   content={
                     <ChartTooltipContent
                       hideLabel
                       formatter={(value, name) => (
                         <div className="flex items-center justify-between gap-4 w-full">
-                          <span>{name}</span>
+                          <span>{name as string}</span>
                           <span className="font-bold">{formatCurrency(Number(value))}</span>
                         </div>
                       )}

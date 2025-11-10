@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -24,7 +25,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useRouter } from 'next/navigation';
 import { vendorCategories } from '@/lib/data';
 import jsPDF from 'jspdf';
-import 'jspdf-autotable';
+import autoTable from 'jspdf-autotable';
+import { NotoSansDevanagari } from '@/lib/noto-sans-devanagari';
 
 
 const defaultCategories: Omit<BudgetCategory, 'id'>[] = vendorCategories
@@ -93,18 +95,18 @@ export default function BudgetPage() {
 
   const remainingBudget = totalBudget - totalSpent;
   
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      minimumFractionDigits: 2,
-    }).format(amount);
-  };
-
-
   const handleDownloadPdf = () => {
     const doc = new jsPDF();
-    
+
+    // Add the font to jsPDF
+    doc.addFileToVFS('NotoSansDevanagari-Regular.ttf', NotoSansDevanagari);
+    doc.addFont('NotoSansDevanagari-Regular.ttf', 'NotoSansDevanagari', 'normal');
+    doc.setFont('NotoSansDevanagari');
+
+    const formatCurrencyForPdf = (amount: number) => {
+      return `₹ ${amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    };
+
     // Add title
     doc.setFontSize(22);
     doc.text('Wedding Budget Summary', 14, 20);
@@ -116,10 +118,14 @@ export default function BudgetPage() {
     doc.setFontSize(12);
     doc.setTextColor(0);
     doc.text('Overall Budget', 14, 40);
-    doc.autoTable({
+    autoTable(doc, {
         startY: 45,
         head: [['Total Budget', 'Total Spent', 'Remaining']],
-        body: [[formatCurrency(totalBudget), formatCurrency(totalSpent), formatCurrency(remainingBudget)]],
+        body: [[
+            formatCurrencyForPdf(totalBudget), 
+            formatCurrencyForPdf(totalSpent), 
+            formatCurrencyForPdf(remainingBudget)
+        ]],
         theme: 'striped',
         headStyles: { fillColor: [34, 34, 34] },
     });
@@ -130,19 +136,19 @@ export default function BudgetPage() {
         const categoryTotal = category.items.reduce((sum, item) => sum + item.cost, 0);
         if (category.items.length === 0) return [];
         return [
-            [{ content: category.name, colSpan: 2, styles: { fontStyle: 'bold', fillColor: [230, 230, 230] } }, { content: formatCurrency(categoryTotal), styles: { fontStyle: 'bold', halign: 'right', fillColor: [230, 230, 230] }}],
-            ...category.items.map(item => ['', item.name, {content: formatCurrency(item.cost), styles: {halign: 'right'}}])
+            [{ content: category.name, colSpan: 2, styles: { fontStyle: 'bold', fillColor: [230, 230, 230] } }, { content: formatCurrencyForPdf(categoryTotal), styles: { fontStyle: 'bold', halign: 'right', fillColor: [230, 230, 230] }}],
+            ...category.items.map(item => ['', item.name, {content: formatCurrencyForPdf(item.cost), styles: {halign: 'right'}}])
         ];
     });
     
-    doc.autoTable({
+    autoTable(doc, {
         startY: (doc as any).lastAutoTable.finalY + 15,
         head: [['Category', 'Expense Item', 'Cost']],
         body: tableBody,
         theme: 'grid',
         headStyles: { fillColor: [34, 34, 34] },
         didParseCell: function (data) {
-            if (data.row.raw.length > 0 && data.row.raw[0].colSpan) {
+            if (data.row.raw.length > 0 && (data.row.raw[0] as any).colSpan) {
                 data.cell.styles.fontStyle = 'bold';
             }
         }
