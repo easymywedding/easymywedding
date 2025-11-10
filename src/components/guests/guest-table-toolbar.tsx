@@ -34,7 +34,7 @@ export function GuestTableToolbar({
     "Brother's Friends",
     "Sister's Friends",
   ];
-  const statuses = ['Pending', 'Sent', 'Attending', 'Declined'];
+  const statuses = ['Pending', 'Invited'];
 
   const handleFilterChange = (columnId: string, value: string | null) => {
     table.getColumn(columnId)?.setFilterValue(value);

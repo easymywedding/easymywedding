@@ -39,10 +39,9 @@ export default function GuestsPage() {
   
   const stats = useMemo(() => {
     const total = guests.length;
-    const sent = guests.filter(g => g.status === 'Sent' || g.status === 'Attending' || g.status === 'Declined').length;
-    const attending = guests.filter(g => g.status === 'Attending').length;
-    const pending = total - sent;
-    return { total, sent, attending, pending };
+    const invited = guests.filter(g => g.status === 'Invited').length;
+    const pending = total - invited;
+    return { total, invited, pending, attending: 0 }; // attending is no longer tracked
   }, [guests]);
 
 

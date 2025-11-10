@@ -123,9 +123,7 @@ export function GuestListTable({ data, onDataChange }: GuestListTableProps) {
             <span
               className={cn('h-2 w-2 rounded-full', {
                 'bg-yellow-500': status === 'Pending',
-                'bg-blue-500': status === 'Sent',
-                'bg-green-500': status === 'Attending',
-                'bg-red-500': status === 'Declined',
+                'bg-blue-500': status === 'Invited',
               })}
             />
             {status}

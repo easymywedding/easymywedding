@@ -38,7 +38,7 @@ const formSchema = z.object({
     "Sister's Friends",
   ]),
   side: z.enum(["Bride", "Groom", "Couple"]),
-  status: z.enum(['Pending', 'Sent', 'Attending', 'Declined']),
+  status: z.enum(['Pending', 'Invited']),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -148,9 +148,7 @@ export function AddGuestForm({ onSubmit, defaultValues }: AddGuestFormProps) {
                 </FormControl>
                 <SelectContent>
                   <SelectItem value="Pending">Pending</SelectItem>
-                  <SelectItem value="Sent">Sent</SelectItem>
-                  <SelectItem value="Attending">Attending</SelectItem>
-                  <SelectItem value="Declined">Declined</SelectItem>
+                  <SelectItem value="Invited">Invited</SelectItem>
                 </SelectContent>
               </Select>
               <FormMessage />
