@@ -31,6 +31,11 @@ const formSchema = z.object({
     "Groom's Friend",
     "Mutual Friend",
     'Work Colleague',
+    'Neighbors',
+    "Papa's Friend",
+    "Mom's Friends",
+    "Brother's Friends",
+    "Sister's Friends",
   ]),
   side: z.enum(["Bride", "Groom", "Couple"]),
   status: z.enum(['Pending', 'Sent', 'Attending', 'Declined']),
@@ -95,6 +100,11 @@ export function AddGuestForm({ onSubmit, defaultValues }: AddGuestFormProps) {
                         <SelectItem value="Groom's Friend">Groom's Friend</SelectItem>
                         <SelectItem value="Mutual Friend">Mutual Friend</SelectItem>
                         <SelectItem value="Work Colleague">Work Colleague</SelectItem>
+                        <SelectItem value="Neighbors">Neighbors</SelectItem>
+                        <SelectItem value="Papa's Friend">Papa's Friend</SelectItem>
+                        <SelectItem value="Mom's Friends">Mom's Friends</SelectItem>
+                        <SelectItem value="Brother's Friends">Brother's Friends</SelectItem>
+                        <SelectItem value="Sister's Friends">Sister's Friends</SelectItem>
                     </SelectContent>
                 </Select>
                 <FormMessage />

@@ -28,6 +28,11 @@ export function GuestTableToolbar({
     "Groom's Friend",
     "Mutual Friend",
     'Work Colleague',
+    'Neighbors',
+    "Papa's Friend",
+    "Mom's Friends",
+    "Brother's Friends",
+    "Sister's Friends",
   ];
   const statuses = ['Pending', 'Sent', 'Attending', 'Declined'];
 
