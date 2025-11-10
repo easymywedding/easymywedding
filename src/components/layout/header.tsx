@@ -74,12 +74,12 @@ const ListItem = React.forwardRef<
 ListItem.displayName = 'ListItem';
 
 const planningTools = [
-    { name: 'Checklist', href: '/checklist', icon: LayoutGrid },
-    { name: 'Guests', href: '#', icon: Users },
-    { name: 'Budget', href: '#', icon: Wallet },
-    { name: 'Vendors', href: '/vendors', icon: BookOpen },
-    { name: 'Website', href: '#', icon: Globe },
-    { name: 'WedShoots', href: '#', icon: Camera },
+    { name: 'Checklist', href: '/checklist', icon: LayoutGrid, description: 'Stay on track with our ultimate checklist.' },
+    { name: 'Guests', href: '#', icon: Users, description: 'Manage your guest list and RSVPs.' },
+    { name: 'Budget', href: '#', icon: Wallet, description: 'Keep your wedding expenses in check.' },
+    { name: 'Vendors', href: '/vendors', icon: BookOpen, description: 'Find and manage your vendor team.' },
+    { name: 'Website', href: '#', icon: Globe, description: 'Create your free wedding website.' },
+    { name: 'WedShoots', href: '#', icon: Camera, description: 'Collect photos from your guests.' },
 ]
 
 export function Header() {
@@ -131,11 +131,20 @@ export function Header() {
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                <Link href="/checklist">
-                  Checklist
-                </Link>
-              </NavigationMenuLink>
+              <NavigationMenuTrigger>Planning Tools</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                  {planningTools.map((tool) => (
+                    <ListItem
+                      key={tool.name}
+                      title={tool.name}
+                      href={tool.href}
+                    >
+                      {tool.description}
+                    </ListItem>
+                  ))}
+                </ul>
+              </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
@@ -185,7 +194,7 @@ export function Header() {
                         alt={user.displayName ?? 'User'}
                         />
                         <AvatarFallback>
-                        {user.email?.[0].toUpperCase()}
+                        {user.displayName?.[0].toUpperCase() || user.email?.[0].toUpperCase()}
                         </AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col space-y-1">
