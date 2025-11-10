@@ -49,8 +49,8 @@ import { getAuth, signOut } from 'firebase/auth';
 
 const ListItem = React.forwardRef<
   React.ElementRef<'a'>,
-  React.ComponentPropsWithoutRef<'a'>
->(({ className, title, children, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<'a'> & { icon?: React.ElementType }
+>(({ className, title, icon: Icon, children, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>
@@ -62,8 +62,11 @@ const ListItem = React.forwardRef<
           )}
           {...props}
         >
-          <div className="text-sm font-medium leading-none">{title}</div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+          <div className="flex items-center gap-2">
+            {Icon && <Icon className="h-5 w-5 text-primary" />}
+            <div className="text-sm font-medium leading-none">{title}</div>
+          </div>
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground ml-7">
             {children}
           </p>
         </a>
@@ -139,6 +142,7 @@ export function Header() {
                       key={tool.name}
                       title={tool.name}
                       href={tool.href}
+                      icon={tool.icon}
                     >
                       {tool.description}
                     </ListItem>
