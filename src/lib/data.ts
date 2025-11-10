@@ -1,5 +1,5 @@
 'use client';
-import type { Vendor } from '@/lib/types';
+import type { Vendor, ChecklistCategory } from '@/lib/types';
 import {
   Building,
   Users,
@@ -18,6 +18,89 @@ import {
   Brush,
   Plane,
 } from 'lucide-react';
+
+export const initialChecklist: ChecklistCategory[] = [
+  {
+    id: '12-18-months',
+    title: '12-18 Months Out: The Big Picture',
+    items: [
+      { id: '1', text: 'Set a wedding budget', completed: false },
+      { id: '2', text: 'Create an initial guest list', completed: false },
+      { id: '3', text: 'Hire a wedding planner (if using one)', completed: false },
+      { id: '4', text: 'Choose your wedding party', completed: false },
+      { id: '5', text: 'Pick a wedding date & time', completed: false },
+      { id: '6', text: 'Book your ceremony and reception venues', completed: false },
+    ],
+  },
+  {
+    id: '9-11-months',
+    title: '9-11 Months Out: Booking Key Vendors',
+    items: [
+      { id: '7', text: 'Book your photographer and videographer', completed: false },
+      { id: '8', text: 'Book your caterer', completed: false },
+      { id: '9', text: 'Shop for and order your wedding dress/attire', completed: false },
+      { id: '10', text: 'Book the entertainment (band/DJ)', completed: false },
+      { id: '11', text: 'Start thinking about decor and florals', completed: false },
+    ],
+  },
+  {
+    id: '6-8-months',
+    title: '6-8 Months Out: Details & Guests',
+    items: [
+      { id: '12', text: 'Send out save-the-dates', completed: false },
+      { id: '13', text: 'Book your decorator and florist', completed: false },
+      { id: '14', text: 'Arrange transportation for guests', completed: false },
+      { id: '15', text: 'Book hotel blocks for out-of-town guests', completed: false },
+      { id: '16', text: 'Create your wedding website', completed: false },
+      { id: '17', text: 'Book hair and makeup artists', completed: false },
+    ],
+  },
+  {
+    id: '4-5-months',
+    title: '4-5 Months Out: Finalizing Attire & Food',
+    items: [
+      { id: '18', text: 'Order wedding invitations', completed: false },
+      { id: '19', text: 'Choose and order wedding cake', completed: false },
+      { id: '20', text: 'Choose groom\'s and wedding party attire', completed: false },
+      { id: '21', text: 'Finalize menu with caterer', completed: false },
+      { id: '22', text: 'Book honeymoon flights and accommodations', completed: false },
+    ],
+  },
+  {
+    id: '2-3-months',
+    title: '2-3 Months Out: Making it Official',
+    items: [
+      { id: '23', text: 'Send out wedding invitations', completed: false },
+      { id: '24', text: 'Apply for marriage license', completed: false },
+      { id: '25', text: 'Finalize ceremony readings and vows', completed: false },
+      { id: '26', text: 'Purchase wedding rings', completed: false },
+      { id: '27', text: 'Have your final dress fitting', completed: false },
+    ],
+  },
+  {
+    id: '1-month',
+    title: '1 Month Out: The Final Stretch',
+    items: [
+      { id: '28', text: 'Get your marriage license', completed: false },
+      { id: '29', text: 'Confirm final guest count with caterer', completed: false },
+      { id: '30', text: 'Create a seating chart', completed: false },
+      { id: '31', text: 'Confirm all details with vendors', completed: false },
+      { id: '32', text: 'Create a wedding day timeline', completed: false },
+    ],
+  },
+  {
+    id: '1-week',
+    title: 'The Week Of: Final Touches',
+    items: [
+      { id: '33', text: 'Pack for your honeymoon', completed: false },
+      { id: '34', text: 'Delegate wedding-day duties', completed: false },
+      { id: '35', text: 'Prepare payments and tips for vendors', completed: false },
+      { id: '36', text: 'Get a manicure/pedicure and relax!', completed: false },
+      { id: '37', text: 'Enjoy your wedding day!', completed: false },
+    ],
+  },
+];
+
 
 export const weddingThemes = [
   {

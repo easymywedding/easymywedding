@@ -1,5 +1,18 @@
 
 
+export interface ChecklistItem {
+  id: string;
+  text: string;
+  completed: boolean;
+}
+
+export interface ChecklistCategory {
+  id: string;
+  title: string;
+  items: ChecklistItem[];
+}
+
+
 export interface Vendor {
   id: string;
   name: string;
@@ -41,4 +54,5 @@ export interface UserProfile {
     budget?: number;
     city?: string;
     neededVendors?: string[];
+    checklist?: ChecklistCategory[];
 }
