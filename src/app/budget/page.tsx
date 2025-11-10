@@ -50,8 +50,8 @@ export default function BudgetPage() {
   const [editingCategory, setEditingCategory] = useState<BudgetCategory | null>(null);
 
   useEffect(() => {
-    if (userData) {
-      if (userData.budget) {
+    if (!isUserDataLoading && userData) {
+      if (userData.budget && userData.budget.categories.length > 0) {
         setCategories(userData.budget.categories || []);
         setTotalBudget(userData.budget.totalBudget || 0);
       } else {
@@ -61,14 +61,22 @@ export default function BudgetPage() {
           id: `cat_default_${index}_${Date.now()}`,
         }));
         setCategories(initialCategories);
-        setTotalBudget(0);
-        // Optionally, save this initial state to Firestore immediately
+        setTotalBudget(userData.budget?.totalBudget || 0);
+        // Save this initial state to Firestore immediately
         if (user && userDocRef) {
-          handleSaveChanges(initialCategories, 0);
+          handleSaveChanges(initialCategories, userData.budget?.totalBudget || 0);
         }
       }
+    } else if (!isUserLoading && !isUserDataLoading && !userData) {
+       // New user with no data at all
+       const initialCategories = defaultCategories.map((cat, index) => ({
+        ...cat,
+        id: `cat_default_${index}_${Date.now()}`,
+      }));
+      setCategories(initialCategories);
+      setTotalBudget(0);
     }
-  }, [userData, user, userDocRef]);
+  }, [userData, isUserDataLoading, isUserLoading, user, userDocRef]);
 
 
   const totalSpent = useMemo(() => {
