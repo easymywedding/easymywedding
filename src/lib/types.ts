@@ -1,5 +1,6 @@
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -10,6 +11,14 @@ export interface ChecklistCategory {
   id: string;
   title: string;
   items: ChecklistItem[];
+}
+
+export interface Guest {
+    id: string;
+    name: string;
+    category: 'Bride's Family' | 'Groom's Family' | 'Bride\'s Friend' | 'Groom\'s Friend' | 'Mutual Friend' | 'Work Colleague';
+    status: 'Pending' | 'Sent' | 'Attending' | 'Declined';
+    side: 'Bride' | 'Groom' | 'Couple';
 }
 
 
@@ -70,4 +79,5 @@ export interface UserProfile {
     city?: string;
     neededVendors?: string[];
     checklist?: ChecklistCategory[];
+    guests?: Guest[];
 }
