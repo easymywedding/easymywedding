@@ -23,6 +23,9 @@ import { EditBudgetForm } from '@/components/budget/edit-budget-form';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useRouter } from 'next/navigation';
 import { vendorCategories } from '@/lib/data';
+import jsPDF from 'jspdf';
+import 'jspdf-autotable';
+
 
 const defaultCategories: Omit<BudgetCategory, 'id'>[] = vendorCategories
     .filter(vc => !vc.hidden)
@@ -89,6 +92,64 @@ export default function BudgetPage() {
   }, [categories]);
 
   const remainingBudget = totalBudget - totalSpent;
+  
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      minimumFractionDigits: 2,
+    }).format(amount);
+  };
+
+
+  const handleDownloadPdf = () => {
+    const doc = new jsPDF();
+    
+    // Add title
+    doc.setFontSize(22);
+    doc.text('Wedding Budget Summary', 14, 20);
+    doc.setFontSize(11);
+    doc.setTextColor(100);
+    doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 14, 26);
+
+    // Add summary
+    doc.setFontSize(12);
+    doc.setTextColor(0);
+    doc.text('Overall Budget', 14, 40);
+    doc.autoTable({
+        startY: 45,
+        head: [['Total Budget', 'Total Spent', 'Remaining']],
+        body: [[formatCurrency(totalBudget), formatCurrency(totalSpent), formatCurrency(remainingBudget)]],
+        theme: 'striped',
+        headStyles: { fillColor: [34, 34, 34] },
+    });
+
+
+    // Add detailed expenses
+    const tableBody = categories.flatMap(category => {
+        const categoryTotal = category.items.reduce((sum, item) => sum + item.cost, 0);
+        if (category.items.length === 0) return [];
+        return [
+            [{ content: category.name, colSpan: 2, styles: { fontStyle: 'bold', fillColor: [230, 230, 230] } }, { content: formatCurrency(categoryTotal), styles: { fontStyle: 'bold', halign: 'right', fillColor: [230, 230, 230] }}],
+            ...category.items.map(item => ['', item.name, {content: formatCurrency(item.cost), styles: {halign: 'right'}}])
+        ];
+    });
+    
+    doc.autoTable({
+        startY: (doc as any).lastAutoTable.finalY + 15,
+        head: [['Category', 'Expense Item', 'Cost']],
+        body: tableBody,
+        theme: 'grid',
+        headStyles: { fillColor: [34, 34, 34] },
+        didParseCell: function (data) {
+            if (data.row.raw.length > 0 && data.row.raw[0].colSpan) {
+                data.cell.styles.fontStyle = 'bold';
+            }
+        }
+    });
+
+    doc.save('wedding_budget.pdf');
+  };
 
   const handleSaveChanges = async (
     newCategories: BudgetCategory[],
@@ -225,7 +286,7 @@ export default function BudgetPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline">
+          <Button variant="outline" onClick={handleDownloadPdf}>
             <Download className="mr-2" /> Download
           </Button>
           <Button variant="outline">
