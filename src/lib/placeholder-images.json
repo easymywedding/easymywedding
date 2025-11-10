@@ -55,12 +55,6 @@
       "imageHint": "wedding album"
     },
     {
-      "id": "welcome-couple-holding-hands",
-      "description": "A bride in a white dress holding a bouquet and holding hands with the groom.",
-      "imageUrl": "https://storage.googleapis.com/stabl-vision-images/49c8f0003b573a4b64f9f4a01c4021bc.png",
-      "imageHint": "couple holding hands"
-    },
-    {
       "id": "vendor-photographer-1",
       "description": "A photographer capturing a wedding moment.",
       "imageUrl": "https://images.unsplash.com/photo-1661668724998-fd8c24e1cd1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwcGhvdG9ncmFwaGVyfGVufDB8fHx8MTc2MTMyNDAzOHww&ixlib=rb-4.1.0&q=80&w=1080",
@@ -249,7 +243,7 @@
     {
       "id": "category-bridal-wear",
       "description": "Three women in beautiful bridal wear.",
-      "imageUrl": "https://images.unsplash.com/photo-1693026221384-87b69367fb65?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxicmlkYWwlMjB3ZWFyfGVufDB8fHx8MTc2MTMyNjAyNXww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1693026221384-87b69367fb65?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxicmlkYWwlMjB3ZWFyfGVufDB8fHx8MTc2MTMyNjAyNXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "bridal wear"
     },
     {
@@ -267,7 +261,7 @@
     {
       "id": "category-catering",
       "description": "A grand sadhya feast being served.",
-      "imageUrl": "https://images.unsplash.com/photo-1734705797834-a356d77e4140?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3ZWRkaW5nJTIwZmVhc3R8ZW58MHx8fHwxNzYxNDIxNDc5fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1734705797834-a356d77e4140?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3ZWRkaW5nJTIwZmVhc3R8ZW58MHx8fHwxNzYxNDIxNDc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding feast"
     },
     {
@@ -297,7 +291,7 @@
     {
       "id": "category-cards",
       "description": "A collection of elegant wedding invitation cards.",
-      "imageUrl": "https://images.unsplash.com/photo-1674665004895-db6eb5d7c7b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3ZWRkaW5nJTIwY2FyZHN8ZW58MHx8fHwxNzYxNDIxNDc5fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1674665004895-db6eb5d7c7b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3ZWRkaW5nJTIwY2FyZHN8ZW58MHx8fHwxNzYxNDIxNDc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wedding cards"
     },
     {
@@ -351,7 +345,7 @@
     {
       "id": "gallery-prewed-2",
       "description": "Couple sharing a moment by the backwaters.",
-      "imageUrl": "https://images.unsplash.com/photo-1627885436352-60145c1a8a25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxrZXJhbGElMjBjb3VwbGV8ZW58MHx8fHwxNzYyMDI1Mzc0fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1627885436352-60145c1a8a25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxrZXJhbGElMjBjb3VwbGV8ZW58MHx8fHwxNzYyMDI1Mzc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kerala couple"
     },
     {
@@ -375,13 +369,13 @@
     {
       "id": "gallery-venue-2",
       "description": "An interior shot of a beautiful wedding resort.",
-      "imageUrl": "https://images.unsplash.com/photo-1587899806879-0343343a2933?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZXNvcnQlMjB3ZWRkaW5nfGVufDB8fHx8MTc2MjAyNjE0OHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1587899806879-0343343a2933?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZXNvcnQlMjB3ZWRkaW5nfGVufDB8fHx8MTc2MjAyNjE0OHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "resort wedding"
     },
     {
       "id": "gallery-venue-3",
       "description": "A large, empty convention hall set up for an event.",
-      "imageUrl": "https://images.unsplash.com/photo-1558292133-5c4d3485121c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb252ZW50aW9uJTIwaGFsbHxlbnwwfHx8fDE3NjIwMjYyMTJ8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1558292133-5c4d3485121c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb252ZW50aW9uJTIwaGFsbHxlbnwwfHx8fDE3NjIwMjYyMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "convention hall"
     },
     {
@@ -399,7 +393,7 @@
     {
       "id": "gallery-mua-2",
       "description": "A makeup artist applying makeup to a bride.",
-      "imageUrl": "https://images.unsplash.com/photo-1627993355489-0036b107e324?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYyMDI2MzYzfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1627993355489-0036b107e324?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBicmlkYWwlMjBtYWtldXB8ZW58MHx8fHwxNzYyMDI2MzYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "bridal makeup"
     },
     {
@@ -1167,7 +1161,7 @@
     {
       "id": "fashion-tvm-1",
       "description": "Groom wear from Trivandrum store.",
-      "imageUrl": "https://images.unsplash.com/photo-1724856604249-ca73680262e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncm9vbSUyMHdlYXJ8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1724856604249-ca73680262e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncm9vbSUyMHdlYXJ8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "groom wear"
     },
     {
@@ -1221,7 +1215,7 @@
     {
       "id": "henna-kochi-1",
       "description": "Mehndi artist from Kochi.",
-      "imageUrl": "https://images.unsplash.com/photo-1694158126913-d8292e675908?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtZWhuZGklMjBhcnRpc3R8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1694158126913-d8292e675908?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtZWhuZGklMjBhcnRpc3R8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "mehndi artist"
     },
     {

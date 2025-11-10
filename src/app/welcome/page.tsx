@@ -20,7 +20,6 @@ import { useRouter } from 'next/navigation';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, setDoc } from 'firebase/firestore';
 import Image from 'next/image';
-import { getImageById } from '@/lib/placeholder-images';
 import { vendorCategories } from '@/lib/data';
 import { CalendarIcon, X } from 'lucide-react';
 import HomePage from '@/app/page';
@@ -50,8 +49,6 @@ export default function WelcomePage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
 
-  const decorativeImage = getImageById('welcome-couple-holding-hands');
-  
   const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userData, isLoading: isUserDataLoading } = useDoc<UserProfile>(userDocRef);
 
@@ -136,15 +133,12 @@ export default function WelcomePage() {
         <div className="w-full max-w-6xl mx-auto rounded-xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 bg-card max-h-[85vh]">
           {/* Left Decorative Panel */}
           <div className="relative hidden lg:block">
-            {decorativeImage && (
-              <Image
-                src={decorativeImage.imageUrl}
-                alt={decorativeImage.description}
-                data-ai-hint={decorativeImage.imageHint}
+            <Image
+                src="/images/welcome-couple.png"
+                alt="A bride in a white dress holding a bouquet and holding hands with the groom."
                 fill
                 className="object-cover"
               />
-            )}
             <div className="absolute inset-0 bg-primary/80 flex flex-col justify-center p-12">
               <div className="text-primary-foreground">
                 <h1 className="font-headline text-5xl xl:text-6xl font-bold leading-tight">
