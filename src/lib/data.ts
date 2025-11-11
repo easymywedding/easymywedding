@@ -30,6 +30,8 @@ export const initialChecklist: ChecklistCategory[] = [
       { id: '4', text: 'Choose your wedding party', completed: false },
       { id: '5', text: 'Pick a wedding date & time', completed: false },
       { id: '6', text: 'Book your ceremony and reception venues', completed: false },
+      { id: '37', text: 'Plan engagement ceremony', completed: false },
+      { id: '38', text: 'Check legal marriage requirements', completed: false },
     ],
   },
   {
@@ -40,7 +42,10 @@ export const initialChecklist: ChecklistCategory[] = [
       { id: '8', text: 'Book your caterer', completed: false },
       { id: '9', text: 'Shop for and order your wedding dress/attire', completed: false },
       { id: '10', text: 'Book the entertainment (band/DJ)', completed: false },
-      { id: '11', text: 'Start thinking about decor and florals', completed: false },
+      { id: '11', text: 'Book mehendi artist', completed: false },
+      { id: '39', text: 'Plan pre-wedding photoshoot', completed: false },
+      { id: '40', text: 'Plan pre-wedding photoshoot location & Theme', completed: false },
+      { id: '41', text: 'Plan prewedding outfit', completed: false },
     ],
   },
   {
@@ -53,6 +58,9 @@ export const initialChecklist: ChecklistCategory[] = [
       { id: '15', text: 'Book hotel blocks for out-of-town guests', completed: false },
       { id: '16', text: 'Create your wedding website', completed: false },
       { id: '17', text: 'Book hair and makeup artists', completed: false },
+      { id: '42', text: 'Select jewelry & accessories', completed: false },
+      { id: '43', text: 'Plan pre-wedding skincare & grooming', completed: false },
+      { id: '44', text: 'Arrange travel for family', completed: false },
     ],
   },
   {
@@ -62,8 +70,11 @@ export const initialChecklist: ChecklistCategory[] = [
       { id: '18', text: 'Order wedding invitations', completed: false },
       { id: '19', text: 'Choose and order wedding cake', completed: false },
       { id: '20', text: 'Choose groom\'s and wedding party attire', completed: false },
-      { id: '21', text: 'Finalize menu with caterer', completed: false },
+      { id: '21', text: 'Decide menu with caterer', completed: false },
       { id: '22', text: 'Book honeymoon flights and accommodations', completed: false },
+      { id: '45', text: 'Flower arrangements', completed: false },
+      { id: '46', text: 'Trial makeup & hair', completed: false },
+      { id: '47', text: 'Buy return gifts', completed: false },
     ],
   },
   {
@@ -75,6 +86,7 @@ export const initialChecklist: ChecklistCategory[] = [
       { id: '25', text: 'Finalize ceremony readings and vows', completed: false },
       { id: '26', text: 'Purchase wedding rings', completed: false },
       { id: '27', text: 'Have your final dress fitting', completed: false },
+      { id: '48', text: 'Visit venue for setup planning', completed: false },
     ],
   },
   {
@@ -86,6 +98,7 @@ export const initialChecklist: ChecklistCategory[] = [
       { id: '30', text: 'Create a seating chart', completed: false },
       { id: '31', text: 'Confirm all details with vendors', completed: false },
       { id: '32', text: 'Create a wedding day timeline', completed: false },
+      { id: '49', text: 'Track expenses', completed: false },
     ],
   },
   {
@@ -96,9 +109,19 @@ export const initialChecklist: ChecklistCategory[] = [
       { id: '34', text: 'Delegate wedding-day duties', completed: false },
       { id: '35', text: 'Prepare payments and tips for vendors', completed: false },
       { id: '36', text: 'Get a manicure/pedicure and relax!', completed: false },
-      { id: '37', text: 'Enjoy your wedding day!', completed: false },
+      { id: '50', text: 'Wedding emergency kit', completed: false },
+      { id: '51', text: 'Backup plan for weather/logistics', completed: false },
     ],
   },
+  {
+    id: 'post-wedding',
+    title: 'After the Wedding',
+    items: [
+        { id: '52', text: 'Complete marriage registration formalities', completed: false },
+        { id: '53', text: 'Send thank you notes', completed: false },
+        { id: '54', text: 'Review your vendors', completed: false },
+    ]
+  }
 ];
 
 
