@@ -1,13 +1,3 @@
-
-
-
-
-
-
-
-
-
-
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -85,7 +75,7 @@ export interface WeddingWebsiteEvent {
     location: string;
 }
 
-export type TemplateId = 'classic-romantic' | 'modern-minimalist' | 'vibrant-traditional';
+export type TemplateId = 'classic-romantic' | 'modern-minimalist' | 'vibrant-traditional' | 'elegant-beige';
 
 export interface WeddingWebsite {
     userId: string;

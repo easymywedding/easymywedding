@@ -1229,6 +1229,24 @@
       "description": "Catering service in Kochi.",
       "imageUrl": "https://images.unsplash.com/photo-1573470571028-a0ca7a723959?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxrb2NoaSUyMGNhdGVyaW5nfGVufDB8fHx8MTc2MTc2OTk3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kochi catering"
+    },
+    {
+      "id": "elegant-beige-hero",
+      "description": "A happy bride and groom touching foreheads.",
+      "imageUrl": "https://images.unsplash.com/photo-1587899806879-0343343a2933?w=800",
+      "imageHint": "wedding couple"
+    },
+    {
+      "id": "elegant-beige-story",
+      "description": "A happy couple smiling for the camera outdoors.",
+      "imageUrl": "https://images.unsplash.com/photo-1601836159679-a17858c89a9f?w=800",
+      "imageHint": "happy couple"
+    },
+    {
+      "id": "elegant-beige-map",
+      "description": "A placeholder map image.",
+      "imageUrl": "https://images.unsplash.com/photo-1569336415962-a4294509e385?w=800",
+      "imageHint": "map placeholder"
     }
   ]
 }

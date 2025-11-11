@@ -35,6 +35,7 @@ const templates: { id: TemplateId, name: string, description: string }[] = [
     { id: 'classic-romantic', name: 'Classic Romantic', description: 'Elegant and timeless with soft colors and script fonts.' },
     { id: 'modern-minimalist', name: 'Modern Minimalist', description: 'Clean and chic with a neutral palette and bold typography.' },
     { id: 'vibrant-traditional', name: 'Vibrant Traditional', description: 'Colorful and festive, inspired by Kerala\'s rich culture.' },
+    { id: 'elegant-beige', name: 'Elegant Beige', description: 'A clean, modern, and warm design with a minimalist feel.' },
 ];
 
 const eventSchema = z.object({
@@ -50,7 +51,7 @@ const websiteFormSchema = z.object({
   welcomeMessage: z.string().min(10, 'Welcome message must be at least 10 characters.'),
   ourStory: z.string().min(20, 'Your story must be at least 20 characters.'),
   events: z.array(eventSchema).optional(),
-  templateId: z.enum(['classic-romantic', 'modern-minimalist', 'vibrant-traditional']),
+  templateId: z.enum(['classic-romantic', 'modern-minimalist', 'vibrant-traditional', 'elegant-beige']),
 });
 
 type WebsiteFormValues = z.infer<typeof websiteFormSchema>;
@@ -79,7 +80,7 @@ const WebsiteBuilder = () => {
       welcomeMessage: '',
       ourStory: '',
       events: [{ title: 'Wedding Ceremony', date: '', time: '', location: '' }],
-      templateId: 'classic-romantic',
+      templateId: 'elegant-beige',
     },
   });
   
@@ -189,7 +190,7 @@ const WebsiteBuilder = () => {
                 render={({ field }) => (
                   <FormItem className="space-y-4">
                     <FormControl>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {templates.map((template) => (
                                 <Card 
                                     key={template.id}
