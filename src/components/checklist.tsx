@@ -17,7 +17,7 @@ import {
 import { Checkbox } from '@/components/ui/checkbox';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { ChevronDown, Plus, Trash2 } from 'lucide-react';
+import { ChevronDown, Plus, Trash2, Edit, Check as CheckIcon } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -58,17 +58,20 @@ export function Checklist() {
   const [newItemText, setNewItemText] = useState('');
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [currentCategory, setCurrentCategory] = useState<string | null>(null);
+  
+  const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
+  const [editingCategoryTitle, setEditingCategoryTitle] = useState('');
+
 
   useEffect(() => {
     if (userData?.checklist) {
-      // Merge user's checklist with the initial one to keep structure and add new items
       const mergedChecklist = initialChecklist.map(category => {
         const userCategory = userData.checklist.find(uc => uc.id === category.id);
         if (userCategory) {
           const mergedItems = category.items.map(item => {
             const userItem = userCategory.items.find(ui => ui.id === item.id);
             return userItem || item;
-          }).filter(item => userCategory.items.some(ui => ui.id === item.id)); // Filter out deleted default items
+          }).filter(item => userCategory.items.some(ui => ui.id === item.id));
 
           const newCustomItems = userCategory.items.filter(ui => ui.id.startsWith('custom-'));
           const existingCustomItems = category.items.filter(i => i.id.startsWith('custom-'));
@@ -76,12 +79,11 @@ export function Checklist() {
             (v, i, a) => a.findIndex(t => t.id === v.id) === i
           );
 
-           return { ...category, items: [...mergedItems, ...allCustomItems] };
+           return { ...userCategory, items: [...mergedItems, ...allCustomItems] };
         }
         return category;
       });
 
-      // Filter out categories that were deleted entirely by the user
       const finalChecklist = mergedChecklist.filter(category =>
         userData.checklist.some(userCategory => userCategory.id === category.id)
       );
@@ -92,9 +94,13 @@ export function Checklist() {
   }, [userData]);
 
 
-  const handleToggle = async (categoryId: string, itemId: string, completed: boolean) => {
+  const handleSaveChanges = async (newChecklist: ChecklistCategory[]) => {
     if (!user) return;
+    setChecklist(newChecklist);
+    await setDoc(userDocRef, { checklist: newChecklist }, { merge: true });
+  }
 
+  const handleToggle = (categoryId: string, itemId: string, completed: boolean) => {
     const newChecklist = checklist.map((category) => {
       if (category.id === categoryId) {
         return {
@@ -106,14 +112,11 @@ export function Checklist() {
       }
       return category;
     });
-
-    setChecklist(newChecklist);
-    
-    await setDoc(userDocRef, { checklist: newChecklist }, { merge: true });
+    handleSaveChanges(newChecklist);
   };
 
-  const handleAddNewItem = async () => {
-    if (!newItemText.trim() || !currentCategory || !user) return;
+  const handleAddNewItem = () => {
+    if (!newItemText.trim() || !currentCategory) return;
     
     const newChecklist = checklist.map(category => {
         if (category.id === currentCategory) {
@@ -127,18 +130,14 @@ export function Checklist() {
         return category;
     });
 
-    setChecklist(newChecklist);
-    await setDoc(userDocRef, { checklist: newChecklist }, { merge: true });
-
+    handleSaveChanges(newChecklist);
     toast({ title: 'Item added successfully!' });
     setNewItemText('');
     setShowAddDialog(false);
     setCurrentCategory(null);
   }
 
-  const handleDeleteItem = async (categoryId: string, itemId: string) => {
-    if (!user) return;
-
+  const handleDeleteItem = (categoryId: string, itemId: string) => {
     const newChecklist = checklist.map((category) => {
         if (category.id === categoryId) {
             return {
@@ -149,10 +148,34 @@ export function Checklist() {
         return category;
     });
 
-    setChecklist(newChecklist);
-    await setDoc(userDocRef, { checklist: newChecklist }, { merge: true });
+    handleSaveChanges(newChecklist);
     toast({ title: 'Item removed successfully.' });
   }
+  
+  const handleDeleteCategory = (categoryId: string) => {
+    const newChecklist = checklist.filter(category => category.id !== categoryId);
+    handleSaveChanges(newChecklist);
+    toast({ title: 'Category removed successfully.' });
+  };
+  
+  const handleStartEditCategory = (category: ChecklistCategory) => {
+    setEditingCategoryId(category.id);
+    setEditingCategoryTitle(category.title);
+  };
+
+  const handleSaveCategoryTitle = (categoryId: string) => {
+    if (!editingCategoryTitle.trim()) {
+        toast({ variant: 'destructive', title: 'Title cannot be empty.' });
+        return;
+    }
+    const newChecklist = checklist.map(category => 
+        category.id === categoryId ? { ...category, title: editingCategoryTitle } : category
+    );
+    handleSaveChanges(newChecklist);
+    setEditingCategoryId(null);
+    toast({ title: 'Category title updated!' });
+  };
+
 
   const totalItems = checklist.reduce((acc, cat) => acc + cat.items.length, 0);
   const completedItems = checklist.reduce((acc, cat) => acc + cat.items.filter(item => item.completed).length, 0);
@@ -185,10 +208,34 @@ export function Checklist() {
                 )
               }
             >
-              <CollapsibleTrigger className="w-full flex items-center justify-between p-4 bg-card hover:bg-muted transition-colors rounded-t-lg">
-                <h2 className="text-xl font-semibold">{category.title}</h2>
-                <ChevronDown className="h-5 w-5 transition-transform data-[state=open]:rotate-180" />
-              </CollapsibleTrigger>
+              <div className="flex items-center justify-between p-4 bg-card hover:bg-muted transition-colors rounded-t-lg">
+                {editingCategoryId === category.id ? (
+                  <div className="flex-grow flex items-center gap-2">
+                    <Input 
+                      value={editingCategoryTitle} 
+                      onChange={(e) => setEditingCategoryTitle(e.target.value)}
+                      onKeyDown={(e) => { if(e.key === 'Enter') handleSaveCategoryTitle(category.id)}}
+                      className="text-xl font-semibold"
+                    />
+                    <Button size="icon" onClick={() => handleSaveCategoryTitle(category.id)}>
+                      <CheckIcon className="h-5 w-5" />
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-xl font-semibold">{category.title}</h2>
+                    <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => handleStartEditCategory(category)}>
+                        <Edit className="h-4 w-4" />
+                    </Button>
+                  </div>
+                )}
+                <CollapsibleTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <ChevronDown className="h-5 w-5 transition-transform data-[state=open]:rotate-180" />
+                  </Button>
+                </CollapsibleTrigger>
+              </div>
+
               <CollapsibleContent className="p-4 space-y-1">
                 {category.items.map((item) => (
                   <div
@@ -235,34 +282,54 @@ export function Checklist() {
                     </AlertDialog>
                   </div>
                 ))}
-                 <Dialog open={showAddDialog && currentCategory === category.id} onOpenChange={(isOpen) => {
-                    if (!isOpen) {
-                        setShowAddDialog(false);
-                        setCurrentCategory(null);
-                    }
-                 }}>
-                    <DialogTrigger asChild>
-                        <Button variant="ghost" className="w-full mt-2" onClick={() => {
-                            setCurrentCategory(category.id);
-                            setShowAddDialog(true);
-                        }}>
-                        <Plus className="mr-2 h-4 w-4" /> Add new task
-                        </Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                        <DialogHeader>
-                            <DialogTitle>Add a new task to "{category.title}"</DialogTitle>
-                        </DialogHeader>
-                        <div className="grid gap-4 py-4">
-                            <Input 
-                                value={newItemText}
-                                onChange={(e) => setNewItemText(e.target.value)}
-                                placeholder="E.g., Finalize guest list"
-                            />
-                        </div>
-                        <Button onClick={handleAddNewItem}>Add Task</Button>
-                    </DialogContent>
-                </Dialog>
+                 <div className="flex justify-between items-center mt-4 pt-4 border-t">
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                        <Button variant="link" size="sm" className="p-0 h-auto text-destructive">Delete Category</Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>Delete "{category.title}"?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                    This will permanently delete the category and all its tasks. This action cannot be undone.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction onClick={() => handleDeleteCategory(category.id)}>Delete</AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
+                    <Dialog open={showAddDialog && currentCategory === category.id} onOpenChange={(isOpen) => {
+                        if (!isOpen) {
+                            setShowAddDialog(false);
+                            setCurrentCategory(null);
+                        }
+                    }}>
+                        <DialogTrigger asChild>
+                            <Button variant="outline" size="sm" onClick={() => {
+                                setCurrentCategory(category.id);
+                                setShowAddDialog(true);
+                            }}>
+                            <Plus className="mr-2 h-4 w-4" /> Add Task
+                            </Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                            <DialogHeader>
+                                <DialogTitle>Add a new task to "{category.title}"</DialogTitle>
+                            </DialogHeader>
+                            <div className="grid gap-4 py-4">
+                                <Input 
+                                    value={newItemText}
+                                    onChange={(e) => setNewItemText(e.target.value)}
+                                    placeholder="E.g., Finalize guest list"
+                                    onKeyDown={(e) => { if(e.key === 'Enter') handleAddNewItem()}}
+                                />
+                            </div>
+                            <Button onClick={handleAddNewItem}>Add Task</Button>
+                        </DialogContent>
+                    </Dialog>
+                </div>
               </CollapsibleContent>
             </Collapsible>
           ))}
