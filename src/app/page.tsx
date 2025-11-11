@@ -214,7 +214,7 @@ export default function Home() {
                   Share your story, event details, and gift registry with a beautiful, free website.
                 </CardDescription>
                 <Button asChild className="mt-4" variant="outline">
-                  <Link href="#">Get Started <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                  <Link href="/website">Get Started <ArrowRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
               </CardContent>
             </Card>
