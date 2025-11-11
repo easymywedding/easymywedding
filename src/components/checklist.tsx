@@ -17,7 +17,7 @@ import {
 import { Checkbox } from '@/components/ui/checkbox';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { ChevronDown, Plus } from 'lucide-react';
+import { ChevronDown, Plus, Trash2 } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -25,6 +25,17 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 
@@ -57,14 +68,26 @@ export function Checklist() {
           const mergedItems = category.items.map(item => {
             const userItem = userCategory.items.find(ui => ui.id === item.id);
             return userItem || item;
-          });
-           const newItems = userCategory.items.filter(ui => !category.items.some(i => i.id === ui.id));
-           return { ...category, items: [...mergedItems, ...newItems] };
+          }).filter(item => userCategory.items.some(ui => ui.id === item.id)); // Filter out deleted default items
+
+          const newCustomItems = userCategory.items.filter(ui => ui.id.startsWith('custom-'));
+          const existingCustomItems = category.items.filter(i => i.id.startsWith('custom-'));
+          const allCustomItems = [...existingCustomItems, ...newCustomItems].filter(
+            (v, i, a) => a.findIndex(t => t.id === v.id) === i
+          );
+
+           return { ...category, items: [...mergedItems, ...allCustomItems] };
         }
         return category;
       });
+
+      // Filter out categories that were deleted entirely by the user
+      const finalChecklist = mergedChecklist.filter(category =>
+        userData.checklist.some(userCategory => userCategory.id === category.id)
+      );
+      
       const newCategories = userData.checklist.filter(uc => !initialChecklist.some(c => c.id === uc.id));
-      setChecklist([...mergedChecklist, ...newCategories]);
+      setChecklist([...finalChecklist, ...newCategories]);
     }
   }, [userData]);
 
@@ -113,6 +136,24 @@ export function Checklist() {
     setCurrentCategory(null);
   }
 
+  const handleDeleteItem = async (categoryId: string, itemId: string) => {
+    if (!user) return;
+
+    const newChecklist = checklist.map((category) => {
+        if (category.id === categoryId) {
+            return {
+                ...category,
+                items: category.items.filter((item) => item.id !== itemId),
+            };
+        }
+        return category;
+    });
+
+    setChecklist(newChecklist);
+    await setDoc(userDocRef, { checklist: newChecklist }, { merge: true });
+    toast({ title: 'Item removed successfully.' });
+  }
+
   const totalItems = checklist.reduce((acc, cat) => acc + cat.items.length, 0);
   const completedItems = checklist.reduce((acc, cat) => acc + cat.items.filter(item => item.completed).length, 0);
   const progress = totalItems > 0 ? (completedItems / totalItems) * 100 : 0;
@@ -148,11 +189,11 @@ export function Checklist() {
                 <h2 className="text-xl font-semibold">{category.title}</h2>
                 <ChevronDown className="h-5 w-5 transition-transform data-[state=open]:rotate-180" />
               </CollapsibleTrigger>
-              <CollapsibleContent className="p-4 space-y-4">
+              <CollapsibleContent className="p-4 space-y-1">
                 {category.items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center space-x-3 p-3 rounded-md hover:bg-muted/50"
+                    className="flex items-center space-x-3 p-3 rounded-md hover:bg-muted/50 group"
                   >
                     <Checkbox
                       id={`${category.id}-${item.id}`}
@@ -171,6 +212,27 @@ export function Checklist() {
                     >
                       {item.text}
                     </label>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                         <Button variant="ghost" size="icon" className="h-6 w-6 opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-destructive">
+                            <Trash2 className="h-4 w-4" />
+                         </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                                This will permanently remove the task "{item.text}" from your checklist.
+                            </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={() => handleDeleteItem(category.id, item.id)}>
+                                Delete
+                            </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
                   </div>
                 ))}
                  <Dialog open={showAddDialog && currentCategory === category.id} onOpenChange={(isOpen) => {
