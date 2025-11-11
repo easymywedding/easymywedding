@@ -222,7 +222,7 @@ export default function PublicWebsitePage() {
   }
 
   // Fallback for other templates
-  const storyImage = getImageById('elegant-beige-story');
+  const storyImage = getImageById('planning-tool-real-weddings');
   return (
     <div className={cn('min-h-screen', styles.bg, styles.bodyFont)}>
       <div className="container py-12 md:py-20">
