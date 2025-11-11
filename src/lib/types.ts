@@ -6,6 +6,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -90,7 +91,6 @@ export interface WeddingWebsite {
     welcomeMessage: string;
     ourStory: string;
     events?: WeddingWebsiteEvent[];
-    // gallery?: string[]; We can add this later
 }
 
 
@@ -110,4 +110,5 @@ export interface UserProfile {
     neededVendors?: string[];
     checklist?: ChecklistCategory[];
     guests?: Guest[];
+    websiteSlug?: string;
 }

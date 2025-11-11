@@ -47,7 +47,6 @@ const websiteFormSchema = z.object({
 type WebsiteFormValues = z.infer<typeof websiteFormSchema>;
 
 const signUpSchema = z.object({
-  name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   email: z.string().email({ message: 'Please enter a valid email.' }),
   password: z
       .string()
@@ -91,24 +90,26 @@ const WebsiteBuilder = () => {
       
       const userDocRef = doc(firestore, 'users', user.uid);
       const userDocSnap = await getDoc(userDocRef);
+      let existingWebsite: WeddingWebsite | null = null;
+
       if (userDocSnap.exists()) {
           const userData = userDocSnap.data() as UserProfile;
-          if (!form.getValues().title) {
+          if (!form.getValues().title && (userData.brideName || userData.groomName)) {
             form.setValue('title', `${userData.brideName || 'Our'} & ${userData.groomName || 'My'} Wedding`);
+          }
+          // Check if website slug is stored in user profile first
+          if (userData.websiteSlug) {
+            const websiteDocRef = doc(firestore, 'weddingWebsites', userData.websiteSlug);
+            const websiteDocSnap = await getDoc(websiteDocRef);
+            if (websiteDocSnap.exists()) {
+              existingWebsite = websiteDocSnap.data() as WeddingWebsite;
+            }
           }
       }
 
-      // Try to fetch existing website data based on user id
-      // This is a bit tricky since slug is the ID. For now, we assume one website per user.
-      // A more robust solution might involve storing the slug in the user's profile.
-      // For this implementation, we will fetch based on a slug derived from the user if it exists.
-      const potentialSlug = user.uid.slice(0, 10); // Example slug derivation
-      const websiteDocRef = doc(firestore, 'weddingWebsites', potentialSlug);
-      const websiteDocSnap = await getDoc(websiteDocRef);
-      if (websiteDocSnap.exists()) {
-        const data = websiteDocSnap.data() as WeddingWebsite;
-        setWebsiteData(data);
-        form.reset(data);
+      if (existingWebsite) {
+        setWebsiteData(existingWebsite);
+        form.reset(existingWebsite);
       }
       setIsDataLoading(false);
     };
@@ -123,8 +124,6 @@ const WebsiteBuilder = () => {
       return;
     }
     try {
-      // NOTE: For simplicity, we are using the slug as the document ID.
-      // In a real-world app, you'd want to check if the slug is already taken.
       const websiteDocRef = doc(firestore, 'weddingWebsites', values.slug);
       const docSnap = await getDoc(websiteDocRef);
 
@@ -143,6 +142,11 @@ const WebsiteBuilder = () => {
       };
 
       await setDoc(websiteDocRef, dataToSave);
+      
+      // Also save the slug in the user's profile for easy retrieval
+      const userDocRef = doc(firestore, 'users', user.uid);
+      await setDoc(userDocRef, { websiteSlug: values.slug }, { merge: true });
+
       setWebsiteData(dataToSave);
       toast({ title: 'Website Saved!', description: 'Your wedding website has been updated.' });
     } catch (error) {
@@ -316,7 +320,7 @@ const WebsiteLandingPage = () => {
     const router = useRouter();
     const form = useForm<z.infer<typeof signUpSchema>>({
         resolver: zodResolver(signUpSchema),
-        defaultValues: { name: '', email: '', password: '' },
+        defaultValues: { email: '', password: '' },
     });
 
     const onSignUpSubmit = async (data: z.infer<typeof signUpSchema>) => {
@@ -374,27 +378,6 @@ const WebsiteLandingPage = () => {
                 <h3 className="text-lg font-semibold mb-4 text-center">GET STARTED FOR FREE:</h3>
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSignUpSubmit)} className="space-y-4">
-                    <FormField
-                        control={form.control}
-                        name="name"
-                        render={({ field }) => (
-                        <FormItem>
-                            <Label htmlFor="name">Your Names</Label>
-                            <div className="relative">
-                            <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                            <FormControl>
-                                <Input
-                                id="name"
-                                placeholder="Anjali & Rohan"
-                                className="pl-9"
-                                {...field}
-                                />
-                            </FormControl>
-                            </div>
-                            <FormMessage />
-                        </FormItem>
-                        )}
-                    />
                     <FormField
                         control={form.control}
                         name="email"
