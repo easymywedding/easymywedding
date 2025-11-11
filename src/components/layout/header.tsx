@@ -29,7 +29,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
-import { vendorMenu } from '@/lib/data';
+import { vendorMenu, planningTools } from '@/lib/data';
 import React from 'react';
 import { useUser } from '@/firebase';
 import {
@@ -75,15 +75,6 @@ const ListItem = React.forwardRef<
   );
 });
 ListItem.displayName = 'ListItem';
-
-const planningTools = [
-    { name: 'Checklist', href: '/checklist', icon: LayoutGrid, description: 'Stay on track with our ultimate checklist.' },
-    { name: 'Guests', href: '/guests', icon: Users, description: 'Manage your guest list and RSVPs.' },
-    { name: 'Budget', href: '/budget', icon: Wallet, description: 'Keep your wedding expenses in check.' },
-    { name: 'Vendors', href: '/vendors', icon: BookOpen, description: 'Find and manage your vendor team.' },
-    { name: 'Website', href: '#', icon: Globe, description: 'Create your free wedding website.' },
-    { name: 'WedShoots', href: '#', icon: Camera, description: 'Collect photos from your guests.' },
-]
 
 export function Header() {
   const { user, isUserLoading } = useUser();

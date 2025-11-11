@@ -16,6 +16,14 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -34,7 +42,7 @@ import {
   PiggyBank,
   Check,
 } from 'lucide-react';
-import { featuredVendors, weddingThemes, popularSearches, vendorCategories, keralaCities } from '@/lib/data';
+import { featuredVendors, weddingThemes, popularSearches, vendorCategories, keralaCities, planningTools } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
 import Autoplay from 'embla-carousel-autoplay';
 import React, { useState } from 'react';
@@ -210,30 +218,55 @@ export default function Home() {
                 </Button>
               </CardContent>
             </Card>
-            <Card className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300">
-              <CardHeader className="p-0">
-                <Image
-                  src={getImageById('planning-tool-checklist')?.imageUrl || ''}
-                  alt={getImageById('planning-tool-checklist')?.description || ''}
-                  width={600}
-                  height={400}
-                  className="object-cover w-full h-60 group-hover:scale-105 transition-transform duration-300"
-                  data-ai-hint={getImageById('planning-tool-checklist')?.imageHint}
-                />
-              </CardHeader>
-              <CardContent className="p-6">
-                <CardTitle className="font-headline text-2xl flex items-center gap-2">
-                  <LayoutList className="w-6 h-6 text-primary" />
-                  Planning Tools & Checklist
-                </CardTitle>
-                <CardDescription className="mt-2">
-                  Stay organized with our comprehensive checklist, budget planner, and guest list manager.
-                </CardDescription>
-                <Button asChild className="mt-4" variant="outline">
-                   <Link href="/checklist">Explore Tools <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                </Button>
-              </CardContent>
-            </Card>
+
+            <Dialog>
+              <DialogTrigger asChild>
+                <Card className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300 cursor-pointer">
+                  <CardHeader className="p-0">
+                    <Image
+                      src={getImageById('planning-tool-checklist')?.imageUrl || ''}
+                      alt={getImageById('planning-tool-checklist')?.description || ''}
+                      width={600}
+                      height={400}
+                      className="object-cover w-full h-60 group-hover:scale-105 transition-transform duration-300"
+                      data-ai-hint={getImageById('planning-tool-checklist')?.imageHint}
+                    />
+                  </CardHeader>
+                  <CardContent className="p-6">
+                    <CardTitle className="font-headline text-2xl flex items-center gap-2">
+                      <LayoutList className="w-6 h-6 text-primary" />
+                      Planning Tools & Checklist
+                    </CardTitle>
+                    <CardDescription className="mt-2">
+                      Stay organized with our comprehensive checklist, budget planner, and guest list manager.
+                    </CardDescription>
+                    <div className="mt-4 font-semibold text-primary group-hover:underline flex items-center">
+                       Explore Tools <ArrowRight className="ml-2 h-4 w-4" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-2xl">
+                <DialogHeader>
+                  <DialogTitle className="font-headline text-3xl">Planning Tools</DialogTitle>
+                  <DialogDescription>
+                    Everything you need to plan your perfect wedding. Select a tool to get started.
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 py-4">
+                  {planningTools.map((tool) => (
+                    <Link key={tool.name} href={tool.href} className="group">
+                        <div className="flex flex-col items-center justify-center p-6 rounded-lg text-center border hover:bg-accent hover:text-accent-foreground transition-colors h-full">
+                            <tool.icon className="w-8 h-8 mb-2 text-primary" />
+                            <span className="font-semibold text-sm">{tool.name}</span>
+                            <p className="text-xs text-muted-foreground mt-1">{tool.description}</p>
+                        </div>
+                    </Link>
+                  ))}
+                </div>
+              </DialogContent>
+            </Dialog>
+
              <Card className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300">
               <CardHeader className="p-0">
                 <Image
