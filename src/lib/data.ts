@@ -22,6 +22,7 @@ import {
   BookOpen,
   Globe,
 } from 'lucide-react';
+import { HeartHandshake } from '@/components/icons/heart-handshake-icon';
 
 export const initialChecklist: ChecklistCategory[] = [
   {
@@ -48,7 +49,7 @@ export const initialChecklist: ChecklistCategory[] = [
       { id: '10', text: 'Book the entertainment (band/DJ)', completed: false },
       { id: '11', text: 'Book mehendi artist', completed: false },
       { id: '39', text: 'Plan pre-wedding photoshoot', completed: false },
-      { id: '40', text: 'Plan pre-wedding photoshoot location & Theme', completed: false },
+      { id: '40', text: 'Plan prewedding photoshoot location & Theme', completed: false },
       { id: '41', text: 'Plan prewedding outfit', completed: false },
     ],
   },
@@ -796,9 +797,9 @@ export const planningTools = [
     { name: 'Checklist', href: '/checklist', icon: LayoutGrid, description: 'Stay on track with our ultimate checklist.' },
     { name: 'Guests', href: '/guests', icon: Users, description: 'Manage your guest list and RSVPs.' },
     { name: 'Budget', href: '/budget', icon: Wallet, description: 'Keep your wedding expenses in check.' },
-    { name: 'Vendors', href: '/vendors', icon: BookOpen, description: 'Find and manage your vendor team.' },
+    { name: 'My Team', href: '/my-team', icon: HeartHandshake, description: 'View your selected vendor team.' },
+    { name: 'Favorites', href: '/favorites', icon: BookOpen, description: 'Manage your shortlisted vendors.' },
     { name: 'Website', href: '#', icon: Globe, description: 'Create your free wedding website.' },
-    { name: 'WedShoots', href: '#', icon: Camera, description: 'Collect photos from your guests.' },
 ];
 
 export const vendorCategories = [

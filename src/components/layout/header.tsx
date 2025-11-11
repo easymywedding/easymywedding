@@ -46,6 +46,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { getAuth, signOut } from 'firebase/auth';
+import { HeartHandshake } from '../icons/heart-handshake-icon';
 
 const ListItem = React.forwardRef<
   React.ElementRef<'a'>,
@@ -83,6 +84,21 @@ export function Header() {
     const auth = getAuth();
     await signOut(auth);
   };
+
+  const planningToolsWithMyTeam = [
+    ...planningTools.slice(0, 3),
+    { name: 'My Team', href: '/my-team', icon: HeartHandshake, description: 'View your selected vendor team.' },
+    ...planningTools.slice(3)
+  ];
+  
+  const userPlanningTools = [
+    { name: 'Checklist', href: '/checklist', icon: LayoutGrid, description: 'Stay on track with our ultimate checklist.' },
+    { name: 'Guests', href: '/guests', icon: Users, description: 'Manage your guest list and RSVPs.' },
+    { name: 'Budget', href: '/budget', icon: Wallet, description: 'Keep your wedding expenses in check.' },
+    { name: 'My Team', href: '/my-team', icon: HeartHandshake, description: 'View your selected vendor team.' },
+    { name: 'Favorites', href: '/favorites', icon: BookOpen, description: 'Manage your shortlisted vendors.' },
+    { name: 'Website', href: '#', icon: Globe, description: 'Create your free wedding website.' },
+  ];
 
   return (
     <header
@@ -128,7 +144,7 @@ export function Header() {
               <NavigationMenuTrigger>Planning Tools</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-                  {planningTools.map((tool) => (
+                  {planningToolsWithMyTeam.map((tool) => (
                     <ListItem
                       key={tool.name}
                       title={tool.name}
@@ -212,7 +228,7 @@ export function Header() {
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                     <div className="grid grid-cols-3 gap-2 p-2">
-                        {planningTools.map((tool) => (
+                        {userPlanningTools.map((tool) => (
                             <Link key={tool.name} href={tool.href}>
                                 <div className="flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent text-center">
                                     <tool.icon className="w-5 h-5 mb-1" />
