@@ -3,7 +3,7 @@ import { vendors } from '@/lib/data';
 import type { Vendor, UserProfile, FavoriteVendor, FavoriteStatus } from '@/lib/types';
 import { getImageById } from '@/lib/placeholder-images';
 import { notFound, useRouter, useParams } from 'next/navigation';
-import Image from 'next/image';
+import ImageWithFallback from '@/components/image-with-fallback';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -141,7 +141,7 @@ export default function VendorDetailPage() {
   const [visiblePhotos, setVisiblePhotos] = useState(INITIAL_VISIBLE_PHOTOS);
 
   const showMorePhotos = () => {
-    setVisiblePhotos(vendor?.galleryImageIds.length || INITIAL_visible_PHOTOS);
+    setVisiblePhotos(vendor?.galleryImageIds.length || INITIAL_VISIBLE_PHOTOS);
   };
 
   const handleReviewSubmit = (reviewData: { rating: number; review: string }) => {
@@ -257,7 +257,7 @@ export default function VendorDetailPage() {
                 return (
                   <div key={index} className="relative aspect-square overflow-hidden rounded-lg shadow-md">
                     {img && (
-                      <Image
+                      <ImageWithFallback
                         src={img.imageUrl}
                         alt={`${vendor.name} gallery image ${index + 1}`}
                         fill

@@ -1,7 +1,7 @@
 
 'use client';
 
-import Image from 'next/image';
+import ImageWithFallback from './image-with-fallback';
 import {
   Card,
   CardContent,
@@ -27,7 +27,7 @@ export function VendorCard({ vendor }: VendorCardProps) {
         <CardHeader className="p-0 relative">
           <div className="overflow-hidden rounded-t-lg">
             {vendorImage && (
-              <Image
+              <ImageWithFallback
                 src={vendorImage.imageUrl}
                 alt={vendorImage.description}
                 width={400}
