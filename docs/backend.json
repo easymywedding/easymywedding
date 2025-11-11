@@ -135,48 +135,55 @@
             "items": {
                 "type": "string"
             }
-        },
-        "weddingWebsite": {
-          "type": "object",
-          "description": "Stores the content and configuration for the user's personal wedding website.",
-          "properties": {
-            "slug": {
-              "type": "string",
-              "description": "The unique URL slug for the website."
-            },
-            "title": {
-              "type": "string",
-              "description": "The main title of the wedding website."
-            },
-            "welcomeMessage": {
-              "type": "string",
-              "description": "A welcome message for the guests."
-            },
-            "ourStory": {
-              "type": "string",
-              "description": "The couple's story."
-            },
-            "events": {
-              "type": "array",
-              "description": "A list of wedding-related events.",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "title": {"type": "string"},
-                  "date": {"type": "string"},
-                  "time": {"type": "string"},
-                  "location": {"type": "string"}
-                },
-                "required": ["title", "date", "time", "location"]
-              }
-            }
-          }
         }
       },
       "required": [
         "id"
       ]
-    }
+    },
+    "WeddingWebsite": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "WeddingWebsite",
+        "type": "object",
+        "description": "Stores the content and configuration for a user's personal wedding website.",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "The ID of the user who owns this website."
+          },
+          "slug": {
+            "type": "string",
+            "description": "The unique URL slug for the website."
+          },
+          "title": {
+            "type": "string",
+            "description": "The main title of the wedding website."
+          },
+          "welcomeMessage": {
+            "type": "string",
+            "description": "A welcome message for the guests."
+          },
+          "ourStory": {
+            "type": "string",
+            "description": "The couple's story."
+          },
+          "events": {
+            "type": "array",
+            "description": "A list of wedding-related events.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {"type": "string"},
+                "date": {"type": "string"},
+                "time": {"type": "string"},
+                "location": {"type": "string"}
+              },
+              "required": ["title", "date", "time", "location"]
+            }
+          }
+        },
+        "required": ["userId", "slug", "title", "welcomeMessage", "ourStory"]
+      }
   },
   "auth": {
     "providers": [
@@ -236,8 +243,24 @@
             }
           ]
         }
+      },
+       {
+        "path": "/weddingWebsites/{slug}",
+        "definition": {
+          "entityName": "WeddingWebsite",
+          "schema": {
+            "$ref": "#/backend/entities/WeddingWebsite"
+          },
+          "description": "Stores public data for a user's wedding website. The document ID is the URL slug.",
+          "params": [
+            {
+              "name": "slug",
+              "description": "The unique URL slug for the website."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "This Firestore structure is designed to support the 'Ease My Wedding' application, focusing on vendor listings and user favorites. It emphasizes authorization independence and efficient data retrieval. Vendors and AvailabilityCalendars are stored in top-level collections. User favorite vendors are stored within the user's document. This design eliminates the need for complex security rules that rely on `get()` calls, ensuring atomic operations and better scalability. The structure facilitates QAPs by isolating vendor data and user-specific data. The User document includes an array of favorite vendor IDs, enabling efficient retrieval of a user's favorite vendors without needing to query across the entire vendor collection."
+    "reasoning": "This Firestore structure is designed to support the 'Ease My Wedding' application. It separates private user data (in /users) from public vendor data (in /vendors) and public website data (in /weddingWebsites). This separation simplifies security rules: /users is locked down to owners, while /vendors and /weddingWebsites are publicly readable. Writes to /weddingWebsites are secured by checking that the document's userId field matches the authenticated user's UID."
   }
 }

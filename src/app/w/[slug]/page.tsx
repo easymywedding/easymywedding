@@ -4,14 +4,10 @@ import { useParams, notFound } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { useFirestore } from '@/firebase';
 import {
-  collection,
-  query,
-  where,
-  getDocs,
-  QuerySnapshot,
-  DocumentData,
+  doc,
+  getDoc,
 } from 'firebase/firestore';
-import type { UserProfile } from '@/lib/types';
+import type { WeddingWebsite } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Calendar, Clock, MapPin } from 'lucide-react';
 import Image from 'next/image';
@@ -21,7 +17,7 @@ export default function PublicWebsitePage() {
   const slug = params.slug as string;
   const firestore = useFirestore();
 
-  const [websiteData, setWebsiteData] = useState<UserProfile | null>(null);
+  const [websiteData, setWebsiteData] = useState<WeddingWebsite | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -32,16 +28,13 @@ export default function PublicWebsitePage() {
       setIsLoading(true);
       setError(null);
       try {
-        const usersRef = collection(firestore, 'users');
-        const q = query(usersRef, where('weddingWebsite.slug', '==', slug));
-        const querySnapshot: QuerySnapshot<DocumentData> = await getDocs(q);
+        const websiteDocRef = doc(firestore, 'weddingWebsites', slug);
+        const docSnap = await getDoc(websiteDocRef);
 
-        if (querySnapshot.empty) {
-          setWebsiteData(null);
+        if (docSnap.exists()) {
+          setWebsiteData(docSnap.data() as WeddingWebsite);
         } else {
-          // Assuming slug is unique, so we take the first doc
-          const userDoc = querySnapshot.docs[0];
-          setWebsiteData(userDoc.data() as UserProfile);
+          setWebsiteData(null);
         }
       } catch (err) {
         console.error('Error fetching website data:', err);
@@ -69,7 +62,7 @@ export default function PublicWebsitePage() {
     );
   }
 
-  if (!websiteData || !websiteData.weddingWebsite) {
+  if (error || !websiteData) {
     return (
         <div className="container py-12 md:py-24 text-center">
             <h1 className="font-headline text-4xl font-bold">Website Not Found</h1>
@@ -77,9 +70,8 @@ export default function PublicWebsitePage() {
         </div>
     )
   }
-
-  const { weddingWebsite } = websiteData;
-  const { title, welcomeMessage, ourStory, events } = weddingWebsite;
+  
+  const { title, welcomeMessage, ourStory, events } = websiteData;
 
   return (
     <div className="bg-secondary/30">

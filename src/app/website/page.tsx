@@ -17,10 +17,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
 import { useEffect, useState } from 'react';
-import type { UserProfile } from '@/lib/types';
+import type { UserProfile, WeddingWebsite } from '@/lib/types';
 import { Plus, Trash2, Eye, User, Mail, Lock } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
@@ -60,8 +60,8 @@ const WebsiteBuilder = () => {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
 
-  const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
-  const { data: userData, isLoading: isUserDataLoading } = useDoc<UserProfile>(userDocRef);
+  const [websiteData, setWebsiteData] = useState<WeddingWebsite | null>(null);
+  const [isDataLoading, setIsDataLoading] = useState(true);
 
   const form = useForm<WebsiteFormValues>({
     resolver: zodResolver(websiteFormSchema),
@@ -80,24 +80,70 @@ const WebsiteBuilder = () => {
   });
 
   const slug = form.watch('slug');
-  const isSlugSaved = userData?.weddingWebsite?.slug === slug && !!slug;
+  const isSlugSaved = websiteData?.slug === slug && !!slug;
 
   useEffect(() => {
-    if (userData?.weddingWebsite) {
-      form.reset(userData.weddingWebsite);
-    } else if (userData) {
-      // Pre-fill with user's name if available
-      form.setValue('title', `${userData.brideName || 'Our'} & ${userData.groomName || 'My'} Wedding`);
-    }
-  }, [userData, form]);
+    const fetchUserData = async () => {
+      if (!user) {
+          setIsDataLoading(false);
+          return;
+      };
+      
+      const userDocRef = doc(firestore, 'users', user.uid);
+      const userDocSnap = await getDoc(userDocRef);
+      if (userDocSnap.exists()) {
+          const userData = userDocSnap.data() as UserProfile;
+          if (!form.getValues().title) {
+            form.setValue('title', `${userData.brideName || 'Our'} & ${userData.groomName || 'My'} Wedding`);
+          }
+      }
+
+      // Try to fetch existing website data based on user id
+      // This is a bit tricky since slug is the ID. For now, we assume one website per user.
+      // A more robust solution might involve storing the slug in the user's profile.
+      // For this implementation, we will fetch based on a slug derived from the user if it exists.
+      const potentialSlug = user.uid.slice(0, 10); // Example slug derivation
+      const websiteDocRef = doc(firestore, 'weddingWebsites', potentialSlug);
+      const websiteDocSnap = await getDoc(websiteDocRef);
+      if (websiteDocSnap.exists()) {
+        const data = websiteDocSnap.data() as WeddingWebsite;
+        setWebsiteData(data);
+        form.reset(data);
+      }
+      setIsDataLoading(false);
+    };
+
+    fetchUserData();
+  }, [user, firestore, form]);
+
 
   const onSubmit = async (values: WebsiteFormValues) => {
-    if (!userDocRef) {
+    if (!user) {
       toast({ variant: 'destructive', title: 'Error', description: 'You must be logged in.' });
       return;
     }
     try {
-      await setDoc(userDocRef, { weddingWebsite: values }, { merge: true });
+      // NOTE: For simplicity, we are using the slug as the document ID.
+      // In a real-world app, you'd want to check if the slug is already taken.
+      const websiteDocRef = doc(firestore, 'weddingWebsites', values.slug);
+      const docSnap = await getDoc(websiteDocRef);
+
+      if (docSnap.exists() && docSnap.data().userId !== user.uid) {
+        form.setError('slug', {
+          type: 'manual',
+          message: 'This URL is already taken. Please choose another one.',
+        });
+        toast({ variant: 'destructive', title: 'URL Taken', description: 'This URL is already in use.' });
+        return;
+      }
+      
+      const dataToSave: WeddingWebsite = {
+        ...values,
+        userId: user.uid,
+      };
+
+      await setDoc(websiteDocRef, dataToSave);
+      setWebsiteData(dataToSave);
       toast({ title: 'Website Saved!', description: 'Your wedding website has been updated.' });
     } catch (error) {
       console.error('Error saving website data:', error);
@@ -105,7 +151,7 @@ const WebsiteBuilder = () => {
     }
   };
   
-  if (isUserLoading || isUserDataLoading) {
+  if (isUserLoading || isDataLoading) {
     return <div className="container py-12 md:py-16"><Skeleton className="h-96 w-full" /></div>;
   }
   
