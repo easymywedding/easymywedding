@@ -7,6 +7,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -84,6 +85,8 @@ export interface WeddingWebsiteEvent {
     location: string;
 }
 
+export type TemplateId = 'classic-romantic' | 'modern-minimalist' | 'vibrant-traditional';
+
 export interface WeddingWebsite {
     userId: string;
     slug: string;
@@ -91,6 +94,7 @@ export interface WeddingWebsite {
     welcomeMessage: string;
     ourStory: string;
     events?: WeddingWebsiteEvent[];
+    templateId: TemplateId;
 }
 
 

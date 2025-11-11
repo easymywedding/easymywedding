@@ -11,6 +11,31 @@ import type { WeddingWebsite } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Calendar, Clock, MapPin } from 'lucide-react';
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
+
+const templateStyles = {
+    'classic-romantic': {
+        bg: 'bg-[#FDF2F8]',
+        container: 'bg-white',
+        primaryText: 'text-pink-600',
+        headlineFont: 'font-headline',
+        bodyFont: 'font-body'
+    },
+    'modern-minimalist': {
+        bg: 'bg-gray-100',
+        container: 'bg-white',
+        primaryText: 'text-gray-800',
+        headlineFont: 'font-sans',
+        bodyFont: 'font-sans'
+    },
+    'vibrant-traditional': {
+        bg: 'bg-yellow-50',
+        container: 'bg-white',
+        primaryText: 'text-red-700',
+        headlineFont: 'font-serif',
+        bodyFont: 'font-serif'
+    }
+}
 
 export default function PublicWebsitePage() {
   const params = useParams();
@@ -71,15 +96,17 @@ export default function PublicWebsitePage() {
     )
   }
   
-  const { title, welcomeMessage, ourStory, events } = websiteData;
+  const { title, welcomeMessage, ourStory, events, templateId } = websiteData;
+  const styles = templateStyles[templateId] || templateStyles['classic-romantic'];
+
 
   return (
-    <div className="bg-secondary/30">
+    <div className={cn('min-h-screen', styles.bg, styles.bodyFont)}>
         <div className="container py-12 md:py-20">
-            <div className="max-w-4xl mx-auto bg-background p-8 md:p-12 rounded-xl shadow-lg">
+            <div className={cn('max-w-4xl mx-auto p-8 md:p-12 rounded-xl shadow-lg', styles.container)}>
                 <header className="text-center border-b pb-8">
                     <p className="text-lg text-muted-foreground">Welcome to the wedding of</p>
-                    <h1 className="font-headline text-5xl md:text-7xl font-bold mt-2 text-primary">
+                    <h1 className={cn('text-5xl md:text-7xl font-bold mt-2', styles.headlineFont, styles.primaryText)}>
                         {title}
                     </h1>
                     <p className="mt-6 text-xl max-w-2xl mx-auto text-muted-foreground">
@@ -89,7 +116,7 @@ export default function PublicWebsitePage() {
 
                 <main className="mt-10 space-y-12">
                     <section>
-                        <h2 className="font-headline text-3xl font-semibold text-center mb-6">Our Story</h2>
+                        <h2 className={cn('text-3xl font-semibold text-center mb-6', styles.headlineFont)}>Our Story</h2>
                         <div className="relative aspect-[16/9] rounded-lg overflow-hidden mb-6">
                             <Image src="/images/our-story.jpg" alt="Our Story" fill className="object-cover" />
                         </div>
@@ -100,11 +127,11 @@ export default function PublicWebsitePage() {
                     
                     {events && events.length > 0 && (
                         <section>
-                            <h2 className="font-headline text-3xl font-semibold text-center mb-8">The Events</h2>
+                            <h2 className={cn('text-3xl font-semibold text-center mb-8', styles.headlineFont)}>The Events</h2>
                             <div className="space-y-8">
                                 {events.map((event, index) => (
                                     <div key={index} className="p-6 border rounded-lg bg-secondary/50">
-                                        <h3 className="text-2xl font-semibold font-headline text-primary">{event.title}</h3>
+                                        <h3 className={cn('text-2xl font-semibold', styles.headlineFont, styles.primaryText)}>{event.title}</h3>
                                         <div className="mt-4 space-y-3 text-muted-foreground">
                                             <div className="flex items-center gap-3">
                                                 <Calendar className="h-5 w-5"/>

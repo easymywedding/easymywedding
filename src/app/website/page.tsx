@@ -20,14 +20,22 @@ import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
 import { useEffect, useState } from 'react';
-import type { UserProfile, WeddingWebsite } from '@/lib/types';
-import { Plus, Trash2, Eye, User, Mail, Lock } from 'lucide-react';
+import type { UserProfile, WeddingWebsite, TemplateId } from '@/lib/types';
+import { Plus, Trash2, Eye, User, Mail, Lock, Check } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import Image from 'next/image';
 import { getImageById } from '@/lib/placeholder-images';
 import { FirebaseError } from 'firebase/app';
+import { cn } from '@/lib/utils';
+
+
+const templates: { id: TemplateId, name: string, description: string }[] = [
+    { id: 'classic-romantic', name: 'Classic Romantic', description: 'Elegant and timeless with soft colors and script fonts.' },
+    { id: 'modern-minimalist', name: 'Modern Minimalist', description: 'Clean and chic with a neutral palette and bold typography.' },
+    { id: 'vibrant-traditional', name: 'Vibrant Traditional', description: 'Colorful and festive, inspired by Kerala\'s rich culture.' },
+];
 
 const eventSchema = z.object({
   title: z.string().min(2, 'Title is required.'),
@@ -42,6 +50,7 @@ const websiteFormSchema = z.object({
   welcomeMessage: z.string().min(10, 'Welcome message must be at least 10 characters.'),
   ourStory: z.string().min(20, 'Your story must be at least 20 characters.'),
   events: z.array(eventSchema).optional(),
+  templateId: z.enum(['classic-romantic', 'modern-minimalist', 'vibrant-traditional']),
 });
 
 type WebsiteFormValues = z.infer<typeof websiteFormSchema>;
@@ -70,6 +79,7 @@ const WebsiteBuilder = () => {
       welcomeMessage: '',
       ourStory: '',
       events: [{ title: 'Wedding Ceremony', date: '', time: '', location: '' }],
+      templateId: 'classic-romantic',
     },
   });
   
@@ -97,7 +107,6 @@ const WebsiteBuilder = () => {
           if (!form.getValues().title && (userData.brideName || userData.groomName)) {
             form.setValue('title', `${userData.brideName || 'Our'} & ${userData.groomName || 'My'} Wedding`);
           }
-          // Check if website slug is stored in user profile first
           if (userData.websiteSlug) {
             const websiteDocRef = doc(firestore, 'weddingWebsites', userData.websiteSlug);
             const websiteDocSnap = await getDoc(websiteDocRef);
@@ -141,9 +150,8 @@ const WebsiteBuilder = () => {
         userId: user.uid,
       };
 
-      await setDoc(websiteDocRef, dataToSave);
+      await setDoc(websiteDocRef, dataToSave, { merge: true });
       
-      // Also save the slug in the user's profile for easy retrieval
       const userDocRef = doc(firestore, 'users', user.uid);
       await setDoc(userDocRef, { websiteSlug: values.slug }, { merge: true });
 
@@ -173,6 +181,41 @@ const WebsiteBuilder = () => {
       
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-10">
+          <div className="p-8 border rounded-lg">
+              <h2 className="text-2xl font-semibold font-headline mb-6">Choose Your Template</h2>
+              <FormField
+                control={form.control}
+                name="templateId"
+                render={({ field }) => (
+                  <FormItem className="space-y-4">
+                    <FormControl>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {templates.map((template) => (
+                                <Card 
+                                    key={template.id}
+                                    onClick={() => field.onChange(template.id)}
+                                    className={cn(
+                                        'cursor-pointer transition-all',
+                                        field.value === template.id ? 'border-primary ring-2 ring-primary' : 'border-border'
+                                    )}
+                                >
+                                    <CardContent className="p-4">
+                                        <div className="flex items-center justify-between">
+                                            <h3 className="font-semibold">{template.name}</h3>
+                                            {field.value === template.id && <Check className="h-5 w-5 text-primary" />}
+                                        </div>
+                                        <p className="text-sm text-muted-foreground mt-1">{template.description}</p>
+                                    </CardContent>
+                                </Card>
+                            ))}
+                        </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+          </div>
+
           <div className="p-8 border rounded-lg">
               <h2 className="text-2xl font-semibold font-headline mb-6">Basic Details</h2>
               <div className="space-y-6">

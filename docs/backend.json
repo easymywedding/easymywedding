@@ -180,9 +180,14 @@
               },
               "required": ["title", "date", "time", "location"]
             }
+          },
+          "templateId": {
+            "type": "string",
+            "description": "The ID of the chosen template for the website.",
+            "enum": ["classic-romantic", "modern-minimalist", "vibrant-traditional"]
           }
         },
-        "required": ["userId", "slug", "title", "welcomeMessage", "ourStory"]
+        "required": ["userId", "slug", "title", "welcomeMessage", "ourStory", "templateId"]
       }
   },
   "auth": {
