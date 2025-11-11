@@ -1,6 +1,6 @@
 'use client';
 import { vendors } from '@/lib/data';
-import type { Vendor } from '@/lib/types';
+import type { Vendor, UserProfile, FavoriteVendor } from '@/lib/types';
 import { getImageById } from '@/lib/placeholder-images';
 import { notFound, useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -72,15 +72,15 @@ export default function VendorDetailPage({
     () => (user ? doc(firestore, 'users', user.uid) : null),
     [firestore, user]
   );
-  const { data: userData } = useDoc<{ favoriteVendorIds?: string[] }>(userDocRef);
+  const { data: userData } = useDoc<UserProfile>(userDocRef);
   
   const [isFavorite, setIsFavorite] = useState(false);
   const [showLoginDialog, setShowLoginDialog] = useState(false);
   const [showReviewDialog, setShowReviewDialog] = useState(false);
 
   useEffect(() => {
-    if (userData && userData.favoriteVendorIds) {
-      setIsFavorite(userData.favoriteVendorIds.includes(vendorId));
+    if (userData && userData.favoriteVendors) {
+      setIsFavorite(userData.favoriteVendors.some(fav => fav.vendorId === vendorId));
     } else {
         setIsFavorite(false);
     }
@@ -95,14 +95,20 @@ export default function VendorDetailPage({
     if (!userDocRef) return;
 
     try {
+      const favoriteObject: FavoriteVendor = { vendorId, status: 'Favorited' };
+
       if (isFavorite) {
-        await updateDoc(userDocRef, {
-          favoriteVendorIds: arrayRemove(vendorId),
-        });
-        toast({ title: 'Removed from favorites.' });
+        // To remove, we need to find the specific object to remove.
+        const favoriteToRemove = userData?.favoriteVendors?.find(v => v.vendorId === vendorId);
+        if (favoriteToRemove) {
+          await updateDoc(userDocRef, {
+            favoriteVendors: arrayRemove(favoriteToRemove),
+          });
+          toast({ title: 'Removed from favorites.' });
+        }
       } else {
         await setDoc(userDocRef, {
-            favoriteVendorIds: arrayUnion(vendorId)
+            favoriteVendors: arrayUnion(favoriteObject)
         }, { merge: true });
         toast({ title: 'Added to favorites!' });
       }

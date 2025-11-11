@@ -3,6 +3,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -66,9 +67,17 @@ export interface BudgetCategory {
     items: BudgetItem[];
 }
 
+export type FavoriteStatus = 'Favorited' | 'Contacted' | 'Booked';
+
+export interface FavoriteVendor {
+  vendorId: string;
+  status: FavoriteStatus;
+}
+
+
 export interface UserProfile {
     id: string;
-    favoriteVendorIds?: string[];
+    favoriteVendors?: FavoriteVendor[];
     brideName?: string;
     groomName?: string;
     weddingDate?: string;
