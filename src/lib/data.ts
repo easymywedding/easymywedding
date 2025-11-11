@@ -799,7 +799,7 @@ export const planningTools = [
     { name: 'Budget', href: '/budget', icon: Wallet, description: 'Keep your wedding expenses in check.' },
     { name: 'My Team', href: '/my-team', icon: HeartHandshake, description: 'View your selected vendor team.' },
     { name: 'Favorites', href: '/favorites', icon: BookOpen, description: 'Manage your shortlisted vendors.' },
-    { name: 'Website', href: '#', icon: Globe, description: 'Create your free wedding website.' },
+    { name: 'Website', href: '/website', icon: Globe, description: 'Create your free wedding website.' },
 ];
 
 export const vendorCategories = [

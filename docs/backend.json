@@ -135,6 +135,42 @@
             "items": {
                 "type": "string"
             }
+        },
+        "weddingWebsite": {
+          "type": "object",
+          "description": "Stores the content and configuration for the user's personal wedding website.",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "description": "The unique URL slug for the website."
+            },
+            "title": {
+              "type": "string",
+              "description": "The main title of the wedding website."
+            },
+            "welcomeMessage": {
+              "type": "string",
+              "description": "A welcome message for the guests."
+            },
+            "ourStory": {
+              "type": "string",
+              "description": "The couple's story."
+            },
+            "events": {
+              "type": "array",
+              "description": "A list of wedding-related events.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {"type": "string"},
+                  "date": {"type": "string"},
+                  "time": {"type": "string"},
+                  "location": {"type": "string"}
+                },
+                "required": ["title", "date", "time", "location"]
+              }
+            }
+          }
         }
       },
       "required": [

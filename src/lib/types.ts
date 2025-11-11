@@ -4,6 +4,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -74,6 +75,22 @@ export interface FavoriteVendor {
   status: FavoriteStatus;
 }
 
+export interface WeddingWebsiteEvent {
+    title: string;
+    date: string;
+    time: string;
+    location: string;
+}
+
+export interface WeddingWebsite {
+    slug: string;
+    title: string;
+    welcomeMessage: string;
+    ourStory: string;
+    events?: WeddingWebsiteEvent[];
+    // gallery?: string[]; We can add this later
+}
+
 
 export interface UserProfile {
     id: string;
@@ -91,4 +108,5 @@ export interface UserProfile {
     neededVendors?: string[];
     checklist?: ChecklistCategory[];
     guests?: Guest[];
+    weddingWebsite?: WeddingWebsite;
 }
