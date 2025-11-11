@@ -20,8 +20,9 @@ import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, setDoc } from 'firebase/firestore';
 import { useEffect } from 'react';
 import type { UserProfile } from '@/lib/types';
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2, Eye } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import Link from 'next/link';
 
 const eventSchema = z.object({
   title: z.string().min(2, 'Title is required.'),
@@ -64,6 +65,9 @@ export default function WebsiteBuilderPage() {
     control: form.control,
     name: 'events',
   });
+
+  const slug = form.watch('slug');
+  const isSlugSaved = userData?.weddingWebsite?.slug === slug && !!slug;
 
   useEffect(() => {
     if (userData?.weddingWebsite) {
@@ -238,7 +242,12 @@ export default function WebsiteBuilderPage() {
                 </div>
             </div>
 
-            <div className="flex justify-end">
+            <div className="flex justify-end items-center gap-4">
+               <Button asChild variant="outline" disabled={!isSlugSaved}>
+                    <Link href={`/w/${slug}`} target="_blank">
+                        <Eye className="mr-2 h-4 w-4" /> View My Website
+                    </Link>
+                </Button>
               <Button type="submit" size="lg">Save My Website</Button>
             </div>
           </form>
