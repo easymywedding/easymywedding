@@ -1,7 +1,8 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { useUser, useFirestore, useDoc, useMemoFirebase, errorEmitter, FirestorePermissionError } from '@/firebase';
 import { doc, setDoc } from 'firebase/firestore';
 import type { UserProfile, BudgetCategory, BudgetItem } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -167,26 +168,24 @@ export default function BudgetPage() {
       });
       return;
     }
-    try {
-      await setDoc(
-        userDocRef,
-        {
-          budget: {
-            totalBudget: newTotalBudget,
-            categories: newCategories,
-          },
-        },
-        { merge: true }
-      );
-      toast({ title: 'Budget updated successfully!' });
-    } catch (error) {
-      console.error('Error updating budget:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Could not update budget.',
+    
+    const budgetData = {
+        totalBudget: newTotalBudget,
+        categories: newCategories,
+    };
+
+    setDoc(userDocRef, { budget: budgetData }, { merge: true })
+      .then(() => {
+        toast({ title: 'Budget updated successfully!' });
+      })
+      .catch((error) => {
+        const permissionError = new FirestorePermissionError({
+          path: userDocRef.path,
+          operation: 'update',
+          requestResourceData: { budget: budgetData },
+        });
+        errorEmitter.emit('permission-error', permissionError);
       });
-    }
   };
 
   const handleSetTotalBudget = (newBudget: number) => {
@@ -372,3 +371,5 @@ export default function BudgetPage() {
     </div>
   );
 }
+
+    
