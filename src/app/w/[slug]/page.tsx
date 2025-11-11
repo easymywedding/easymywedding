@@ -222,6 +222,7 @@ export default function PublicWebsitePage() {
   }
 
   // Fallback for other templates
+  const storyImage = getImageById('elegant-beige-story');
   return (
     <div className={cn('min-h-screen', styles.bg, styles.bodyFont)}>
       <div className="container py-12 md:py-20">
@@ -259,14 +260,17 @@ export default function PublicWebsitePage() {
               >
                 Our Story
               </h2>
-              <div className="relative aspect-[16/9] rounded-lg overflow-hidden mb-6">
-                <Image
-                  src="/images/our-story.jpg"
-                  alt="Our Story"
-                  fill
-                  className="object-cover"
-                />
-              </div>
+              {storyImage && (
+                <div className="relative aspect-[16/9] rounded-lg overflow-hidden mb-6">
+                    <Image 
+                        src={storyImage.imageUrl} 
+                        alt={storyImage.description} 
+                        data-ai-hint={storyImage.imageHint}
+                        fill 
+                        className="object-cover" 
+                    />
+                </div>
+              )}
               <p className="text-muted-foreground whitespace-pre-line leading-relaxed">
                 {ourStory}
               </p>
