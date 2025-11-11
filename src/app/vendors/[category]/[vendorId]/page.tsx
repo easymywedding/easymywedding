@@ -2,7 +2,7 @@
 import { vendors } from '@/lib/data';
 import type { Vendor, UserProfile, FavoriteVendor } from '@/lib/types';
 import { getImageById } from '@/lib/placeholder-images';
-import { notFound, useRouter } from 'next/navigation';
+import { notFound, useRouter, useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -55,12 +55,11 @@ import { ReviewForm } from '@/components/review-form';
 
 const INITIAL_VISIBLE_PHOTOS = 10;
 
-export default function VendorDetailPage({
-  params,
-}: {
-  params: { category: string; vendorId: string };
-}) {
-  const { vendorId, category } = params;
+export default function VendorDetailPage() {
+  const params = useParams();
+  const vendorId = Array.isArray(params.vendorId) ? params.vendorId[0] : params.vendorId;
+  const category = Array.isArray(params.category) ? params.category[0] : params.category;
+  
   const vendor = vendors.find((v) => v.id === vendorId) as Vendor | undefined;
 
   const { user } = useUser();
