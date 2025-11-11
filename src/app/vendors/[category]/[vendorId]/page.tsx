@@ -1,6 +1,6 @@
 'use client';
 import { vendors } from '@/lib/data';
-import type { Vendor, UserProfile, FavoriteVendor } from '@/lib/types';
+import type { Vendor, UserProfile, FavoriteVendor, FavoriteStatus } from '@/lib/types';
 import { getImageById } from '@/lib/placeholder-images';
 import { notFound, useRouter, useParams } from 'next/navigation';
 import Image from 'next/image';
@@ -16,6 +16,7 @@ import {
   Instagram,
   Heart,
   Edit,
+  Check,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -52,6 +53,15 @@ import { doc, setDoc, updateDoc, arrayUnion, arrayRemove } from 'firebase/firest
 import { useToast } from '@/hooks/use-toast';
 import { VendorCard } from '@/components/vendor-card';
 import { ReviewForm } from '@/components/review-form';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { cn } from '@/lib/utils';
 
 const INITIAL_VISIBLE_PHOTOS = 10;
 
@@ -73,20 +83,21 @@ export default function VendorDetailPage() {
   );
   const { data: userData } = useDoc<UserProfile>(userDocRef);
   
-  const [isFavorite, setIsFavorite] = useState(false);
+  const [favoriteStatus, setFavoriteStatus] = useState<FavoriteStatus | null>(null);
   const [showLoginDialog, setShowLoginDialog] = useState(false);
   const [showReviewDialog, setShowReviewDialog] = useState(false);
 
   useEffect(() => {
     if (userData && userData.favoriteVendors) {
-      setIsFavorite(userData.favoriteVendors.some(fav => fav.vendorId === vendorId));
+      const favorite = userData.favoriteVendors.find(fav => fav.vendorId === vendorId);
+      setFavoriteStatus(favorite ? favorite.status : null);
     } else {
-        setIsFavorite(false);
+        setFavoriteStatus(null);
     }
   }, [userData, vendorId]);
 
 
-  const handleFavoriteToggle = async () => {
+  const handleStatusChange = async (newStatus: FavoriteStatus | null) => {
     if (!user) {
       setShowLoginDialog(true);
       return;
@@ -94,22 +105,30 @@ export default function VendorDetailPage() {
     if (!userDocRef) return;
 
     try {
-      const favoriteObject: FavoriteVendor = { vendorId, status: 'Favorited' };
+      const currentFavorites = userData?.favoriteVendors || [];
+      const existingFavorite = currentFavorites.find(v => v.vendorId === vendorId);
 
-      if (isFavorite) {
-        // To remove, we need to find the specific object to remove.
-        const favoriteToRemove = userData?.favoriteVendors?.find(v => v.vendorId === vendorId);
-        if (favoriteToRemove) {
+      if (newStatus === null) { // Removing from favorites
+        if (existingFavorite) {
           await updateDoc(userDocRef, {
-            favoriteVendors: arrayRemove(favoriteToRemove),
+            favoriteVendors: arrayRemove(existingFavorite),
           });
           toast({ title: 'Removed from favorites.' });
         }
-      } else {
-        await setDoc(userDocRef, {
-            favoriteVendors: arrayUnion(favoriteObject)
-        }, { merge: true });
-        toast({ title: 'Added to favorites!' });
+      } else { // Adding or updating favorite
+        if (existingFavorite) { // Update existing status
+          const updatedFavorites = currentFavorites.map(fav =>
+            fav.vendorId === vendorId ? { ...fav, status: newStatus } : fav
+          );
+          await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
+          toast({ title: `Status updated to ${newStatus}!` });
+        } else { // Add new favorite
+          const favoriteObject: FavoriteVendor = { vendorId, status: newStatus };
+          await setDoc(userDocRef, {
+              favoriteVendors: arrayUnion(favoriteObject)
+          }, { merge: true });
+          toast({ title: 'Added to favorites!' });
+        }
       }
     } catch (error) {
       console.error("Error updating favorites:", error);
@@ -122,7 +141,7 @@ export default function VendorDetailPage() {
   const [visiblePhotos, setVisiblePhotos] = useState(INITIAL_VISIBLE_PHOTOS);
 
   const showMorePhotos = () => {
-    setVisiblePhotos(vendor?.galleryImageIds.length || INITIAL_VISIBLE_PHOTOS);
+    setVisiblePhotos(vendor?.galleryImageIds.length || INITIAL_visible_PHOTOS);
   };
 
   const handleReviewSubmit = (reviewData: { rating: number; review: string }) => {
@@ -148,6 +167,19 @@ export default function VendorDetailPage() {
   const similarVendors = vendors
     .filter((v) => v.categorySlug === category && v.id !== vendorId)
     .slice(0, 6);
+  
+  const getStatusButton = () => {
+    if (favoriteStatus === 'Booked') {
+        return <Button variant="secondary" className="bg-green-600 hover:bg-green-700 text-white"><Check className="mr-2 h-4 w-4" /> Booked</Button>;
+    }
+    if (favoriteStatus === 'Contacted') {
+        return <Button variant="secondary"><MessageCircle className="mr-2 h-4 w-4" /> Contacted</Button>;
+    }
+    if (favoriteStatus === 'Favorited') {
+        return <Button variant="secondary" className="bg-pink-100 text-pink-700 hover:bg-pink-200"><Heart className="mr-2 h-4 w-4 fill-current" /> Favorited</Button>;
+    }
+    return <Button variant="outline"><Heart className="mr-2 h-4 w-4" /> Add to Favorites</Button>;
+  }
 
   return (
     <>
@@ -160,10 +192,34 @@ export default function VendorDetailPage() {
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back to {vendor.service}
         </Link>
-        <Button variant="outline" onClick={handleFavoriteToggle}>
-            <Heart className={`mr-2 h-4 w-4 ${isFavorite ? 'fill-red-500 text-red-500' : ''}`} />
-            {isFavorite ? 'Favorited' : 'Add to Favorites'}
-        </Button>
+        
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                {getStatusButton()}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+                <DropdownMenuLabel>Manage Status</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={() => handleStatusChange('Favorited')} disabled={favoriteStatus === 'Favorited'}>
+                    <Heart className="mr-2 h-4 w-4" /> Mark as Favorited
+                </DropdownMenuItem>
+                 <DropdownMenuItem onSelect={() => handleStatusChange('Contacted')} disabled={favoriteStatus === 'Contacted'}>
+                    <MessageCircle className="mr-2 h-4 w-4" /> Mark as Contacted
+                </DropdownMenuItem>
+                 <DropdownMenuItem onSelect={() => handleStatusChange('Booked')} disabled={favoriteStatus === 'Booked'}>
+                    <Check className="mr-2 h-4 w-4" /> Mark as Booked
+                </DropdownMenuItem>
+                {favoriteStatus && (
+                    <>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem className="text-red-500" onSelect={() => handleStatusChange(null)}>
+                        Remove from List
+                    </DropdownMenuItem>
+                    </>
+                )}
+            </DropdownMenuContent>
+        </DropdownMenu>
+
       </div>
 
       {/* Header */}
