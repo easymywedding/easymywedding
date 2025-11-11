@@ -84,12 +84,6 @@ export function Header() {
     const auth = getAuth();
     await signOut(auth);
   };
-
-  const planningToolsWithMyTeam = [
-    ...planningTools.slice(0, 3),
-    { name: 'My Team', href: '/my-team', icon: HeartHandshake, description: 'View your selected vendor team.' },
-    ...planningTools.slice(3)
-  ];
   
   const userPlanningTools = [
     { name: 'Checklist', href: '/checklist', icon: LayoutGrid, description: 'Stay on track with our ultimate checklist.' },
@@ -144,7 +138,7 @@ export function Header() {
               <NavigationMenuTrigger>Planning Tools</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-                  {planningToolsWithMyTeam.map((tool) => (
+                  {planningTools.map((tool) => (
                     <ListItem
                       key={tool.name}
                       title={tool.name}
