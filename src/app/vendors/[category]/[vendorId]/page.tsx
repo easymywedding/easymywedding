@@ -46,7 +46,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Calendar } from '@/components/ui/calendar';
 import { useState, useEffect } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -569,7 +569,10 @@ export default function VendorDetailPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Review Requirement</AlertDialogTitle>
             <AlertDialogDescription>
-              To leave a review, you must first log in and have a confirmed "Booked" status with this vendor.
+              {user 
+                ? "To leave a review, you must have a confirmed 'Booked' status with this vendor."
+                : "To leave a review, you must first log in and have a confirmed 'Booked' status with this vendor."
+              }
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
