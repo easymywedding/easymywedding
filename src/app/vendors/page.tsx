@@ -1,5 +1,5 @@
 'use client';
-import Image from 'next/image';
+import ImageWithFallback from '@/components/image-with-fallback';
 import Link from 'next/link';
 import { vendorCategoriesPage } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
@@ -81,7 +81,7 @@ export default function VendorsPage() {
             >
               <Card className="relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 h-80 hover:shadow-2xl cursor-pointer">
                 {categoryImage && (
-                  <Image
+                  <ImageWithFallback
                     src={categoryImage.imageUrl}
                     alt={categoryImage.description}
                     fill
