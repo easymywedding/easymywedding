@@ -7,7 +7,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import type { WeddingWebsite } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { MapPin } from 'lucide-react';
-import Image from 'next/image';
+import ImageWithFallback from '@/components/image-with-fallback';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { getImageById } from '@/lib/placeholder-images';
@@ -177,7 +177,7 @@ export default function PublicWebsitePage() {
                 </div>
                 <div className="relative aspect-[3/4]">
                     {heroImage && (
-                        <Image src={heroImage.imageUrl} alt={heroImage.description} data-ai-hint={heroImage.imageHint} fill className="object-cover rounded-lg" />
+                        <ImageWithFallback src={heroImage.imageUrl} alt={heroImage.description} data-ai-hint={heroImage.imageHint} fill className="object-cover rounded-lg" />
                     )}
                 </div>
             </div>
@@ -197,7 +197,7 @@ export default function PublicWebsitePage() {
                     )}
                     {mapImage && (
                         <div className="mt-4 relative aspect-[2/1] rounded-lg overflow-hidden">
-                             <Image src={mapImage.imageUrl} alt={mapImage.description} data-ai-hint={mapImage.imageHint} fill className="object-cover" />
+                             <ImageWithFallback src={mapImage.imageUrl} alt={mapImage.description} data-ai-hint={mapImage.imageHint} fill className="object-cover" />
                         </div>
                     )}
                 </div>
@@ -212,7 +212,7 @@ export default function PublicWebsitePage() {
                 </div>
                 <div className="order-1 md:order-2 relative aspect-[4/3]">
                     {storyImage && (
-                         <Image src={storyImage.imageUrl} alt={storyImage.description} data-ai-hint={storyImage.imageHint} fill className="object-cover rounded-lg" />
+                         <ImageWithFallback src={storyImage.imageUrl} alt={storyImage.description} data-ai-hint={storyImage.imageHint} fill className="object-cover rounded-lg" />
                     )}
                 </div>
             </div>
@@ -262,7 +262,7 @@ export default function PublicWebsitePage() {
               </h2>
               {storyImage && (
                 <div className="relative aspect-[16/9] rounded-lg overflow-hidden mb-6">
-                    <Image 
+                    <ImageWithFallback
                         src={storyImage.imageUrl} 
                         alt={storyImage.description} 
                         data-ai-hint={storyImage.imageHint}
