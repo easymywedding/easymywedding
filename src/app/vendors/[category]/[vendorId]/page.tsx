@@ -131,7 +131,7 @@ export default function VendorDetailPage() {
           await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
           toast({ title: toastMessages[newStatus] });
         } else { // Add new favorite
-          const favoriteObject: FavoriteVendor = { vendorId, status: newStatus };
+          const favoriteObject: FavoriteVendor = { vendorId: vendorId as string, status: newStatus };
           await setDoc(userDocRef, {
               favoriteVendors: arrayUnion(favoriteObject)
           }, { merge: true });
@@ -409,7 +409,7 @@ export default function VendorDetailPage() {
                           <CardContent className="p-6">
                             <div className="flex items-center mb-4">
                               <Avatar className="h-12 w-12 mr-4">
-                                {avatarImg && <ImageWithFallback src={avatarImg.imageUrl} alt={review.name} data-ai-hint={avatarImg.imageHint} />}
+                                {avatarImg && <ImageWithFallback src={avatarImg.imageUrl} alt={review.name} data-ai-hint={avatarImg.imageHint} fill sizes="48px" />}
                                 <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
                               </Avatar>
                               <div>
