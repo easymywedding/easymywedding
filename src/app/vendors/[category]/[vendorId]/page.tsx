@@ -1,6 +1,7 @@
+
 'use client';
 import { vendors } from '@/lib/data';
-import type { Vendor, UserProfile, FavoriteVendor, FavoriteStatus } from '@/lib/types';
+import type { Vendor, UserProfile, FavoriteVendor, FavoriteStatus, Review } from '@/lib/types';
 import { getImageById } from '@/lib/placeholder-images';
 import { notFound, useRouter, useParams } from 'next/navigation';
 import ImageWithFallback from '@/components/image-with-fallback';
@@ -17,6 +18,7 @@ import {
   Heart,
   Edit,
   Check,
+  Hourglass,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -113,26 +115,32 @@ export default function VendorDetailPage() {
           await updateDoc(userDocRef, {
             favoriteVendors: arrayRemove(existingFavorite),
           });
-          toast({ title: 'Removed from favorites.' });
+          toast({ title: 'Removed from list.' });
         }
       } else { // Adding or updating favorite
+        const toastMessages = {
+            'Favorited': 'Added to favorites!',
+            'Contacted': 'Status updated to Contacted!',
+            'Booking Requested': 'Booking request sent to vendor!',
+            'Booked': 'Vendor marked as Booked!'
+        }
         if (existingFavorite) { // Update existing status
           const updatedFavorites = currentFavorites.map(fav =>
             fav.vendorId === vendorId ? { ...fav, status: newStatus } : fav
           );
           await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
-          toast({ title: `Status updated to ${newStatus}!` });
+          toast({ title: toastMessages[newStatus] });
         } else { // Add new favorite
           const favoriteObject: FavoriteVendor = { vendorId, status: newStatus };
           await setDoc(userDocRef, {
               favoriteVendors: arrayUnion(favoriteObject)
           }, { merge: true });
-          toast({ title: 'Added to favorites!' });
+          toast({ title: toastMessages[newStatus] });
         }
       }
     } catch (error) {
       console.error("Error updating favorites:", error);
-      toast({ variant: 'destructive', title: 'Could not update favorites.' });
+      toast({ variant: 'destructive', title: 'Could not update status.' });
     }
   };
 
@@ -145,11 +153,26 @@ export default function VendorDetailPage() {
   };
 
   const handleReviewSubmit = (reviewData: { rating: number; review: string }) => {
-    console.log("New Review Submitted:", reviewData);
-    // Here you would typically handle the form submission, e.g., save to a database.
+    if (!user || !vendor) return;
+    
+    // This is a simulation. In a real app, you would write this to Firestore.
+    // e.g., in a 'reviews' subcollection for the vendor.
+    const newReview: Review = {
+        id: `rev_${Date.now()}`,
+        userId: user.uid,
+        name: user.displayName || user.email || 'Anonymous',
+        rating: reviewData.rating,
+        review: reviewData.review,
+        avatarId: 'avatar-1', // Placeholder avatar
+        date: new Date().toISOString()
+    };
+    
+    console.log("New Review Submitted:", newReview);
+    // vendor.reviewsData.unshift(newReview); // This is only a local update
+    
     toast({
       title: 'Review Submitted!',
-      description: 'Thank you for your feedback.',
+      description: 'Thank you for your feedback. It will be reviewed by our team.',
     });
     setShowReviewDialog(false);
   };
@@ -157,6 +180,8 @@ export default function VendorDetailPage() {
   if (!vendor) {
     notFound();
   }
+  
+  const canReview = user && favoriteStatus === 'Booked';
 
   const bookedStyle = {
     backgroundColor: 'hsl(var(--destructive))',
@@ -171,6 +196,9 @@ export default function VendorDetailPage() {
   const getStatusButton = () => {
     if (favoriteStatus === 'Booked') {
         return <Button variant="secondary" className="bg-green-600 hover:bg-green-700 text-white"><Check className="mr-2 h-4 w-4" /> Booked</Button>;
+    }
+    if (favoriteStatus === 'Booking Requested') {
+        return <Button variant="secondary" className="bg-yellow-500 hover:bg-yellow-600 text-white"><Hourglass className="mr-2 h-4 w-4" /> Requested</Button>;
     }
     if (favoriteStatus === 'Contacted') {
         return <Button variant="secondary"><MessageCircle className="mr-2 h-4 w-4" /> Contacted</Button>;
@@ -206,8 +234,8 @@ export default function VendorDetailPage() {
                  <DropdownMenuItem onSelect={() => handleStatusChange('Contacted')} disabled={favoriteStatus === 'Contacted'}>
                     <MessageCircle className="mr-2 h-4 w-4" /> Mark as Contacted
                 </DropdownMenuItem>
-                 <DropdownMenuItem onSelect={() => handleStatusChange('Booked')} disabled={favoriteStatus === 'Booked'}>
-                    <Check className="mr-2 h-4 w-4" /> Mark as Booked
+                 <DropdownMenuItem onSelect={() => handleStatusChange('Booking Requested')} disabled={favoriteStatus === 'Booking Requested' || favoriteStatus === 'Booked'}>
+                    <Check className="mr-2 h-4 w-4" /> Request Booking
                 </DropdownMenuItem>
                 {favoriteStatus && (
                     <>
@@ -381,7 +409,7 @@ export default function VendorDetailPage() {
                           <CardContent className="p-6">
                             <div className="flex items-center mb-4">
                               <Avatar className="h-12 w-12 mr-4">
-                                {avatarImg && <AvatarImage src={avatarImg.imageUrl} alt={review.name} data-ai-hint={avatarImg.imageHint} />}
+                                {avatarImg && <ImageWithFallback src={avatarImg.imageUrl} alt={review.name} data-ai-hint={avatarImg.imageHint} />}
                                 <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
                               </Avatar>
                               <div>
@@ -487,6 +515,7 @@ export default function VendorDetailPage() {
               </CardContent>
             </Card>
 
+            {canReview && (
             <Card>
               <CardHeader>
                 <CardTitle className='font-headline text-2xl'>Review this vendor</CardTitle>
@@ -508,6 +537,7 @@ export default function VendorDetailPage() {
                  </Dialog>
               </CardContent>
             </Card>
+            )}
           </div>
         </aside>
       </div>

@@ -1,3 +1,4 @@
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -16,6 +17,16 @@ export interface Guest {
     category: 'Bride\'s Family' | 'Groom\'s Family' | 'Bride\'s Friend' | 'Groom\'s Friend' | 'Mutual Friend' | 'Work Colleague' | 'Neighbors' | 'Papa\'s Friend' | 'Mom\'s Friends' | 'Brother\'s Friends' | 'Sister\'s Friends';
     status: 'Pending' | 'Invited';
     side: 'Bride' | 'Groom' | 'Couple';
+}
+
+export interface Review {
+  id: string;
+  userId: string;
+  name: string;
+  rating: number;
+  review: string;
+  avatarId: string;
+  date: string; // ISO string
 }
 
 
@@ -41,12 +52,7 @@ export interface Vendor {
     price: string;
     features: string[];
   }[];
-  reviewsData: {
-    name: string;
-    rating: number;
-    review: string;
-    avatarId: string;
-  }[];
+  reviewsData: Review[];
 }
 
 export interface BudgetItem {
@@ -61,7 +67,7 @@ export interface BudgetCategory {
     items: BudgetItem[];
 }
 
-export type FavoriteStatus = 'Favorited' | 'Contacted' | 'Booked';
+export type FavoriteStatus = 'Favorited' | 'Contacted' | 'Booking Requested' | 'Booked';
 
 export interface FavoriteVendor {
   vendorId: string;
