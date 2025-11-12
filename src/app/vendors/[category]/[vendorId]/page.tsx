@@ -88,6 +88,7 @@ export default function VendorDetailPage() {
   const [favoriteStatus, setFavoriteStatus] = useState<FavoriteStatus | null>(null);
   const [showLoginDialog, setShowLoginDialog] = useState(false);
   const [showReviewDialog, setShowReviewDialog] = useState(false);
+  const [showReviewInfoDialog, setShowReviewInfoDialog] = useState(false);
 
   useEffect(() => {
     if (userData && userData.favoriteVendors) {
@@ -177,12 +178,20 @@ export default function VendorDetailPage() {
     setShowReviewDialog(false);
   };
 
+   const handleReviewClick = () => {
+    if (!user) {
+      setShowReviewInfoDialog(true);
+    } else if (favoriteStatus !== 'Booked') {
+      setShowReviewInfoDialog(true);
+    } else {
+      setShowReviewDialog(true);
+    }
+  };
+
   if (!vendor) {
     notFound();
   }
   
-  const canReview = user && favoriteStatus === 'Booked';
-
   const bookedStyle = {
     backgroundColor: 'hsl(var(--destructive))',
     color: 'hsl(var(--destructive-foreground))',
@@ -515,7 +524,6 @@ export default function VendorDetailPage() {
               </CardContent>
             </Card>
 
-            {canReview && (
             <Card>
               <CardHeader>
                 <CardTitle className='font-headline text-2xl'>Review this vendor</CardTitle>
@@ -524,7 +532,7 @@ export default function VendorDetailPage() {
               <CardContent>
                  <Dialog open={showReviewDialog} onOpenChange={setShowReviewDialog}>
                     <DialogTrigger asChild>
-                        <Button className='w-full'>
+                        <Button className='w-full' onClick={handleReviewClick}>
                             <Edit className='mr-2 h-4 w-4'/> Write a Review
                         </Button>
                     </DialogTrigger>
@@ -537,7 +545,6 @@ export default function VendorDetailPage() {
                  </Dialog>
               </CardContent>
             </Card>
-            )}
           </div>
         </aside>
       </div>
@@ -551,9 +558,28 @@ export default function VendorDetailPage() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Close</AlertDialogCancel>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction onClick={() => router.push('/login')}>
               Login
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+       <AlertDialog open={showReviewInfoDialog} onOpenChange={setShowReviewInfoDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Review requirement</AlertDialogTitle>
+            <AlertDialogDescription>
+              To leave a review, you must be logged in and have a confirmed booking with this vendor.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Close</AlertDialogCancel>
+            <AlertDialogAction onClick={() => {
+                if (!user) router.push('/login');
+                else setShowReviewInfoDialog(false);
+            }}>
+              {user ? "Got it" : "Login"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -561,3 +587,4 @@ export default function VendorDetailPage() {
     </>
   );
 }
+
