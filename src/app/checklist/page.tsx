@@ -8,7 +8,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Check, User, Mail, Lock } from 'lucide-react';
-import Image from 'next/image';
+import ImageWithFallback from '@/components/image-with-fallback';
 import Link from 'next/link';
 import { getImageById } from '@/lib/placeholder-images';
 import { useState } from 'react';
@@ -306,7 +306,7 @@ const ChecklistLandingPage = () => {
                   {item.imageIds.map((id) => {
                     const img = getImageById(id);
                     return img ? (
-                      <Image
+                      <ImageWithFallback
                         key={id}
                         src={img.imageUrl}
                         alt={img.description}

@@ -25,7 +25,7 @@ import { Plus, Trash2, Eye, User, Mail, Lock, Check } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
-import Image from 'next/image';
+import ImageWithFallback from '@/components/image-with-fallback';
 import { getImageById } from '@/lib/placeholder-images';
 import { FirebaseError } from 'firebase/app';
 import { cn } from '@/lib/utils';
@@ -427,7 +427,7 @@ const WebsiteLandingPage = () => {
                         name="email"
                         render={({ field }) => (
                         <FormItem>
-                            <Label htmlFor="email">Email</Label>
+                            <FormLabel>Email</FormLabel>
                             <div className="relative">
                             <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                             <FormControl>
@@ -449,7 +449,7 @@ const WebsiteLandingPage = () => {
                         name="password"
                         render={({ field }) => (
                         <FormItem>
-                            <Label htmlFor="password">Set a Password</Label>
+                            <FormLabel>Set a Password</FormLabel>
                             <div className="relative">
                             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                             <FormControl>
@@ -486,7 +486,7 @@ const WebsiteLandingPage = () => {
     
             {/* Right Side: Visual Preview */}
             <div className="relative hidden lg:flex justify-center items-center h-full">
-              <Image 
+              <ImageWithFallback 
                 src={getImageById('planning-tool-website')?.imageUrl || ''}
                 alt="Preview of a beautiful wedding website"
                 width={500}

@@ -19,7 +19,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, setDoc } from 'firebase/firestore';
-import Image from 'next/image';
+import ImageWithFallback from '@/components/image-with-fallback';
 import { vendorCategories } from '@/lib/data';
 import { CalendarIcon, X } from 'lucide-react';
 import HomePage from '@/app/page';
@@ -133,7 +133,7 @@ export default function WelcomePage() {
         <div className="w-full max-w-6xl mx-auto rounded-xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 bg-card max-h-[85vh]">
           {/* Left Decorative Panel */}
           <div className="relative hidden lg:block">
-            <Image
+            <ImageWithFallback
                 src="/images/welcome-couple.png"
                 alt="A bride in a white dress holding a bouquet and holding hands with the groom."
                 fill
