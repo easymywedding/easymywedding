@@ -1,5 +1,5 @@
 'use client';
-import Image from 'next/image';
+import ImageWithFallback from '@/components/image-with-fallback';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import {
@@ -70,7 +70,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[80vh] w-full text-white">
         {heroImage && (
-           <Image
+           <ImageWithFallback
             src={heroImage.imageUrl}
             alt={heroImage.description}
             fill
@@ -157,7 +157,7 @@ export default function Home() {
                       <Link href={search.href} className="block group">
                         <Card className="overflow-hidden">
                           {searchImage && (
-                            <Image
+                            <ImageWithFallback
                               src={searchImage.imageUrl}
                               alt={searchImage.description}
                               width={400}
@@ -196,7 +196,7 @@ export default function Home() {
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
             <Card className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300">
               <CardHeader className="p-0">
-                <Image
+                <ImageWithFallback
                   src={getImageById('planning-tool-website')?.imageUrl || ''}
                   alt={getImageById('planning-tool-website')?.description || ''}
                   width={600}
@@ -223,7 +223,7 @@ export default function Home() {
               <DialogTrigger asChild>
                 <Card className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300 cursor-pointer">
                   <CardHeader className="p-0">
-                    <Image
+                    <ImageWithFallback
                       src={getImageById('planning-tool-checklist')?.imageUrl || ''}
                       alt={getImageById('planning-tool-checklist')?.description || ''}
                       width={600}
@@ -269,7 +269,7 @@ export default function Home() {
 
              <Card className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300">
               <CardHeader className="p-0">
-                <Image
+                <ImageWithFallback
                   src={getImageById('planning-tool-real-weddings')?.imageUrl || ''}
                   alt={getImageById('planning-tool-real-weddings')?.description || ''}
                   width={600}
