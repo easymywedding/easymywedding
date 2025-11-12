@@ -532,11 +532,9 @@ export default function VendorDetailPage() {
               </CardHeader>
               <CardContent>
                  <Dialog open={showReviewDialog} onOpenChange={setShowReviewDialog}>
-                    <DialogTrigger asChild>
-                        <Button className='w-full' onClick={handleReviewClick}>
-                            <Edit className='mr-2 h-4 w-4'/> Write a Review
-                        </Button>
-                    </DialogTrigger>
+                    <Button className='w-full' onClick={handleReviewClick}>
+                        <Edit className='mr-2 h-4 w-4'/> Write a Review
+                    </Button>
                     <DialogContent className='sm:max-w-md'>
                         <DialogHeader>
                             <DialogTitle>Review {vendor.name}</DialogTitle>
@@ -590,5 +588,3 @@ export default function VendorDetailPage() {
     </>
   );
 }
-
-    
