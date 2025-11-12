@@ -1,4 +1,5 @@
 
+
 'use client';
 import { vendors } from '@/lib/data';
 import type { Vendor, UserProfile, FavoriteVendor, FavoriteStatus, Review } from '@/lib/types';
@@ -568,16 +569,18 @@ export default function VendorDetailPage() {
        <AlertDialog open={showReviewInfoDialog} onOpenChange={setShowReviewInfoDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Review requirement</AlertDialogTitle>
+            <AlertDialogTitle>Review Requirement</AlertDialogTitle>
             <AlertDialogDescription>
-              To leave a review, you must be logged in and have a confirmed booking with this vendor.
+              To leave a review, you must first log in and have a confirmed "Booked" status with this vendor.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Close</AlertDialogCancel>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction onClick={() => {
-                if (!user) router.push('/login');
-                else setShowReviewInfoDialog(false);
+                if (!user) {
+                  router.push('/login');
+                }
+                setShowReviewInfoDialog(false);
             }}>
               {user ? "Got it" : "Login"}
             </AlertDialogAction>
@@ -587,4 +590,5 @@ export default function VendorDetailPage() {
     </>
   );
 }
+
 
