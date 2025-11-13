@@ -111,7 +111,7 @@
   }
 
   .header-top-bar {
-      @apply h-10 bg-primary text-primary-foreground;
+      @apply h-10 bg-accent text-accent-foreground;
   }
 
   .header-main {

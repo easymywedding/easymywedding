@@ -297,9 +297,9 @@ export function Header() {
         <div className="header-top-bar">
             <div className="container flex h-full items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <Link href="#" className="text-sm hover:opacity-80"><FacebookIcon /></Link>
-                    <Link href="#" className="text-sm hover:opacity-80"><InstagramIcon /></Link>
-                    <Link href="#" className="text-sm hover:opacity-80"><XIcon /></Link>
+                    <Link href="#" className="text-accent-foreground hover:opacity-80"><FacebookIcon /></Link>
+                    <Link href="#" className="text-accent-foreground hover:opacity-80"><InstagramIcon /></Link>
+                    <Link href="#" className="text-accent-foreground hover:opacity-80"><XIcon /></Link>
                 </div>
                 <p className="text-sm hidden md:block">Your one-stop platform for planning the perfect Kerala wedding.</p>
                 <div className="flex items-center gap-4 text-sm">
