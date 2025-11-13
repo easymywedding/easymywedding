@@ -100,9 +100,28 @@
   body {
     @apply bg-background text-foreground;
   }
+  main {
+    @apply pt-[148px];
+  }
 }
 
 @layer components {
+  .header-container {
+      @apply fixed top-0 z-40 w-full bg-background shadow-md;
+  }
+
+  .header-top-bar {
+      @apply h-10 bg-gray-900 text-gray-200;
+  }
+
+  .header-main {
+      @apply h-20 bg-gray-800 text-white;
+  }
+
+  .header-nav-bar {
+      @apply h-12 bg-gray-100 border-b;
+  }
+
   .text-left .flex {
     justify-content: flex-start;
   }

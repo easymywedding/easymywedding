@@ -19,6 +19,10 @@ import {
   BookOpen,
   Globe,
   Camera,
+  Menu,
+  ChevronDown,
+  Phone,
+  HelpCircle,
 } from 'lucide-react';
 import {
   NavigationMenu,
@@ -47,6 +51,13 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { getAuth, signOut } from 'firebase/auth';
 import { HeartHandshake } from '../icons/heart-handshake-icon';
+import { FacebookIcon, InstagramIcon, XIcon } from '../icons/social-icons';
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+
 
 const ListItem = React.forwardRef<
   React.ElementRef<'a'>,
@@ -77,203 +88,269 @@ const ListItem = React.forwardRef<
 });
 ListItem.displayName = 'ListItem';
 
-export function Header() {
-  const { user, isUserLoading } = useUser();
+const UserMenu = () => {
+    const { user, isUserLoading } = useUser();
 
-  const handleLogout = async () => {
-    const auth = getAuth();
-    await signOut(auth);
-  };
-  
-  const userPlanningTools = [
-    { name: 'Checklist', href: '/checklist', icon: LayoutGrid, description: 'Stay on track with our ultimate checklist.' },
-    { name: 'Guests', href: '/guests', icon: Users, description: 'Manage your guest list and RSVPs.' },
-    { name: 'Budget', href: '/budget', icon: Wallet, description: 'Keep your wedding expenses in check.' },
-    { name: 'My Team', href: '/my-team', icon: HeartHandshake, description: 'View your selected vendor team.' },
-    { name: 'Favorites', href: '/favorites', icon: BookOpen, description: 'Manage your shortlisted vendors.' },
-    { name: 'Website', href: '#', icon: Globe, description: 'Create your free wedding website.' },
-  ];
+    const handleLogout = async () => {
+        const auth = getAuth();
+        await signOut(auth);
+    };
 
-  return (
-    <header
-      className={cn(
-        'bg-background/80 backdrop-blur-sm sticky top-0 z-40 w-full border-b'
-      )}
-    >
-      <div className="container flex h-16 items-center">
-        <Link href="/" className="flex items-center gap-2 mr-6">
-          <NilavilakkuIcon className="h-6 w-6 text-primary" />
-          <span className="font-bold font-headline text-lg">
-            Ease My Wedding
-          </span>
-        </Link>
-        <NavigationMenu className="hidden md:flex">
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                <Link href="/">
-                  Home
-                </Link>
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>
-                <Link href="/vendors" className="focus:outline-none">Vendors</Link>
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                 <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
-                   {vendorMenu.map((component) => (
-                    <ListItem
-                      key={component.title}
-                      title={component.title}
-                      href={component.href}
-                    >
-                      {component.description}
-                    </ListItem>
-                  ))}
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Planning Tools</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-                  {planningTools.map((tool) => (
-                    <ListItem
-                      key={tool.name}
-                      title={tool.name}
-                      href={tool.href}
-                      icon={tool.icon}
-                    >
-                      {tool.description}
-                    </ListItem>
-                  ))}
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-               <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                <Link href="/favorites">
-                  Favorites
-                </Link>
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>
+    if (isUserLoading) {
+        return <div className="h-8 w-16 bg-muted rounded-md animate-pulse" />
+    }
 
-        <div className="flex flex-1 items-center justify-end gap-2">
-          <div className="relative hidden sm:block">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="search"
-              placeholder="Search..."
-              className="pl-9 w-40 md:w-64"
-            />
-          </div>
-          {isUserLoading ? (
-            <div className="h-8 w-16 bg-muted rounded-md animate-pulse" />
-          ) : user ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="relative h-8 w-8 rounded-full"
-                >
-                  <Avatar className="h-8 w-8">
+    return user ? (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+            <Button
+                variant="ghost"
+                className="relative h-9 w-9 rounded-full"
+            >
+                <Avatar className="h-9 w-9">
+                <AvatarImage
+                    src={user.photoURL ?? ''}
+                    alt={user.displayName ?? 'User'}
+                />
+                <AvatarFallback>
+                    {user.displayName?.[0].toUpperCase() || user.email?.[0].toUpperCase()}
+                </AvatarFallback>
+                </Avatar>
+            </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-64" align="end" forceMount>
+            <DropdownMenuLabel className="font-normal">
+                <div className="flex items-center gap-3">
+                <Avatar className="h-10 w-10">
                     <AvatarImage
-                      src={user.photoURL ?? ''}
-                      alt={user.displayName ?? 'User'}
+                    src={user.photoURL ?? ''}
+                    alt={user.displayName ?? 'User'}
                     />
                     <AvatarFallback>
-                      {user.displayName?.[0].toUpperCase() || user.email?.[0].toUpperCase()}
+                    {user.displayName?.[0].toUpperCase() || user.email?.[0].toUpperCase()}
                     </AvatarFallback>
-                  </Avatar>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-64" align="end" forceMount>
-                <DropdownMenuLabel className="font-normal">
-                   <div className="flex items-center gap-3">
-                    <Avatar className="h-10 w-10">
-                        <AvatarImage
-                        src={user.photoURL ?? ''}
-                        alt={user.displayName ?? 'User'}
-                        />
-                        <AvatarFallback>
-                        {user.displayName?.[0].toUpperCase() || user.email?.[0].toUpperCase()}
-                        </AvatarFallback>
-                    </Avatar>
-                    <div className="flex flex-col space-y-1">
-                        <p className="text-sm font-medium leading-none">
-                        {user.displayName || user.email}
-                        </p>
-                        <p className="text-xs leading-none text-muted-foreground">
-                        your perfect choice
-                        </p>
-                    </div>
-                  </div>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                 <DropdownMenuItem asChild>
-                    <Link href="/welcome">
-                        <UserIcon className="mr-2 h-4 w-4" />
-                        <span>My Wedding Profile</span>
+                </Avatar>
+                <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-medium leading-none">
+                    {user.displayName || user.email}
+                    </p>
+                    <p className="text-xs leading-none text-muted-foreground">
+                    your perfect choice
+                    </p>
+                </div>
+                </div>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+                <Link href="/welcome">
+                    <UserIcon className="mr-2 h-4 w-4" />
+                    <span>My Wedding Profile</span>
+                </Link>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+                <div className="grid grid-cols-3 gap-2 p-2">
+                    {[
+                        { name: 'Checklist', href: '/checklist', icon: LayoutGrid },
+                        { name: 'Guests', href: '/guests', icon: Users },
+                        { name: 'Budget', href: '/budget', icon: Wallet },
+                        { name: 'My Team', href: '/my-team', icon: HeartHandshake },
+                        { name: 'Favorites', href: '/favorites', icon: BookOpen },
+                        { name: 'Website', href: '/website', icon: Globe },
+                    ].map((tool) => (
+                        <Link key={tool.name} href={tool.href}>
+                            <div className="flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent text-center">
+                                <tool.icon className="w-5 h-5 mb-1" />
+                                <span className="text-xs">{tool.name}</span>
+                            </div>
+                        </Link>
+                    ))}
+                </div>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+                <DropdownMenuSub>
+                <DropdownMenuSubTrigger>
+                    <Settings className="mr-2 h-4 w-4" />
+                    <span>Settings</span>
+                </DropdownMenuSubTrigger>
+                <DropdownMenuSubContent>
+                    <DropdownMenuItem asChild>
+                    <Link href="/settings/privacy-policy">
+                        <Shield className="mr-2 h-4 w-4" />
+                        <span>Privacy Policy</span>
                     </Link>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup>
-                    <div className="grid grid-cols-3 gap-2 p-2">
-                        {userPlanningTools.map((tool) => (
-                            <Link key={tool.name} href={tool.href}>
-                                <div className="flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent text-center">
-                                    <tool.icon className="w-5 h-5 mb-1" />
-                                    <span className="text-xs">{tool.name}</span>
-                                </div>
-                            </Link>
-                        ))}
-                    </div>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                 <DropdownMenuSub>
-                    <DropdownMenuSubTrigger>
-                      <Settings className="mr-2 h-4 w-4" />
-                      <span>Settings</span>
-                    </DropdownMenuSubTrigger>
-                    <DropdownMenuSubContent>
-                      <DropdownMenuItem asChild>
-                        <Link href="/settings/privacy-policy">
-                          <Shield className="mr-2 h-4 w-4" />
-                          <span>Privacy Policy</span>
-                        </Link>
-                      </DropdownMenuItem>
-                       <DropdownMenuItem asChild>
-                        <Link href="/settings/customer-support">
-                           <LifeBuoy className="mr-2 h-4 w-4" />
-                          <span>Customer Support</span>
-                        </Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem asChild>
-                        <Link href="/settings/delete-account">
-                          <Trash2 className="mr-2 h-4 w-4 text-red-500" />
-                          <span className="text-red-500">Delete Account</span>
-                        </Link>
-                      </DropdownMenuItem>
-                    </DropdownMenuSubContent>
-                  </DropdownMenuSub>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={handleLogout}>
-                  <LogOut className="mr-2 h-4 w-4" />
-                  <span>Log out</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-            <Button asChild>
-              <Link href="/login">Login</Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                    <Link href="/settings/customer-support">
+                        <LifeBuoy className="mr-2 h-4 w-4" />
+                        <span>Customer Support</span>
+                    </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                    <Link href="/settings/delete-account">
+                        <Trash2 className="mr-2 h-4 w-4 text-red-500" />
+                        <span className="text-red-500">Delete Account</span>
+                    </Link>
+                    </DropdownMenuItem>
+                </DropdownMenuSubContent>
+                </DropdownMenuSub>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={handleLogout}>
+                <LogOut className="mr-2 h-4 w-4" />
+                <span>Log out</span>
+            </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    ) : (
+        <Button asChild variant="ghost" className="text-white hover:bg-white/20 hover:text-white">
+            <Link href="/login">Login</Link>
+        </Button>
+    )
+}
+
+const DesktopNav = () => (
+    <NavigationMenu className="hidden lg:flex">
+        <NavigationMenuList>
+            <NavigationMenuItem>
+                <NavigationMenuTrigger className="bg-transparent text-foreground hover:bg-muted focus:bg-muted data-[state=open]:bg-muted">
+                    <Link href="/vendors" className="focus:outline-none">Vendors</Link>
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+                    {vendorMenu.map((component) => (
+                        <ListItem
+                        key={component.title}
+                        title={component.title}
+                        href={component.href}
+                        >
+                        {component.description}
+                        </ListItem>
+                    ))}
+                    </ul>
+                </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+                <NavigationMenuTrigger className="bg-transparent text-foreground hover:bg-muted focus:bg-muted data-[state=open]:bg-muted">Planning Tools</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                    {planningTools.map((tool) => (
+                        <ListItem
+                        key={tool.name}
+                        title={tool.name}
+                        href={tool.href}
+                        icon={tool.icon}
+                        >
+                        {tool.description}
+                        </ListItem>
+                    ))}
+                    </ul>
+                </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+                <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), 'bg-transparent text-foreground hover:bg-muted focus:bg-muted data-[state=open]:bg-muted')}>
+                    <Link href="/favorites">
+                    Favorites
+                    </Link>
+                </NavigationMenuLink>
+            </NavigationMenuItem>
+        </NavigationMenuList>
+    </NavigationMenu>
+)
+
+const MobileNav = () => (
+    <Sheet>
+        <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="lg:hidden text-white">
+                <Menu />
             </Button>
-          )}
+        </SheetTrigger>
+        <SheetContent side="left">
+            <div className="flex flex-col space-y-4">
+                 <Link href="/" className="flex items-center gap-2 mb-4">
+                    <NilavilakkuIcon className="h-6 w-6 text-primary" />
+                    <span className="font-bold font-headline text-lg">
+                        Ease My Wedding
+                    </span>
+                </Link>
+                <Link href="/vendors" className="font-semibold">Vendors</Link>
+                <Link href="/favorites" className="font-semibold">Favorites</Link>
+                 <div className="space-y-2">
+                    <p className="font-semibold">Planning Tools</p>
+                    <div className="flex flex-col space-y-2 pl-4">
+                    {planningTools.map((tool) => (
+                        <Link key={tool.name} href={tool.href} className="text-sm text-muted-foreground">{tool.name}</Link>
+                    ))}
+                    </div>
+                </div>
+            </div>
+        </SheetContent>
+    </Sheet>
+)
+
+
+export function Header() {
+  return (
+    <header className="header-container">
+        {/* Top Bar */}
+        <div className="header-top-bar">
+            <div className="container flex h-full items-center justify-between">
+                <div className="flex items-center gap-4">
+                    <Link href="#" className="text-sm hover:opacity-80"><FacebookIcon /></Link>
+                    <Link href="#" className="text-sm hover:opacity-80"><InstagramIcon /></Link>
+                    <Link href="#" className="text-sm hover:opacity-80"><XIcon /></Link>
+                </div>
+                <p className="text-sm hidden md:block">Your one-stop platform for planning the perfect Kerala wedding.</p>
+                <div className="flex items-center gap-4 text-sm">
+                    <span>INR <ChevronDown className="inline h-4 w-4" /></span>
+                    <span>EN <ChevronDown className="inline h-4 w-4" /></span>
+                </div>
+            </div>
         </div>
-      </div>
+
+        {/* Main Header */}
+        <div className="header-main">
+            <div className="container flex h-full items-center gap-4">
+                <MobileNav />
+                <Link href="/" className="items-center gap-2 hidden lg:flex">
+                    <NilavilakkuIcon className="h-8 w-8" />
+                    <span className="font-bold font-headline text-2xl">
+                        Ease My Wedding
+                    </span>
+                </Link>
+                <div className="relative flex-grow mx-4">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <Input
+                        type="search"
+                        placeholder="Search for vendors, services, and articles..."
+                        className="pl-10 h-12 w-full rounded-full"
+                    />
+                </div>
+                <div className="flex items-center gap-2">
+                    <Button variant="ghost" size="icon" className="text-white hover:bg-white/20 hover:text-white">
+                        <Heart />
+                    </Button>
+                    <UserMenu />
+                </div>
+            </div>
+        </div>
+
+        {/* Navigation Bar */}
+        <div className="header-nav-bar">
+            <div className="container flex h-full items-center justify-between">
+                <DesktopNav />
+                <div className="hidden lg:flex items-center gap-6">
+                    <Link href="/faq" className="flex items-center gap-2 text-sm font-medium hover:text-primary">
+                        <HelpCircle className="h-5 w-5" />
+                        FAQ
+                    </Link>
+                    <Link href="/settings/customer-support" className="flex items-center gap-2 text-sm font-medium hover:text-primary">
+                        <Phone className="h-5 w-5" />
+                        Contact Us
+                    </Link>
+                </div>
+            </div>
+        </div>
     </header>
   );
 }
