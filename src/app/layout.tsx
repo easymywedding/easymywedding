@@ -6,6 +6,7 @@ import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
+import { Chatbot } from '@/components/chatbot';
 
 const metadata: Metadata = {
   title: 'Ease My Wedding',
@@ -41,6 +42,7 @@ export default function RootLayout({
           <main className="flex-grow">{children}</main>
           <Footer />
           <Toaster />
+          <Chatbot />
         </FirebaseClientProvider>
       </body>
     </html>
