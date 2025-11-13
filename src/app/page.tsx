@@ -50,7 +50,7 @@ const OfferZoneBar = () => {
   return (
     <div className="relative w-full overflow-hidden bg-foreground text-white h-12 flex items-center">
       <div className="absolute inset-0 whitespace-nowrap animate-scroll">
-        <span className="text-lg font-bold uppercase tracking-wider text-primary">
+        <span className="text-lg font-bold uppercase tracking-wider text-red-600">
           {repeatedText}
         </span>
       </div>
@@ -418,3 +418,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
