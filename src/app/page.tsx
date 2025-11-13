@@ -48,7 +48,7 @@ const OfferZoneBar = () => {
   const repeatedText = Array(20).fill(offerText).join(" • ");
 
   return (
-    <div className="relative w-full overflow-hidden bg-foreground text-white h-12 flex items-center">
+    <div className="relative w-full overflow-hidden bg-background text-white h-12 flex items-center">
       <div className="absolute inset-0 whitespace-nowrap animate-scroll">
         <span className="text-lg font-bold uppercase tracking-wider text-red-600">
           {repeatedText}
