@@ -1,5 +1,4 @@
 
-
 'use client';
 import ImageWithFallback from '@/components/image-with-fallback';
 import Link from 'next/link';
@@ -142,7 +141,68 @@ export default function Home() {
           </div>
         </div>
       </section>
-      
+
+      {/* Popular Searches Section */}
+      <section className="bg-secondary py-16 md:py-24">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">
+              Popular Searches
+            </h2>
+            <p className="mt-4 text-muted-foreground text-lg">
+              Find inspiration and the most sought-after vendors for your
+              wedding.
+            </p>
+          </div>
+          <Carousel
+            opts={{
+              align: 'start',
+              loop: true,
+            }}
+            plugins={[
+              Autoplay({
+                delay: 4000,
+              }),
+            ]}
+            className="w-full mt-12"
+          >
+            <CarouselContent className="-ml-4">
+              {popularSearches.map((search) => {
+                const searchImage = getImageById(search.imageId);
+                return (
+                  <CarouselItem
+                    key={search.name}
+                    className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5"
+                  >
+                    <Link href={search.href} className="group block">
+                      <div className="relative aspect-square overflow-hidden rounded-lg">
+                        {searchImage && (
+                          <ImageWithFallback
+                            src={searchImage.imageUrl}
+                            alt={searchImage.description}
+                            fill
+                            className="object-cover transition-transform duration-300 group-hover:scale-110"
+                            data-ai-hint={searchImage.imageHint}
+                          />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                        <div className="absolute bottom-0 p-4 text-white">
+                          <h3 className="font-semibold text-lg leading-tight">
+                            {search.name}
+                          </h3>
+                        </div>
+                      </div>
+                    </Link>
+                  </CarouselItem>
+                );
+              })}
+            </CarouselContent>
+            <CarouselPrevious className="hidden sm:flex" />
+            <CarouselNext className="hidden sm:flex" />
+          </Carousel>
+        </div>
+      </section>
+
        {/* Offer Zone Section */}
       {vendorsOnPromotion.length > 0 && (
         <section className="bg-gray-100 dark:bg-gray-900">
