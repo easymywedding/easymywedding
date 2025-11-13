@@ -8,14 +8,14 @@ import { ArrowRight, Mail } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="bg-muted text-muted-foreground">
+    <footer className="bg-gray-800 text-gray-300">
       <div className="container py-12 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
           {/* About Column */}
           <div className="col-span-2 lg:col-span-2 pr-8">
             <Link href="/" className="flex items-center gap-2 mb-4">
               <NilavilakkuIcon className="h-8 w-8 text-primary" />
-              <span className="font-bold font-headline text-xl text-foreground">
+              <span className="font-bold font-headline text-xl text-white">
                 Ease My Wedding
               </span>
             </Link>
@@ -23,19 +23,19 @@ export function Footer() {
               Your one-stop platform for planning the perfect Kerala wedding.
             </p>
             <div className='mt-8 space-y-4'>
-                <h4 className="font-semibold text-foreground">Follow us on</h4>
+                <h4 className="font-semibold text-white">Follow us on</h4>
                 <div className='flex space-x-4'>
-                     <Link href="#" className="text-muted-foreground hover:text-foreground"><FacebookIcon className="h-6 w-6" /></Link>
-                     <Link href="#" className="text-muted-foreground hover:text-foreground"><InstagramIcon className="h-6 w-6" /></Link>
-                     <Link href="#" className="text-muted-foreground hover:text-foreground"><XIcon className="h-6 w-6" /></Link>
-                     <Link href="#" className="text-muted-foreground hover:text-foreground"><PinterestIcon className="h-6 w-6" /></Link>
+                     <Link href="#" className="text-gray-400 hover:text-white"><FacebookIcon className="h-6 w-6" /></Link>
+                     <Link href="#" className="text-gray-400 hover:text-white"><InstagramIcon className="h-6 w-6" /></Link>
+                     <Link href="#" className="text-gray-400 hover:text-white"><XIcon className="h-6 w-6" /></Link>
+                     <Link href="#" className="text-gray-400 hover:text-white"><PinterestIcon className="h-6 w-6" /></Link>
                 </div>
             </div>
           </div>
           
           {/* Links Columns */}
           <div className="space-y-4">
-            <h4 className="font-semibold text-foreground">Company</h4>
+            <h4 className="font-semibold text-white">Company</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/about" className="hover:text-primary">About Us</Link></li>
               <li><Link href="/careers" className="hover:text-primary">Careers</Link></li>
@@ -45,7 +45,7 @@ export function Footer() {
           </div>
           
           <div className="space-y-4">
-            <h4 className="font-semibold text-foreground">For Couples</h4>
+            <h4 className="font-semibold text-white">For Couples</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/wedding-tips" className="hover:text-primary">Planning Tools</Link></li>
               <li><Link href="/vendors" className="hover:text-primary">Find Vendors</Link></li>
@@ -55,7 +55,7 @@ export function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h4 className="font-semibold text-foreground">For Vendors</h4>
+            <h4 className="font-semibold text-white">For Vendors</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/register" className="hover:text-primary">Register Business</Link></li>
               <li><Link href="/vendor-login" className="hover:text-primary">Vendor Login</Link></li>
@@ -65,20 +65,20 @@ export function Footer() {
           
           {/* Newsletter Column */}
           <div className="col-span-2 lg:col-span-1 space-y-4">
-            <h4 className="font-semibold text-foreground">Sign up to our newsletter</h4>
+            <h4 className="font-semibold text-white">Sign up to our newsletter</h4>
             <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input placeholder="Enter email" className="bg-background border-input text-foreground placeholder:text-muted-foreground pl-10 h-11" />
-                <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-9 w-9 text-foreground hover:bg-muted">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                <Input placeholder="Enter email" className="bg-gray-700 border-gray-600 text-white placeholder:text-gray-400 pl-10 h-11" />
+                <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-9 w-9 text-white hover:bg-gray-600">
                     <ArrowRight />
                 </Button>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="mt-12 pt-8 border-t border-gray-700 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className='space-y-4'>
-                <h4 className="font-semibold text-foreground">Download the app</h4>
+                <h4 className="font-semibold text-white">Download the app</h4>
                 <div className='flex space-x-4'>
                     <Link href="#"><AppStoreIcon className="h-10" /></Link>
                     <Link href="#"><GooglePlayIcon className="h-10" /></Link>
