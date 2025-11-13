@@ -13,7 +13,6 @@ import {
 import type { Vendor } from '@/lib/types';
 import { getImageById } from '@/lib/placeholder-images';
 import Link from 'next/link';
-import { Badge } from './ui/badge';
 
 interface VendorCardProps {
   vendor: Vendor;
@@ -39,9 +38,9 @@ export function VendorCard({ vendor }: VendorCardProps) {
             )}
           </div>
           {vendor.promotion && (
-             <Badge className="absolute top-2 right-2 bg-pink-500 text-white border-pink-500">
+             <div className="absolute top-2 right-2 bg-red-600 text-white text-sm font-bold px-3 py-1.5 rounded-full shadow-lg -rotate-12 transform">
               {vendor.promotion}
-            </Badge>
+            </div>
           )}
         </CardHeader>
         <CardContent className="p-6 flex-grow">

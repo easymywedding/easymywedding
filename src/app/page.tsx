@@ -19,14 +19,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -52,6 +44,22 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { VendorCard } from '@/components/vendor-card';
 
+const OfferZoneBar = () => {
+  const offerText = "Offer Zone";
+  const repeatedText = Array(20).fill(offerText).join(" • ");
+
+  return (
+    <div className="relative w-full overflow-hidden bg-gray-800 text-white h-12 flex items-center">
+      <div className="absolute inset-0 whitespace-nowrap animate-scroll">
+        <span className="text-lg font-bold uppercase tracking-wider text-green-400">
+          {repeatedText}
+        </span>
+      </div>
+    </div>
+  );
+};
+
+
 export default function Home() {
   const heroImage = getImageById('hero-hindu-wedding');
   const router = useRouter();
@@ -62,7 +70,7 @@ export default function Home() {
   const checklistToolImage = getImageById('planning-tool-checklist');
   const realWeddingsToolImage = getImageById('planning-tool-real-weddings');
 
-  const vendorsOnPromotion = vendors.filter(vendor => vendor.promotion);
+  const vendorsOnPromotion = vendors.filter(vendor => vendor.promotion).slice(0, 3);
 
 
   const handleSearch = () => {
@@ -135,62 +143,19 @@ export default function Home() {
         </div>
       </section>
       
-      {/* Popular Searches Section */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="container">
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">
-              Popular Searches
-            </h2>
+       {/* Offer Zone Section */}
+      {vendorsOnPromotion.length > 0 && (
+        <section className="bg-gray-100 dark:bg-gray-900">
+          <OfferZoneBar />
+          <div className="container py-12 md:py-16">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {vendorsOnPromotion.map((vendor) => (
+                <VendorCard key={vendor.id} vendor={vendor} />
+              ))}
+            </div>
           </div>
-          <Carousel
-            opts={{
-              align: 'start',
-              loop: true,
-            }}
-            plugins={[
-              Autoplay({
-                delay: 3000,
-              }),
-            ]}
-            className="w-full mt-12"
-          >
-            <CarouselContent>
-              {popularSearches.map((search) => {
-                const searchImage = getImageById(search.imageId);
-                return (
-                  <CarouselItem
-                    key={search.name}
-                    className="md:basis-1/3 lg:basis-1/5"
-                  >
-                    <div className="p-1">
-                      <Link href={search.href} className="block group">
-                        <Card className="overflow-hidden">
-                          {searchImage && (
-                            <ImageWithFallback
-                              src={searchImage.imageUrl}
-                              alt={searchImage.description}
-                              width={400}
-                              height={500}
-                              className="object-cover w-full h-80 transition-transform duration-300 group-hover:scale-105"
-                              data-ai-hint={searchImage.imageHint}
-                            />
-                          )}
-                          <CardContent className="p-4">
-                            <p className="text-center font-semibold">
-                              {search.name}
-                            </p>
-                          </CardContent>
-                        </Card>
-                      </Link>
-                    </div>
-                  </CarouselItem>
-                );
-              })}
-            </CarouselContent>
-          </Carousel>
-        </div>
-      </section>
+        </section>
+      )}
       
        {/* Planning Tools Section */}
         <section className="bg-card py-16 md:py-24">
@@ -316,49 +281,6 @@ export default function Home() {
         </div>
       </section>
 
-       {/* Vendors on Promotion Section */}
-      {vendorsOnPromotion.length > 0 && (
-        <section className="py-16 md:py-24 bg-card">
-          <div className="container">
-            <div className="text-center max-w-2xl mx-auto">
-              <h2 className="font-headline text-3xl md:text-4xl font-bold">
-                Vendors on Promotion
-              </h2>
-              <p className="mt-4 text-muted-foreground text-lg">
-                Check out these exclusive deals for your wedding.
-              </p>
-            </div>
-            <Carousel
-              opts={{
-                align: 'start',
-                loop: true,
-              }}
-              plugins={[
-                Autoplay({
-                  delay: 4000,
-                }),
-              ]}
-              className="w-full mt-12"
-            >
-              <CarouselContent className="-ml-4">
-                {vendorsOnPromotion.map((vendor) => (
-                  <CarouselItem
-                    key={vendor.id}
-                    className="pl-4 md:basis-1/2 lg:basis-1/3"
-                  >
-                    <div className="p-1">
-                      <VendorCard vendor={vendor} />
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="hidden sm:flex" />
-              <CarouselNext className="hidden sm:flex" />
-            </Carousel>
-          </div>
-        </section>
-      )}
-
       {/* Why Choose Us Section */}
       <section className="bg-white py-16 md:py-24">
         <div className="container">
@@ -436,4 +358,3 @@ export default function Home() {
     </div>
   );
 }
-
