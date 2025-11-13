@@ -111,15 +111,15 @@
   }
 
   .header-top-bar {
-      @apply h-10 bg-gray-900 text-gray-200;
+      @apply h-10 bg-secondary text-secondary-foreground;
   }
 
   .header-main {
-      @apply h-20 bg-gray-800 text-white;
+      @apply h-20 bg-background text-foreground;
   }
 
   .header-nav-bar {
-      @apply h-12 bg-gray-100 border-b;
+      @apply h-12 bg-background border-b;
   }
 
   .text-left .flex {

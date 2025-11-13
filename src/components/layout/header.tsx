@@ -203,7 +203,7 @@ const UserMenu = () => {
             </DropdownMenuContent>
         </DropdownMenu>
     ) : (
-        <Button asChild variant="ghost" className="text-white hover:bg-white/20 hover:text-white">
+        <Button asChild variant="ghost" className="text-foreground hover:bg-accent">
             <Link href="/login">Login</Link>
         </Button>
     )
@@ -261,7 +261,7 @@ const DesktopNav = () => (
 const MobileNav = () => (
     <Sheet>
         <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="lg:hidden text-white">
+            <Button variant="ghost" size="icon" className="lg:hidden text-foreground">
                 <Menu />
             </Button>
         </SheetTrigger>
@@ -313,7 +313,7 @@ export function Header() {
             <div className="container flex h-full items-center gap-4">
                 <MobileNav />
                 <Link href="/" className="items-center gap-2 hidden lg:flex">
-                    <NilavilakkuIcon className="h-8 w-8" />
+                    <NilavilakkuIcon className="h-8 w-8 text-primary" />
                     <span className="font-bold font-headline text-2xl">
                         Ease My Wedding
                     </span>
@@ -327,7 +327,7 @@ export function Header() {
                     />
                 </div>
                 <div className="flex items-center gap-2">
-                    <Button variant="ghost" size="icon" className="text-white hover:bg-white/20 hover:text-white">
+                    <Button variant="ghost" size="icon" className="text-foreground hover:bg-accent">
                         <Heart />
                     </Button>
                     <UserMenu />
