@@ -182,11 +182,12 @@ export const vendors: Vendor[] = [
       { name: 'Premium', price: '1,25,000', features: ['2 Days Coverage (Up to 12 hours/day)','All Essential features','Traditional Videography (5-7 min highlight)','1 Luxury Photo Album (30 pages)','Pre-wedding Shoot included',],},
     ],
     reviewsData: [
-      { name: 'Anjali & Rohan', rating: 5, review: 'Absolutely stunning photos! They captured our day perfectly. Highly recommend!', avatarId: 'avatar-1' },
-      { name: 'Priya V.', rating: 5, review: 'The team was so professional and made us feel comfortable. The pictures are better than we could have ever imagined.', avatarId: 'avatar-2' },
-      { name: 'Sameer K.', rating: 4, review: 'Great work and very professional. There was a slight delay in getting the final album, but the quality was worth the wait.', avatarId: 'avatar-3' },
-      { name: 'Deepa & Arjun', rating: 5, review: 'Their candid shots are magical. They have a real eye for capturing emotion. Thank you, Pixel Perfect!', avatarId: 'avatar-4' },
-    ]
+      { id: 'rev1', userId: 'user1', date: '2024-05-10T00:00:00.000Z', name: 'Anjali & Rohan', rating: 5, review: 'Absolutely stunning photos! They captured our day perfectly. Highly recommend!', avatarId: 'avatar-1' },
+      { id: 'rev2', userId: 'user2', date: '2024-04-22T00:00:00.000Z', name: 'Priya V.', rating: 5, review: 'The team was so professional and made us feel comfortable. The pictures are better than we could have ever imagined.', avatarId: 'avatar-2' },
+      { id: 'rev3', userId: 'user3', date: '2024-03-15T00:00:00.000Z', name: 'Sameer K.', rating: 4, review: 'Great work and very professional. There was a slight delay in getting the final album, but the quality was worth the wait.', avatarId: 'avatar-3' },
+      { id: 'rev4', userId: 'user4', date: '2024-02-28T00:00:00.000Z', name: 'Deepa & Arjun', rating: 5, review: 'Their candid shots are magical. They have a real eye for capturing emotion. Thank you, Pixel Perfect!', avatarId: 'avatar-4' },
+    ],
+    promotion: '15% off on Premium Package'
   },
   {
     id: 'vendor-photographers-2',
@@ -206,7 +207,7 @@ export const vendors: Vendor[] = [
     about: 'Led by award-winning photographer Anjali Menon, Lens Queen offers a cinematic and artistic approach to wedding photography, creating timeless memories you will cherish forever. Our vision is to craft a visual narrative that is both epic and deeply personal. We believe in quality over quantity, focusing on creating art pieces from your wedding day that you will be proud to display.',
     galleryImageIds: ['category-photographers', 'popular-photographers', 'vendor-photographer-1', 'vendor-photographer-2', 'gallery-photographer-1', 'gallery-photographer-2', 'gallery-photographer-3', 'gallery-photographer-4', 'gallery-photographer-5', 'gallery-photographer-6', 'gallery-photographer-7', 'gallery-photographer-8'],
      plans: [ { name: 'Artistic Candid', price: '90,000', features: ['1 Day Full Coverage','Lead by Anjali Menon','200+ Artistically Edited Photos','Designer Online Gallery','Consultation on theme & style'],}, { name: 'Cinematic Story', price: '1,80,000', features: ['2 Day Full Coverage','All Artistic Candid features','Cinematic Wedding Film (10-15 mins)','Drone Videography','Premium Lay-flat Album'],},],
-    reviewsData: [ { name: 'Nisha R.', rating: 5, review: 'Anjali is a true artist! Our wedding photos look like they are from a magazine. We are so happy we chose her.', avatarId: 'avatar-5' }, { name: 'Rahul & Meera', rating: 5, review: 'Working with Lens Queen was a dream. The team is incredibly talented and professional. The final film brought tears to our eyes.', avatarId: 'avatar-6' }, { name: 'Karthik P.', rating: 4, review: 'Beautiful, artistic photos. Communication was a bit slow at times, but the final product was excellent.', avatarId: 'avatar-7' },]
+    reviewsData: [ { id: 'rev5', userId: 'user5', date: '2024-05-12T00:00:00.000Z', name: 'Nisha R.', rating: 5, review: 'Anjali is a true artist! Our wedding photos look like they are from a magazine. We are so happy we chose her.', avatarId: 'avatar-5' }, { id: 'rev6', userId: 'user6', date: '2024-04-20T00:00:00.000Z', name: 'Rahul & Meera', rating: 5, review: 'Working with Lens Queen was a dream. The team is incredibly talented and professional. The final film brought tears to our eyes.', avatarId: 'avatar-6' }, { id: 'rev7', userId: 'user7', date: '2024-03-18T00:00:00.000Z', name: 'Karthik P.', rating: 4, review: 'Beautiful, artistic photos. Communication was a bit slow at times, but the final product was excellent.', avatarId: 'avatar-7' },]
   },
   {
     id: 'vendor-photographers-3',
@@ -230,9 +231,9 @@ export const vendors: Vendor[] = [
       { name: 'The Grand Wedding Film', price: '2,50,000', features: ['2 Days Full Coverage', 'Everything in Duo Package', 'Extended Cinematic Film (20-25 min)', 'Pre-wedding Photoshoot & Film', 'Luxury Album + Drone Coverage'] }
     ],
     reviewsData: [
-      { name: 'Fathima & Imran', rating: 5, review: 'The best decision we made for our wedding! The film is like a movie. The team was so friendly and professional.', avatarId: 'avatar-1' },
-      { name: 'Gokul S.', rating: 5, review: 'Their work is simply outstanding. They captured moments we didn\'t even know were happening. Worth every penny.', avatarId: 'avatar-2' },
-      { name: 'Anna & Thomas', rating: 5, review: 'From our pre-wedding shoot to the final album, everything was perfect. Thank you Eternal Frames for the beautiful memories!', avatarId: 'avatar-4' }
+      { id: 'rev8', userId: 'user8', date: '2024-05-01T00:00:00.000Z', name: 'Fathima & Imran', rating: 5, review: 'The best decision we made for our wedding! The film is like a movie. The team was so friendly and professional.', avatarId: 'avatar-1' },
+      { id: 'rev9', userId: 'user9', date: '2024-04-15T00:00:00.000Z', name: 'Gokul S.', rating: 5, review: 'Their work is simply outstanding. They captured moments we didn\'t even know were happening. Worth every penny.', avatarId: 'avatar-2' },
+      { id: 'rev10', userId: 'user10', date: '2024-03-25T00:00:00.000Z', name: 'Anna & Thomas', rating: 5, review: 'From our pre-wedding shoot to the final album, everything was perfect. Thank you Eternal Frames for the beautiful memories!', avatarId: 'avatar-4' }
     ]
   },
    // Caterers
@@ -258,10 +259,11 @@ export const vendors: Vendor[] = [
       { name: 'Multi-Cuisine Gala', price: '1,800/plate', features: ['Welcome Drinks & Starters (3+3)', 'Choice of 3 Cuisines (e.g., Indian, Chinese, Continental)', 'Live Cooking Stations (e.g., Pasta, Dosa)', 'Elaborate Dessert Buffet', 'Minimum 150 guests'] }
     ],
     reviewsData: [
-      { name: 'Sreejith N.', rating: 5, review: 'The Sadhya was the highlight of our wedding. Every single dish was perfect. Our guests are still talking about it!', avatarId: 'avatar-3' },
-      { name: 'Merin & Jacob', rating: 5, review: 'We opted for the multi-cuisine menu and it was a huge hit! The quality and variety were exceptional. The live pasta station was a favorite.', avatarId: 'avatar-5' },
-      { name: 'Lakshmi Menon', rating: 5, review: 'Impeccable service and delicious food. They handled our 1000+ guest wedding flawlessly. Highly professional team.', avatarId: 'avatar-1' }
-    ]
+      { id: 'rev11', userId: 'user11', date: '2024-05-02T00:00:00.000Z', name: 'Sreejith N.', rating: 5, review: 'The Sadhya was the highlight of our wedding. Every single dish was perfect. Our guests are still talking about it!', avatarId: 'avatar-3' },
+      { id: 'rev12', userId: 'user12', date: '2024-04-18T00:00:00.000Z', name: 'Merin & Jacob', rating: 5, review: 'We opted for the multi-cuisine menu and it was a huge hit! The quality and variety were exceptional. The live pasta station was a favorite.', avatarId: 'avatar-5' },
+      { id: 'rev13', userId: 'user13', date: '2024-03-28T00:00:00.000Z', name: 'Lakshmi Menon', rating: 5, review: 'Impeccable service and delicious food. They handled our 1000+ guest wedding flawlessly. Highly professional team.', avatarId: 'avatar-1' }
+    ],
+    promotion: 'Free welcome drink upgrade'
   },
   {
     id: 'vendor-caterers-2',
@@ -285,8 +287,8 @@ export const vendors: Vendor[] = [
       { name: 'The Global Table', price: '2,500/plate', features: ['Pan-Asian & Continental Menu', 'Live Sushi & Grill Stations', 'Artisanal Cheese Board', 'International Dessert Selection'] }
     ],
     reviewsData: [
-      { name: 'Alan & Maria', rating: 5, review: 'The food was out of this world! So creative and delicious. Our guests loved the live sushi station.', avatarId: 'avatar-6' },
-      { name: 'Sunitha R.', rating: 4, review: 'Great presentation and taste. A bit on the expensive side, but the quality is undeniable.', avatarId: 'avatar-1' }
+      { id: 'rev14', userId: 'user14', date: '2024-05-05T00:00:00.000Z', name: 'Alan & Maria', rating: 5, review: 'The food was out of this world! So creative and delicious. Our guests loved the live sushi station.', avatarId: 'avatar-6' },
+      { id: 'rev15', userId: 'user15', date: '2024-04-25T00:00:00.000Z', name: 'Sunitha R.', rating: 4, review: 'Great presentation and taste. A bit on the expensive side, but the quality is undeniable.', avatarId: 'avatar-1' }
     ]
   },
   {
@@ -311,8 +313,8 @@ export const vendors: Vendor[] = [
       { name: 'Malabar Hi-Tea', price: '700/plate', features: ['Assortment of 10+ Malabar snacks', 'Live Tea/Coffee Counter', 'Unnakaya, Samosa, Pazham Pori', 'Perfect for evening functions'] }
     ],
     reviewsData: [
-      { name: 'Faizal K.', rating: 5, review: 'The best biryani I have ever had at a wedding. Truly authentic taste. All our guests from abroad loved it!', avatarId: 'avatar-2' },
-      { name: 'Aiswarya & Ben', rating: 5, review: 'We hired them for our evening reception, and the snacks were a massive hit. Professional service and amazing food.', avatarId: 'avatar-4' }
+      { id: 'rev16', userId: 'user16', date: '2024-05-08T00:00:00.000Z', name: 'Faizal K.', rating: 5, review: 'The best biryani I have ever had at a wedding. Truly authentic taste. All our guests from abroad loved it!', avatarId: 'avatar-2' },
+      { id: 'rev17', userId: 'user17', date: '2024-04-12T00:00:00.000Z', name: 'Aiswarya & Ben', rating: 5, review: 'We hired them for our evening reception, and the snacks were a massive hit. Professional service and amazing food.', avatarId: 'avatar-4' }
     ]
   },
   // Venues
@@ -338,9 +340,9 @@ export const vendors: Vendor[] = [
       { name: 'Grand Ballroom', price: '6,00,000 onwards', features: ['Air-Conditioned Hall', 'Capacity up to 1200 guests', 'Stage and basic sound system included', 'Ample parking available', 'Packages with accommodation available'] }
     ],
     reviewsData: [
-      { name: 'Vivek & Anusha', rating: 5, review: 'The most magical place to get married. The view, the service, the food - everything was 5-star. Our guests were blown away.', avatarId: 'avatar-6' },
-      { name: 'Mr. & Mrs. Sharma', rating: 5, review: 'We hosted our daughter\'s wedding here. The management was extremely cooperative and professional. They took care of everything perfectly.', avatarId: 'avatar-7' },
-      { name: 'Rohit P.', rating: 4, review: 'Stunning location. The food was good, but could have had more variety for the price. Overall, a great experience.', avatarId: 'avatar-3' }
+      { id: 'rev18', userId: 'user18', date: '2024-05-11T00:00:00.000Z', name: 'Vivek & Anusha', rating: 5, review: 'The most magical place to get married. The view, the service, the food - everything was 5-star. Our guests were blown away.', avatarId: 'avatar-6' },
+      { id: 'rev19', userId: 'user19', date: '2024-04-19T00:00:00.000Z', name: 'Mr. & Mrs. Sharma', rating: 5, review: 'We hosted our daughter\'s wedding here. The management was extremely cooperative and professional. They took care of everything perfectly.', avatarId: 'avatar-7' },
+      { id: 'rev20', userId: 'user20', date: '2024-03-30T00:00:00.000Z', name: 'Rohit P.', rating: 4, review: 'Stunning location. The food was good, but could have had more variety for the price. Overall, a great experience.', avatarId: 'avatar-3' }
     ]
   },
   {
@@ -365,9 +367,10 @@ export const vendors: Vendor[] = [
       { name: 'Poolside Lawn', price: '5,00,000 onwards', features: ['Romantic outdoor setting', 'Ideal for cocktails and receptions', 'Capacity for 300 guests', 'Live music and entertainment arrangements'] }
     ],
     reviewsData: [
-      { name: 'David & Sarah', rating: 5, review: 'Absolutely flawless execution. The staff went above and beyond to make our day special. A truly 5-star experience.', avatarId: 'avatar-2' },
-      { name: 'Priya M.', rating: 5, review: 'The grandeur of the venue is unmatched in Kochi. Perfect for a large, extravagant wedding.', avatarId: 'avatar-4' }
-    ]
+      { id: 'rev21', userId: 'user21', date: '2024-05-14T00:00:00.000Z', name: 'David & Sarah', rating: 5, review: 'Absolutely flawless execution. The staff went above and beyond to make our day special. A truly 5-star experience.', avatarId: 'avatar-2' },
+      { id: 'rev22', userId: 'user22', date: '2024-04-28T00:00:00.000Z', name: 'Priya M.', rating: 5, review: 'The grandeur of the venue is unmatched in Kochi. Perfect for a large, extravagant wedding.', avatarId: 'avatar-4' }
+    ],
+    promotion: 'Complimentary suite for the couple'
   },
   {
     id: 'vendor-venues-3',
@@ -391,8 +394,8 @@ export const vendors: Vendor[] = [
       { name: 'Pandhal Kollam Hall', price: '10,00,000 onwards', features: ['Luxurious indoor hall', 'Capacity for 1000 guests', 'Advanced lighting and sound', 'Dedicated wedding planner'] }
     ],
     reviewsData: [
-      { name: 'Arjun & Sneha', rating: 5, review: 'A fairytale wedding venue. The view from the clifftop is breathtaking. The service was impeccable.', avatarId: 'avatar-3' },
-      { name: 'The Menon Family', rating: 5, review: 'We hosted a 3-day wedding here, and it was perfect. The Raviz team handled everything flawlessly.', avatarId: 'avatar-5' }
+      { id: 'rev23', userId: 'user23', date: '2024-05-20T00:00:00.000Z', name: 'Arjun & Sneha', rating: 5, review: 'A fairytale wedding venue. The view from the clifftop is breathtaking. The service was impeccable.', avatarId: 'avatar-3' },
+      { id: 'rev24', userId: 'user24', date: '2024-04-29T00:00:00.000Z', name: 'The Menon Family', rating: 5, review: 'We hosted a 3-day wedding here, and it was perfect. The Raviz team handled everything flawlessly.', avatarId: 'avatar-5' }
     ]
   },
   // Makeup Artists
@@ -418,9 +421,9 @@ export const vendors: Vendor[] = [
       { name: 'Complete Bridal Package', price: '60,000', features: ['Everything in HD Package', 'Airbrush Makeup', 'Makeup for 2 additional family members', 'Includes reception touch-up/look change', 'Travel to destination weddings (additional cost)'] }
     ],
     reviewsData: [
-      { name: 'Reshma S.', rating: 5, review: 'Geetha is a magician! She made me look like a dream. The makeup stayed perfect all day, even through all the tears and dancing.', avatarId: 'avatar-1' },
-      { name: 'Dr. Aparna', rating: 5, review: 'Extremely professional and hygienic. She understood my skin type and what I wanted perfectly. So happy with her work!', avatarId: 'avatar-2' },
-      { name: 'Neethu & Family', rating: 5, review: 'She did makeup for me, my mother, and my sister. We all looked so beautiful. She is so sweet and patient. 10/10 recommend!', avatarId: 'avatar-4' }
+      { id: 'rev25', userId: 'user25', date: '2024-05-18T00:00:00.000Z', name: 'Reshma S.', rating: 5, review: 'Geetha is a magician! She made me look like a dream. The makeup stayed perfect all day, even through all the tears and dancing.', avatarId: 'avatar-1' },
+      { id: 'rev26', userId: 'user26', date: '2024-04-21T00:00:00.000Z', name: 'Dr. Aparna', rating: 5, review: 'Extremely professional and hygienic. She understood my skin type and what I wanted perfectly. So happy with her work!', avatarId: 'avatar-2' },
+      { id: 'rev27', userId: 'user27', date: '2024-03-19T00:00:00.000Z', name: 'Neethu & Family', rating: 5, review: 'She did makeup for me, my mother, and my sister. We all looked so beautiful. She is so sweet and patient. 10/10 recommend!', avatarId: 'avatar-4' }
     ]
   },
   {
@@ -445,8 +448,8 @@ export const vendors: Vendor[] = [
       { name: 'Hindu Bridal Makeup', price: '40,000', features: ['Traditional look with HD Makeup', 'Intricate Hair Styling with Flowers', 'Saree Draping', 'Jewellery Setting Assistance'] }
     ],
     reviewsData: [
-      { name: 'Jessica J.', rating: 5, review: 'Remya did my makeup for my wedding, and I looked absolutely flawless. She is a true professional.', avatarId: 'avatar-1' },
-      { name: 'Parvathy', rating: 5, review: 'I loved my traditional bridal look. Remya is very skilled and uses the best products.', avatarId: 'avatar-4' }
+      { id: 'rev28', userId: 'user28', date: '2024-05-22T00:00:00.000Z', name: 'Jessica J.', rating: 5, review: 'Remya did my makeup for my wedding, and I looked absolutely flawless. She is a true professional.', avatarId: 'avatar-1' },
+      { id: 'rev29', userId: 'user29', date: '2024-04-14T00:00:00.000Z', name: 'Parvathy', rating: 5, review: 'I loved my traditional bridal look. Remya is very skilled and uses the best products.', avatarId: 'avatar-4' }
     ]
   },
   {
@@ -471,8 +474,8 @@ export const vendors: Vendor[] = [
       { name: 'Couple Package (Bride+Groom)', price: '55,000', features: ['HD Bridal Makeup for Bride', 'Groom Styling & Makeup', 'Coordinated look consultation', 'On-site service'] }
     ],
     reviewsData: [
-      { name: 'Nikhil & Anju', rating: 5, review: 'Unni and his team did an amazing job for both of us. We looked great together. Highly recommended for couples!', avatarId: 'avatar-3' },
-      { name: 'Varun', rating: 5, review: 'As a groom, I was hesitant about makeup, but Unni made it look so natural and fresh. Felt very confident.', avatarId: 'avatar-2' }
+      { id: 'rev30', userId: 'user30', date: '2024-05-25T00:00:00.000Z', name: 'Nikhil & Anju', rating: 5, review: 'Unni and his team did an amazing job for both of us. We looked great together. Highly recommended for couples!', avatarId: 'avatar-3' },
+      { id: 'rev31', userId: 'user31', date: '2024-04-11T00:00:00.000Z', name: 'Varun', rating: 5, review: 'As a groom, I was hesitant about makeup, but Unni made it look so natural and fresh. Felt very confident.', avatarId: 'avatar-2' }
     ]
   },
   // Planners
@@ -498,8 +501,8 @@ export const vendors: Vendor[] = [
       { name: 'Day-of Coordination', price: '1,50,000 onwards', features: ['Final vendor coordination', 'Timeline creation', 'On-site management on the wedding day', 'Ideal for those who have planned but need execution help'] }
     ],
     reviewsData: [
-      { name: 'The Iyer Family', rating: 5, review: 'Hiring EventMakers was the best decision we made. They took care of every single detail. Our daughter\'s wedding was flawless.', avatarId: 'avatar-7' },
-      { name: 'Rohit & Megha', rating: 5, review: 'Stress-free wedding planning is real, thanks to this team! They are professional, creative, and just amazing.', avatarId: 'avatar-6' }
+      { id: 'rev32', userId: 'user32', date: '2024-05-28T00:00:00.000Z', name: 'The Iyer Family', rating: 5, review: 'Hiring EventMakers was the best decision we made. They took care of every single detail. Our daughter\'s wedding was flawless.', avatarId: 'avatar-7' },
+      { id: 'rev33', userId: 'user33', date: '2024-04-09T00:00:00.000Z', name: 'Rohit & Megha', rating: 5, review: 'Stress-free wedding planning is real, thanks to this team! They are professional, creative, and just amazing.', avatarId: 'avatar-6' }
     ]
   },
   {
@@ -524,8 +527,8 @@ export const vendors: Vendor[] = [
       { name: 'Consultation Package', price: '50,000', features: ['Vendor recommendations', 'Budgeting guidance', 'Timeline creation', '4 consultation sessions'] }
     ],
     reviewsData: [
-      { name: 'Anu & Sam', rating: 5, review: 'They perfectly understood our vision for a small, elegant wedding. Everything was beautiful and well-organized.', avatarId: 'avatar-1' },
-      { name: 'George K.', rating: 4, review: 'The consultation package was very helpful. Gave us the right direction to plan our own wedding.', avatarId: 'avatar-2' }
+      { id: 'rev34', userId: 'user34', date: '2024-05-21T00:00:00.000Z', name: 'Anu & Sam', rating: 5, review: 'They perfectly understood our vision for a small, elegant wedding. Everything was beautiful and well-organized.', avatarId: 'avatar-1' },
+      { id: 'rev35', userId: 'user35', date: '2024-04-05T00:00:00.000Z', name: 'George K.', rating: 4, review: 'The consultation package was very helpful. Gave us the right direction to plan our own wedding.', avatarId: 'avatar-2' }
     ]
   },
   {
@@ -550,9 +553,10 @@ export const vendors: Vendor[] = [
       { name: 'Decor & Design', price: '3,00,000 onwards', features: ['Conceptualization of wedding theme', '3D visualization of decor', 'Execution with premium materials', 'Includes lighting design'] }
     ],
     reviewsData: [
-      { name: 'The Pillai Family', rating: 5, review: 'They delivered a wedding that was beyond our wildest dreams. Truly a luxury experience. Every detail was magnificent.', avatarId: 'avatar-5' },
-      { name: 'Sheela', rating: 5, review: 'The decor was breathtaking. It felt like a movie set. Highly recommend them for their design expertise.', avatarId: 'avatar-1' }
-    ]
+      { id: 'rev36', userId: 'user36', date: '2024-05-13T00:00:00.000Z', name: 'The Pillai Family', rating: 5, review: 'They delivered a wedding that was beyond our wildest dreams. Truly a luxury experience. Every detail was magnificent.', avatarId: 'avatar-5' },
+      { id: 'rev37', userId: 'user37', date: '2024-04-01T00:00:00.000Z', name: 'Sheela', rating: 5, review: 'The decor was breathtaking. It felt like a movie set. Highly recommend them for their design expertise.', avatarId: 'avatar-1' }
+    ],
+    promotion: 'Free decor consultation'
   }
   // ... (rest of the vendors with dates converted to ISO strings)
 ];
@@ -823,3 +827,4 @@ export const vendorCategories = [
   { name: 'Rental Bridal Wear', icon: Shirt, slug: 'rental-bridal-wear', hidden: true },
   { name: 'Rental Groom Wear', icon: PersonStanding, slug: 'rental-groom-wear', hidden: true },
 ];
+

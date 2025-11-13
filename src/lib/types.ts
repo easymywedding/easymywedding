@@ -1,4 +1,5 @@
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -53,6 +54,7 @@ export interface Vendor {
     features: string[];
   }[];
   reviewsData: Review[];
+  promotion?: string;
 }
 
 export interface BudgetItem {
@@ -112,3 +114,4 @@ export interface UserProfile {
     guests?: Guest[];
     websiteSlug?: string;
 }
+

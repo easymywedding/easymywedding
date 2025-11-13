@@ -45,7 +45,7 @@ import {
   PiggyBank,
   Check,
 } from 'lucide-react';
-import { featuredVendors, weddingThemes, popularSearches, vendorCategories, keralaCities, planningTools } from '@/lib/data';
+import { featuredVendors, weddingThemes, popularSearches, vendorCategories, keralaCities, planningTools, vendors } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
 import Autoplay from 'embla-carousel-autoplay';
 import React, { useState } from 'react';
@@ -61,6 +61,8 @@ export default function Home() {
   const websiteToolImage = getImageById('planning-tool-website');
   const checklistToolImage = getImageById('planning-tool-checklist');
   const realWeddingsToolImage = getImageById('planning-tool-real-weddings');
+
+  const vendorsOnPromotion = vendors.filter(vendor => vendor.promotion);
 
 
   const handleSearch = () => {
@@ -314,8 +316,51 @@ export default function Home() {
         </div>
       </section>
 
+       {/* Vendors on Promotion Section */}
+      {vendorsOnPromotion.length > 0 && (
+        <section className="py-16 md:py-24 bg-card">
+          <div className="container">
+            <div className="text-center max-w-2xl mx-auto">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">
+                Vendors on Promotion
+              </h2>
+              <p className="mt-4 text-muted-foreground text-lg">
+                Check out these exclusive deals for your wedding.
+              </p>
+            </div>
+            <Carousel
+              opts={{
+                align: 'start',
+                loop: true,
+              }}
+              plugins={[
+                Autoplay({
+                  delay: 4000,
+                }),
+              ]}
+              className="w-full mt-12"
+            >
+              <CarouselContent className="-ml-4">
+                {vendorsOnPromotion.map((vendor) => (
+                  <CarouselItem
+                    key={vendor.id}
+                    className="pl-4 md:basis-1/2 lg:basis-1/3"
+                  >
+                    <div className="p-1">
+                      <VendorCard vendor={vendor} />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious className="hidden sm:flex" />
+              <CarouselNext className="hidden sm:flex" />
+            </Carousel>
+          </div>
+        </section>
+      )}
+
       {/* Why Choose Us Section */}
-      <section className="bg-card py-16 md:py-24">
+      <section className="bg-white py-16 md:py-24">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">
@@ -391,3 +436,4 @@ export default function Home() {
     </div>
   );
 }
+
