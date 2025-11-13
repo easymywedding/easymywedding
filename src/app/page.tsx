@@ -48,9 +48,9 @@ const OfferZoneBar = () => {
   const repeatedText = Array(20).fill(offerText).join(" • ");
 
   return (
-    <div className="relative w-full overflow-hidden bg-gray-800 text-white h-12 flex items-center">
+    <div className="relative w-full overflow-hidden bg-foreground text-white h-12 flex items-center">
       <div className="absolute inset-0 whitespace-nowrap animate-scroll">
-        <span className="text-lg font-bold uppercase tracking-wider text-green-400">
+        <span className="text-lg font-bold uppercase tracking-wider text-primary">
           {repeatedText}
         </span>
       </div>
@@ -205,7 +205,7 @@ export default function Home() {
 
        {/* Offer Zone Section */}
       {vendorsOnPromotion.length > 0 && (
-        <section className="bg-gray-100 dark:bg-gray-900">
+        <section className="bg-card dark:bg-gray-900">
           <OfferZoneBar />
           <div className="container py-12 md:py-16">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
