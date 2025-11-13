@@ -181,6 +181,58 @@ export default function Home() {
           </Carousel>
         </div>
       </section>
+      
+       {/* Planning Tools Section */}
+        <section className="bg-card py-16 md:py-24">
+            <div className="container">
+                <div className="text-center max-w-2xl mx-auto">
+                    <h2 className="font-headline text-3xl md:text-4xl font-bold">
+                        Your Wedding, Your Way
+                    </h2>
+                    <p className="mt-4 text-muted-foreground text-lg">
+                        All the tools you need for a stress-free wedding planning experience.
+                    </p>
+                </div>
+                <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <Card className="flex flex-col text-center items-center p-8">
+                        <div className="p-4 bg-primary/10 rounded-full mb-4">
+                            <Globe className="w-10 h-10 text-primary" />
+                        </div>
+                        <CardTitle className="font-headline text-2xl">Build Your Wedding Website</CardTitle>
+                        <CardDescription className="mt-2 flex-grow">
+                            Share your story, event details, and photos with a beautiful, free website for your guests.
+                        </CardDescription>
+                        <Button variant="link" asChild className="mt-4">
+                            <Link href="/website">Get Started <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                        </Button>
+                    </Card>
+                    <Card className="flex flex-col text-center items-center p-8">
+                        <div className="p-4 bg-primary/10 rounded-full mb-4">
+                            <ClipboardList className="w-10 h-10 text-primary" />
+                        </div>
+                        <CardTitle className="font-headline text-2xl">Planning Tools & Checklist</CardTitle>
+                        <CardDescription className="mt-2 flex-grow">
+                            Stay organized with our comprehensive checklist, budget planner, and guest list manager.
+                        </CardDescription>
+                        <Button variant="link" asChild className="mt-4">
+                            <Link href="/checklist">Start Planning <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                        </Button>
+                    </Card>
+                    <Card className="flex flex-col text-center items-center p-8">
+                        <div className="p-4 bg-primary/10 rounded-full mb-4">
+                            <BookOpen className="w-10 h-10 text-primary" />
+                        </div>
+                        <CardTitle className="font-headline text-2xl">Wedding Tips</CardTitle>
+                        <CardDescription className="mt-2 flex-grow">
+                            Get expert advice and inspiration for planning the perfect Kerala wedding, from traditions to trends.
+                        </CardDescription>
+                         <Button variant="link" asChild className="mt-4">
+                            <Link href="/wedding-tips">Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                        </Button>
+                    </Card>
+                </div>
+            </div>
+        </section>
 
       {/* Featured Vendors Section */}
       <section className="py-16 md:py-24 bg-white">
