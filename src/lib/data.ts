@@ -1,3 +1,4 @@
+
 'use client';
 import type { Vendor, ChecklistCategory } from '@/lib/types';
 import {
@@ -795,6 +796,23 @@ export const vendorMenu = [
     href: '/vendors/honeymoon',
     description: 'Plan your dream getaway.',
   },
+];
+
+export const brideMenu = [
+  { title: 'Bridal Wear', href: '/vendors/bridal-wear', description: 'Sarees, Lehengas, Gowns & Rentals.'},
+  { title: 'Makeup & Henna', href: '/vendors/makeup', description: 'Bridal & Groom Makeup, Henna Artists.'},
+  { title: 'Jewellery', href: '/vendors/jewellery', description: 'Purchase or Rent stunning jewellery.'}
+];
+
+export const groomMenu = [
+  { title: 'Groom Wear', href: '/vendors/groom-wear', description: 'Sherwanis, Suits, Tuxedos & Rentals.'},
+  { title: 'Groom Makeup', href: '/vendors/makeup', description: 'Look your best on the big day.'}
+];
+
+export const preweddingMenu = [
+  { title: 'Pre-wedding Shoot', href: '/vendors/photographers', description: 'Capture your love story.'},
+  { title: 'Planners', href: '/vendors/planners', description: 'Plan your engagement and other events.'},
+  { title: 'Rental Cars', href: '/vendors/cars', description: 'Arrive in style for your shoot.'}
 ];
 
 export const planningTools = [

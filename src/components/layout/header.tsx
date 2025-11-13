@@ -34,7 +34,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
-import { vendorMenu, planningTools } from '@/lib/data';
+import { vendorMenu, planningTools, brideMenu, groomMenu, preweddingMenu } from '@/lib/data';
 import React from 'react';
 import { useUser } from '@/firebase';
 import {
@@ -232,6 +232,54 @@ const DesktopNav = () => (
                 </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
+                <NavigationMenuTrigger className="bg-transparent text-foreground hover:bg-muted focus:bg-muted data-[state=open]:bg-muted">Bride</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                    <ul className="grid w-[300px] gap-3 p-4 md:w-[400px] lg:w-[450px]">
+                    {brideMenu.map((tool) => (
+                        <ListItem
+                        key={tool.title}
+                        title={tool.title}
+                        href={tool.href}
+                        >
+                        {tool.description}
+                        </ListItem>
+                    ))}
+                    </ul>
+                </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+                <NavigationMenuTrigger className="bg-transparent text-foreground hover:bg-muted focus:bg-muted data-[state=open]:bg-muted">Groom</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                    <ul className="grid w-[300px] gap-3 p-4 md:w-[400px] lg:w-[450px]">
+                    {groomMenu.map((tool) => (
+                        <ListItem
+                        key={tool.title}
+                        title={tool.title}
+                        href={tool.href}
+                        >
+                        {tool.description}
+                        </ListItem>
+                    ))}
+                    </ul>
+                </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+                <NavigationMenuTrigger className="bg-transparent text-foreground hover:bg-muted focus:bg-muted data-[state=open]:bg-muted">Pre-wedding</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                    <ul className="grid w-[300px] gap-3 p-4 md:w-[400px] lg:w-[450px]">
+                    {preweddingMenu.map((tool) => (
+                        <ListItem
+                        key={tool.title}
+                        title={tool.title}
+                        href={tool.href}
+                        >
+                        {tool.description}
+                        </ListItem>
+                    ))}
+                    </ul>
+                </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
                 <NavigationMenuTrigger className="bg-transparent text-foreground hover:bg-muted focus:bg-muted data-[state=open]:bg-muted">Planning Tools</NavigationMenuTrigger>
                 <NavigationMenuContent>
                     <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
@@ -247,13 +295,6 @@ const DesktopNav = () => (
                     ))}
                     </ul>
                 </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-                <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), 'bg-transparent text-foreground hover:bg-muted focus:bg-muted data-[state=open]:bg-muted')}>
-                    <Link href="/favorites">
-                    Favorites
-                    </Link>
-                </NavigationMenuLink>
             </NavigationMenuItem>
         </NavigationMenuList>
     </NavigationMenu>
@@ -274,8 +315,31 @@ const MobileNav = () => (
                         Ease My Wedding
                     </span>
                 </Link>
-                <Link href="/vendors" className="font-semibold">Vendors</Link>
-                <Link href="/favorites" className="font-semibold">Favorites</Link>
+                <Link href="/vendors" className="font-semibold">All Vendors</Link>
+                <div className="space-y-2">
+                    <p className="font-semibold">Bride</p>
+                    <div className="flex flex-col space-y-2 pl-4">
+                    {brideMenu.map((tool) => (
+                        <Link key={tool.title} href={tool.href} className="text-sm text-muted-foreground">{tool.title}</Link>
+                    ))}
+                    </div>
+                </div>
+                 <div className="space-y-2">
+                    <p className="font-semibold">Groom</p>
+                    <div className="flex flex-col space-y-2 pl-4">
+                    {groomMenu.map((tool) => (
+                        <Link key={tool.title} href={tool.href} className="text-sm text-muted-foreground">{tool.title}</Link>
+                    ))}
+                    </div>
+                </div>
+                <div className="space-y-2">
+                    <p className="font-semibold">Pre-wedding</p>
+                    <div className="flex flex-col space-y-2 pl-4">
+                    {preweddingMenu.map((tool) => (
+                        <Link key={tool.title} href={tool.href} className="text-sm text-muted-foreground">{tool.title}</Link>
+                    ))}
+                    </div>
+                </div>
                  <div className="space-y-2">
                     <p className="font-semibold">Planning Tools</p>
                     <div className="flex flex-col space-y-2 pl-4">
