@@ -1,3 +1,4 @@
+
 'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -323,7 +324,7 @@ export function Header() {
                     <Input
                         type="search"
                         placeholder="Search for vendors, services, and articles..."
-                        className="pl-10 h-12 w-full rounded-full"
+                        className="pl-10 h-12 w-full rounded-full bg-muted"
                     />
                 </div>
                 <div className="flex items-center gap-2">
