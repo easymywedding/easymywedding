@@ -392,8 +392,10 @@ export function Header() {
                     />
                 </div>
                 <div className="flex items-center gap-2">
-                    <Button variant="ghost" size="icon" className="text-foreground hover:bg-accent">
-                        <Heart />
+                    <Button asChild variant="ghost" size="icon" className="text-foreground hover:bg-accent">
+                        <Link href="/favorites">
+                            <Heart />
+                        </Link>
                     </Button>
                     <UserMenu />
                 </div>
