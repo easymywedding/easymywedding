@@ -8,7 +8,7 @@ import { ArrowRight, Mail } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="bg-secondary text-secondary-foreground">
+    <footer className="bg-muted text-muted-foreground">
       <div className="container py-12 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
           {/* About Column */}
@@ -19,7 +19,7 @@ export function Footer() {
                 Ease My Wedding
               </span>
             </Link>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm">
               Your one-stop platform for planning the perfect Kerala wedding.
             </p>
             <div className='mt-8 space-y-4'>
@@ -36,7 +36,7 @@ export function Footer() {
           {/* Links Columns */}
           <div className="space-y-4">
             <h4 className="font-semibold text-foreground">Company</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <ul className="space-y-2 text-sm">
               <li><Link href="/about" className="hover:text-primary">About Us</Link></li>
               <li><Link href="/careers" className="hover:text-primary">Careers</Link></li>
               <li><Link href="/settings/customer-support" className="hover:text-primary">Contact Us</Link></li>
@@ -46,7 +46,7 @@ export function Footer() {
           
           <div className="space-y-4">
             <h4 className="font-semibold text-foreground">For Couples</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <ul className="space-y-2 text-sm">
               <li><Link href="/wedding-tips" className="hover:text-primary">Planning Tools</Link></li>
               <li><Link href="/vendors" className="hover:text-primary">Find Vendors</Link></li>
               <li><Link href="/wedding-tips" className="hover:text-primary">Ideas & Advice</Link></li>
@@ -56,7 +56,7 @@ export function Footer() {
 
           <div className="space-y-4">
             <h4 className="font-semibold text-foreground">For Vendors</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <ul className="space-y-2 text-sm">
               <li><Link href="/register" className="hover:text-primary">Register Business</Link></li>
               <li><Link href="/vendor-login" className="hover:text-primary">Vendor Login</Link></li>
               <li><Link href="/advertising" className="hover:text-primary">Advertising</Link></li>
@@ -84,7 +84,7 @@ export function Footer() {
                     <Link href="#"><GooglePlayIcon className="h-10" /></Link>
                 </div>
             </div>
-            <div className="text-sm text-center md:text-right text-muted-foreground">
+            <div className="text-sm text-center md:text-right">
                 <p>&copy; {new Date().getFullYear()} Ease My Wedding. All rights reserved.</p>
                  <div className="mt-2 space-x-4">
                     <Link href="/terms" className="hover:text-primary">Terms & Conditions</Link>
