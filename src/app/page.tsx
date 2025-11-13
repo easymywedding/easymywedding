@@ -1,3 +1,4 @@
+
 'use client';
 import ImageWithFallback from '@/components/image-with-fallback';
 import Link from 'next/link';
@@ -6,6 +7,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -54,6 +56,11 @@ export default function Home() {
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState('');
   const [selectedCity, setSelectedCity] = useState('');
+  
+  const websiteToolImage = getImageById('planning-tool-website');
+  const checklistToolImage = getImageById('planning-tool-checklist');
+  const realWeddingsToolImage = getImageById('planning-tool-real-weddings');
+
 
   const handleSearch = () => {
     if (selectedCategory || selectedCity) {
@@ -194,41 +201,65 @@ export default function Home() {
                     </p>
                 </div>
                 <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <Card className="flex flex-col text-center items-center p-8">
-                        <div className="p-4 bg-primary/10 rounded-full mb-4">
-                            <Globe className="w-10 h-10 text-primary" />
-                        </div>
-                        <CardTitle className="font-headline text-2xl">Build Your Wedding Website</CardTitle>
-                        <CardDescription className="mt-2 flex-grow">
-                            Share your story, event details, and photos with a beautiful, free website for your guests.
-                        </CardDescription>
-                        <Button variant="link" asChild className="mt-4">
-                            <Link href="/website">Get Started <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                        </Button>
+                     <Card className="flex flex-col group overflow-hidden">
+                        {websiteToolImage && (
+                            <div className="relative h-56 overflow-hidden">
+                                <ImageWithFallback src={websiteToolImage.imageUrl} alt={websiteToolImage.description} fill className="object-cover group-hover:scale-105 transition-transform duration-300" data-ai-hint={websiteToolImage.imageHint} />
+                            </div>
+                        )}
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl">Build Your Wedding Website</CardTitle>
+                        </CardHeader>
+                        <CardContent className="flex-grow">
+                            <CardDescription>
+                                Share your story, event details, and photos with a beautiful, free website for your guests.
+                            </CardDescription>
+                        </CardContent>
+                        <CardFooter>
+                            <Button variant="link" asChild className="p-0 h-auto">
+                                <Link href="/website">Get Started <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                            </Button>
+                        </CardFooter>
                     </Card>
-                    <Card className="flex flex-col text-center items-center p-8">
-                        <div className="p-4 bg-primary/10 rounded-full mb-4">
-                            <ClipboardList className="w-10 h-10 text-primary" />
-                        </div>
-                        <CardTitle className="font-headline text-2xl">Planning Tools & Checklist</CardTitle>
-                        <CardDescription className="mt-2 flex-grow">
-                            Stay organized with our comprehensive checklist, budget planner, and guest list manager.
-                        </CardDescription>
-                        <Button variant="link" asChild className="mt-4">
-                            <Link href="/checklist">Start Planning <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                        </Button>
+                     <Card className="flex flex-col group overflow-hidden">
+                        {checklistToolImage && (
+                            <div className="relative h-56 overflow-hidden">
+                                <ImageWithFallback src={checklistToolImage.imageUrl} alt={checklistToolImage.description} fill className="object-cover group-hover:scale-105 transition-transform duration-300" data-ai-hint={checklistToolImage.imageHint} />
+                            </div>
+                        )}
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl">Planning Tools & Checklist</CardTitle>
+                        </CardHeader>
+                        <CardContent className="flex-grow">
+                            <CardDescription>
+                                Stay organized with our comprehensive checklist, budget planner, and guest list manager.
+                            </CardDescription>
+                        </CardContent>
+                        <CardFooter>
+                            <Button variant="link" asChild className="p-0 h-auto">
+                                <Link href="/checklist">Start Planning <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                            </Button>
+                        </CardFooter>
                     </Card>
-                    <Card className="flex flex-col text-center items-center p-8">
-                        <div className="p-4 bg-primary/10 rounded-full mb-4">
-                            <BookOpen className="w-10 h-10 text-primary" />
-                        </div>
-                        <CardTitle className="font-headline text-2xl">Wedding Tips</CardTitle>
-                        <CardDescription className="mt-2 flex-grow">
-                            Get expert advice and inspiration for planning the perfect Kerala wedding, from traditions to trends.
-                        </CardDescription>
-                         <Button variant="link" asChild className="mt-4">
-                            <Link href="/wedding-tips">Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                        </Button>
+                     <Card className="flex flex-col group overflow-hidden">
+                         {realWeddingsToolImage && (
+                            <div className="relative h-56 overflow-hidden">
+                                <ImageWithFallback src={realWeddingsToolImage.imageUrl} alt={realWeddingsToolImage.description} fill className="object-cover group-hover:scale-105 transition-transform duration-300" data-ai-hint={realWeddingsToolImage.imageHint} />
+                            </div>
+                        )}
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl">Wedding Tips</CardTitle>
+                        </CardHeader>
+                        <CardContent className="flex-grow">
+                           <CardDescription>
+                                Get expert advice and inspiration for planning the perfect Kerala wedding, from traditions to trends.
+                            </CardDescription>
+                        </CardContent>
+                         <CardFooter>
+                            <Button variant="link" asChild className="p-0 h-auto">
+                                <Link href="/wedding-tips">Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                            </Button>
+                        </CardFooter>
                     </Card>
                 </div>
             </div>
@@ -359,3 +390,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
