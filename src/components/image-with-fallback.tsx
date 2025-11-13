@@ -20,7 +20,7 @@ const ImageWithFallback = (props: ImageWithFallbackProps) => {
   return (
     <Image
       {...rest}
-      src={imgSrc}
+      src={imgSrc || (fallbackSrc || defaultFallback)}
       onError={() => {
         setImgSrc(fallbackSrc || defaultFallback);
       }}

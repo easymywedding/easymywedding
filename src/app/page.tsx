@@ -197,8 +197,8 @@ export default function Home() {
             <Card className="overflow-hidden group hover:shadow-2xl transition-shadow duration-300">
               <CardHeader className="p-0">
                 <ImageWithFallback
-                  src={getImageById('planning-tool-website')?.imageUrl || ''}
-                  alt={getImageById('planning-tool-website')?.description || ''}
+                  src={getImageById('planning-tool-website')?.imageUrl ?? '/images/placeholder.png'}
+                  alt={getImageById('planning-tool-website')?.description || 'Wedding website builder'}
                   width={600}
                   height={400}
                   className="object-cover w-full h-60 group-hover:scale-105 transition-transform duration-300"
