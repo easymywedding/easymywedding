@@ -144,7 +144,7 @@ export default function AdminDashboardPage() {
           You do not have permission to view this page.
         </p>
          {/* Temporary button to grant admin role */}
-        {user.email === 'admin@easemywedding.com' && (
+        {user.email === 'ktshuhaibs@gmail.com' && (
            <Button onClick={handleMakeAdmin} className="mt-6">Make Me Admin</Button>
         )}
       </div>
