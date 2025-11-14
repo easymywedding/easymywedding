@@ -1,64 +1,124 @@
 /**
- * @file Firestore Security Rules for Ease My Wedding App
- * @description This ruleset enforces a user-ownership model for user data and allows public read access to vendor and website data.
+ * @fileoverview Firestore Security Rules for the Wedding Vendor Platform.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a role-based access control (RBAC) model with ownership for vendors and administrative privileges.
+ * Vendors can only access their own data, while administrators can manage all vendor data and user roles.
+ * Data validation is relaxed to allow for prototyping.
  *
  * Data Structure:
- * - /vendors/{vendorId}: Publicly readable vendor data.
- * - /availabilityCalendars/{availabilityCalendarId}: Publicly readable availability data.
- * - /users/{userId}: Private user-specific data, only accessible by the owner.
- * - /weddingWebsites/{slug}: Publicly readable website data, only writable by the owner.
+ * - /users/{userId}: Stores user profiles, accessible only to the user or admins.
+ * - /roles_admin/{userId}: Indicates admin roles based on document existence.
+ * - /vendors/{vendorId}: Stores vendor profiles.
+ * - /vendors/{vendorId}/gallery/{imageId}: Stores gallery images for a specific vendor, with denormalized 'vendorId' for authorization.
  *
  * Key Security Decisions:
- * - Users can only read and write their own data under /users/{userId}.
- * - Vendor and Availability Calendar data is publicly readable.
- * - Wedding website data is publicly readable, but can only be written by the user whose UID matches the `userId` field in the document.
+ * - User listing is disallowed to protect user privacy.
+ * - Admin status is determined by the existence of a document in the /roles_admin/{userId} collection.
+ * - Vendor data access is restricted to the vendor themselves, identified by their vendorId.
+ *
+ * Denormalization for Authorization:
+ * - The `vendorId` is denormalized into the `/vendors/{vendorId}/gallery/{imageId}` documents to enable direct authorization checks without additional reads.
+ *   This avoids the need to query the parent `/vendors/{vendorId}` document to verify ownership.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Allows public read access to vendor data.
+     * @description Checks if the user is signed in.
      */
-    match /vendors/{vendorId} {
-      allow read: if true;
-      allow write: if isSignedIn();
+    function isSignedIn() {
+      return request.auth != null;
     }
 
     /**
-     * @description Allows public read access to availability calendar data.
+     * @description Checks if the authenticated user's ID matches the provided user ID.
      */
-    match /availabilityCalendars/{availabilityCalendarId} {
-      allow read: if true;
-      allow write: if isSignedIn();
+    function isOwner(userId) {
+      return request.auth.uid == userId;
     }
 
     /**
-     * @description Restricts access to user-specific data to the user themselves.
+     * @description Checks if the authenticated user is an admin by verifying the existence of a document in /roles_admin/{userId}.
+     */
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /**
+     * @description Checks if the authenticated user is the owner of an existing document.
+     */
+    function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Rules for user profiles.
+     * @path /users/{userId}
+     * @allow (create) User 'user_abc' can create their profile if authenticated as 'user_abc'.
+     * @allow (get) User 'user_abc' can read their profile if authenticated as 'user_abc'.
+     * @deny (create) User 'user_xyz' cannot create a profile for 'user_abc'.
+     * @deny (get) User 'user_xyz' cannot read the profile of 'user_abc' if not an admin.
+     * @principle Enforces document ownership and admin-level access control.
      */
     match /users/{userId} {
-      allow read, write: if isOwner(userId);
-      allow create: if isSignedIn();
+      allow get: if isSignedIn() && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == request.auth.uid;
+      allow update: if isSignedIn() && (isOwner(userId) || isAdmin()) && request.resource.data.id == resource.data.id;
+      allow delete: if isSignedIn() && (isExistingOwner(userId) || isAdmin());
     }
-    
+
     /**
-     * @description Allows public read access to wedding websites, but restricts writes
-     * to the user who owns the website. Ownership is determined by matching the
-     * auth UID with the `userId` field in the document.
+     * @description Rules for admin roles. The existence of a document grants admin privileges.
+     * @path /roles_admin/{userId}
+     * @allow (create) Anyone can create an admin role document. Admin role creation should be managed by backend functions.
+     * @allow (get) Admins can check for other admins.
+     * @deny (create) Non-admins cannot create admin role documents.
+     * @deny (update) No one can update admin role documents (should be managed by backend).
+     * @principle Grants admin privileges based on document existence.
      */
-    match /weddingWebsites/{slug} {
-      allow read: if true;
-      allow create, update: if request.auth != null && request.resource.data.userId == request.auth.uid;
-      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    match /roles_admin/{userId} {
+      allow get: if isSignedIn() && isAdmin();
+      allow list: if false;
+      allow create: if isSignedIn() && isAdmin();
+      allow update: if false;
+      allow delete: if isSignedIn() && isAdmin();
     }
-  }
 
-  // Helper functions
-  function isSignedIn() {
-    return request.auth != null;
-  }
+    /**
+     * @description Rules for vendor profiles.
+     * @path /vendors/{vendorId}
+     * @allow (create) Vendor 'vendor_abc' can create their profile if authenticated as 'vendor_abc'.
+     * @allow (get) Vendor 'vendor_abc' can read their profile if authenticated as 'vendor_abc'. Admins can also read.
+     * @deny (create) Vendor 'vendor_xyz' cannot create a profile for 'vendor_abc'.
+     * @deny (get) Vendor 'vendor_xyz' cannot read the profile of 'vendor_abc' if not an admin.
+     * @principle Enforces document ownership and admin-level access control.
+     */
+    match /vendors/{vendorId} {
+      allow get: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
+      allow list: if isSignedIn() && isAdmin();
+      allow create: if isSignedIn() && request.auth.uid == vendorId && request.resource.data.id == vendorId;
+      allow update: if isSignedIn() && (request.auth.uid == vendorId || isAdmin()) && resource.data.id == request.resource.data.id;
+      allow delete: if isSignedIn() && isAdmin();
+    }
 
-  function isOwner(userId) {
-    return isSignedIn() && request.auth.uid == userId;
+    /**
+     * @description Rules for vendor gallery images.
+     * @path /vendors/{vendorId}/gallery/{imageId}
+     * @allow (create) Vendor 'vendor_abc' can add images to their gallery.
+     * @allow (get) Anyone can view images in a vendor's gallery.
+     * @deny (create) Vendor 'vendor_xyz' cannot add images to 'vendor_abc' gallery.
+     * @deny (delete) Vendor 'vendor_xyz' cannot delete images from 'vendor_abc' gallery.
+     * @principle Enforces vendor ownership for gallery management and public read access.
+     */
+    match /vendors/{vendorId}/gallery/{imageId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isSignedIn() && request.auth.uid == vendorId;
+      allow update: if isSignedIn() && request.auth.uid == vendorId;
+      allow delete: if isSignedIn() && request.auth.uid == vendorId;
+    }
   }
 }

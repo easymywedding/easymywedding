@@ -10,197 +10,173 @@
           "type": "string",
           "description": "Unique identifier for the Vendor entity."
         },
-        "name": {
+        "vendorName": {
           "type": "string",
           "description": "The name of the vendor."
         },
-        "service": {
+        "businessName": {
           "type": "string",
-          "description": "The service offered by the vendor."
+          "description": "The business name of the vendor."
         },
-        "contactInformation": {
+        "category": {
           "type": "string",
-          "description": "Contact details for the vendor (e.g., phone, email)."
+          "description": "The category of the vendor (e.g., Venue, Makeup, Photography)."
+        },
+        "contactPerson": {
+          "type": "string",
+          "description": "The contact person for the vendor."
+        },
+        "emailId": {
+          "type": "string",
+          "description": "The email address of the vendor.",
+          "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The phone number of the vendor."
+        },
+        "city": {
+          "type": "string",
+          "description": "The city/location of the vendor."
+        },
+        "servicesOffered": {
+          "type": "array",
+          "description": "An array of services offered by the vendor.",
+          "items": {
+            "type": "string"
+          }
         },
         "priceRange": {
           "type": "string",
-          "description": "The price range for the vendor's services."
+          "description": "The price range of the vendor's services."
         },
-        "availabilityCalendar": {
+        "description": {
           "type": "string",
-          "description": "Reference to AvailabilityCalendar. (Relationship: Vendor 1:1 AvailabilityCalendar)"
+          "description": "A description/bio of the vendor."
         },
-        "photoUrls": {
+        "businessLogoUrl": {
+          "type": "string",
+          "description": "URL of the business logo.",
+          "format": "uri"
+        },
+        "galleryImageUrls": {
           "type": "array",
-          "description": "Photo URLs of the vendors products.",
+          "description": "Array of URLs for the gallery images.",
           "items": {
             "type": "string"
           }
+        },
+        "websiteUrl": {
+          "type": "string",
+          "description": "The URL of the vendor's website.",
+          "format": "uri"
+        },
+        "socialMediaLinks": {
+          "type": "array",
+          "description": "Links to social media profiles.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dateOfRegistration": {
+          "type": "string",
+          "description": "The date the vendor registered.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the vendor (Pending, Approved, Rejected)."
         }
       },
       "required": [
         "id",
-        "name",
-        "service",
-        "contactInformation",
+        "vendorName",
+        "businessName",
+        "category",
+        "contactPerson",
+        "emailId",
+        "phoneNumber",
+        "city",
+        "servicesOffered",
         "priceRange",
-        "availabilityCalendar"
-      ]
-    },
-    "AvailabilityCalendar": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "AvailabilityCalendar",
-      "type": "object",
-      "description": "Represents the availability of a vendor.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the AvailabilityCalendar entity."
-        },
-        "vendorId": {
-          "type": "string",
-          "description": "Reference to Vendor. (Relationship: Vendor 1:1 AvailabilityCalendar)"
-        },
-        "availableDates": {
-          "type": "array",
-          "description": "An array of dates when the vendor is available.",
-          "items": {
-            "type": "string"
-          }
-        },
-        "bookedDates": {
-          "type": "array",
-          "description": "An array of dates when the vendor is booked.",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "required": [
-        "id",
-        "vendorId",
-        "availableDates",
-        "bookedDates"
+        "description",
+        "businessLogoUrl",
+        "galleryImageUrls",
+        "dateOfRegistration",
+        "status"
       ]
     },
     "User": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "User",
       "type": "object",
-      "description": "Represents a registered user of the application.",
+      "description": "Represents a user in the system.",
       "properties": {
         "id": {
           "type": "string",
           "description": "Unique identifier for the User entity."
         },
-        "favoriteVendorIds": {
-          "type": "array",
-          "description": "References to Vendors favorited by the user. (Relationship: User 1:N Vendor)",
-          "items": {
-            "type": "string"
-          }
-        },
-        "brideName": {
-            "type": "string",
-            "description": "The name of the bride."
-        },
-        "groomName": {
-            "type": "string",
-            "description": "The name of the groom."
-        },
-        "weddingDate": {
+        "email": {
           "type": "string",
-          "format": "date-time",
-          "description": "The planned date of the wedding."
+          "description": "The user's email address.",
+          "format": "email"
         },
-        "phone": {
-            "type": "string",
-            "description": "The user's contact phone number."
+        "role": {
+          "type": "string",
+          "description": "The user's role (Vendor, Admin)."
         },
-        "guestCount": {
-            "type": "number",
-            "description": "The estimated number of wedding guests."
-        },
-        "budget": {
-            "type": "number",
-            "description": "The estimated wedding budget."
-        },
-        "city": {
-            "type": "string",
-            "description": "The city where the wedding will take place."
-        },
-        "neededVendors": {
-            "type": "array",
-            "description": "A list of vendor categories the user still needs for their wedding.",
-            "items": {
-                "type": "string"
-            }
+        "vendorId": {
+          "type": "string",
+          "description": "Reference to Vendor entity. (Relationship: User 1:1 Vendor). Nullable if not a vendor."
         }
       },
       "required": [
-        "id"
+        "id",
+        "email",
+        "role"
       ]
-    },
-    "WeddingWebsite": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
-        "title": "WeddingWebsite",
-        "type": "object",
-        "description": "Stores the content and configuration for a user's personal wedding website.",
-        "properties": {
-          "userId": {
-            "type": "string",
-            "description": "The ID of the user who owns this website."
-          },
-          "slug": {
-            "type": "string",
-            "description": "The unique URL slug for the website."
-          },
-          "title": {
-            "type": "string",
-            "description": "The main title of the wedding website."
-          },
-          "welcomeMessage": {
-            "type": "string",
-            "description": "A welcome message for the guests."
-          },
-          "ourStory": {
-            "type": "string",
-            "description": "The couple's story."
-          },
-          "events": {
-            "type": "array",
-            "description": "A list of wedding-related events.",
-            "items": {
-              "type": "object",
-              "properties": {
-                "title": {"type": "string"},
-                "date": {"type": "string"},
-                "time": {"type": "string"},
-                "location": {"type": "string"}
-              },
-              "required": ["title", "date", "time", "location"]
-            }
-          },
-          "templateId": {
-            "type": "string",
-            "description": "The ID of the chosen template for the website.",
-            "enum": ["classic-romantic", "modern-minimalist", "vibrant-traditional"]
-          }
-        },
-        "required": ["userId", "slug", "title", "welcomeMessage", "ourStory", "templateId"]
-      }
+    }
   },
   "auth": {
     "providers": [
       "password",
-      "anonymous",
-      "phone",
-      "google.com",
-      "facebook.com"
+      "anonymous"
     ]
   },
   "firestore": {
     "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Accessible only to the user or admins.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Indicates admin roles based on document existence. No data required in the document itself.  This is only used to control special access and to authorize vendor approval.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the admin user."
+            }
+          ]
+        }
+      },
       {
         "path": "/vendors/{vendorId}",
         "definition": {
@@ -208,7 +184,7 @@
           "schema": {
             "$ref": "#/backend/entities/Vendor"
           },
-          "description": "Stores wedding vendor details. Includes vendor profile information, services offered, contact details, and photo URLs.",
+          "description": "Stores vendor profiles and associated data. Only accessible by the vendor and admins.",
           "params": [
             {
               "name": "vendorId",
@@ -218,54 +194,26 @@
         }
       },
       {
-        "path": "/availabilityCalendars/{availabilityCalendarId}",
+        "path": "/vendors/{vendorId}/gallery/{imageId}",
         "definition": {
-          "entityName": "AvailabilityCalendar",
+          "entityName": "Vendor",
           "schema": {
-            "$ref": "#/backend/entities/AvailabilityCalendar"
+            "$ref": "#/backend/entities/Vendor"
           },
-          "description": "Stores vendor availability calendars. Each document contains available and booked dates for a specific vendor.",
+          "description": "Stores gallery images for a specific vendor. Includes denormalized 'vendorId' for authorization independence.",
           "params": [
             {
-              "name": "availabilityCalendarId",
-              "description": "The unique identifier for the availability calendar."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "User",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Stores user information, including a list of favorite vendor IDs.",
-          "params": [
+              "name": "vendorId",
+              "description": "The unique identifier for the vendor."
+            },
             {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            }
-          ]
-        }
-      },
-       {
-        "path": "/weddingWebsites/{slug}",
-        "definition": {
-          "entityName": "WeddingWebsite",
-          "schema": {
-            "$ref": "#/backend/entities/WeddingWebsite"
-          },
-          "description": "Stores public data for a user's wedding website. The document ID is the URL slug.",
-          "params": [
-            {
-              "name": "slug",
-              "description": "The unique URL slug for the website."
+              "name": "imageId",
+              "description": "The unique identifier for the image."
             }
           ]
         }
       }
     ],
-    "reasoning": "This Firestore structure is designed to support the 'Ease My Wedding' application. It separates private user data (in /users) from public vendor data (in /vendors) and public website data (in /weddingWebsites). This separation simplifies security rules: /users is locked down to owners, while /vendors and /weddingWebsites are publicly readable. Writes to /weddingWebsites are secured by checking that the document's userId field matches the authenticated user's UID."
+    "reasoning": "This Firestore data structure is designed to support a wedding vendor platform with secure role-based access control and vendor management. The design prioritizes authorization independence and facilitates robust security rules. We are employing denormalization of authorization data to avoid `get()` calls in security rules. The structure also uses structural segregation, access modeling, and data clarity to ensure maintainability and predictability.\n\nKey structural decisions:\n\n*   **/users/{userId}:** Stores user profiles. This is private user data, accessible only to the user or admins.\n*   **/roles_admin/{userId}:**  Indicates admin roles based on document existence. This simplifies admin role checks in security rules (existence check vs. data content check).\n*   **/vendors/{vendorId}:** Stores vendor profiles and associated data.\n*   **/vendors/{vendorId}/gallery/{imageId}:** Stores vendor specific images. Vendor Id is denormalized into gallery object for authorization independence. \n\n\nQAPs (Rules are not Filters) are supported as follows:\n\n*   **List Vendors:**  Listing vendors will respect the vendor's status (Pending, Approved, Rejected) and vendorId to filter on them.  Rules can easily check `get(/databases/$(database)/documents/roles_admin/$(request.auth.uid))`. This ensures secure listing without relying on filtering data in the client.\n*   **Vendor data access:** Vendor id will be denormalized to its associated documents. This approach supports access control based on the vendor id and simplifies authorization rules."
   }
 }
