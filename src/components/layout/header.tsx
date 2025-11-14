@@ -106,6 +106,8 @@ const UserMenu = () => {
     const handleLogout = async () => {
         const auth = getAuth();
         await signOut(auth);
+        // Using window.location to force a full page reload to clear all states
+        window.location.href = '/';
     };
 
     if (isUserLoading || (user && isUserDataLoading)) {
@@ -190,7 +192,7 @@ const UserMenu = () => {
                 </Avatar>
                 <div className="flex flex-col space-y-1">
                     <p className="text-sm font-medium leading-none">
-                    {user.displayName || user.email}
+                    {userData?.brideName ? `${userData.brideName} & ${userData.groomName}` : user.displayName || user.email}
                     </p>
                     <p className="text-xs leading-none text-muted-foreground">
                       {userRole === 'Admin' ? 'Administrator' : userRole === 'Vendor' ? 'Vendor' : 'Happy Planner'}
@@ -199,9 +201,7 @@ const UserMenu = () => {
                 </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            {userRole === 'Admin' && renderAdminMenu()}
-            {userRole === 'Vendor' && renderVendorMenu()}
-            {userRole !== 'Admin' && userRole !== 'Vendor' && renderCustomerMenu()}
+            {userRole === 'Admin' ? renderAdminMenu() : userRole === 'Vendor' ? renderVendorMenu() : renderCustomerMenu()}
             
             <DropdownMenuSeparator />
                 <DropdownMenuSub>
