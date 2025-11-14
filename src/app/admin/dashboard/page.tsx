@@ -1,4 +1,3 @@
-
 'use client';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, doc, updateDoc, deleteDoc, getDoc, setDoc } from 'firebase/firestore';
@@ -36,6 +35,7 @@ import { MoreHorizontal } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 export default function AdminDashboardPage() {
   const { user, isUserLoading } = useUser();
@@ -197,8 +197,7 @@ export default function AdminDashboardPage() {
         <p className="mt-4 text-muted-foreground">
           You do not have permission to view this page.
         </p>
-         {/* Temporary button to grant admin role */}
-        {user.email === 'amanathshadiya@gmail.com' && (
+         {user.email === 'amanathshadiya@gmail.com' && (
            <Button onClick={handleMakeAdmin} className="mt-6">Make Me Admin</Button>
         )}
       </div>
@@ -263,7 +262,9 @@ export default function AdminDashboardPage() {
                           Reject
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem disabled>View Details</DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href={`/admin/vendors/${vendor.id}/edit`}>Edit Profile</Link>
+                        </DropdownMenuItem>
                         <DropdownMenuItem
                             className="text-destructive"
                             onSelect={() => openConfirmationDialog(vendor, 'delete')}
