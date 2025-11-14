@@ -23,6 +23,7 @@ import {
   ChevronDown,
   Phone,
   HelpCircle,
+  Bell,
 } from 'lucide-react';
 import {
   NavigationMenu,
@@ -296,6 +297,13 @@ const DesktopNav = () => (
                     </ul>
                 </NavigationMenuContent>
             </NavigationMenuItem>
+            <NavigationMenuItem>
+                <Link href="/blog" legacyBehavior passHref>
+                    <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent text-foreground hover:bg-muted focus:bg-muted data-[state=open]:bg-muted")}>
+                        Blog
+                    </NavigationMenuLink>
+                </Link>
+            </NavigationMenuItem>
         </NavigationMenuList>
     </NavigationMenu>
 )
@@ -348,6 +356,7 @@ const MobileNav = () => (
                     ))}
                     </div>
                 </div>
+                <Link href="/blog" className="font-semibold">Blog</Link>
             </div>
         </SheetContent>
     </Sheet>
@@ -387,6 +396,23 @@ export function Header() {
                     <AutocompleteSearch />
                 </div>
                 <div className="flex items-center gap-2">
+                     <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" className="flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent h-auto">
+                                <Bell className="h-5 w-5"/>
+                                <span className="text-xs font-medium">Notifications</span>
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem>
+                                <div className="text-center text-sm text-muted-foreground p-4">
+                                    No new notifications
+                                </div>
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                      <Link href="/favorites" className="flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent">
                         <Heart className="h-5 w-5"/>
                         <span className="text-xs font-medium">Favorites</span>
