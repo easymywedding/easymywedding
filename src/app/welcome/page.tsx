@@ -270,6 +270,7 @@ export default function WelcomePage() {
                                   type="number"
                                   placeholder="e.g., 300"
                                   {...field}
+                                  onChange={e => field.onChange(e.target.value === '' ? undefined : e.target.value)}
                                 />
                               </FormControl>
                               <FormMessage />
