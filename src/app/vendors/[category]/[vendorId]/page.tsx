@@ -215,8 +215,8 @@ export default function VendorDetailPage() {
       backgroundColor: 'hsl(var(--chart-2))',
     },
     available: {
-      color: 'black',
-      backgroundColor: 'hsl(var(--chart-1))',
+      color: 'white',
+      backgroundColor: '#22c55e', // Green-500
     },
   };
 
