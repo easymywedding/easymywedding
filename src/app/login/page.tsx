@@ -32,7 +32,7 @@ import {
   GoogleAuthProvider,
   FacebookAuthProvider,
 } from 'firebase/auth';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { FirebaseError } from 'firebase/app';
 import Link from 'next/link';
@@ -87,6 +87,7 @@ const FacebookIcon = () => (
 export default function LoginPage() {
   const { toast } = useToast();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSignUp, setIsSignUp] = useState(false);
   const [confirmationResult, setConfirmationResult] =
@@ -94,6 +95,7 @@ export default function LoginPage() {
   const [showOtpForm, setShowOtpForm] = useState(false);
 
   const auth = getAuth();
+  const redirectUrl = searchParams.get('redirect') || '/';
 
   useEffect(() => {
     // This check is to prevent crashing on server-side rendering or if window is not available
@@ -148,9 +150,10 @@ export default function LoginPage() {
         });
         setIsSignUp(false); // Switch to login view
         emailForm.reset();
+        router.push('/welcome');
       } else {
         await signInWithEmailAndPassword(auth, values.email, values.password);
-        router.push('/');
+        router.push(redirectUrl);
         toast({
           title: 'Logged In!',
           description: 'Welcome back!',
@@ -199,7 +202,7 @@ export default function LoginPage() {
     setIsSubmitting(true);
     try {
       await confirmationResult.confirm(values.otp);
-      router.push('/');
+      router.push('/welcome');
       toast({
         title: 'Logged In!',
         description: 'You have been successfully signed in.',
@@ -216,7 +219,7 @@ export default function LoginPage() {
       try {
           const authProvider = provider === 'google' ? new GoogleAuthProvider() : new FacebookAuthProvider();
           await signInWithPopup(auth, authProvider);
-          router.push('/');
+          router.push(redirectUrl);
           toast({
               title: 'Logged In!',
               description: `You have been successfully signed in with ${provider.charAt(0).toUpperCase() + provider.slice(1)}.`,

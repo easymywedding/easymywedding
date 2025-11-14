@@ -21,7 +21,7 @@ import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, setDoc } from 'firebase/firestore';
 import ImageWithFallback from '@/components/image-with-fallback';
 import { vendorCategories } from '@/lib/data';
-import { CalendarIcon, X } from 'lucide-react';
+import { CalendarIcon } from 'lucide-react';
 import HomePage from '@/app/page';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
@@ -31,10 +31,12 @@ import { useEffect } from 'react';
 import type { UserProfile } from '@/lib/types';
 
 const welcomeFormSchema = z.object({
-  brideName: z.string().optional(),
-  groomName: z.string().optional(),
-  weddingDate: z.date().optional(),
-  phone: z.string().optional(),
+  brideName: z.string().min(1, 'Bride name is required.'),
+  groomName: z.string().min(1, 'Groom name is required.'),
+  weddingDate: z.date({
+    required_error: "Your wedding date is required.",
+  }),
+  phone: z.string().min(10, 'A valid phone number is required.'),
   guestCount: z.coerce.number().optional(),
   budget: z.coerce.number().optional(),
   city: z.string().optional(),
@@ -114,10 +116,6 @@ export default function WelcomePage() {
     return null;
   }
 
-  const handleSkip = () => {
-    router.push('/');
-  };
-
   return (
     <>
       <div className="fixed inset-0 z-0 h-screen w-screen overflow-hidden">
@@ -154,15 +152,6 @@ export default function WelcomePage() {
 
           {/* Right Form Panel */}
           <div className="relative flex flex-col text-card-foreground overflow-hidden h-full max-h-[85vh]">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute top-4 right-4 z-10"
-              onClick={handleSkip}
-            >
-              <X className="h-5 w-5" />
-              <span className="sr-only">Skip and go to homepage</span>
-            </Button>
             <div className="flex-grow overflow-y-auto p-8 md:p-12">
               <div className="max-w-lg mx-auto">
                 <h2 className="font-headline text-3xl font-bold">
@@ -268,7 +257,7 @@ export default function WelcomePage() {
                     />
 
                     <div className="space-y-2">
-                      <h3 className="text-lg font-medium">Wedding Details</h3>
+                      <h3 className="text-lg font-medium">Wedding Details (Optional)</h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <FormField
                           control={form.control}
@@ -325,7 +314,7 @@ export default function WelcomePage() {
 
                     <div className="space-y-4">
                       <h3 className="text-lg font-medium">
-                        Which wedding vendors do you still need?
+                        Which wedding vendors do you still need? (Optional)
                       </h3>
                       <FormField
                         control={form.control}
