@@ -29,6 +29,7 @@ export const initialChecklist: ChecklistCategory[] = [
   {
     id: '12-18-months',
     title: '12-18 Months Out: The Big Picture',
+    months: 12,
     items: [
       { id: '1', text: 'Set a wedding budget', completed: false },
       { id: '2', text: 'Create an initial guest list', completed: false },
@@ -43,6 +44,7 @@ export const initialChecklist: ChecklistCategory[] = [
   {
     id: '9-11-months',
     title: '9-11 Months Out: Booking Key Vendors',
+    months: 9,
     items: [
       { id: '7', text: 'Book your photographer and videographer', completed: false },
       { id: '8', text: 'Book your caterer', completed: false },
@@ -57,6 +59,7 @@ export const initialChecklist: ChecklistCategory[] = [
   {
     id: '6-8-months',
     title: '6-8 Months Out: Details & Guests',
+    months: 6,
     items: [
       { id: '12', text: 'Send out save-the-dates', completed: false },
       { id: '13', text: 'Book your decorator and florist', completed: false },
@@ -72,6 +75,7 @@ export const initialChecklist: ChecklistCategory[] = [
   {
     id: '4-5-months',
     title: '4-5 Months Out: Finalizing Attire & Food',
+    months: 4,
     items: [
       { id: '18', text: 'Order wedding invitations', completed: false },
       { id: '19', text: 'Choose and order wedding cake', completed: false },
@@ -86,6 +90,7 @@ export const initialChecklist: ChecklistCategory[] = [
   {
     id: '2-3-months',
     title: '2-3 Months Out: Making it Official',
+    months: 2,
     items: [
       { id: '23', text: 'Send out wedding invitations', completed: false },
       { id: '24', text: 'Apply for marriage license', completed: false },
@@ -98,6 +103,7 @@ export const initialChecklist: ChecklistCategory[] = [
   {
     id: '1-month',
     title: '1 Month Out: The Final Stretch',
+    months: 1,
     items: [
       { id: '28', text: 'Get your marriage license', completed: false },
       { id: '29', text: 'Confirm final guest count with caterer', completed: false },
@@ -110,6 +116,7 @@ export const initialChecklist: ChecklistCategory[] = [
   {
     id: '1-week',
     title: 'The Week Of: Final Touches',
+    months: 0,
     items: [
       { id: '33', text: 'Pack for your honeymoon', completed: false },
       { id: '34', text: 'Delegate wedding-day duties', completed: false },
@@ -122,6 +129,7 @@ export const initialChecklist: ChecklistCategory[] = [
   {
     id: 'post-wedding',
     title: 'After the Wedding',
+    months: -1,
     items: [
         { id: '52', text: 'Complete marriage registration formalities', completed: false },
         { id: '53', text: 'Send thank you notes', completed: false },

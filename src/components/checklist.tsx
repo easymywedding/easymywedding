@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import {
   useUser,
   useFirestore,
@@ -38,6 +38,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import { differenceInMonths, formatDistanceToNowStrict } from 'date-fns';
 
 export function Checklist() {
   const { user } = useUser();
@@ -61,6 +62,49 @@ export function Checklist() {
   
   const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
   const [editingCategoryTitle, setEditingCategoryTitle] = useState('');
+
+
+  const dynamicChecklist = useMemo(() => {
+    if (!userData?.weddingDate) {
+      return checklist;
+    }
+
+    const weddingDate = new Date(userData.weddingDate);
+    const now = new Date();
+
+    const sortedChecklist = [...checklist].map(category => {
+      const monthsUntilWedding = differenceInMonths(weddingDate, now);
+      
+      let dynamicTitle = category.title;
+      
+      if (category.months) {
+        const monthsDiff = monthsUntilWedding - category.months;
+
+        if (monthsUntilWedding < 0) {
+            dynamicTitle = "After the Wedding";
+        } else if (monthsDiff < -1) {
+            const timeAgo = formatDistanceToNowStrict(new Date(now.getFullYear(), now.getMonth() + monthsDiff, now.getDate()), { addSuffix: true });
+            dynamicTitle = `Was Due ${timeAgo}`;
+        } else if (monthsDiff === -1) {
+            dynamicTitle = `Due Last Month`;
+        } else if (monthsDiff === 0) {
+            dynamicTitle = 'Due This Month';
+        } else if (monthsDiff > 0) {
+            const timeFromNow = formatDistanceToNowStrict(new Date(now.getFullYear(), now.getMonth() + monthsDiff, now.getDate()));
+            dynamicTitle = `Due in ${timeFromNow}`;
+        }
+      }
+      
+      return { ...category, title: dynamicTitle };
+    }).sort((a, b) => (a.months || 99) - (b.months || 99));
+
+    return sortedChecklist.sort((a, b) => {
+        const aMonths = a.months ?? 99;
+        const bMonths = b.months ?? 99;
+        return aMonths - bMonths;
+    });
+
+  }, [checklist, userData?.weddingDate]);
 
 
   useEffect(() => {
@@ -181,6 +225,8 @@ export function Checklist() {
   const completedItems = checklist.reduce((acc, cat) => acc + cat.items.filter(item => item.completed).length, 0);
   const progress = totalItems > 0 ? (completedItems / totalItems) * 100 : 0;
 
+  const displayList = userData?.weddingDate ? dynamicChecklist : checklist;
+
   return (
     <div className="container py-12 md:py-16">
       <div className="max-w-4xl mx-auto">
@@ -195,7 +241,7 @@ export function Checklist() {
         </div>
 
         <div className="space-y-4">
-          {checklist.map((category) => (
+          {displayList.map((category) => (
             <Collapsible
               key={category.id}
               className="border rounded-lg"

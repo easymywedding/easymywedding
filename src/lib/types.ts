@@ -10,6 +10,7 @@ export interface ChecklistCategory {
   id: string;
   title: string;
   items: ChecklistItem[];
+  months?: number;
 }
 
 export interface Guest {
