@@ -1,8 +1,8 @@
 'use client';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, doc, updateDoc, writeBatch } from 'firebase/firestore';
+import { collection, doc, updateDoc, writeBatch, getDoc, setDoc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import {
   Table,
   TableBody,
@@ -42,12 +42,12 @@ export default function AdminDashboardPage() {
   const { data: vendors, isLoading: isVendorsLoading } =
     useCollection<Vendor>(vendorsCollectionRef);
 
-  useMemo(() => {
+  useEffect(() => {
     async function checkAdminStatus() {
-      if (user) {
-        // This is a simplified check. In a real app, you'd use a more secure method
-        // like custom claims or a protected document read.
-        setIsAdmin(user.email === 'admin@easemywedding.com');
+      if (user && firestore) {
+        const adminRoleDoc = doc(firestore, 'roles_admin', user.uid);
+        const docSnap = await getDoc(adminRoleDoc);
+        setIsAdmin(docSnap.exists());
       } else {
         setIsAdmin(false);
       }
@@ -57,7 +57,28 @@ export default function AdminDashboardPage() {
     if (!isUserLoading) {
       checkAdminStatus();
     }
-  }, [user, isUserLoading]);
+  }, [user, isUserLoading, firestore]);
+
+  const handleMakeAdmin = async () => {
+    if (!user || !firestore) return;
+
+    const adminRoleDoc = doc(firestore, 'roles_admin', user.uid);
+    try {
+      await setDoc(adminRoleDoc, { admin: true });
+      setIsAdmin(true);
+      toast({
+        title: 'Admin Role Granted',
+        description: 'You are now an administrator.',
+      });
+    } catch (error) {
+      console.error('Error granting admin role:', error);
+       toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not grant admin role.',
+      });
+    }
+  };
 
   const handleStatusChange = async (
     vendorId: string,
@@ -122,6 +143,10 @@ export default function AdminDashboardPage() {
         <p className="mt-4 text-muted-foreground">
           You do not have permission to view this page.
         </p>
+         {/* Temporary button to grant admin role */}
+        {user.email === 'admin@easemywedding.com' && (
+           <Button onClick={handleMakeAdmin} className="mt-6">Make Me Admin</Button>
+        )}
       </div>
     );
   }
