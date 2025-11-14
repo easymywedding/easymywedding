@@ -1,12 +1,11 @@
 
+
 'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { NilavilakkuIcon } from '@/components/icons/nilavilakku-icon';
 import { cn } from '@/lib/utils';
-import { Input } from '@/components/ui/input';
 import {
-  Search,
   Heart,
   Settings,
   Shield,
@@ -58,6 +57,7 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { AutocompleteSearch } from './autocomplete-search';
 
 
 const ListItem = React.forwardRef<
@@ -383,13 +383,8 @@ export function Header() {
                         Ease My Wedding
                     </span>
                 </Link>
-                <div className="relative flex-grow mx-4">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input
-                        type="search"
-                        placeholder="Search for vendors, services, and articles..."
-                        className="pl-10 h-12 w-full rounded-full bg-muted"
-                    />
+                <div className="flex-grow mx-4">
+                    <AutocompleteSearch />
                 </div>
                 <div className="flex items-center gap-2">
                      <Link href="/favorites" className="flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent">

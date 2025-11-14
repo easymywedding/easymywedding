@@ -33,7 +33,7 @@ export interface Review {
 
 export interface Vendor {
   id: string;
-  name: string;
+  name:string;
   service: string;
   categorySlug: string;
   priceRange: string;
@@ -115,3 +115,10 @@ export interface UserProfile {
     websiteSlug?: string;
 }
 
+export interface SearchableItem {
+  type: 'Vendor' | 'Category' | 'Tool';
+  name: string;
+  category?: string;
+  href: string;
+  icon?: React.ElementType;
+}
