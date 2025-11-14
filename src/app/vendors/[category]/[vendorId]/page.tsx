@@ -48,7 +48,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Calendar } from '@/components/ui/calendar';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -65,6 +65,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
+import { DayPicker } from 'react-day-picker';
 
 const INITIAL_VISIBLE_PHOTOS = 10;
 
@@ -193,10 +194,30 @@ export default function VendorDetailPage() {
     notFound();
   }
   
-  const bookedStyle = {
-    backgroundColor: 'hsl(var(--destructive))',
-    color: 'hsl(var(--destructive-foreground))',
-    opacity: '0.8',
+  const availabilityModifiers = useMemo(() => {
+    if (!vendor) return {};
+    return vendor.availability.reduce((acc, avail) => {
+        if (!acc[avail.status]) {
+            acc[avail.status] = [];
+        }
+        acc[avail.status].push(new Date(avail.date));
+        return acc;
+    }, {} as Record<string, Date[]>);
+  }, [vendor]);
+
+  const modifierStyles = {
+    booked: {
+      color: 'white',
+      backgroundColor: 'hsl(var(--destructive))',
+    },
+    limited: {
+      color: 'black',
+      backgroundColor: 'hsl(var(--chart-2))',
+    },
+    available: {
+      color: 'black',
+      backgroundColor: 'hsl(var(--chart-1))',
+    },
   };
 
   const similarVendors = vendors
@@ -470,21 +491,40 @@ export default function VendorDetailPage() {
                   </PopoverTrigger>
                   <PopoverContent className="w-auto p-0">
                     <Calendar
-                      mode="single"
-                      selected={date}
-                      onSelect={setDate}
-                      initialFocus
-                      modifiers={{ booked: vendor.bookedDays.map(d => new Date(d)) }}
-                      modifiersStyles={{ booked: bookedStyle }}
-                      disabled={(date) =>
-                        vendor.bookedDays.some(
-                          (bookedDate) =>
-                            date.getFullYear() === new Date(bookedDate).getFullYear() &&
-                            date.getMonth() === new Date(bookedDate).getMonth() &&
-                            date.getDate() === new Date(bookedDate).getDate()
-                        )
-                      }
+                        mode="single"
+                        selected={date}
+                        onSelect={setDate}
+                        initialFocus
+                        modifiers={availabilityModifiers}
+                        modifiersStyles={modifierStyles}
+                        disabled={(date) => {
+                          const dateString = date.toDateString();
+                          const isBooked = vendor.availability
+                            .filter(a => a.status === 'booked')
+                            .some(a => new Date(a.date).toDateString() === dateString);
+                          
+                          const isLimitedAndNoMultiBook = vendor.availability
+                            .filter(a => a.status === 'limited')
+                            .some(a => new Date(a.date).toDateString() === dateString) && !vendor.allowsMultipleBookings;
+
+                          return isBooked || isLimitedAndNoMultiBook;
+                        }}
                     />
+                     <div className="p-4 border-t space-y-2 text-sm">
+                        <h4 className="font-semibold">Legend</h4>
+                        <div className="flex items-center gap-2">
+                            <span className="w-4 h-4 rounded-full" style={{ backgroundColor: modifierStyles.available.backgroundColor }}></span>
+                            <span>Available</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <span className="w-4 h-4 rounded-full" style={{ backgroundColor: modifierStyles.limited.backgroundColor }}></span>
+                            <span>Limited Availability</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <span className="w-4 h-4 rounded-full" style={{ backgroundColor: modifierStyles.booked.backgroundColor }}></span>
+                            <span>Fully Booked</span>
+                        </div>
+                    </div>
                   </PopoverContent>
                 </Popover>
                 <Button asChild className="w-full">

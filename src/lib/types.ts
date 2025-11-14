@@ -31,6 +31,12 @@ export interface Review {
   date: string; // ISO string
 }
 
+export type AvailabilityStatus = 'available' | 'limited' | 'booked';
+
+export interface VendorAvailability {
+    date: string; // ISO string
+    status: AvailabilityStatus;
+}
 
 export interface Vendor {
   id: string;
@@ -42,7 +48,7 @@ export interface Vendor {
   whatsapp: string;
   instagram?: string;
   imageId: string;
-  bookedDays: string[]; // Storing dates as ISO strings
+  availability: VendorAvailability[];
   rating: number;
   reviews: number;
   location: string;
@@ -56,6 +62,7 @@ export interface Vendor {
   }[];
   reviewsData: Review[];
   promotion?: string;
+  allowsMultipleBookings: boolean;
 }
 
 export interface BudgetItem {

@@ -1,6 +1,6 @@
 
 'use client';
-import type { Vendor, ChecklistCategory } from '@/lib/types';
+import type { Vendor, ChecklistCategory, VendorAvailability } from '@/lib/types';
 import {
   Building,
   Users,
@@ -176,11 +176,12 @@ export const vendors: Vendor[] = [
     instagram: 'pixelperfectsnaps',
     imageId: 'vendor-photographer-1',
     location: 'Kochi',
-    bookedDays: [
-      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8).toISOString(),
-      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 9).toISOString(),
-      new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 18).toISOString(),
+    availability: [
+        { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8).toISOString(), status: 'booked' },
+        { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 9).toISOString(), status: 'booked' },
+        { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 18).toISOString(), status: 'limited' },
     ],
+    allowsMultipleBookings: true,
     rating: 4.9,
     reviews: 120,
     experience: '8+ years',
@@ -209,7 +210,8 @@ export const vendors: Vendor[] = [
     instagram: 'lensqueen_anjali',
     imageId: 'category-photographers',
     location: 'Thiruvananthapuram',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 5).toISOString()],
+    availability: [{ date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 5).toISOString(), status: 'booked' }],
+    allowsMultipleBookings: false,
     rating: 4.8,
     reviews: 95,
     experience: '10+ years',
@@ -229,7 +231,11 @@ export const vendors: Vendor[] = [
     instagram: 'eternalframes_official',
     imageId: 'category-pre-wedding',
     location: 'Kozhikode',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 20).toISOString(), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 21).toISOString()],
+    availability: [
+        { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 20).toISOString(), status: 'booked' },
+        { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 21).toISOString(), status: 'booked' },
+    ],
+    allowsMultipleBookings: false,
     rating: 4.9,
     reviews: 150,
     experience: '12+ years',
@@ -257,7 +263,12 @@ export const vendors: Vendor[] = [
     instagram: 'tasteoftradition_kerala',
     imageId: 'vendor-caterer-1',
     location: 'Thrissur',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8).toISOString(), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15).toISOString(), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 22).toISOString()],
+    availability: [
+        { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8).toISOString(), status: 'booked' },
+        { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15).toISOString(), status: 'limited' },
+        { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 22).toISOString(), status: 'booked' },
+    ],
+    allowsMultipleBookings: true,
     rating: 4.9,
     reviews: 250,
     experience: '20+ years',
@@ -285,7 +296,8 @@ export const vendors: Vendor[] = [
     instagram: 'kochi_kitchen_stories',
     imageId: 'catering-kochi-1',
     location: 'Kochi',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 10).toISOString()],
+    availability: [{ date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 10).toISOString(), status: 'booked' }],
+    allowsMultipleBookings: true,
     rating: 4.7,
     reviews: 180,
     experience: '10+ years',
@@ -311,7 +323,8 @@ export const vendors: Vendor[] = [
     instagram: 'malabar_culinary',
     imageId: 'category-catering',
     location: 'Kozhikode',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 25).toISOString()],
+    availability: [{ date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 25).toISOString(), status: 'booked' }],
+    allowsMultipleBookings: true,
     rating: 4.8,
     reviews: 210,
     experience: '15+ years',
@@ -338,7 +351,14 @@ export const vendors: Vendor[] = [
     instagram: 'backwater_ripples_resort',
     imageId: 'vendor-venue-1',
     location: 'Kumarakom',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 1).toISOString(), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 2).toISOString(), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 14).toISOString(), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15).toISOString(), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 28).toISOString()],
+    availability: [
+      { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 1).toISOString(), status: 'booked' },
+      { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 2).toISOString(), status: 'booked' },
+      { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 14).toISOString(), status: 'booked' },
+      { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15).toISOString(), status: 'limited' },
+      { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 28).toISOString(), status: 'booked' },
+    ],
+    allowsMultipleBookings: true,
     rating: 4.8,
     reviews: 180,
     experience: '15+ years',
@@ -365,7 +385,8 @@ export const vendors: Vendor[] = [
     instagram: 'lemeridienkochi',
     imageId: 'venue-kochi-1',
     location: 'Kochi',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 20).toISOString()],
+    availability: [{ date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 20).toISOString(), status: 'booked' }],
+    allowsMultipleBookings: false,
     rating: 4.9,
     reviews: 220,
     experience: '20+ years',
@@ -392,7 +413,8 @@ export const vendors: Vendor[] = [
     instagram: 'theravizkovalam',
     imageId: 'venue-tvm-1',
     location: 'Thiruvananthapuram',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 12).toISOString()],
+    availability: [{ date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 12).toISOString(), status: 'booked' }],
+    allowsMultipleBookings: false,
     rating: 4.9,
     reviews: 250,
     experience: '18+ years',
@@ -419,7 +441,13 @@ export const vendors: Vendor[] = [
     instagram: 'glamourbygeetha',
     imageId: 'vendor-makeup-1',
     location: 'Thiruvananthapuram',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8).toISOString(), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 9).toISOString(), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15).toISOString(), new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 22).toISOString()],
+    availability: [
+      { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8).toISOString(), status: 'booked' },
+      { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 9).toISOString(), status: 'booked' },
+      { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 15).toISOString(), status: 'limited' },
+      { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 22).toISOString(), status: 'booked' },
+    ],
+    allowsMultipleBookings: true,
     rating: 4.9,
     reviews: 300,
     experience: '10+ years',
@@ -446,7 +474,8 @@ export const vendors: Vendor[] = [
     instagram: 'facesbyremya',
     imageId: 'mua-tvm-1',
     location: 'Kochi',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 1).toISOString()],
+    availability: [{ date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 1).toISOString(), status: 'booked' }],
+    allowsMultipleBookings: false,
     rating: 4.8,
     reviews: 250,
     experience: '12+ years',
@@ -472,7 +501,8 @@ export const vendors: Vendor[] = [
     instagram: 'unnismakeover',
     imageId: 'popular-groom-makeup',
     location: 'All Kerala',
-    bookedDays: [new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 16).toISOString()],
+    availability: [{ date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 16).toISOString(), status: 'limited' }],
+    allowsMultipleBookings: true,
     rating: 4.7,
     reviews: 180,
     experience: '7+ years',
@@ -499,7 +529,8 @@ export const vendors: Vendor[] = [
     instagram: 'eventmakers_kochi',
     imageId: 'planner-kochi-1',
     location: 'Kochi',
-    bookedDays: [],
+    availability: [],
+    allowsMultipleBookings: true,
     rating: 4.9,
     reviews: 150,
     experience: '10+ years',
@@ -525,7 +556,8 @@ export const vendors: Vendor[] = [
     instagram: 'dreamaday_planners',
     imageId: 'category-planners',
     location: 'All Kerala',
-    bookedDays: [],
+    availability: [],
+    allowsMultipleBookings: true,
     rating: 4.8,
     reviews: 120,
     experience: '8+ years',
@@ -551,7 +583,8 @@ export const vendors: Vendor[] = [
     instagram: 'celebrateinstyle_weddings',
     imageId: 'gallery-planner-3',
     location: 'Thiruvananthapuram',
-    bookedDays: [],
+    availability: [],
+    allowsMultipleBookings: true,
     rating: 4.9,
     reviews: 180,
     experience: '15+ years',
@@ -567,17 +600,7 @@ export const vendors: Vendor[] = [
     ],
     promotion: 'Free decor consultation'
   }
-  // ... (rest of the vendors with dates converted to ISO strings)
 ];
-
-// Helper function to convert dates for the rest of the vendors.
-// In a real app, this would be done at the data source.
-vendors.forEach(vendor => {
-    if (vendor.bookedDays && Array.isArray(vendor.bookedDays)) {
-        // @ts-ignore
-        vendor.bookedDays = vendor.bookedDays.map(d => new Date(d).toISOString());
-    }
-});
 
 export const blogPosts = [
   {
