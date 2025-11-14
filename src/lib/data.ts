@@ -571,6 +571,45 @@ vendors.forEach(vendor => {
     }
 });
 
+export const blogPosts = [
+  {
+    slug: 'top-10-kerala-wedding-destinations',
+    title: 'Top 10 Breathtaking Wedding Destinations in Kerala',
+    author: 'Anjali Menon',
+    date: '2024-07-20',
+    imageId: 'blog-destinations',
+    excerpt: 'From serene backwaters to pristine beaches, discover the most enchanting locations to tie the knot in God\'s Own Country.',
+    category: 'Destinations',
+  },
+  {
+    slug: 'guide-to-kerala-sadhya',
+    title: 'A Gastronomic Journey: The Ultimate Guide to a Wedding Sadhya',
+    author: 'Chef Pillai',
+    date: '2024-07-15',
+    imageId: 'blog-sadhya',
+    excerpt: 'Unlock the secrets behind the grand vegetarian feast that is the soul of every Kerala wedding. Learn about the dishes, serving order, and more!',
+    category: 'Food & Catering',
+  },
+  {
+    slug: 'choosing-kanjeevaram-saree',
+    title: 'How to Choose the Perfect Kanjeevaram Saree for Your Big Day',
+    author: 'Priya Kumar',
+    date: '2024-07-10',
+    imageId: 'blog-saree',
+    excerpt: 'A deep dive into the world of Kanjeevaram silks. Learn about weaves, motifs, and how to pick the one that tells your story.',
+    category: 'Fashion & Style',
+  },
+  {
+    slug: 'pre-wedding-shoot-ideas',
+    title: 'Unique Pre-Wedding Photoshoot Ideas in Kerala',
+    author: 'Pixel Perfect Snaps',
+    date: '2024-07-05',
+    imageId: 'blog-prewedding',
+    excerpt: 'Move beyond the usual! Explore creative and stunning photoshoot concepts, from tea gardens in Munnar to the historic streets of Fort Kochi.',
+    category: 'Photography',
+  },
+];
+
 
 export const featuredVendors = vendors.slice(0, 6);
 
@@ -845,4 +884,3 @@ export const vendorCategories = [
   { name: 'Rental Bridal Wear', icon: Shirt, slug: 'rental-bridal-wear', hidden: true },
   { name: 'Rental Groom Wear', icon: PersonStanding, slug: 'rental-groom-wear', hidden: true },
 ];
-

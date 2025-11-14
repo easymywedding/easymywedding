@@ -276,7 +276,7 @@ export default function Home() {
                             </div>
                         )}
                         <CardHeader>
-                            <CardTitle className="font-headline text-2xl">Wedding Tips</CardTitle>
+                            <CardTitle className="font-headline text-2xl">Wedding Blogs & Tips</CardTitle>
                         </CardHeader>
                         <CardContent className="flex-grow">
                            <CardDescription>
@@ -285,7 +285,7 @@ export default function Home() {
                         </CardContent>
                          <CardFooter>
                             <Button variant="link" asChild className="p-0 h-auto">
-                                <Link href="/wedding-tips">Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                                <Link href="/blog">Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
                             </Button>
                         </CardFooter>
                     </Card>

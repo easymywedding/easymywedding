@@ -55,6 +55,30 @@
       "imageHint": "wedding album"
     },
     {
+      "id": "blog-destinations",
+      "description": "A stunning backwater wedding setup in Kerala.",
+      "imageUrl": "https://images.unsplash.com/photo-1616021697333-e954e3d64e9a?w=800",
+      "imageHint": "backwater wedding"
+    },
+    {
+      "id": "blog-sadhya",
+      "description": "A colorful and elaborate Kerala sadhya feast on a banana leaf.",
+      "imageUrl": "https://images.unsplash.com/photo-1639423401513-4876b5ef35b5?w=800",
+      "imageHint": "kerala sadhya"
+    },
+    {
+      "id": "blog-saree",
+      "description": "A close-up of a vibrant red and gold Kanjeevaram silk saree.",
+      "imageUrl": "https://images.unsplash.com/photo-1693026211298-65ac2243fadc?w=800",
+      "imageHint": "kanjeevaram saree"
+    },
+    {
+      "id": "blog-prewedding",
+      "description": "A couple having a romantic pre-wedding photoshoot in the tea gardens of Munnar.",
+      "imageUrl": "https://images.unsplash.com/photo-1645484553255-22538a531704?w=800",
+      "imageHint": "pre-wedding munnar"
+    },
+    {
       "id": "vendor-photographer-1",
       "description": "A photographer capturing a wedding moment.",
       "imageUrl": "https://images.unsplash.com/photo-1661668724998-fd8c24e1cd1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3ZWRkaW5nJTIwcGhvdG9ncmFwaGVyfGVufDB8fHx8MTc2MTMyNDAzOHww&ixlib=rb-4.1.0&q=80&w=1080",
@@ -1173,7 +1197,7 @@
     {
       "id": "jewel-rent-clt-1",
       "description": "Rental jewellery from Calicut.",
-      "imageUrl": "https://images.unsplash.com/photo-1726734448646-f484b6f19919?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZW50YWwlMjBqZXdlbGxlcnl8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1726734448646-f484b6f19919?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZW50YWwlMjBqZXdlbGxlcnl8ZW58MHx8fHwxNzYxNzY5OTczfDA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "rental jewellery"
     },
     {
