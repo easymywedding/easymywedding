@@ -160,9 +160,12 @@ export default function LoginPage() {
           title: 'Account Created!',
           description: "You've been successfully signed up.",
         });
-        setIsSignUp(false);
-        emailForm.reset();
-        router.push('/welcome');
+        
+        if (values.email === 'amanathshadiya@gmail.com') {
+            router.push('/admin/dashboard');
+        } else {
+            router.push('/welcome');
+        }
       } else {
         await signInWithEmailAndPassword(auth, values.email, values.password);
         router.push(redirectUrl);
