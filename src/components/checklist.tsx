@@ -62,6 +62,9 @@ export function Checklist() {
   
   const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
   const [editingCategoryTitle, setEditingCategoryTitle] = useState('');
+  
+  const [showNewCategoryDialog, setShowNewCategoryDialog] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState('');
 
 
   const dynamicChecklist = useMemo(() => {
@@ -72,12 +75,12 @@ export function Checklist() {
     const weddingDate = new Date(userData.weddingDate);
     const now = new Date();
 
-    const sortedChecklist = [...checklist].map(category => {
-      const monthsUntilWedding = differenceInMonths(weddingDate, now);
-      
+    return [...checklist].map(category => {
+      // Use a temporary title to avoid mutating the original category object in state
       let dynamicTitle = category.title;
       
       if (category.months) {
+        const monthsUntilWedding = differenceInMonths(weddingDate, now);
         const monthsDiff = monthsUntilWedding - category.months;
 
         if (monthsUntilWedding < 0) {
@@ -95,45 +98,43 @@ export function Checklist() {
         }
       }
       
-      return { ...category, title: dynamicTitle };
-    }).sort((a, b) => (a.months || 99) - (b.months || 99));
-
-    return sortedChecklist.sort((a, b) => {
-        const aMonths = a.months ?? 99;
-        const bMonths = b.months ?? 99;
-        return aMonths - bMonths;
-    });
+      return { ...category, dynamicTitle: dynamicTitle };
+    }).sort((a, b) => (a.months ?? 999) - (b.months ?? 999));
 
   }, [checklist, userData?.weddingDate]);
 
 
   useEffect(() => {
     if (userData?.checklist) {
-      const mergedChecklist = initialChecklist.map(category => {
-        const userCategory = userData.checklist.find(uc => uc.id === category.id);
-        if (userCategory) {
-          const mergedItems = category.items.map(item => {
-            const userItem = userCategory.items.find(ui => ui.id === item.id);
-            return userItem || item;
-          }).filter(item => userCategory.items.some(ui => ui.id === item.id));
-
-          const newCustomItems = userCategory.items.filter(ui => ui.id.startsWith('custom-'));
-          const existingCustomItems = category.items.filter(i => i.id.startsWith('custom-'));
-          const allCustomItems = [...existingCustomItems, ...newCustomItems].filter(
-            (v, i, a) => a.findIndex(t => t.id === v.id) === i
+      // Create a map of initial categories for quick lookup
+      const initialCategoriesMap = new Map(initialChecklist.map(c => [c.id, c]));
+      
+      const mergedChecklist = userData.checklist.map(userCategory => {
+        const initialCategory = initialCategoriesMap.get(userCategory.id);
+        if (initialCategory) {
+          // Merge items: take user's version if exists, otherwise initial version
+          const userItemsMap = new Map(userCategory.items.map(item => [item.id, item]));
+          const mergedItems = initialCategory.items.map(initialItem => 
+            userItemsMap.get(initialItem.id) || initialItem
           );
-
-           return { ...userCategory, items: [...mergedItems, ...allCustomItems] };
+          
+          // Add any custom items from the user's category not in the initial category
+          const customItems = userCategory.items.filter(userItem => !initialCategory.items.some(initItem => initItem.id === userItem.id));
+          
+          return { ...initialCategory, ...userCategory, items: [...mergedItems, ...customItems] };
         }
-        return category;
+        return userCategory; // This is a fully custom category
       });
 
-      const finalChecklist = mergedChecklist.filter(category =>
-        userData.checklist.some(userCategory => userCategory.id === category.id)
-      );
+      // Add any initial categories that were not in the user's data
+      initialChecklist.forEach(initialCategory => {
+        if (!mergedChecklist.some(mc => mc.id === initialCategory.id)) {
+          mergedChecklist.push(initialCategory);
+        }
+      });
       
-      const newCategories = userData.checklist.filter(uc => !initialChecklist.some(c => c.id === uc.id));
-      setChecklist([...finalChecklist, ...newCategories]);
+      setChecklist(mergedChecklist);
+      setOpenCategories(mergedChecklist.map(c => c.id));
     }
   }, [userData]);
 
@@ -180,6 +181,23 @@ export function Checklist() {
     setShowAddDialog(false);
     setCurrentCategory(null);
   }
+  
+  const handleAddNewCategory = () => {
+    if (!newCategoryName.trim()) {
+        toast({ variant: 'destructive', title: 'Category name cannot be empty.' });
+        return;
+    }
+    const newCategory: ChecklistCategory = {
+        id: `custom-cat-${Date.now()}`,
+        title: newCategoryName,
+        items: []
+    };
+    const newChecklist = [...checklist, newCategory];
+    handleSaveChanges(newChecklist);
+    toast({ title: 'New category added!' });
+    setNewCategoryName('');
+    setShowNewCategoryDialog(false);
+  }
 
   const handleDeleteItem = (categoryId: string, itemId: string) => {
     const newChecklist = checklist.map((category) => {
@@ -204,7 +222,9 @@ export function Checklist() {
   
   const handleStartEditCategory = (category: ChecklistCategory) => {
     setEditingCategoryId(category.id);
-    setEditingCategoryTitle(category.title);
+    // When editing, use the static title, not the dynamic one
+    const originalCategory = checklist.find(c => c.id === category.id);
+    setEditingCategoryTitle(originalCategory?.title || '');
   };
 
   const handleSaveCategoryTitle = (categoryId: string) => {
@@ -225,16 +245,39 @@ export function Checklist() {
   const completedItems = checklist.reduce((acc, cat) => acc + cat.items.filter(item => item.completed).length, 0);
   const progress = totalItems > 0 ? (completedItems / totalItems) * 100 : 0;
 
-  const displayList = userData?.weddingDate ? dynamicChecklist : checklist;
+  const displayList = userData?.weddingDate ? dynamicChecklist : checklist.map(c => ({...c, dynamicTitle: c.title}));
 
   return (
     <div className="container py-12 md:py-16">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
-            <h1 className="font-headline text-4xl md:text-5xl font-bold">
-                Your Wedding Checklist
-            </h1>
-            <p className="text-muted-foreground mt-2">
+            <div className="flex justify-between items-center mb-2">
+                <h1 className="font-headline text-4xl md:text-5xl font-bold">
+                    Your Wedding Checklist
+                </h1>
+                <Dialog open={showNewCategoryDialog} onOpenChange={setShowNewCategoryDialog}>
+                    <DialogTrigger asChild>
+                        <Button>
+                            <Plus className="mr-2 h-4 w-4" /> New Category
+                        </Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                        <DialogHeader>
+                            <DialogTitle>Create a New Checklist Category</DialogTitle>
+                        </DialogHeader>
+                        <div className="grid gap-4 py-4">
+                            <Input 
+                                value={newCategoryName}
+                                onChange={(e) => setNewCategoryName(e.target.value)}
+                                placeholder="E.g., Honeymoon Planning"
+                                onKeyDown={(e) => { if(e.key === 'Enter') handleAddNewCategory()}}
+                            />
+                        </div>
+                        <Button onClick={handleAddNewCategory}>Add Category</Button>
+                    </DialogContent>
+                </Dialog>
+            </div>
+            <p className="text-muted-foreground">
                 {completedItems} of {totalItems} tasks completed
             </p>
             <Progress value={progress} className="mt-4" />
@@ -268,9 +311,9 @@ export function Checklist() {
                     </Button>
                   </div>
                 ) : (
-                  <div className="flex items-center gap-2">
-                    <h2 className="text-xl font-semibold">{category.title}</h2>
-                    <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => handleStartEditCategory(category)}>
+                  <div className="flex items-center gap-2 flex-grow min-w-0">
+                    <h2 className="text-xl font-semibold truncate" title={category.dynamicTitle}>{category.dynamicTitle}</h2>
+                    <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0" onClick={() => handleStartEditCategory(category)}>
                         <Edit className="h-4 w-4" />
                     </Button>
                   </div>
