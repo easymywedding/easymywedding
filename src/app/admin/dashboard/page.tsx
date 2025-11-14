@@ -1,3 +1,4 @@
+
 'use client';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, doc, updateDoc, deleteDoc, getDoc, setDoc } from 'firebase/firestore';
@@ -96,7 +97,7 @@ export default function AdminDashboardPage() {
 
   const handleStatusChange = async (
     vendorId: string,
-    status: 'Approved' | 'Rejected'
+    status: 'Approved' | 'Rejected' | 'Suspended'
   ) => {
     if (!firestore) return;
     const vendorDocRef = doc(firestore, 'vendors', vendorId);
@@ -164,6 +165,8 @@ export default function AdminDashboardPage() {
         return 'secondary';
       case 'Rejected':
         return 'destructive';
+      case 'Suspended':
+        return 'outline';
       default:
         return 'outline';
     }
@@ -260,6 +263,11 @@ export default function AdminDashboardPage() {
                           onClick={() => handleStatusChange(vendor.id, 'Rejected')}
                         >
                           Reject
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onClick={() => handleStatusChange(vendor.id, 'Suspended')}
+                        >
+                          Suspend
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem asChild>

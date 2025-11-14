@@ -55,7 +55,7 @@ export interface Vendor {
   websiteUrl: string;
   socialMediaLinks?: string[];
   dateOfRegistration: any; // serverTimestamp
-  status: 'Pending' | 'Approved' | 'Rejected';
+  status: 'Pending' | 'Approved' | 'Rejected' | 'Suspended';
   // Fields from old Vendor type if you need to merge
   name?: string;
   service?: string;
