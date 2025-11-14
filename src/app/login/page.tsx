@@ -32,6 +32,8 @@ import {
   GoogleAuthProvider,
   FacebookAuthProvider,
 } from 'firebase/auth';
+import { useFirestore } from '@/firebase';
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { FirebaseError } from 'firebase/app';
@@ -88,6 +90,7 @@ export default function LoginPage() {
   const { toast } = useToast();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const firestore = useFirestore();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSignUp, setIsSignUp] = useState(false);
   const [confirmationResult, setConfirmationResult] =
@@ -139,16 +142,25 @@ export default function LoginPage() {
     setIsSubmitting(true);
     try {
       if (isSignUp) {
-        await createUserWithEmailAndPassword(
+        const userCredential = await createUserWithEmailAndPassword(
           auth,
           values.email,
           values.password
         );
+        const user = userCredential.user;
+        
+        // Create user profile in Firestore
+        await setDoc(doc(firestore, "users", user.uid), {
+            id: user.uid,
+            email: user.email,
+            role: 'Customer',
+        });
+
         toast({
           title: 'Account Created!',
-          description: "You've been successfully signed up. Please log in.",
+          description: "You've been successfully signed up.",
         });
-        setIsSignUp(false); // Switch to login view
+        setIsSignUp(false);
         emailForm.reset();
         router.push('/welcome');
       } else {
@@ -170,7 +182,6 @@ export default function LoginPage() {
     setIsSubmitting(true);
     try {
       const appVerifier = (window as any).recaptchaVerifier;
-      // Make sure to include the country code
       const phoneNumber = `+91${values.phone}`;
       const confirmation = await signInWithPhoneNumber(
         auth,
@@ -185,7 +196,6 @@ export default function LoginPage() {
       });
     } catch (error) {
       handleAuthError(error);
-      // Reset reCAPTCHA if it fails, e.g., due to invalid phone number
       if ((window as any).recaptchaVerifier) {
         (window as any).recaptchaVerifier.render().then((widgetId: any) => {
           // @ts-ignore
@@ -201,7 +211,17 @@ export default function LoginPage() {
     if (!confirmationResult) return;
     setIsSubmitting(true);
     try {
-      await confirmationResult.confirm(values.otp);
+      const result = await confirmationResult.confirm(values.otp);
+      const user = result.user;
+
+      // Create user profile in Firestore
+       await setDoc(doc(firestore, "users", user.uid), {
+            id: user.uid,
+            email: user.email, // This will be null for phone auth
+            phone: user.phoneNumber,
+            role: 'Customer',
+        });
+
       router.push('/welcome');
       toast({
         title: 'Logged In!',
@@ -218,7 +238,16 @@ export default function LoginPage() {
       setIsSubmitting(true);
       try {
           const authProvider = provider === 'google' ? new GoogleAuthProvider() : new FacebookAuthProvider();
-          await signInWithPopup(auth, authProvider);
+          const result = await signInWithPopup(auth, authProvider);
+          const user = result.user;
+
+          // Create user profile if it doesn't exist
+          await setDoc(doc(firestore, "users", user.uid), {
+            id: user.uid,
+            email: user.email,
+            role: 'Customer',
+          }, { merge: true });
+
           router.push(redirectUrl);
           toast({
               title: 'Logged In!',

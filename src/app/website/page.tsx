@@ -362,6 +362,7 @@ const WebsiteBuilder = () => {
 const WebsiteLandingPage = () => {
     const { toast } = useToast();
     const router = useRouter();
+    const firestore = useFirestore();
     const form = useForm<z.infer<typeof signUpSchema>>({
         resolver: zodResolver(signUpSchema),
         defaultValues: { email: '', password: '' },
@@ -370,11 +371,19 @@ const WebsiteLandingPage = () => {
     const onSignUpSubmit = async (data: z.infer<typeof signUpSchema>) => {
         const auth = getAuth();
         try {
-          await createUserWithEmailAndPassword(
+          const userCredential = await createUserWithEmailAndPassword(
             auth,
             data.email,
             data.password
           );
+          const user = userCredential.user;
+
+          await setDoc(doc(firestore, "users", user.uid), {
+            id: user.uid,
+            email: user.email,
+            role: 'Customer',
+          });
+
           toast({
             title: 'Account Created!',
             description: "You're now logged in and can create your website.",

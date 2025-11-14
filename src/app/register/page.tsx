@@ -319,6 +319,15 @@ export default function RegisterPage() {
         );
         const user = userCredential.user;
 
+        // Create a user document
+        await setDoc(doc(firestore, "users", user.uid), {
+          id: user.uid,
+          email: user.email,
+          role: 'Vendor',
+          vendorId: user.uid, // Link to the vendors collection
+        });
+
+        // Create the vendor document
         const vendorData = {
             id: user.uid,
             vendorName: finalData.vendorName,
@@ -353,7 +362,7 @@ export default function RegisterPage() {
         let errorMessage = "An unexpected error occurred during registration.";
         if (error instanceof FirebaseError) {
             if (error.code === 'auth/email-already-in-use') {
-                errorMessage = "This email is already registered. Please try logging in.";
+                errorMessage = "This email is already registered. Please use a different email or log in as a customer.";
             }
         }
         toast({

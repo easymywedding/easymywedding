@@ -1,6 +1,6 @@
 'use client';
 
-import { useUser } from '@/firebase';
+import { useUser, useFirestore } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { Checklist } from '@/components/checklist';
 import { Button } from '@/components/ui/button';
@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
 import { FirebaseError } from 'firebase/app';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -184,6 +185,7 @@ const ChecklistLandingPage = () => {
   const [formData, setFormData] = useState({});
   const { toast } = useToast();
   const router = useRouter();
+  const firestore = useFirestore();
 
   const step1Form = useForm<z.infer<typeof stepOneSchema>>({
     resolver: zodResolver(stepOneSchema),
@@ -207,11 +209,19 @@ const ChecklistLandingPage = () => {
       z.infer<typeof stepTwoSchema>;
     const auth = getAuth();
     try {
-      await createUserWithEmailAndPassword(
+      const userCredential = await createUserWithEmailAndPassword(
         auth,
         completeData.email,
         completeData.password
       );
+      const user = userCredential.user;
+
+      await setDoc(doc(firestore, "users", user.uid), {
+        id: user.uid,
+        email: user.email,
+        role: 'Customer',
+      });
+
       toast({
         title: 'Welcome aboard!',
         description:
