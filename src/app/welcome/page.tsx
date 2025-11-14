@@ -270,7 +270,7 @@ export default function WelcomePage() {
                                   type="number"
                                   placeholder="e.g., 300"
                                   {...field}
-                                  onChange={e => field.onChange(e.target.value === '' ? undefined : e.target.value)}
+                                  onChange={e => field.onChange(e.target.value === '' ? undefined : e.target.valueAsNumber)}
                                 />
                               </FormControl>
                               <FormMessage />
@@ -288,7 +288,7 @@ export default function WelcomePage() {
                                   type="number"
                                   placeholder="e.g., 2000000"
                                   {...field}
-                                  onChange={e => field.onChange(e.target.value === '' ? undefined : e.target.value)}
+                                  onChange={e => field.onChange(e.target.value === '' ? undefined : e.target.valueAsNumber)}
                                 />
                               </FormControl>
                               <FormMessage />
