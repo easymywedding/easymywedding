@@ -1,3 +1,4 @@
+
 /**
  * @fileoverview Firestore Security Rules for the Wedding Vendor Platform.
  *
@@ -13,9 +14,9 @@
  * - /vendors/{vendorId}/gallery/{imageId}: Stores gallery images for a specific vendor, with denormalized 'vendorId' for authorization.
  *
  * Key Security Decisions:
- * - User listing is disallowed to protect user privacy.
+ * - User listing is disallowed to protect user privacy (except for admins).
  * - Admin status is determined by the existence of a document in the /roles_admin/{userId} collection.
- * - Vendor data access is restricted to the vendor themselves, identified by their vendorId.
+ * - Vendor data access is restricted to the vendor themselves or admins.
  *
  * Denormalization for Authorization:
  * - The `vendorId` is denormalized into the `/vendors/{vendorId}/gallery/{imageId}` documents to enable direct authorization checks without additional reads.

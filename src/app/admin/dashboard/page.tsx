@@ -1,6 +1,7 @@
+
 'use client';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, doc, updateDoc, writeBatch, getDoc, setDoc } from 'firebase/firestore';
+import { collection, doc, updateDoc, deleteDoc, getDoc, setDoc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, useEffect } from 'react';
 import {
@@ -21,6 +22,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { MoreHorizontal } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor } from '@/lib/types';
@@ -34,6 +45,9 @@ export default function AdminDashboardPage() {
 
   const [isAdmin, setIsAdmin] = useState(false);
   const [isCheckingAdmin, setIsCheckingAdmin] = useState(true);
+  const [isAlertOpen, setIsAlertOpen] = useState(false);
+  const [selectedVendor, setSelectedVendor] = useState<Vendor | null>(null);
+  const [actionType, setActionType] = useState<'delete' | null>(null);
 
   const vendorsCollectionRef = useMemoFirebase(
     () => (firestore ? collection(firestore, 'vendors') : null),
@@ -102,6 +116,46 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const handleDeleteVendor = async (vendorId: string) => {
+    if (!firestore) return;
+    const vendorDocRef = doc(firestore, 'vendors', vendorId);
+    try {
+        await deleteDoc(vendorDocRef);
+        // Note: You might also want to delete the associated user from Firebase Auth
+        // and any images from Firebase Storage, which is a more advanced operation.
+        toast({
+            title: "Vendor Deleted",
+            description: "The vendor has been permanently removed.",
+        });
+    } catch (error) {
+        console.error("Error deleting vendor:", error);
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Could not delete vendor.",
+        });
+    }
+  };
+
+  const openConfirmationDialog = (vendor: Vendor, type: 'delete') => {
+    setSelectedVendor(vendor);
+    setActionType(type);
+    setIsAlertOpen(true);
+  };
+
+  const handleConfirmAction = () => {
+    if (!selectedVendor || !actionType) return;
+
+    if (actionType === 'delete') {
+      handleDeleteVendor(selectedVendor.id);
+    }
+    
+    setIsAlertOpen(false);
+    setSelectedVendor(null);
+    setActionType(null);
+  };
+
+
   const getStatusVariant = (status: string) => {
     switch (status) {
       case 'Approved':
@@ -152,6 +206,7 @@ export default function AdminDashboardPage() {
   }
 
   return (
+    <>
     <div className="container py-12 md:py-16">
       <div className="mb-8">
         <h1 className="font-headline text-4xl md:text-5xl font-bold">
@@ -209,8 +264,11 @@ export default function AdminDashboardPage() {
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem disabled>View Details</DropdownMenuItem>
-                        <DropdownMenuItem className="text-red-500" disabled>
-                          Delete
+                        <DropdownMenuItem
+                            className="text-destructive"
+                            onSelect={() => openConfirmationDialog(vendor, 'delete')}
+                        >
+                            Delete
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -228,5 +286,26 @@ export default function AdminDashboardPage() {
         </Table>
       </div>
     </div>
+    <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {actionType === 'delete' &&
+                `This will permanently delete the vendor "${selectedVendor?.businessName}". This action cannot be undone.`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleConfirmAction}
+              className="bg-destructive hover:bg-destructive/90"
+            >
+              Confirm
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }
