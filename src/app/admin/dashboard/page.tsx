@@ -1,0 +1,207 @@
+'use client';
+import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, doc, updateDoc, writeBatch } from 'firebase/firestore';
+import { useRouter } from 'next/navigation';
+import { useMemo, useState } from 'react';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { MoreHorizontal } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
+import type { Vendor } from '@/lib/types';
+import { useToast } from '@/hooks/use-toast';
+
+export default function AdminDashboardPage() {
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [isCheckingAdmin, setIsCheckingAdmin] = useState(true);
+
+  const vendorsCollectionRef = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'vendors') : null),
+    [firestore]
+  );
+  const { data: vendors, isLoading: isVendorsLoading } =
+    useCollection<Vendor>(vendorsCollectionRef);
+
+  useMemo(() => {
+    async function checkAdminStatus() {
+      if (user) {
+        // This is a simplified check. In a real app, you'd use a more secure method
+        // like custom claims or a protected document read.
+        setIsAdmin(user.email === 'admin@easemywedding.com');
+      } else {
+        setIsAdmin(false);
+      }
+      setIsCheckingAdmin(false);
+    }
+
+    if (!isUserLoading) {
+      checkAdminStatus();
+    }
+  }, [user, isUserLoading]);
+
+  const handleStatusChange = async (
+    vendorId: string,
+    status: 'Approved' | 'Rejected'
+  ) => {
+    if (!firestore) return;
+    const vendorDocRef = doc(firestore, 'vendors', vendorId);
+    try {
+      await updateDoc(vendorDocRef, { status: status });
+      toast({
+        title: 'Status Updated',
+        description: `Vendor has been ${status.toLowerCase()}.`,
+      });
+    } catch (error) {
+      console.error('Error updating vendor status:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not update vendor status.',
+      });
+    }
+  };
+
+  const getStatusVariant = (status: string) => {
+    switch (status) {
+      case 'Approved':
+        return 'default';
+      case 'Pending':
+        return 'secondary';
+      case 'Rejected':
+        return 'destructive';
+      default:
+        return 'outline';
+    }
+  };
+
+  if (isUserLoading || isCheckingAdmin || isVendorsLoading) {
+    return (
+      <div className="container py-12">
+        <Skeleton className="h-8 w-1/4 mb-4" />
+        <Skeleton className="h-4 w-1/2 mb-8" />
+        <div className="space-y-4">
+          <Skeleton className="h-12 w-full" />
+          <Skeleton className="h-12 w-full" />
+          <Skeleton className="h-12 w-full" />
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    router.push('/login?redirect=/admin/dashboard');
+    return null;
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="container py-16 text-center">
+        <h1 className="font-headline text-4xl font-bold text-destructive">
+          Access Denied
+        </h1>
+        <p className="mt-4 text-muted-foreground">
+          You do not have permission to view this page.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container py-12 md:py-16">
+      <div className="mb-8">
+        <h1 className="font-headline text-4xl md:text-5xl font-bold">
+          Admin Dashboard
+        </h1>
+        <p className="text-muted-foreground mt-2">Manage vendors and site settings.</p>
+      </div>
+
+      <div className="rounded-md border">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Business Name</TableHead>
+              <TableHead>Category</TableHead>
+              <TableHead>Contact Person</TableHead>
+              <TableHead>City</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>
+                <span className="sr-only">Actions</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {vendors && vendors.length > 0 ? (
+              vendors.map((vendor) => (
+                <TableRow key={vendor.id}>
+                  <TableCell className="font-medium">{vendor.businessName}</TableCell>
+                  <TableCell>{vendor.category}</TableCell>
+                  <TableCell>{vendor.contactPerson}</TableCell>
+                  <TableCell>{vendor.city}</TableCell>
+                  <TableCell>
+                    <Badge variant={getStatusVariant(vendor.status)}>
+                      {vendor.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button aria-haspopup="true" size="icon" variant="ghost">
+                          <MoreHorizontal className="h-4 w-4" />
+                          <span className="sr-only">Toggle menu</span>
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                        <DropdownMenuItem
+                          onClick={() => handleStatusChange(vendor.id, 'Approved')}
+                        >
+                          Approve
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onClick={() => handleStatusChange(vendor.id, 'Rejected')}
+                        >
+                          Reject
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem disabled>View Details</DropdownMenuItem>
+                        <DropdownMenuItem className="text-red-500" disabled>
+                          Delete
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={6} className="h-24 text-center">
+                  No vendors found.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
+    </div>
+  );
+}

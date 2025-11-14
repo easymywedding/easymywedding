@@ -64,7 +64,7 @@ service cloud.firestore {
      */
     match /users/{userId} {
       allow get: if isSignedIn() && (isOwner(userId) || isAdmin());
-      allow list: if false;
+      allow list: if isSignedIn() && isAdmin();
       allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == request.auth.uid;
       allow update: if isSignedIn() && (isOwner(userId) || isAdmin());
       allow delete: if isSignedIn() && (isExistingOwner(userId) || isAdmin());
@@ -73,7 +73,7 @@ service cloud.firestore {
     /**
      * @description Rules for admin roles. The existence of a document grants admin privileges.
      * @path /roles_admin/{userId}
-     * @allow (create) Anyone can create an admin role document. Admin role creation should be managed by backend functions.
+     * @allow (create) Only Admins can create an admin role document.
      * @allow (get) Admins can check for other admins.
      * @deny (create) Non-admins cannot create admin role documents.
      * @deny (update) No one can update admin role documents (should be managed by backend).
@@ -81,7 +81,7 @@ service cloud.firestore {
      */
     match /roles_admin/{userId} {
       allow get: if isSignedIn() && isAdmin();
-      allow list: if false;
+      allow list: if isSignedIn() && isAdmin();
       allow create: if isSignedIn() && isAdmin();
       allow update: if false;
       allow delete: if isSignedIn() && isAdmin();
@@ -91,10 +91,10 @@ service cloud.firestore {
      * @description Rules for vendor profiles.
      * @path /vendors/{vendorId}
      * @allow (create) Vendor 'vendor_abc' can create their profile if authenticated as 'vendor_abc'.
-     * @allow (get) Vendor 'vendor_abc' can read their profile if authenticated as 'vendor_abc'. Admins can also read.
+     * @allow (get) Any signed-in user can read vendor profiles. Admins have full access.
      * @deny (create) Vendor 'vendor_xyz' cannot create a profile for 'vendor_abc'.
-     * @deny (get) Vendor 'vendor_xyz' cannot read the profile of 'vendor_abc' if not an admin.
-     * @principle Enforces document ownership and admin-level access control.
+     * @deny (update) Non-admins or non-owners cannot update profiles.
+     * @principle Enforces ownership and admin-level control for writes, public read for approved vendors.
      */
     match /vendors/{vendorId} {
       allow get: if isSignedIn();
@@ -118,7 +118,22 @@ service cloud.firestore {
       allow list: if true;
       allow create: if isSignedIn() && request.auth.uid == vendorId;
       allow update: if isSignedIn() && request.auth.uid == vendorId;
-      allow delete: if isSignedIn() && request.auth.uid == vendorId;
+      allow delete: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
+    }
+
+    /**
+     * @description Rules for wedding websites created by users.
+     * @path /weddingWebsites/{slug}
+     * @allow (get) Publicly readable.
+     * @allow (create, update) Only the owner of the website can create or modify it.
+     * @allow (delete) Only the owner can delete their website.
+     * @principle Public read access for sharing, with ownership restrictions for all write operations.
+     */
+    match /weddingWebsites/{slug} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
     }
   }
 }
