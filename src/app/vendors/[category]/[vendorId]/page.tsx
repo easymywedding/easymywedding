@@ -208,7 +208,7 @@ export default function VendorDetailPage() {
   const modifierStyles = {
     booked: {
       color: 'white',
-      backgroundColor: 'hsl(var(--destructive))',
+      backgroundColor: '#dc2626',
     },
     limited: {
       color: 'black',
