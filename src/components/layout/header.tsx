@@ -24,6 +24,7 @@ import {
   Phone,
   HelpCircle,
   Bell,
+  ShieldCheck,
 } from 'lucide-react';
 import {
   NavigationMenu,
@@ -35,8 +36,8 @@ import {
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
 import { vendorMenu, planningTools, brideMenu, groomMenu, preweddingMenu } from '@/lib/data';
-import React from 'react';
-import { useUser } from '@/firebase';
+import React, { useState, useEffect } from 'react';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -51,6 +52,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { getAuth, signOut } from 'firebase/auth';
+import { doc } from 'firebase/firestore';
+import type { UserProfile } from '@/lib/types';
 import { HeartHandshake } from '../icons/heart-handshake-icon';
 import { FacebookIcon, InstagramIcon, XIcon } from '../icons/social-icons';
 import {
@@ -92,15 +95,68 @@ ListItem.displayName = 'ListItem';
 
 const UserMenu = () => {
     const { user, isUserLoading } = useUser();
+    const firestore = useFirestore();
+
+    const userDocRef = useMemoFirebase(
+      () => (user ? doc(firestore, 'users', user.uid) : null),
+      [user, firestore]
+    );
+    const { data: userData, isLoading: isUserDataLoading } = useDoc<UserProfile & { role?: string }>(userDocRef);
 
     const handleLogout = async () => {
         const auth = getAuth();
         await signOut(auth);
     };
 
-    if (isUserLoading) {
-        return <div className="h-8 w-16 bg-muted rounded-md animate-pulse" />
+    if (isUserLoading || (user && isUserDataLoading)) {
+        return <div className="h-9 w-9 bg-muted rounded-full animate-pulse" />
     }
+    
+    const userRole = userData?.role;
+
+    const renderAdminMenu = () => (
+      <>
+        <DropdownMenuItem asChild>
+          <Link href="/admin/dashboard">
+            <ShieldCheck className="mr-2 h-4 w-4" />
+            <span>Admin Dashboard</span>
+          </Link>
+        </DropdownMenuItem>
+      </>
+    );
+
+    const renderVendorMenu = () => (
+       <DropdownMenuItem asChild>
+          <Link href="/vendors/dashboard">
+            <UserIcon className="mr-2 h-4 w-4" />
+            <span>Vendor Dashboard</span>
+          </Link>
+        </DropdownMenuItem>
+    );
+
+    const renderCustomerMenu = () => (
+       <>
+          <DropdownMenuItem asChild>
+              <Link href="/welcome">
+                  <UserIcon className="mr-2 h-4 w-4" />
+                  <span>My Wedding Profile</span>
+              </Link>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuGroup>
+              <div className="grid grid-cols-3 gap-2 p-2">
+                  {planningTools.map((tool) => (
+                      <Link key={tool.name} href={tool.href}>
+                          <div className="flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent text-center">
+                              <tool.icon className="w-5 h-5 mb-1" />
+                              <span className="text-xs">{tool.name}</span>
+                          </div>
+                      </Link>
+                  ))}
+              </div>
+          </DropdownMenuGroup>
+       </>
+    );
 
     return user ? (
         <DropdownMenu>
@@ -137,38 +193,16 @@ const UserMenu = () => {
                     {user.displayName || user.email}
                     </p>
                     <p className="text-xs leading-none text-muted-foreground">
-                    your perfect choice
+                      {userRole === 'Admin' ? 'Administrator' : userRole === 'Vendor' ? 'Vendor' : 'Happy Planner'}
                     </p>
                 </div>
                 </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-                <Link href="/welcome">
-                    <UserIcon className="mr-2 h-4 w-4" />
-                    <span>My Wedding Profile</span>
-                </Link>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-                <div className="grid grid-cols-3 gap-2 p-2">
-                    {[
-                        { name: 'Checklist', href: '/checklist', icon: LayoutGrid },
-                        { name: 'Guests', href: '/guests', icon: Users },
-                        { name: 'Budget', href: '/budget', icon: Wallet },
-                        { name: 'My Team', href: '/my-team', icon: HeartHandshake },
-                        { name: 'Favorites', href: '/favorites', icon: BookOpen },
-                        { name: 'Website', href: '/website', icon: Globe },
-                    ].map((tool) => (
-                        <Link key={tool.name} href={tool.href}>
-                            <div className="flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent text-center">
-                                <tool.icon className="w-5 h-5 mb-1" />
-                                <span className="text-xs">{tool.name}</span>
-                            </div>
-                        </Link>
-                    ))}
-                </div>
-            </DropdownMenuGroup>
+            {userRole === 'Admin' && renderAdminMenu()}
+            {userRole === 'Vendor' && renderVendorMenu()}
+            {userRole !== 'Admin' && userRole !== 'Vendor' && renderCustomerMenu()}
+            
             <DropdownMenuSeparator />
                 <DropdownMenuSub>
                 <DropdownMenuSubTrigger>

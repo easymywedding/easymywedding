@@ -1,3 +1,4 @@
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -120,6 +121,7 @@ export interface WeddingWebsite {
 
 export interface UserProfile {
     id: string;
+    role?: 'Customer' | 'Vendor' | 'Admin';
     favoriteVendors?: FavoriteVendor[];
     brideName?: string;
     groomName?: string;
