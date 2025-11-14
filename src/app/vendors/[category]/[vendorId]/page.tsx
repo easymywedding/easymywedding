@@ -208,16 +208,13 @@ export default function VendorDetailPage() {
   const modifierStyles = {
     booked: {
       color: 'white',
-      backgroundColor: 'hsl(var(--destructive))', // Red
+      backgroundColor: 'hsl(var(--destructive))',
     },
     limited: {
       color: 'black',
-      backgroundColor: '#f59e0b', // Yellow/Amber
+      backgroundColor: '#f59e0b',
     },
-    available: {
-      color: 'white',
-      backgroundColor: '#22c55e', // Green-500
-    },
+    // The default available style is now handled by the component's CSS
   };
 
   const similarVendors = vendors
@@ -497,15 +494,19 @@ export default function VendorDetailPage() {
                         initialFocus
                         modifiers={availabilityModifiers}
                         modifiersStyles={modifierStyles}
+                        classNames={{
+                          day: cn(
+                            'h-9 w-9 p-0 font-normal aria-selected:opacity-100',
+                            '[&:not([aria-selected])]:bg-green-100/50 [&:not([aria-selected])]:text-green-900', // Default to green
+                            'hover:bg-accent'
+                          ),
+                          day_disabled: 'text-muted-foreground opacity-50 bg-background',
+                        }}
                         disabled={(date) => {
                           const dateString = date.toDateString();
-                          const isBooked = vendor.availability
-                            .filter(a => a.status === 'booked')
-                            .some(a => new Date(a.date).toDateString() === dateString);
+                          const isBooked = (availabilityModifiers.booked || []).some(a => a.toDateString() === dateString);
                           
-                          const isLimitedAndNoMultiBook = vendor.availability
-                            .filter(a => a.status === 'limited')
-                            .some(a => new Date(a.date).toDateString() === dateString) && !vendor.allowsMultipleBookings;
+                          const isLimitedAndNoMultiBook = (availabilityModifiers.limited || []).some(a => a.toDateString() === dateString) && !vendor.allowsMultipleBookings;
 
                           return isBooked || isLimitedAndNoMultiBook;
                         }}
@@ -513,7 +514,7 @@ export default function VendorDetailPage() {
                      <div className="p-4 border-t space-y-2 text-sm">
                         <h4 className="font-semibold">Legend</h4>
                         <div className="flex items-center gap-2">
-                            <span className="w-4 h-4 rounded-full" style={{ backgroundColor: modifierStyles.available.backgroundColor }}></span>
+                            <span className="w-4 h-4 rounded-full bg-green-200/50 border border-green-400"></span>
                             <span>Available</span>
                         </div>
                         <div className="flex items-center gap-2">
