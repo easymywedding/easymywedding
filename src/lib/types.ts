@@ -1,5 +1,3 @@
-
-
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -40,30 +38,46 @@ export interface VendorAvailability {
 
 export interface Vendor {
   id: string;
-  name:string;
-  service: string;
-  categorySlug: string;
+  vendorName: string;
+  businessName: string;
+  category: string;
+  contactPerson: string;
+  emailId: string;
+  phoneNumber: string;
+  city: string;
+  servicesOffered: string[];
   priceRange: string;
-  contact: string;
-  whatsapp: string;
+  description: string;
+  businessLogoUrl: string;
+  galleryImageUrls: string[];
+  websiteUrl: string;
+  socialMediaLinks?: string[];
+  dateOfRegistration: any; // serverTimestamp
+  status: 'Pending' | 'Approved' | 'Rejected';
+  // Fields from old Vendor type if you need to merge
+  name?: string;
+  service?: string;
+  categorySlug?: string;
+  contact?: string;
+  whatsapp?: string;
   instagram?: string;
-  imageId: string;
-  availability: VendorAvailability[];
-  rating: number;
-  reviews: number;
-  location: string;
-  experience: string;
-  about: string;
-  galleryImageIds: string[];
-  plans: {
+  imageId?: string;
+  availability?: VendorAvailability[];
+  rating?: number;
+  reviews?: number;
+  location?: string;
+  experience?: string;
+  about?: string;
+  plans?: {
     name: string;
     price: string;
     features: string[];
   }[];
-  reviewsData: Review[];
+  reviewsData?: Review[];
   promotion?: string;
-  allowsMultipleBookings: boolean;
+  allowsMultipleBookings?: boolean;
 }
+
 
 export interface BudgetItem {
     id: string;

@@ -66,7 +66,7 @@ service cloud.firestore {
       allow get: if isSignedIn() && (isOwner(userId) || isAdmin());
       allow list: if false;
       allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == request.auth.uid;
-      allow update: if isSignedIn() && (isOwner(userId) || isAdmin()) && request.resource.data.id == resource.data.id;
+      allow update: if isSignedIn() && (isOwner(userId) || isAdmin());
       allow delete: if isSignedIn() && (isExistingOwner(userId) || isAdmin());
     }
 
@@ -97,11 +97,11 @@ service cloud.firestore {
      * @principle Enforces document ownership and admin-level access control.
      */
     match /vendors/{vendorId} {
-      allow get: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
-      allow list: if isSignedIn() && isAdmin();
-      allow create: if isSignedIn() && request.auth.uid == vendorId && request.resource.data.id == vendorId;
-      allow update: if isSignedIn() && (request.auth.uid == vendorId || isAdmin()) && resource.data.id == request.resource.data.id;
-      allow delete: if isSignedIn() && isAdmin();
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isSignedIn() && request.auth.uid == vendorId;
+      allow update: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
+      allow delete: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
     }
 
     /**

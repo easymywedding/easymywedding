@@ -1,0 +1,143 @@
+'use client';
+
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
+import { useRouter } from 'next/navigation';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import type { Vendor } from '@/lib/types';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+
+export default function VendorDashboardPage() {
+    const { user, isUserLoading } = useUser();
+    const firestore = useFirestore();
+    const router = useRouter();
+
+    const vendorDocRef = useMemoFirebase(
+        () => (user ? doc(firestore, 'vendors', user.uid) : null),
+        [user, firestore]
+    );
+
+    const { data: vendorData, isLoading: isVendorLoading } = useDoc<Vendor>(vendorDocRef);
+
+    if (isUserLoading || isVendorLoading) {
+        return (
+            <div className="container py-12">
+                <Skeleton className="h-8 w-1/4 mb-4" />
+                <Skeleton className="h-4 w-1/2 mb-8" />
+                <div className="grid gap-8 md:grid-cols-2">
+                    <Skeleton className="h-64" />
+                    <Skeleton className="h-64" />
+                </div>
+            </div>
+        );
+    }
+
+    if (!user) {
+        router.push('/vendor-login');
+        return null;
+    }
+    
+    if (!vendorData) {
+         return (
+            <div className="container py-16 text-center">
+                <h1 className="font-headline text-3xl font-bold">Profile Not Found</h1>
+                <p className="mt-4 text-muted-foreground">We couldn't find a vendor profile associated with your account.</p>
+                <p className="text-muted-foreground">If you have already registered, please wait for admin approval.</p>
+                 <Button asChild className="mt-6">
+                    <Link href="/settings/customer-support">Contact Support</Link>
+                </Button>
+            </div>
+        );
+    }
+
+    const getStatusVariant = (status: string) => {
+        switch(status) {
+            case 'Approved': return 'default';
+            case 'Pending': return 'secondary';
+            case 'Rejected': return 'destructive';
+            default: return 'outline';
+        }
+    }
+
+    return (
+        <div className="container py-12 md:py-16">
+            <div className="mb-8">
+                <h1 className="font-headline text-4xl md:text-5xl font-bold">Welcome, {vendorData.vendorName}</h1>
+                <div className="flex items-center gap-4 mt-2">
+                    <p className="text-muted-foreground text-lg">Here's your vendor dashboard.</p>
+                     <Badge variant={getStatusVariant(vendorData.status)}>
+                        Status: {vendorData.status}
+                    </Badge>
+                </div>
+            </div>
+
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Profile Information</CardTitle>
+                        <CardDescription>Review and edit your business details.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <p><strong>Business Name:</strong> {vendorData.businessName}</p>
+                        <p><strong>Category:</strong> {vendorData.category}</p>
+                        <p><strong>Contact:</strong> {vendorData.contactPerson}</p>
+                        <p><strong>Email:</strong> {vendorData.emailId}</p>
+                        <Button className="mt-4" disabled>Edit Profile</Button>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle>Image Gallery</CardTitle>
+                        <CardDescription>Manage your portfolio images.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground">You have {vendorData.galleryImageUrls?.length || 0} images in your gallery.</p>
+                        <Button className="mt-4" disabled>Manage Gallery</Button>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle>Customer Inquiries</CardTitle>
+                        <CardDescription>View messages from potential clients.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                         <p className="text-muted-foreground">No new inquiries.</p>
+                        <Button className="mt-4" disabled>View Inquiries</Button>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle>Booking Requests</CardTitle>
+                        <CardDescription>Confirm or decline new bookings.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                         <p className="text-muted-foreground">No new booking requests.</p>
+                        <Button className="mt-4" disabled>View Requests</Button>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle>Customer Reviews</CardTitle>
+                        <CardDescription>See what your clients are saying.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                         <p className="text-muted-foreground">No reviews yet.</p>
+                        <Button className="mt-4" disabled>View Reviews</Button>
+                    </CardContent>
+                </Card>
+                 <Card className="border-destructive">
+                    <CardHeader>
+                        <CardTitle className="text-destructive">Delete Account</CardTitle>
+                        <CardDescription>Permanently remove your vendor profile.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Button variant="destructive" disabled>Delete Account</Button>
+                    </CardContent>
+                </Card>
+            </div>
+        </div>
+    );
+}

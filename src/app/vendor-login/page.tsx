@@ -56,7 +56,7 @@ export default function VendorLoginPage() {
     setIsSubmitting(true);
     try {
       await signInWithEmailAndPassword(auth, values.email, values.password);
-      router.push('/vendors/dashboard'); // Redirect to a vendor dashboard
+      router.push('/vendors/dashboard');
       toast({
         title: 'Logged In!',
         description: 'Welcome back, Vendor!',
