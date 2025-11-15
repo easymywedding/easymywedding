@@ -1,3 +1,4 @@
+
 export default function AboutPage() {
   return (
     <div className="container py-12 md:py-16">
