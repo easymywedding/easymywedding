@@ -20,6 +20,7 @@ import {
   Edit,
   Check,
   Hourglass,
+  Trash2,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -91,7 +92,10 @@ export default function VendorDetailPage() {
   const [showLoginDialog, setShowLoginDialog] = useState(false);
   const [showReviewDialog, setShowReviewDialog] = useState(false);
   const [showReviewInfoDialog, setShowReviewInfoDialog] = useState(false);
+  const [reviewToDelete, setReviewToDelete] = useState<Review | null>(null);
 
+  const isAdmin = userData?.role === 'Admin';
+  
   useEffect(() => {
     if (userData && userData.favoriteVendors) {
       const favorite = userData.favoriteVendors.find(fav => fav.vendorId === vendorId);
@@ -187,6 +191,26 @@ export default function VendorDetailPage() {
       setShowReviewInfoDialog(true);
     } else {
       setShowReviewDialog(true);
+    }
+  };
+
+  const handleDeleteReview = async () => {
+    if (!isAdmin || !reviewToDelete || !firestore || !vendor) return;
+
+    const vendorDocRef = doc(firestore, 'vendors', vendor.id);
+    const updatedReviews = vendor.reviewsData?.filter(review => review.id !== reviewToDelete.id);
+
+    try {
+      await updateDoc(vendorDocRef, { reviewsData: updatedReviews });
+      toast({ title: 'Review Deleted', description: 'The review has been removed.' });
+      // This is a local update to reflect the change immediately.
+      // In a real app, you would rely on the data subscription to update.
+      vendor.reviewsData = updatedReviews;
+    } catch (error) {
+      console.error('Error deleting review:', error);
+      toast({ variant: 'destructive', title: 'Error', description: 'Could not delete the review.' });
+    } finally {
+      setReviewToDelete(null);
     }
   };
 
@@ -433,8 +457,18 @@ export default function VendorDetailPage() {
                     return (
                     <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/2">
                       <div className="p-2 h-full">
-                        <Card className="h-full flex flex-col justify-between">
-                          <CardContent className="p-6">
+                        <Card className="h-full flex flex-col justify-between group">
+                          <CardContent className="p-6 relative">
+                            {isAdmin && (
+                                <Button 
+                                  variant="ghost" 
+                                  size="icon" 
+                                  className="absolute top-2 right-2 h-7 w-7 opacity-0 group-hover:opacity-100"
+                                  onClick={() => setReviewToDelete(review)}
+                                >
+                                  <Trash2 className="h-4 w-4 text-destructive" />
+                                </Button>
+                            )}
                             <div className="flex items-center mb-4">
                               <Avatar className="h-12 w-12 mr-4">
                                 {avatarImg && <ImageWithFallback src={avatarImg.imageUrl} alt={review.name} data-ai-hint={avatarImg.imageHint} fill sizes="48px" />}
@@ -625,6 +659,23 @@ export default function VendorDetailPage() {
                 setShowReviewInfoDialog(false);
             }}>
               {user ? "Got it" : "Login"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={!!reviewToDelete} onOpenChange={(open) => !open && setReviewToDelete(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action will permanently delete the review by {reviewToDelete?.name}. This cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteReview} className="bg-destructive hover:bg-destructive/90">
+              Delete Review
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
