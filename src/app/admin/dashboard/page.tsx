@@ -75,27 +75,6 @@ export default function AdminDashboardPage() {
     }
   }, [user, isUserLoading, firestore]);
 
-  const handleMakeAdmin = async () => {
-    if (!user || !firestore) return;
-
-    const adminRoleDoc = doc(firestore, 'roles_admin', user.uid);
-    try {
-      await setDoc(adminRoleDoc, { admin: true });
-      setIsAdmin(true);
-      toast({
-        title: 'Admin Role Granted',
-        description: 'You are now an administrator.',
-      });
-    } catch (error) {
-      console.error('Error granting admin role:', error);
-       toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Could not grant admin role.',
-      });
-    }
-  };
-
   const handleStatusChange = async (
     vendorId: string,
     status: 'Approved' | 'Rejected' | 'Suspended'
@@ -201,9 +180,6 @@ export default function AdminDashboardPage() {
         <p className="mt-4 text-muted-foreground">
           You do not have permission to view this page.
         </p>
-         {user.email === 'amanathshadiya@gmail.com' && (
-           <Button onClick={handleMakeAdmin} className="mt-6">Make Me Admin</Button>
-        )}
       </div>
     );
   }
