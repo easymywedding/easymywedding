@@ -74,7 +74,7 @@ service cloud.firestore {
     /**
      * @description Rules for admin roles. The existence of a document grants admin privileges.
      * @path /roles_admin/{userId}
-     * @allow (create) Only Admins can create an admin role document.
+     * @allow (create) Only Admins can create an admin role document. Exception for the initial admin.
      * @allow (get) Admins can check for other admins.
      * @deny (create) Non-admins cannot create admin role documents.
      * @deny (update) No one can update admin role documents (should be managed by backend).
@@ -83,7 +83,7 @@ service cloud.firestore {
     match /roles_admin/{userId} {
       allow get: if isSignedIn() && isAdmin();
       allow list: if isSignedIn() && isAdmin();
-      allow create: if isSignedIn() && isAdmin();
+      allow create: if isSignedIn() && (isAdmin() || request.auth.token.email == 'amanathshadiya@gmail.com');
       allow update: if false;
       allow delete: if isSignedIn() && isAdmin();
     }

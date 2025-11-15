@@ -92,8 +92,10 @@ export default function AdminDashboardPage() {
       try {
         const adminRoleDoc = doc(firestore, 'roles_admin', user.uid);
         await setDoc(adminRoleDoc, { admin: true });
+        
         const userDocRef = doc(firestore, 'users', user.uid);
         await setDoc(userDocRef, { role: 'Admin' }, { merge: true });
+
         setIsAdmin(true);
         toast({
           title: 'Success!',
@@ -202,7 +204,7 @@ export default function AdminDashboardPage() {
   }
 
   if (!user) {
-    // router.push('/login?redirect=/admin/dashboard'); // This is moved to useEffect
+    // router is handled in useEffect
     return null;
   }
 
@@ -378,5 +380,3 @@ export default function AdminDashboardPage() {
     </>
   );
 }
-
-    
