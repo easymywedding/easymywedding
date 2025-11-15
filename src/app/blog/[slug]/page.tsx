@@ -2,7 +2,7 @@
 'use client';
 
 import { useParams, notFound, useRouter } from 'next/navigation';
-import { blogPosts } from '@/lib/data';
+import { blogPosts } from '@/lib/blog-data';
 import { getImageById } from '@/lib/placeholder-images';
 import ImageWithFallback from '@/components/image-with-fallback';
 import Link from 'next/link';

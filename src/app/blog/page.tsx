@@ -2,7 +2,7 @@
 'use client';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import ImageWithFallback from '@/components/image-with-fallback';
-import { blogPosts } from '@/lib/data';
+import { blogPosts } from '@/lib/blog-data';
 import { getImageById } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';

@@ -121,6 +121,20 @@ service cloud.firestore {
       allow update: if isSignedIn() && request.auth.uid == vendorId;
       allow delete: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
     }
+    
+    /**
+     * @description Rules for blog posts.
+     * @path /posts/{postId}
+     * @allow (get) Publicly readable by anyone.
+     * @allow (list) Publicly listable by anyone.
+     * @allow (create, update, delete) Only admins can manage blog posts.
+     * @principle Public read access for content, with admin-only write control.
+     */
+    match /posts/{postId} {
+      allow get: if true;
+      allow list: if true;
+      allow create, update, delete: if isSignedIn() && isAdmin();
+    }
 
     /**
      * @description Rules for wedding websites created by users.

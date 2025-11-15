@@ -32,7 +32,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { MoreHorizontal, Users, Building, Settings } from 'lucide-react';
+import { MoreHorizontal, Users, Building, PenSquare } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -227,6 +227,12 @@ export default function AdminDashboardPage() {
                         <Link href="/admin/clients" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
                             <Users className="h-4 w-4" />
                             Client Management
+                        </Link>
+                    </li>
+                     <li>
+                        <Link href="/admin/blog" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+                            <PenSquare className="h-4 w-4" />
+                            Blog Management
                         </Link>
                     </li>
                 </ul>
