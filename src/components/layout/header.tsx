@@ -398,8 +398,32 @@ const MobileNav = () => (
 
 
 export function Header() {
+  const [show, setShow] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const controlNavbar = () => {
+      if (typeof window !== 'undefined') {
+        if (window.scrollY > lastScrollY && window.scrollY > 150) { // if scroll down & past the header
+          setShow(false);
+        } else { // if scroll up
+          setShow(true);
+        }
+        setLastScrollY(window.scrollY);
+      }
+    };
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('scroll', controlNavbar);
+      return () => {
+        window.removeEventListener('scroll', controlNavbar);
+      };
+    }
+  }, [lastScrollY]);
+
+
   return (
-    <header className="header-container">
+    <header className={cn("header-container", !show && "header-hidden")}>
         {/* Top Bar */}
         <div className="header-top-bar">
             <div className="container flex h-full items-center justify-between">

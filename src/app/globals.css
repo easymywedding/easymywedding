@@ -105,7 +105,11 @@
 
 @layer components {
   .header-container {
-      @apply fixed top-0 z-40 w-full bg-background shadow-md;
+      @apply sticky top-0 z-40 w-full bg-background shadow-md transition-transform duration-300;
+  }
+
+  .header-hidden {
+    @apply -translate-y-full;
   }
 
   .header-top-bar {
