@@ -1,7 +1,7 @@
 
 'use client';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, doc, updateDoc, deleteDoc, getDoc, setDoc } from 'firebase/firestore';
+import { collection, doc, updateDoc, deleteDoc, getDoc, setDoc, query, where } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, useEffect } from 'react';
 import {
@@ -51,19 +51,25 @@ export default function AdminDashboardPage() {
   const [selectedVendor, setSelectedVendor] = useState<Vendor | null>(null);
   const [actionType, setActionType] = useState<'delete' | null>(null);
 
-  const vendorsCollectionRef = useMemoFirebase(
-    () => (firestore ? collection(firestore, 'vendors') : null),
-    [firestore]
+  // Defer query creation until we know the user is an admin
+  const vendorsQuery = useMemoFirebase(
+    () => (firestore && isAdmin ? collection(firestore, 'vendors') : null),
+    [firestore, isAdmin]
   );
-  const { data: vendors, isLoading: isVendorsLoading } =
-    useCollection<Vendor>(vendorsCollectionRef);
+  
+  const { data: vendors, isLoading: isVendorsLoading } = useCollection<Vendor>(vendorsQuery);
 
   useEffect(() => {
     async function checkAdminStatus() {
       if (user && firestore) {
-        const adminRoleDoc = doc(firestore, 'roles_admin', user.uid);
-        const docSnap = await getDoc(adminRoleDoc);
-        setIsAdmin(docSnap.exists());
+        try {
+            const adminRoleDoc = doc(firestore, 'roles_admin', user.uid);
+            const docSnap = await getDoc(adminRoleDoc);
+            setIsAdmin(docSnap.exists());
+        } catch (e) {
+            console.error("Error checking admin status: ", e);
+            setIsAdmin(false);
+        }
       } else {
         setIsAdmin(false);
       }
@@ -74,6 +80,12 @@ export default function AdminDashboardPage() {
       checkAdminStatus();
     }
   }, [user, isUserLoading, firestore]);
+  
+  useEffect(() => {
+      if (!isUserLoading && !user) {
+          router.push('/login?redirect=/admin/dashboard');
+      }
+  }, [isUserLoading, user, router]);
 
   const makeAdmin = async () => {
     if (user && firestore) {
@@ -190,7 +202,7 @@ export default function AdminDashboardPage() {
   }
 
   if (!user) {
-    router.push('/login?redirect=/admin/dashboard');
+    // router.push('/login?redirect=/admin/dashboard'); // This is moved to useEffect
     return null;
   }
 
@@ -366,3 +378,5 @@ export default function AdminDashboardPage() {
     </>
   );
 }
+
+    
