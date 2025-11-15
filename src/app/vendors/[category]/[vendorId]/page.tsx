@@ -197,20 +197,27 @@ export default function VendorDetailPage() {
   const handleDeleteReview = async () => {
     if (!isAdmin || !reviewToDelete || !firestore || !vendor) return;
 
-    const vendorDocRef = doc(firestore, 'vendors', vendor.id);
-    const updatedReviews = vendor.reviewsData?.filter(review => review.id !== reviewToDelete.id);
+    // This is a simulated update. In a real app, you'd update Firestore.
+    // Since vendor data is static, we'll just log and mimic the update.
+    console.log("Deleting review:", reviewToDelete.id, "from vendor:", vendor.id);
 
     try {
-      await updateDoc(vendorDocRef, { reviewsData: updatedReviews });
-      toast({ title: 'Review Deleted', description: 'The review has been removed.' });
-      // This is a local update to reflect the change immediately.
-      // In a real app, you would rely on the data subscription to update.
-      vendor.reviewsData = updatedReviews;
+        // In a real app with dynamic vendor data from Firestore:
+        // const vendorDocRef = doc(firestore, 'vendors', vendor.id);
+        // const updatedReviews = vendor.reviewsData?.filter(review => review.id !== reviewToDelete.id);
+        // await updateDoc(vendorDocRef, { reviewsData: updatedReviews });
+        
+        // For static data, we manually filter it for the UI
+        if(vendor.reviewsData) {
+            vendor.reviewsData = vendor.reviewsData.filter(review => review.id !== reviewToDelete.id);
+        }
+
+        toast({ title: 'Review Deleted', description: 'The review has been removed.' });
     } catch (error) {
-      console.error('Error deleting review:', error);
-      toast({ variant: 'destructive', title: 'Error', description: 'Could not delete the review.' });
+        console.error('Error deleting review:', error);
+        toast({ variant: 'destructive', title: 'Error', description: 'Could not delete the review.' });
     } finally {
-      setReviewToDelete(null);
+        setReviewToDelete(null);
     }
   };
 
@@ -219,7 +226,7 @@ export default function VendorDetailPage() {
   }
   
   const availabilityModifiers = useMemo(() => {
-    if (!vendor) return {};
+    if (!vendor || !vendor.availability) return {};
     return vendor.availability.reduce((acc, avail) => {
         if (!acc[avail.status]) {
             acc[avail.status] = [];
@@ -311,7 +318,7 @@ export default function VendorDetailPage() {
           <div className="flex items-center gap-1">
             <Star className="w-4 h-4 text-accent" fill="hsl(var(--accent))" />
             <span className="font-semibold">{vendor.rating}</span>
-            <span className="text-sm">({vendor.reviews} reviews)</span>
+            <span className="text-sm">({vendor.reviewsData?.length || vendor.reviews} reviews)</span>
           </div>
           <div className="flex items-center gap-1">
             <MapPin className="w-4 h-4" />
@@ -372,35 +379,37 @@ export default function VendorDetailPage() {
           <Separator />
 
           {/* Plans Section */}
-          <section>
-            <h2 className="font-headline text-3xl font-bold mb-6">
-              Packages & Pricing
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {vendor.plans.map((plan) => (
-                <Card key={plan.name} className="flex flex-col">
-                  <CardHeader>
-                    <CardTitle className="font-headline text-2xl text-primary">
-                      {plan.name}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    <p className="text-3xl font-bold mb-4">₹{plan.price}</p>
-                    <ul className="space-y-3">
-                      {plan.features.map((feature, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 shrink-0" />
-                          <span className="text-muted-foreground">
-                            {feature}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </section>
+          {vendor.plans && vendor.plans.length > 0 && (
+            <section>
+                <h2 className="font-headline text-3xl font-bold mb-6">
+                Packages & Pricing
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {vendor.plans.map((plan) => (
+                    <Card key={plan.name} className="flex flex-col">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl text-primary">
+                        {plan.name}
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                        <p className="text-3xl font-bold mb-4">₹{plan.price}</p>
+                        <ul className="space-y-3">
+                        {plan.features.map((feature, i) => (
+                            <li key={i} className="flex items-start gap-3">
+                            <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 shrink-0" />
+                            <span className="text-muted-foreground">
+                                {feature}
+                            </span>
+                            </li>
+                        ))}
+                        </ul>
+                    </CardContent>
+                    </Card>
+                ))}
+                </div>
+            </section>
+          )}
 
           <Separator />
           
@@ -443,64 +452,66 @@ export default function VendorDetailPage() {
           <Separator />
 
            {/* Customer Reviews Section */}
-          <section>
-             <h2 className="font-headline text-3xl font-bold mb-6">
-                What Our Customers Say
-              </h2>
-              <Carousel
-                opts={{ align: "start", loop: true }}
-                className="w-full"
-              >
-                <CarouselContent>
-                  {vendor.reviewsData.map((review, index) => {
-                    const avatarImg = getImageById(review.avatarId);
-                    return (
-                    <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/2">
-                      <div className="p-2 h-full">
-                        <Card className="h-full flex flex-col justify-between group">
-                          <CardContent className="p-6 relative">
-                            {isAdmin && (
-                                <Button 
-                                  variant="ghost" 
-                                  size="icon" 
-                                  className="absolute top-2 right-2 h-7 w-7 opacity-0 group-hover:opacity-100"
-                                  onClick={() => setReviewToDelete(review)}
-                                >
-                                  <Trash2 className="h-4 w-4 text-destructive" />
-                                </Button>
-                            )}
-                            <div className="flex items-center mb-4">
-                              <Avatar className="h-12 w-12 mr-4">
-                                {avatarImg && <ImageWithFallback src={avatarImg.imageUrl} alt={review.name} data-ai-hint={avatarImg.imageHint} fill sizes="48px" />}
-                                <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
-                              </Avatar>
-                              <div>
-                                <CardTitle className="text-lg">{review.name}</CardTitle>
-                                <div className="flex items-center">
-                                  {Array.from({ length: 5 }).map((_, i) => (
-                                    <Star
-                                      key={i}
-                                      className={`h-4 w-4 ${
-                                        i < review.rating
-                                          ? 'text-accent fill-accent'
-                                          : 'text-muted-foreground/50'
-                                      }`}
-                                    />
-                                  ))}
+          {vendor.reviewsData && vendor.reviewsData.length > 0 && (
+            <section>
+              <h2 className="font-headline text-3xl font-bold mb-6">
+                  What Our Customers Say
+                </h2>
+                <Carousel
+                  opts={{ align: "start", loop: true }}
+                  className="w-full"
+                >
+                  <CarouselContent>
+                    {vendor.reviewsData.map((review, index) => {
+                      const avatarImg = getImageById(review.avatarId);
+                      return (
+                      <CarouselItem key={review.id} className="md:basis-1/2 lg:basis-1/2">
+                        <div className="p-2 h-full">
+                          <Card className="h-full flex flex-col justify-between group">
+                            <CardContent className="p-6 relative">
+                              {isAdmin && (
+                                  <Button 
+                                    variant="ghost" 
+                                    size="icon" 
+                                    className="absolute top-2 right-2 h-7 w-7 opacity-0 group-hover:opacity-100"
+                                    onClick={() => setReviewToDelete(review)}
+                                  >
+                                    <Trash2 className="h-4 w-4 text-destructive" />
+                                  </Button>
+                              )}
+                              <div className="flex items-center mb-4">
+                                <Avatar className="h-12 w-12 mr-4">
+                                  {avatarImg && <ImageWithFallback src={avatarImg.imageUrl} alt={review.name} data-ai-hint={avatarImg.imageHint} fill sizes="48px" />}
+                                  <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
+                                </Avatar>
+                                <div>
+                                  <CardTitle className="text-lg">{review.name}</CardTitle>
+                                  <div className="flex items-center">
+                                    {Array.from({ length: 5 }).map((_, i) => (
+                                      <Star
+                                        key={i}
+                                        className={`h-4 w-4 ${
+                                          i < review.rating
+                                            ? 'text-accent fill-accent'
+                                            : 'text-muted-foreground/50'
+                                        }`}
+                                      />
+                                    ))}
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                            <p className="text-muted-foreground italic">"{review.review}"</p>
-                          </CardContent>
-                        </Card>
-                      </div>
-                    </CarouselItem>
-                  )})}
-                </CarouselContent>
-                 <CarouselPrevious className="hidden sm:flex" />
-                <CarouselNext className="hidden sm:flex" />
-              </Carousel>
-          </section>
+                              <p className="text-muted-foreground italic">"{review.review}"</p>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </CarouselItem>
+                    )})}
+                  </CarouselContent>
+                  <CarouselPrevious className="hidden sm:flex" />
+                  <CarouselNext className="hidden sm:flex" />
+                </Carousel>
+            </section>
+          )}
         </div>
 
         {/* Sidebar */}

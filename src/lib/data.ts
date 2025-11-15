@@ -634,7 +634,7 @@ export const vendors: Vendor[] = [
     ],
     promotion: 'Free decor consultation'
   }
-];
+].map(v => ({...v, businessName: v.name, vendorName: "Owner Name", category: v.service, contactPerson: "Contact Person", emailId: v.contact, phoneNumber: v.whatsapp, city: v.location, servicesOffered: v.service.split(" "), dateOfRegistration: new Date(), status: 'Approved'  } as Vendor));
 
 export const blogPosts = [
   {
