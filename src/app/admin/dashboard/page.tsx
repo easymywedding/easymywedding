@@ -32,12 +32,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { MoreHorizontal, Users, Building, PenSquare } from 'lucide-react';
+import { MoreHorizontal, Users, Building, PenSquare, Eye } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 
 export default function AdminDashboardPage() {
   const { user, isUserLoading } = useUser();
@@ -51,7 +51,6 @@ export default function AdminDashboardPage() {
   const [selectedVendor, setSelectedVendor] = useState<Vendor | null>(null);
   const [actionType, setActionType] = useState<'delete' | null>(null);
 
-  // Defer query creation until we know the user is an admin
   const vendorsQuery = useMemoFirebase(
     () => (firestore && isAdmin ? collection(firestore, 'vendors') : null),
     [firestore, isAdmin]
@@ -70,21 +69,18 @@ export default function AdminDashboardPage() {
             console.error("Error checking admin status: ", e);
             setIsAdmin(false);
         }
-      } else {
+      } else if (!isUserLoading) {
         setIsAdmin(false);
       }
       setIsCheckingAdmin(false);
     }
-
-    if (!isUserLoading) {
-      checkAdminStatus();
-    }
+    checkAdminStatus();
   }, [user, isUserLoading, firestore]);
   
   useEffect(() => {
-      if (!isUserLoading && !user) {
-          router.push('/login?redirect=/admin/dashboard');
-      }
+    if (!isUserLoading && !user) {
+        router.push('/login?redirect=/admin/dashboard');
+    }
   }, [isUserLoading, user, router]);
 
   const makeAdmin = async () => {
@@ -106,7 +102,7 @@ export default function AdminDashboardPage() {
         toast({
           variant: 'destructive',
           title: 'Error',
-          description: 'Could not grant admin privileges.',
+          description: 'Could not grant admin privileges. Please check Firestore rules.',
         });
       }
     }
@@ -139,8 +135,6 @@ export default function AdminDashboardPage() {
     const vendorDocRef = doc(firestore, 'vendors', vendorId);
     try {
         await deleteDoc(vendorDocRef);
-        // Note: You might also want to delete the associated user from Firebase Auth
-        // and any images from Firebase Storage, which is a more advanced operation.
         toast({
             title: "Vendor Deleted",
             description: "The vendor has been permanently removed.",
@@ -204,7 +198,6 @@ export default function AdminDashboardPage() {
   }
 
   if (!user) {
-    // router is handled in useEffect
     return null;
   }
 
@@ -229,133 +222,154 @@ export default function AdminDashboardPage() {
   return (
     <>
     <div className="min-h-screen bg-muted/40">
-        <aside className="fixed inset-y-0 left-0 z-10 hidden w-60 flex-col border-r bg-background sm:flex">
-            <div className="flex h-16 items-center gap-2 border-b px-6">
-                <Link href="/admin/dashboard" className='font-bold text-lg'>Admin Panel</Link>
+        <main className="flex-1 p-4 sm:px-6 sm:py-12">
+             <div className="mb-8">
+                <h1 className="font-headline text-4xl md:text-5xl font-bold">
+                Admin Dashboard
+                </h1>
+                <p className="text-muted-foreground mt-2">Manage your platform content and users.</p>
             </div>
-            <nav className="flex-1 overflow-y-auto p-4">
-                <ul className="space-y-2">
-                    <li>
-                        <Link href="/admin/dashboard" className="flex items-center gap-3 rounded-lg bg-muted px-3 py-2 text-primary transition-all hover:text-primary">
-                            <Building className="h-4 w-4" />
-                            Vendor Management
-                        </Link>
-                    </li>
-                     <li>
-                        <Link href="/admin/clients" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
-                            <Users className="h-4 w-4" />
-                            Client Management
-                        </Link>
-                    </li>
-                     <li>
-                        <Link href="/admin/blog" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
-                            <PenSquare className="h-4 w-4" />
-                            Blog Management
-                        </Link>
-                    </li>
-                </ul>
-            </nav>
-        </aside>
-        <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-64">
-            <main className="flex-1 p-4 sm:px-6 sm:py-0">
-                 <div className="mb-8">
-                    <h1 className="font-headline text-4xl md:text-5xl font-bold">
-                    Vendor Management
-                    </h1>
-                    <p className="text-muted-foreground mt-2">Approve, edit, and manage all vendors.</p>
-                </div>
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Vendor List</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                    <div className="rounded-md border">
-                        <Table>
-                        <TableHeader>
-                            <TableRow>
-                            <TableHead>Business Name</TableHead>
-                            <TableHead>Category</TableHead>
-                            <TableHead>Contact Person</TableHead>
-                            <TableHead>City</TableHead>
-                            <TableHead>Status</TableHead>
-                            <TableHead>
-                                <span className="sr-only">Actions</span>
-                            </TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {isVendorsLoading ? (
-                                [...Array(5)].map((_, i) => (
-                                <TableRow key={i}>
-                                    <TableCell colSpan={6}><Skeleton className="h-8 w-full" /></TableCell>
-                                </TableRow>
-                                ))
-                            ) : vendors && vendors.length > 0 ? (
-                            vendors.map((vendor) => (
-                                <TableRow key={vendor.id}>
-                                <TableCell className="font-medium">{vendor.businessName}</TableCell>
-                                <TableCell>{vendor.category}</TableCell>
-                                <TableCell>{vendor.contactPerson}</TableCell>
-                                <TableCell>{vendor.city}</TableCell>
-                                <TableCell>
-                                    <Badge variant={getStatusVariant(vendor.status)}>
-                                    {vendor.status}
-                                    </Badge>
-                                </TableCell>
-                                <TableCell>
-                                    <DropdownMenu>
-                                    <DropdownMenuTrigger asChild>
-                                        <Button aria-haspopup="true" size="icon" variant="ghost">
-                                        <MoreHorizontal className="h-4 w-4" />
-                                        <span className="sr-only">Toggle menu</span>
-                                        </Button>
-                                    </DropdownMenuTrigger>
-                                    <DropdownMenuContent align="end">
-                                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                        <DropdownMenuItem
-                                        onClick={() => handleStatusChange(vendor.id, 'Approved')}
-                                        >
-                                        Approve
-                                        </DropdownMenuItem>
-                                        <DropdownMenuItem
-                                        onClick={() => handleStatusChange(vendor.id, 'Rejected')}
-                                        >
-                                        Reject
-                                        </DropdownMenuItem>
-                                        <DropdownMenuItem
-                                        onClick={() => handleStatusChange(vendor.id, 'Suspended')}
-                                        >
-                                        Suspend
-                                        </DropdownMenuItem>
-                                        <DropdownMenuSeparator />
-                                        <DropdownMenuItem asChild>
-                                        <Link href={`/admin/vendors/${vendor.id}/edit`}>Edit Profile</Link>
-                                        </DropdownMenuItem>
-                                        <DropdownMenuItem
-                                            className="text-destructive"
-                                            onSelect={() => openConfirmationDialog(vendor, 'delete')}
-                                        >
-                                            Delete
-                                        </DropdownMenuItem>
-                                    </DropdownMenuContent>
-                                    </DropdownMenu>
-                                </TableCell>
-                                </TableRow>
-                            ))
-                            ) : (
-                            <TableRow>
-                                <TableCell colSpan={6} className="h-24 text-center">
-                                No vendors found.
-                                </TableCell>
-                            </TableRow>
-                            )}
-                        </TableBody>
-                        </Table>
-                    </div>
-                    </CardContent>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <Card className="hover:bg-muted/50 transition-colors">
+                    <Link href="/admin/dashboard">
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">Vendor Management</CardTitle>
+                            <Building className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">{(vendors || []).length} Vendors</div>
+                            <p className="text-xs text-muted-foreground">Approve, edit, and manage vendors</p>
+                        </CardContent>
+                    </Link>
                 </Card>
-            </main>
-        </div>
+                <Card className="hover:bg-muted/50 transition-colors">
+                    <Link href="/admin/clients">
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">Client Management</CardTitle>
+                            <Users className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                           <div className="text-2xl font-bold">-</div>
+                            <p className="text-xs text-muted-foreground">View and manage customer accounts</p>
+                        </CardContent>
+                    </Link>
+                </Card>
+                 <Card className="hover:bg-muted/50 transition-colors">
+                    <Link href="/admin/blog">
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">Blog Management</CardTitle>
+                            <PenSquare className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">-</div>
+                            <p className="text-xs text-muted-foreground">Create, edit, and manage posts</p>
+                        </CardContent>
+                    </Link>
+                </Card>
+            </div>
+
+
+            <Card>
+                <CardHeader>
+                    <CardTitle>Vendor List</CardTitle>
+                    <CardDescription>A list of all vendors in the system.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                <div className="rounded-md border">
+                    <Table>
+                    <TableHeader>
+                        <TableRow>
+                        <TableHead>Business Name</TableHead>
+                        <TableHead>Category</TableHead>
+                        <TableHead>Contact Person</TableHead>
+                        <TableHead>City</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead>
+                            <span className="sr-only">Actions</span>
+                        </TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {isVendorsLoading ? (
+                            [...Array(5)].map((_, i) => (
+                            <TableRow key={i}>
+                                <TableCell colSpan={6}><Skeleton className="h-8 w-full" /></TableCell>
+                            </TableRow>
+                            ))
+                        ) : vendors && vendors.length > 0 ? (
+                        vendors.map((vendor) => (
+                            <TableRow key={vendor.id}>
+                            <TableCell className="font-medium">{vendor.businessName}</TableCell>
+                            <TableCell>{vendor.category}</TableCell>
+                            <TableCell>{vendor.contactPerson}</TableCell>
+                            <TableCell>{vendor.city}</TableCell>
+                            <TableCell>
+                                <Badge variant={getStatusVariant(vendor.status)}>
+                                {vendor.status}
+                                </Badge>
+                            </TableCell>
+                            <TableCell>
+                                <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button aria-haspopup="true" size="icon" variant="ghost">
+                                    <MoreHorizontal className="h-4 w-4" />
+                                    <span className="sr-only">Toggle menu</span>
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                    <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                    <DropdownMenuItem asChild>
+                                      <Link href={`/vendors/${vendor.categorySlug}/${vendor.id}`} target="_blank">
+                                        <Eye className="mr-2 h-4 w-4" /> View Profile
+                                      </Link>
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem asChild>
+                                      <Link href={`/admin/vendors/${vendor.id}/edit`}>
+                                        <PenSquare className="mr-2 h-4 w-4" /> Edit Profile
+                                      </Link>
+                                    </DropdownMenuItem>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem
+                                    onClick={() => handleStatusChange(vendor.id, 'Approved')}
+                                    >
+                                    Approve
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem
+                                    onClick={() => handleStatusChange(vendor.id, 'Rejected')}
+                                    >
+                                    Reject
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem
+                                    onClick={() => handleStatusChange(vendor.id, 'Suspended')}
+                                    >
+                                    Suspend
+                                    </DropdownMenuItem>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem
+                                        className="text-destructive"
+                                        onSelect={() => openConfirmationDialog(vendor, 'delete')}
+                                    >
+                                        Delete
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                                </DropdownMenu>
+                            </TableCell>
+                            </TableRow>
+                        ))
+                        ) : (
+                        <TableRow>
+                            <TableCell colSpan={6} className="h-24 text-center">
+                            No vendors found.
+                            </TableCell>
+                        </TableRow>
+                        )}
+                    </TableBody>
+                    </Table>
+                </div>
+                </CardContent>
+            </Card>
+        </main>
     </div>
     <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
         <AlertDialogContent>
