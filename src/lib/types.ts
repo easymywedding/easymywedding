@@ -1,5 +1,6 @@
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -78,6 +79,17 @@ export interface Vendor {
   reviewsData?: Review[];
   promotion?: string;
   allowsMultipleBookings?: boolean;
+}
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  author: string;
+  date: string; // ISO string
+  imageId: string;
+  excerpt: string;
+  category: string;
+  content: string;
 }
 
 
