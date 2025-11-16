@@ -51,13 +51,6 @@ export default function AdminDashboardPage() {
   const [selectedVendor, setSelectedVendor] = useState<Vendor | null>(null);
   const [actionType, setActionType] = useState<'delete' | null>(null);
 
-  const vendorsQuery = useMemoFirebase(
-    () => (firestore && isAdmin ? collection(firestore, 'vendors') : null),
-    [firestore, isAdmin]
-  );
-  
-  const { data: vendors, isLoading: isVendorsLoading } = useCollection<Vendor>(vendorsQuery);
-
   useEffect(() => {
     async function checkAdminStatus() {
       if (user && firestore) {
@@ -68,20 +61,29 @@ export default function AdminDashboardPage() {
         } catch (e) {
             console.error("Error checking admin status: ", e);
             setIsAdmin(false);
+        } finally {
+            setIsCheckingAdmin(false);
         }
       } else if (!isUserLoading) {
         setIsAdmin(false);
+        setIsCheckingAdmin(false);
       }
-      setIsCheckingAdmin(false);
     }
     checkAdminStatus();
   }, [user, isUserLoading, firestore]);
   
+  const vendorsQuery = useMemoFirebase(
+    () => (firestore && isAdmin ? collection(firestore, 'vendors') : null),
+    [firestore, isAdmin]
+  );
+  
+  const { data: vendors, isLoading: isVendorsLoading } = useCollection<Vendor>(vendorsQuery);
+
   useEffect(() => {
-    if (!isUserLoading && !user) {
+    if (!isUserLoading && !isCheckingAdmin && !user) {
         router.push('/login?redirect=/admin/dashboard');
     }
-  }, [isUserLoading, user, router]);
+  }, [isUserLoading, isCheckingAdmin, user, router]);
 
   const makeAdmin = async () => {
     if (user && firestore) {
@@ -185,7 +187,7 @@ export default function AdminDashboardPage() {
 
   if (isUserLoading || isCheckingAdmin) {
     return (
-      <div className="container py-12">
+      <div className="container py-12 pt-24">
         <Skeleton className="h-8 w-1/4 mb-4" />
         <Skeleton className="h-4 w-1/2 mb-8" />
         <div className="space-y-4">
@@ -203,7 +205,7 @@ export default function AdminDashboardPage() {
 
   if (!isAdmin) {
     return (
-      <div className="container py-16 text-center">
+      <div className="container py-16 text-center pt-24">
         <h1 className="font-headline text-4xl font-bold text-destructive">
           Access Denied
         </h1>
@@ -222,7 +224,7 @@ export default function AdminDashboardPage() {
   return (
     <>
     <div className="min-h-screen bg-muted/40 pt-10">
-        <main className="flex-1 p-4 sm:px-6 sm:py-12">
+        <main className="flex-1 p-4 sm:px-6 sm:py-12 mt-16">
              <div className="mb-8">
                 <h1 className="font-headline text-4xl md:text-5xl font-bold">
                 Admin Dashboard
@@ -292,6 +294,7 @@ export default function AdminDashboardPage() {
                     <Table>
                     <TableHeader>
                         <TableRow>
+                        <TableHead>Reg. No.</TableHead>
                         <TableHead>Business Name</TableHead>
                         <TableHead>Category</TableHead>
                         <TableHead>Contact Person</TableHead>
@@ -306,12 +309,13 @@ export default function AdminDashboardPage() {
                         {isVendorsLoading ? (
                             [...Array(5)].map((_, i) => (
                             <TableRow key={i}>
-                                <TableCell colSpan={6}><Skeleton className="h-8 w-full" /></TableCell>
+                                <TableCell colSpan={7}><Skeleton className="h-8 w-full" /></TableCell>
                             </TableRow>
                             ))
                         ) : vendors && vendors.length > 0 ? (
                         vendors.map((vendor) => (
                             <TableRow key={vendor.id}>
+                            <TableCell className="font-mono text-xs">{vendor.registrationNumber || 'N/A'}</TableCell>
                             <TableCell className="font-medium">{vendor.businessName}</TableCell>
                             <TableCell>{vendor.category}</TableCell>
                             <TableCell>{vendor.contactPerson}</TableCell>
@@ -371,7 +375,7 @@ export default function AdminDashboardPage() {
                         ))
                         ) : (
                         <TableRow>
-                            <TableCell colSpan={6} className="h-24 text-center">
+                            <TableCell colSpan={7} className="h-24 text-center">
                             No vendors found.
                             </TableCell>
                         </TableRow>

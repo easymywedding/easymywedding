@@ -1,6 +1,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -41,6 +42,7 @@ export interface VendorAvailability {
 
 export interface Vendor {
   id: string;
+  registrationNumber?: string;
   vendorName: string;
   businessName: string;
   category: string;

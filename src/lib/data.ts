@@ -167,6 +167,7 @@ export const vendors: Vendor[] = [
   // Photographers
   {
     id: 'vendor-photographers-1',
+    registrationNumber: 'PHOTO-001',
     name: 'Pixel Perfect Snaps',
     service: 'Photography',
     categorySlug: 'photographers',
@@ -204,6 +205,7 @@ export const vendors: Vendor[] = [
   },
   {
     id: 'vendor-photographers-2',
+    registrationNumber: 'PHOTO-002',
     name: 'Lens Queen',
     service: 'Photography',
     categorySlug: 'photographers',
@@ -229,6 +231,7 @@ export const vendors: Vendor[] = [
   },
   {
     id: 'vendor-photographers-3',
+    registrationNumber: 'PHOTO-003',
     name: 'Eternal Frames',
     service: 'Photography & Videography',
     categorySlug: 'photographers',
@@ -262,6 +265,7 @@ export const vendors: Vendor[] = [
    // Caterers
   {
     id: 'vendor-caterers-1',
+    registrationNumber: 'CATER-001',
     name: 'Taste of Tradition',
     service: 'Catering',
     categorySlug: 'catering',
@@ -297,6 +301,7 @@ export const vendors: Vendor[] = [
   },
   {
     id: 'vendor-caterers-2',
+    registrationNumber: 'CATER-002',
     name: 'Kochi Kitchen Stories',
     service: 'Catering',
     categorySlug: 'catering',
@@ -328,6 +333,7 @@ export const vendors: Vendor[] = [
   },
   {
     id: 'vendor-caterers-3',
+    registrationNumber: 'CATER-003',
     name: 'Malabar Culinary Co.',
     service: 'Catering',
     categorySlug: 'catering',
@@ -359,6 +365,7 @@ export const vendors: Vendor[] = [
   // Venues
   {
     id: 'vendor-venues-1',
+    registrationNumber: 'VENUE-001',
     name: 'Backwater Ripples',
     service: 'Venue',
     categorySlug: 'venues',
@@ -394,6 +401,7 @@ export const vendors: Vendor[] = [
   },
   {
     id: 'vendor-venues-2',
+    registrationNumber: 'VENUE-002',
     name: 'Le Méridien Kochi',
     service: 'Venue',
     categorySlug: 'venues',
@@ -425,6 +433,7 @@ export const vendors: Vendor[] = [
   },
   {
     id: 'vendor-venues-3',
+    registrationNumber: 'VENUE-003',
     name: 'The Raviz Kovalam',
     service: 'Venue',
     categorySlug: 'venues',
@@ -456,6 +465,7 @@ export const vendors: Vendor[] = [
   // Makeup Artists
   {
     id: 'vendor-makeup-1',
+    registrationNumber: 'MUA-001',
     name: 'Glamour by Geetha',
     service: 'Makeup Artist',
     categorySlug: 'makeup',
@@ -491,6 +501,7 @@ export const vendors: Vendor[] = [
   },
   {
     id: 'vendor-makeup-2',
+    registrationNumber: 'MUA-002',
     name: 'Faces by Remya',
     service: 'Makeup Artist',
     categorySlug: 'makeup',
@@ -522,6 +533,7 @@ export const vendors: Vendor[] = [
   },
   {
     id: 'vendor-makeup-3',
+    registrationNumber: 'MUA-003',
     name: 'Unni\'s Makeover Studio',
     service: 'Makeup Artist',
     categorySlug: 'makeup',
@@ -554,6 +566,7 @@ export const vendors: Vendor[] = [
   // Planners
   {
     id: 'vendor-planners-1',
+    registrationNumber: 'PLAN-001',
     name: 'EventMakers Kochi',
     service: 'Wedding Planner',
     categorySlug: 'planners',
@@ -581,6 +594,7 @@ export const vendors: Vendor[] = [
   },
   {
     id: 'vendor-planners-2',
+    registrationNumber: 'PLAN-002',
     name: 'Dream-a-Day',
     service: 'Wedding Planner',
     categorySlug: 'planners',
@@ -608,6 +622,7 @@ export const vendors: Vendor[] = [
   },
   {
     id: 'vendor-planners-3',
+    registrationNumber: 'PLAN-003',
     name: 'Celebrate In Style',
     service: 'Wedding Planner',
     categorySlug: 'planners',
