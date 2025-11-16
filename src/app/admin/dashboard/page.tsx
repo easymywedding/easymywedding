@@ -65,7 +65,6 @@ export default function AdminDashboardPage() {
             setIsCheckingAdmin(false);
         }
       } else if (!isUserLoading) {
-        setIsAdmin(false);
         setIsCheckingAdmin(false);
       }
     }
@@ -298,6 +297,8 @@ export default function AdminDashboardPage() {
                         <TableHead>Business Name</TableHead>
                         <TableHead>Category</TableHead>
                         <TableHead>Contact Person</TableHead>
+                        <TableHead>Email</TableHead>
+                        <TableHead>Phone</TableHead>
                         <TableHead>City</TableHead>
                         <TableHead>Status</TableHead>
                         <TableHead>
@@ -309,7 +310,7 @@ export default function AdminDashboardPage() {
                         {isVendorsLoading ? (
                             [...Array(5)].map((_, i) => (
                             <TableRow key={i}>
-                                <TableCell colSpan={7}><Skeleton className="h-8 w-full" /></TableCell>
+                                <TableCell colSpan={9}><Skeleton className="h-8 w-full" /></TableCell>
                             </TableRow>
                             ))
                         ) : vendors && vendors.length > 0 ? (
@@ -319,6 +320,8 @@ export default function AdminDashboardPage() {
                             <TableCell className="font-medium">{vendor.businessName}</TableCell>
                             <TableCell>{vendor.category}</TableCell>
                             <TableCell>{vendor.contactPerson}</TableCell>
+                            <TableCell>{vendor.emailId}</TableCell>
+                            <TableCell>{vendor.phoneNumber}</TableCell>
                             <TableCell>{vendor.city}</TableCell>
                             <TableCell>
                                 <Badge variant={getStatusVariant(vendor.status)}>
@@ -375,7 +378,7 @@ export default function AdminDashboardPage() {
                         ))
                         ) : (
                         <TableRow>
-                            <TableCell colSpan={7} className="h-24 text-center">
+                            <TableCell colSpan={9} className="h-24 text-center">
                             No vendors found.
                             </TableCell>
                         </TableRow>
