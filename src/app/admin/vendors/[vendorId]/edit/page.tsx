@@ -68,7 +68,7 @@ export default function EditVendorPage() {
         ...vendorData,
         servicesOffered: Array.isArray(vendorData.servicesOffered) 
           ? vendorData.servicesOffered.join(', ') 
-          : vendorData.servicesOffered,
+          : '',
       });
     }
   }, [vendorData, form]);
@@ -76,9 +76,13 @@ export default function EditVendorPage() {
   async function onSubmit(values: EditVendorFormValues) {
     if (!vendorDocRef) return;
     try {
+      const selectedCategory = vendorCategories.find(cat => cat.name === values.category);
+
       const dataToUpdate = {
         ...values,
         servicesOffered: values.servicesOffered.split(',').map(s => s.trim()),
+        service: values.category, // also update the `service` field
+        categorySlug: selectedCategory?.slug, // also update the `categorySlug`
       };
       await updateDoc(vendorDocRef, dataToUpdate);
       toast({
