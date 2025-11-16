@@ -32,12 +32,14 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { MoreHorizontal, Users, Building, PenSquare, Eye, Image } from 'lucide-react';
+import { MoreHorizontal, Users, Building, PenSquare, Eye, Image, Download } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 export default function AdminDashboardPage() {
   const { user, isUserLoading } = useUser();
@@ -183,6 +185,46 @@ export default function AdminDashboardPage() {
         return 'outline';
     }
   };
+  
+  const handleDownloadPdf = () => {
+    if (!vendors) {
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: "No vendor data available to download.",
+        });
+        return;
+    }
+    
+    const doc = new jsPDF();
+    
+    doc.setFontSize(22);
+    doc.text("Vendor Summary", 14, 20);
+    doc.setFontSize(11);
+    doc.setTextColor(100);
+    doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 14, 26);
+
+    const tableColumns = ["Reg. No.", "Business Name", "Category", "Contact Person", "Phone", "Email", "Address"];
+    const tableRows = vendors.map(vendor => [
+      vendor.registrationNumber || 'N/A',
+      vendor.businessName,
+      vendor.category,
+      vendor.contactPerson,
+      vendor.phoneNumber,
+      vendor.emailId,
+      vendor.city
+    ]);
+
+    autoTable(doc, {
+        head: [tableColumns],
+        body: tableRows,
+        startY: 35,
+        theme: 'striped',
+        headStyles: { fillColor: [34, 34, 34] },
+    });
+
+    doc.save('vendor_summary.pdf');
+  };
 
   if (isUserLoading || isCheckingAdmin) {
     return (
@@ -224,11 +266,16 @@ export default function AdminDashboardPage() {
     <>
     <div className="min-h-screen bg-muted/40 pt-10">
         <main className="flex-1 p-4 sm:px-6 sm:py-12 mt-16">
-             <div className="mb-8">
-                <h1 className="font-headline text-4xl md:text-5xl font-bold">
-                Admin Dashboard
-                </h1>
-                <p className="text-muted-foreground mt-2">Manage your platform content and users.</p>
+             <div className="flex items-center justify-between mb-8">
+                <div>
+                  <h1 className="font-headline text-4xl md:text-5xl font-bold">
+                  Admin Dashboard
+                  </h1>
+                  <p className="text-muted-foreground mt-2">Manage your platform content and users.</p>
+                </div>
+                 <Button onClick={handleDownloadPdf}>
+                    <Download className="mr-2 h-4 w-4" /> Download PDF
+                </Button>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
@@ -413,3 +460,5 @@ export default function AdminDashboardPage() {
     </>
   );
 }
+
+    
