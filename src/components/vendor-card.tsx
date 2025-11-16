@@ -11,7 +11,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import type { Vendor } from '@/lib/types';
-import { getImageById } from '@/lib/placeholder-images';
 import Link from 'next/link';
 
 interface VendorCardProps {
@@ -19,21 +18,19 @@ interface VendorCardProps {
 }
 
 export function VendorCard({ vendor }: VendorCardProps) {
-  const vendorImage = getImageById(vendor.imageId);
 
   return (
     <Link href={`/vendors/${vendor.categorySlug}/${vendor.id}`} className="group">
       <Card className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-2xl h-full">
         <CardHeader className="p-0 relative">
           <div className="overflow-hidden rounded-t-lg">
-            {vendorImage && (
+            {vendor.businessLogo && (
               <ImageWithFallback
-                src={vendorImage.imageUrl}
-                alt={vendorImage.description}
+                src={vendor.businessLogo.url}
+                alt={vendor.name || 'Vendor'}
                 width={400}
                 height={300}
                 className="object-cover w-full h-56 transition-transform duration-300 group-hover:scale-105"
-                data-ai-hint={vendorImage.imageHint}
               />
             )}
           </div>

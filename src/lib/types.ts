@@ -2,6 +2,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -40,6 +41,12 @@ export interface VendorAvailability {
     status: AvailabilityStatus;
 }
 
+export interface VendorImage {
+  url: string;
+  status: 'pending' | 'approved' | 'rejected';
+}
+
+
 export interface Vendor {
   id: string;
   registrationNumber?: string;
@@ -53,8 +60,8 @@ export interface Vendor {
   servicesOffered: string[];
   priceRange: string;
   description: string;
-  businessLogoUrl: string;
-  galleryImageUrls: string[];
+  businessLogo: VendorImage | null;
+  galleryImages: VendorImage[];
   websiteUrl: string;
   socialMediaLinks?: string[];
   dateOfRegistration: any; // serverTimestamp

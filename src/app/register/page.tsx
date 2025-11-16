@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -41,6 +42,7 @@ import { useRouter } from 'next/navigation';
 import { vendorCategories } from '@/lib/data';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { FirebaseError } from 'firebase/app';
+import type { VendorImage } from '@/lib/types';
 
 const passwordSchema = z
   .string()
@@ -341,8 +343,8 @@ export default function RegisterPage() {
             priceRange: finalData.priceRange,
             description: finalData.description,
             websiteUrl: finalData.websiteUrl || '',
-            businessLogoUrl: '', // Placeholder
-            galleryImageUrls: [], // Placeholder
+            businessLogo: null,
+            galleryImages: [],
             dateOfRegistration: serverTimestamp(),
             status: 'Pending',
         };

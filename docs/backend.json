@@ -55,16 +55,25 @@
           "type": "string",
           "description": "A description/bio of the vendor."
         },
-        "businessLogoUrl": {
-          "type": "string",
-          "description": "URL of the business logo.",
-          "format": "uri"
+        "businessLogo": {
+          "type": "object",
+          "description": "URL and status of the business logo.",
+          "properties": {
+            "url": { "type": "string", "format": "uri" },
+            "status": { "type": "string", "enum": ["pending", "approved", "rejected"] }
+          },
+          "required": ["url", "status"]
         },
-        "galleryImageUrls": {
+        "galleryImages": {
           "type": "array",
           "description": "Array of URLs for the gallery images.",
           "items": {
-            "type": "string"
+            "type": "object",
+            "properties": {
+              "url": { "type": "string", "format": "uri" },
+              "status": { "type": "string", "enum": ["pending", "approved", "rejected"] }
+            },
+            "required": ["url", "status"]
           }
         },
         "websiteUrl": {
@@ -101,8 +110,8 @@
         "servicesOffered",
         "priceRange",
         "description",
-        "businessLogoUrl",
-        "galleryImageUrls",
+        "businessLogo",
+        "galleryImages",
         "dateOfRegistration",
         "status"
       ]

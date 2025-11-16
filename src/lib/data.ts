@@ -1,6 +1,6 @@
 
 'use client';
-import type { Vendor, ChecklistCategory, VendorAvailability, BlogPost } from '@/lib/types';
+import type { Vendor, ChecklistCategory, VendorAvailability, BlogPost, VendorImage } from '@/lib/types';
 import {
   Building,
   Users,
@@ -24,6 +24,7 @@ import {
   Globe,
 } from 'lucide-react';
 import { HeartHandshake } from '@/components/icons/heart-handshake-icon';
+import { getImageById } from './placeholder-images';
 
 export const initialChecklist: ChecklistCategory[] = [
   {
@@ -163,7 +164,27 @@ export const weddingThemes = [
 const today = new Date();
 const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, 1);
 
-const tempVendors: Omit<Vendor, 'registrationNumber'>[] = [
+const convertImageIdsToVendorImages = (imageIds: string[]): VendorImage[] => {
+    return imageIds.map(id => {
+        const image = getImageById(id);
+        return {
+            url: image?.imageUrl || '',
+            status: 'approved'
+        };
+    }).filter(image => image.url);
+};
+
+const createBusinessLogo = (imageId: string | undefined): VendorImage | null => {
+    if (!imageId) return null;
+    const image = getImageById(imageId);
+    if (!image) return null;
+    return {
+        url: image.imageUrl,
+        status: 'approved'
+    };
+};
+
+const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'galleryImages'>[] = [
   // Photographers
   {
     id: 'vendor-photographers-1',
@@ -658,8 +679,11 @@ export const vendors: Vendor[] = tempVendors.map(vendor => {
   
   const registrationNumber = `${prefix}-${String(categoryCounters[prefix]).padStart(3, '0')}`;
   
+  // @ts-ignore
+  const { galleryImageIds, ...rest } = vendor;
+
   return {
-    ...vendor,
+    ...rest,
     registrationNumber,
     businessName: vendor.name,
     vendorName: "Owner Name",
@@ -669,8 +693,11 @@ export const vendors: Vendor[] = tempVendors.map(vendor => {
     phoneNumber: vendor.whatsapp,
     city: vendor.location,
     servicesOffered: vendor.service.split(" "),
+    websiteUrl: '',
     dateOfRegistration: new Date(),
     status: 'Approved',
+    businessLogo: createBusinessLogo(vendor.imageId),
+    galleryImages: convertImageIdsToVendorImages(galleryImageIds || []),
   } as Vendor;
 });
 
@@ -1048,6 +1075,6 @@ export const vendorCategories = [
   { name: 'Honeymoon', icon: Plane, slug: 'honeymoon' },
   // Hidden categories for rental slugs
   { name: 'Rental Jewellery', icon: Gem, slug: 'rental-jewellery', hidden: true },
-  { name: 'Rental Bridal Wear', icon: Shirt, slug: 'rental-bridal-wear', hidden: true },
-  { name: 'Rental Groom Wear', icon: PersonStanding, slug: 'rental-groom-wear', hidden: true },
+  { name: "Rental Bridal Wear", icon: Shirt, slug: 'rental-bridal-wear', hidden: true },
+  { name: "Rental Groom Wear", icon: PersonStanding, slug: 'rental-groom-wear', hidden: true },
 ];

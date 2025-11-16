@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -94,7 +95,7 @@ export default function VendorDashboardPage() {
                         <CardDescription>Manage your portfolio images.</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-muted-foreground">You have {vendorData.galleryImageUrls?.length || 0} images in your gallery.</p>
+                        <p className="text-muted-foreground">You have {vendorData.galleryImages?.length || 0} images in your gallery.</p>
                         <Button className="mt-4" disabled>Manage Gallery</Button>
                     </CardContent>
                 </Card>

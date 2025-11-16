@@ -156,7 +156,7 @@ export default function VendorDetailPage() {
   const [visiblePhotos, setVisiblePhotos] = useState(INITIAL_VISIBLE_PHOTOS);
 
   const showMorePhotos = () => {
-    setVisiblePhotos(vendor?.galleryImageIds.length || INITIAL_VISIBLE_PHOTOS);
+    setVisiblePhotos(vendor?.galleryImages.length || INITIAL_VISIBLE_PHOTOS);
   };
 
   const handleReviewSubmit = (reviewData: { rating: number; review: string }) => {
@@ -339,25 +339,20 @@ export default function VendorDetailPage() {
           <section>
             <h2 className="font-headline text-3xl font-bold mb-6">Gallery</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {vendor.galleryImageIds.slice(0, visiblePhotos).map((id, index) => {
-                const img = getImageById(id);
-                return (
+              {vendor.galleryImages.filter(img => img.status === 'approved').slice(0, visiblePhotos).map((image, index) => (
                   <div key={index} className="relative aspect-square overflow-hidden rounded-lg shadow-md">
-                    {img && (
-                      <ImageWithFallback
-                        src={img.imageUrl}
+                    <ImageWithFallback
+                        src={image.url}
                         alt={`${vendor.name} gallery image ${index + 1}`}
                         fill
                         className="object-cover transition-transform duration-300 hover:scale-105"
-                        data-ai-hint={img.imageHint}
                         sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                       />
-                    )}
                   </div>
-                );
-              })}
+                )
+              )}
             </div>
-            {visiblePhotos < vendor.galleryImageIds.length && (
+            {visiblePhotos < vendor.galleryImages.filter(img => img.status === 'approved').length && (
                 <div className="mt-8 text-center">
                     <Button onClick={showMorePhotos} variant="outline">View More</Button>
                 </div>
