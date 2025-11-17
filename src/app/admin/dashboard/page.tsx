@@ -32,7 +32,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { MoreHorizontal, Users, Building, PenSquare, Eye, Image, Download } from 'lucide-react';
+import { MoreHorizontal, Users, Building, PenSquare, Eye, Image, Download, FileImage } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -316,14 +316,26 @@ export default function AdminDashboardPage() {
                     </Link>
                 </Card>
                 <Card className="hover:bg-muted/50 transition-colors">
+                    <Link href="/admin/vendors/media">
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">Vendor Media</CardTitle>
+                            <FileImage className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">-</div>
+                            <p className="text-xs text-muted-foreground">Approve vendor images</p>
+                        </CardContent>
+                    </Link>
+                </Card>
+                <Card className="hover:bg-muted/50 transition-colors">
                     <Link href="/admin/media">
                         <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Media Management</CardTitle>
+                            <CardTitle className="text-sm font-medium">Site Media</CardTitle>
                             <Image className="h-4 w-4 text-muted-foreground" />
                         </CardHeader>
                         <CardContent>
                             <div className="text-2xl font-bold">-</div>
-                            <p className="text-xs text-muted-foreground">View and manage site images</p>
+                            <p className="text-xs text-muted-foreground">Manage common site images</p>
                         </CardContent>
                     </Link>
                 </Card>
@@ -460,5 +472,3 @@ export default function AdminDashboardPage() {
     </>
   );
 }
-
-    
