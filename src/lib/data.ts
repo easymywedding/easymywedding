@@ -55,6 +55,8 @@ export const initialChecklist: ChecklistCategory[] = [
       { id: '39', text: 'Plan pre-wedding photoshoot', completed: false },
       { id: '40', text: 'Plan prewedding photoshoot location & Theme', completed: false },
       { id: '41', text: 'Plan prewedding outfit', completed: false },
+      { id: '55', text: 'Chose color palette and brain storm design concept', completed: false },
+      { id: '56', text: 'Plan & prepare for Save the date', completed: false },
     ],
   },
   {
