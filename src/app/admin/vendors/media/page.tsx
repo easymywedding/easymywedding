@@ -11,7 +11,19 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { vendors } from '@/lib/data';
 import type { Vendor, VendorImage } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
-import { Check, X } from 'lucide-react';
+import { Check, X, Trash2 } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+
 
 const getStatusVariant = (status: VendorImage['status']) => {
     switch (status) {
@@ -26,6 +38,8 @@ export default function VendorMediaPage() {
   const { toast } = useToast();
   const [filter, setFilter] = useState('');
   const [vendorList, setVendorList] = useState<Vendor[]>(vendors);
+  
+  const [alertState, setAlertState] = useState<{ isOpen: boolean; vendorId?: string; imageUrl?: string }>({ isOpen: false });
 
   const filteredVendors = vendorList.filter(vendor =>
     vendor.businessName.toLowerCase().includes(filter.toLowerCase())
@@ -53,15 +67,41 @@ export default function VendorMediaPage() {
       });
   };
 
+  const handleImageDelete = (vendorId: string, imageUrl: string) => {
+    setVendorList(prevVendors => prevVendors.map(vendor => {
+        if (vendor.id === vendorId) {
+            const updatedGallery = vendor.galleryImages.filter(image => image.url !== imageUrl);
+            let updatedLogo = vendor.businessLogo;
+            if (vendor.businessLogo && vendor.businessLogo.url === imageUrl) {
+                updatedLogo = null;
+            }
+            return { ...vendor, galleryImages: updatedGallery, businessLogo: updatedLogo };
+        }
+        return vendor;
+    }));
+    toast({
+        title: 'Image Deleted!',
+        description: `The image has been removed from the vendor's profile.`,
+    });
+    setAlertState({ isOpen: false });
+  };
+  
+  const openDeleteConfirmation = (vendorId: string, imageUrl: string) => {
+    setAlertState({ isOpen: true, vendorId, imageUrl });
+  };
+
+
   const allImages = (vendor: Vendor): VendorImage[] => {
       const images: VendorImage[] = [];
+      // Use a unique key for the logo to avoid conflicts with gallery images having the same URL
       if (vendor.businessLogo) {
-          images.push({ ...vendor.businessLogo, url: `${vendor.businessLogo.url}#logo` }); // Add fragment to ensure unique key
+          images.push({ ...vendor.businessLogo, url: `${vendor.businessLogo.url}#logo` }); 
       }
       return [...images, ...vendor.galleryImages];
   }
 
   return (
+    <>
     <div className="min-h-screen bg-muted/40">
       <main className="flex-1 p-4 sm:px-6 sm:py-12">
         <div className="flex items-center justify-between mb-8">
@@ -108,26 +148,37 @@ export default function VendorMediaPage() {
                                 </AccordionTrigger>
                                 <AccordionContent className="p-4">
                                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                        {images.map(image => (
+                                        {images.map(image => {
+                                          const originalUrl = image.url.split('#')[0];
+                                          return (
                                             <Card key={image.url} className="overflow-hidden">
                                                 <div className="relative h-48 w-full">
-                                                  <ImageWithFallback src={image.url.split('#')[0]} alt={vendor.businessName} fill className="object-cover" />
+                                                  <ImageWithFallback src={originalUrl} alt={vendor.businessName} fill className="object-cover" />
                                                   <Badge className={getStatusVariant(image.status) + " absolute top-2 right-2"}>{image.status}</Badge>
                                                 </div>
-                                                <CardFooter className="p-4">
+                                                <CardFooter className="p-4 flex justify-end gap-2">
                                                     {image.status === 'pending' && (
-                                                        <div className="flex w-full justify-end gap-2">
-                                                            <Button size="sm" variant="outline" className="text-destructive" onClick={() => handleStatusChange(vendor.id, image.url.split('#')[0], 'rejected')}>
+                                                        <>
+                                                            <Button size="sm" variant="outline" className="text-destructive" onClick={() => handleStatusChange(vendor.id, originalUrl, 'rejected')}>
                                                                 <X className="mr-2 h-4 w-4" /> Reject
                                                             </Button>
-                                                             <Button size="sm" onClick={() => handleStatusChange(vendor.id, image.url.split('#')[0], 'approved')}>
+                                                             <Button size="sm" onClick={() => handleStatusChange(vendor.id, originalUrl, 'approved')}>
                                                                 <Check className="mr-2 h-4 w-4" /> Approve
                                                             </Button>
-                                                        </div>
+                                                        </>
+                                                    )}
+                                                     {image.status === 'approved' && (
+                                                        <Button 
+                                                            size="sm"
+                                                            variant="destructive"
+                                                            onClick={() => openDeleteConfirmation(vendor.id, originalUrl)}
+                                                        >
+                                                            <Trash2 className="mr-2 h-4 w-4" /> Delete
+                                                        </Button>
                                                     )}
                                                 </CardFooter>
                                             </Card>
-                                        ))}
+                                        )})}
                                     </div>
                                 </AccordionContent>
                              </div>
@@ -143,5 +194,25 @@ export default function VendorMediaPage() {
         </Card>
       </main>
     </div>
+    <AlertDialog open={alertState.isOpen} onOpenChange={(isOpen) => setAlertState({ isOpen })}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently delete the image from the vendor's profile. This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => handleImageDelete(alertState.vendorId!, alertState.imageUrl!)}
+              className={"bg-destructive hover:bg-destructive/90"}
+            >
+              Confirm Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }
