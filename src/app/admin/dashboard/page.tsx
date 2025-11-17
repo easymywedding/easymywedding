@@ -40,6 +40,7 @@ import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { VendorTableToolbar } from '@/components/vendors/vendor-table-toolbar';
 
 export default function AdminDashboardPage() {
   const { user, isUserLoading } = useUser();
@@ -52,6 +53,13 @@ export default function AdminDashboardPage() {
   const [isAlertOpen, setIsAlertOpen] = useState(false);
   const [selectedVendor, setSelectedVendor] = useState<Vendor | null>(null);
   const [actionType, setActionType] = useState<'delete' | null>(null);
+  
+  const [filters, setFilters] = useState({
+    name: '',
+    category: '',
+    city: '',
+    status: '',
+  });
 
   useEffect(() => {
     async function checkAdminStatus() {
@@ -79,6 +87,17 @@ export default function AdminDashboardPage() {
   );
   
   const { data: vendors, isLoading: isVendorsLoading } = useCollection<Vendor>(vendorsQuery);
+
+  const filteredVendors = useMemo(() => {
+    if (!vendors) return [];
+    return vendors.filter(vendor => {
+        const nameMatch = filters.name ? vendor.businessName.toLowerCase().includes(filters.name.toLowerCase()) : true;
+        const categoryMatch = filters.category ? vendor.category === filters.category : true;
+        const cityMatch = filters.city ? vendor.city === filters.city : true;
+        const statusMatch = filters.status ? vendor.status === filters.status : true;
+        return nameMatch && categoryMatch && cityMatch && statusMatch;
+    });
+  }, [vendors, filters]);
 
   useEffect(() => {
     if (!isUserLoading && !isCheckingAdmin && !user) {
@@ -187,7 +206,8 @@ export default function AdminDashboardPage() {
   };
   
   const handleDownloadPdf = () => {
-    if (!vendors) {
+    const dataToExport = filteredVendors.length > 0 ? filteredVendors : vendors;
+    if (!dataToExport || dataToExport.length === 0) {
         toast({
             variant: "destructive",
             title: "Error",
@@ -205,7 +225,7 @@ export default function AdminDashboardPage() {
     doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 14, 26);
 
     const tableColumns = ["Reg. No.", "Business Name", "Category", "Contact Person", "Phone", "Email", "Address"];
-    const tableRows = vendors.map(vendor => [
+    const tableRows = dataToExport.map(vendor => [
       vendor.registrationNumber || 'N/A',
       vendor.businessName,
       vendor.category,
@@ -348,7 +368,8 @@ export default function AdminDashboardPage() {
                     <CardDescription>A list of all vendors in the system.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                <div className="rounded-md border">
+                <VendorTableToolbar filters={filters} onFilterChange={setFilters} />
+                <div className="rounded-md border mt-4">
                     <Table>
                     <TableHeader>
                         <TableRow>
@@ -372,8 +393,8 @@ export default function AdminDashboardPage() {
                                 <TableCell colSpan={9}><Skeleton className="h-8 w-full" /></TableCell>
                             </TableRow>
                             ))
-                        ) : vendors && vendors.length > 0 ? (
-                        vendors.map((vendor) => (
+                        ) : filteredVendors && filteredVendors.length > 0 ? (
+                        filteredVendors.map((vendor) => (
                             <TableRow key={vendor.id}>
                             <TableCell className="font-mono text-xs">{vendor.registrationNumber || 'N/A'}</TableCell>
                             <TableCell className="font-medium">{vendor.businessName}</TableCell>
