@@ -167,9 +167,11 @@ const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, 1);
 const convertImageIdsToVendorImages = (imageIds: string[]): VendorImage[] => {
     return imageIds.map(id => {
         const image = getImageById(id);
+        // Simulate some images as pending
+        const status = (id === 'gallery-photographer-8' || id === 'gallery-photographer-7') ? 'pending' : 'approved';
         return {
             url: image?.imageUrl || '',
-            status: 'approved'
+            status: status,
         };
     }).filter(image => image.url);
 };
@@ -1078,3 +1080,4 @@ export const vendorCategories = [
   { name: "Rental Bridal Wear", icon: Shirt, slug: 'rental-bridal-wear', hidden: true },
   { name: "Rental Groom Wear", icon: PersonStanding, slug: 'rental-groom-wear', hidden: true },
 ];
+
