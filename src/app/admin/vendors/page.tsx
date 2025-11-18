@@ -227,6 +227,14 @@ export default function AdminVendorsPage() {
         return 'outline';
     }
   };
+
+   const getListingTypeVariant = (listingType?: 'Free' | 'Premium' | 'Sponsored') => {
+    switch (listingType) {
+      case 'Sponsored': return 'default';
+      case 'Premium': return 'secondary';
+      default: return 'outline';
+    }
+  }
   
   const handleDownloadPdf = () => {
     const dataToExport = filteredVendors.length > 0 ? filteredVendors : vendors;
@@ -338,7 +346,7 @@ export default function AdminVendorsPage() {
                             </Badge>
                           </TableCell>
                            <TableCell>
-                            <Badge variant={vendor.listingType === 'Sponsored' ? 'default' : vendor.listingType === 'Premium' ? 'secondary' : 'outline'}>
+                            <Badge variant={getListingTypeVariant(vendor.listingType)}>
                               {vendor.listingType || 'Free'}
                             </Badge>
                           </TableCell>
@@ -433,27 +441,32 @@ export default function AdminVendorsPage() {
                                         listings[tier].length > 0 && (
                                             <div key={tier}>
                                                 <h4 className="font-semibold mb-2 flex items-center">
-                                                    <Badge variant={tier === 'Sponsored' ? 'default' : tier === 'Premium' ? 'secondary' : 'outline'} className="mr-2">{tier}</Badge>
+                                                    <Badge variant={getListingTypeVariant(tier)} className="mr-2">{tier}</Badge>
                                                     Vendors
                                                 </h4>
                                                 <div className="border rounded-md">
                                                     <Table>
+                                                        <TableHeader>
+                                                            <TableRow>
+                                                                <TableHead>Vendor Name</TableHead>
+                                                                <TableHead>Status</TableHead>
+                                                                <TableHead>Priority Rank</TableHead>
+                                                                <TableHead className="text-right">Actions</TableHead>
+                                                            </TableRow>
+                                                        </TableHeader>
                                                          <TableBody>
                                                             {listings[tier].map(vendor => (
                                                                 <TableRow key={vendor.id}>
-                                                                    <TableCell className="font-medium w-1/3">{vendor.businessName}</TableCell>
+                                                                    <TableCell className="font-medium">{vendor.businessName}</TableCell>
                                                                     <TableCell><Badge variant={getStatusVariant(vendor.status)}>{vendor.status}</Badge></TableCell>
                                                                     <TableCell>
-                                                                        <div className="flex items-center gap-2">
-                                                                            <span className="text-sm text-muted-foreground">Rank:</span>
-                                                                            <Input 
-                                                                                type="number" 
-                                                                                className="h-8 w-20" 
-                                                                                value={localRanks[vendor.id] ?? vendor.priorityRank ?? ''}
-                                                                                onChange={(e) => handleRankChange(vendor.id, e)}
-                                                                                placeholder="N/A"
-                                                                            />
-                                                                        </div>
+                                                                        <Input 
+                                                                            type="number" 
+                                                                            className="h-8 w-20" 
+                                                                            value={localRanks[vendor.id] ?? vendor.priorityRank ?? ''}
+                                                                            onChange={(e) => handleRankChange(vendor.id, e)}
+                                                                            placeholder="N/A"
+                                                                        />
                                                                     </TableCell>
                                                                     <TableCell className="text-right">
                                                                         <Button variant="outline" size="sm" asChild>
