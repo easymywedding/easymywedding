@@ -23,6 +23,12 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -32,7 +38,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { MoreHorizontal, PenSquare, Eye, Download } from 'lucide-react';
+import { MoreHorizontal, PenSquare, Eye, Download, Users, Mail, Phone } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -41,6 +47,10 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/com
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { VendorTableToolbar } from '@/components/vendors/vendor-table-toolbar';
+
+type GroupedVendors = {
+  [category: string]: Vendor[];
+};
 
 export default function AdminVendorsPage() {
   const { user, isUserLoading } = useUser();
@@ -76,6 +86,18 @@ export default function AdminVendorsPage() {
         return nameMatch && categoryMatch && cityMatch && statusMatch;
     });
   }, [vendors, filters]);
+
+  const vendorsByCategory = useMemo(() => {
+    if (!vendors) return {};
+    return vendors.reduce((acc, vendor) => {
+        const category = vendor.category || 'Uncategorized';
+        if (!acc[category]) {
+            acc[category] = [];
+        }
+        acc[category].push(vendor);
+        return acc;
+    }, {} as GroupedVendors);
+  }, [vendors]);
 
   if (!isUserLoading && !user) {
     router.push('/login?redirect=/admin/vendors');
@@ -174,7 +196,7 @@ export default function AdminVendorsPage() {
     doc.setTextColor(100);
     doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 14, 26);
 
-    const tableColumns = ["Reg. No.", "Business Name", "Category", "Contact Person", "Phone", "Email", "Address"];
+    const tableColumns = ["Reg. No.", "Business Name", "Category", "Contact Person", "Phone", "Email", "City"];
     const tableRows = dataToExport.map(vendor => [
       vendor.registrationNumber || 'N/A',
       vendor.businessName,
@@ -219,8 +241,8 @@ export default function AdminVendorsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Vendor List</CardTitle>
-              <CardDescription>A list of all vendors in the system.</CardDescription>
+              <CardTitle>All Vendors List</CardTitle>
+              <CardDescription>Use the filters to narrow down the list of vendors.</CardDescription>
             </CardHeader>
             <CardContent>
               <VendorTableToolbar filters={filters} onFilterChange={setFilters} />
@@ -228,12 +250,13 @@ export default function AdminVendorsPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Reg. No.</TableHead>
                       <TableHead>Business Name</TableHead>
+                      <TableHead>Contact Person</TableHead>
+                      <TableHead>Contact Info</TableHead>
                       <TableHead>Category</TableHead>
                       <TableHead>City</TableHead>
                       <TableHead>Status</TableHead>
-                      <TableHead>Listing Type</TableHead>
+                      <TableHead>Listing</TableHead>
                       <TableHead>
                         <span className="sr-only">Actions</span>
                       </TableHead>
@@ -243,14 +266,20 @@ export default function AdminVendorsPage() {
                     {isUserLoading || isVendorsLoading ? (
                       [...Array(5)].map((_, i) => (
                         <TableRow key={i}>
-                          <TableCell colSpan={7}><Skeleton className="h-8 w-full" /></TableCell>
+                          <TableCell colSpan={8}><Skeleton className="h-8 w-full" /></TableCell>
                         </TableRow>
                       ))
                     ) : filteredVendors && filteredVendors.length > 0 ? (
                       filteredVendors.map((vendor) => (
                         <TableRow key={vendor.id}>
-                          <TableCell className="font-mono text-xs">{vendor.registrationNumber || 'N/A'}</TableCell>
                           <TableCell className="font-medium">{vendor.businessName}</TableCell>
+                          <TableCell>{vendor.contactPerson}</TableCell>
+                          <TableCell>
+                            <div className="flex flex-col gap-1">
+                                <span className="flex items-center gap-2 text-xs"><Mail className="h-3 w-3"/>{vendor.emailId}</span>
+                                <span className="flex items-center gap-2 text-xs"><Phone className="h-3 w-3"/>{vendor.phoneNumber}</span>
+                            </div>
+                          </TableCell>
                           <TableCell>{vendor.category}</TableCell>
                           <TableCell>{vendor.city}</TableCell>
                           <TableCell>
@@ -313,7 +342,7 @@ export default function AdminVendorsPage() {
                       ))
                     ) : (
                       <TableRow>
-                        <TableCell colSpan={7} className="h-24 text-center">
+                        <TableCell colSpan={8} className="h-24 text-center">
                           No vendors found.
                         </TableCell>
                       </TableRow>
@@ -321,6 +350,59 @@ export default function AdminVendorsPage() {
                   </TableBody>
                 </Table>
               </div>
+            </CardContent>
+          </Card>
+
+          <Card className="mt-8">
+            <CardHeader>
+                <CardTitle>Vendors by Category</CardTitle>
+                <CardDescription>View and manage vendors grouped by their service category.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Accordion type="multiple" className="w-full space-y-4">
+                    {Object.entries(vendorsByCategory).map(([category, categoryVendors]) => (
+                        <AccordionItem value={category} key={category} className="border-b-0">
+                            <div className="border rounded-lg">
+                                <AccordionTrigger className="p-4 hover:no-underline data-[state=open]:border-b">
+                                    <div className="flex justify-between items-center w-full">
+                                        <h3 className="font-headline text-xl">{category}</h3>
+                                        <Badge variant="secondary">{categoryVendors.length} vendors</Badge>
+                                    </div>
+                                </AccordionTrigger>
+                                <AccordionContent className="p-0">
+                                    <div className="border-t">
+                                        <Table>
+                                            <TableHeader>
+                                                <TableRow>
+                                                    <TableHead>Business Name</TableHead>
+                                                    <TableHead>City</TableHead>
+                                                    <TableHead>Status</TableHead>
+                                                    <TableHead>Listing</TableHead>
+                                                    <TableHead className="text-right">Actions</TableHead>
+                                                </TableRow>
+                                            </TableHeader>
+                                            <TableBody>
+                                                {categoryVendors.map(vendor => (
+                                                    <TableRow key={vendor.id}>
+                                                        <TableCell className="font-medium">{vendor.businessName}</TableCell>
+                                                        <TableCell>{vendor.city}</TableCell>
+                                                        <TableCell><Badge variant={getStatusVariant(vendor.status)}>{vendor.status}</Badge></TableCell>
+                                                        <TableCell><Badge variant={vendor.listingType === 'Sponsored' ? 'default' : vendor.listingType === 'Premium' ? 'secondary' : 'outline'}>{vendor.listingType || 'Free'}</Badge></TableCell>
+                                                        <TableCell className="text-right">
+                                                            <Button variant="outline" size="sm" asChild>
+                                                                <Link href={`/admin/vendors/${vendor.id}/edit`}>Manage</Link>
+                                                            </Button>
+                                                        </TableCell>
+                                                    </TableRow>
+                                                ))}
+                                            </TableBody>
+                                        </Table>
+                                    </div>
+                                </AccordionContent>
+                            </div>
+                        </AccordionItem>
+                    ))}
+                </Accordion>
             </CardContent>
           </Card>
         </main>
