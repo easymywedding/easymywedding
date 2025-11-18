@@ -5,6 +5,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -48,6 +49,7 @@ export interface VendorImage {
   status: 'pending' | 'approved' | 'rejected';
 }
 
+export type ListingType = 'Sponsored' | 'Premium' | 'Free';
 
 export interface Vendor {
   id: string;
@@ -68,7 +70,7 @@ export interface Vendor {
   socialMediaLinks?: string[];
   dateOfRegistration: any; // serverTimestamp
   status: 'Pending' | 'Approved' | 'Rejected' | 'Suspended';
-  listingType?: 'Free' | 'Premium' | 'Sponsored';
+  listingType: ListingType;
   priorityRank?: number;
   // Fields from old Vendor type if you need to merge
   name?: string;

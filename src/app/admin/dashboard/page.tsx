@@ -5,7 +5,7 @@ import { collection, doc, getDoc, setDoc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Users, Building, PenSquare, Eye, Image, Download, FileImage } from 'lucide-react';
+import { Users, Building, PenSquare, Eye, Image, Download, FileImage, BarChart } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -141,6 +141,18 @@ export default function AdminDashboardPage() {
                         <CardContent>
                             <div className="text-2xl font-bold">{(vendors || []).length} Vendors</div>
                             <p className="text-xs text-muted-foreground">Approve, edit, and manage vendors</p>
+                        </CardContent>
+                    </Link>
+                </Card>
+                 <Card className="hover:bg-muted/50 transition-colors">
+                    <Link href="/admin/ranking">
+                        <CardHeader className="flex flex-row items-center justify-between pb-2">
+                            <CardTitle className="text-sm font-medium">Vendor Rank Management</CardTitle>
+                            <BarChart className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-2xl font-bold">-</div>
+                            <p className="text-xs text-muted-foreground">Prioritize vendor listings</p>
                         </CardContent>
                     </Link>
                 </Card>
