@@ -3,7 +3,7 @@
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, doc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
-import { useMemo, useState, useCallback, ChangeEvent } from 'react';
+import { useMemo, useState, useCallback, ChangeEvent, useEffect } from 'react';
 import {
   Table,
   TableBody,
