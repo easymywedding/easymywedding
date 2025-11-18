@@ -200,6 +200,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '919876543210',
     instagram: 'pixelperfectsnaps',
     imageId: 'vendor-photographer-1',
+    listingType: 'Sponsored',
     location: 'Kochi',
     availability: [
         { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8).toISOString(), status: 'booked' },
@@ -237,6 +238,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '919876543216',
     instagram: 'lensqueen_anjali',
     imageId: 'category-photographers',
+    listingType: 'Premium',
     location: 'Thiruvananthapuram',
     availability: [
       { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 5).toISOString(), status: 'booked' },
@@ -262,6 +264,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '919876512345',
     instagram: 'eternalframes_official',
     imageId: 'category-pre-wedding',
+    listingType: 'Free',
     location: 'Kozhikode',
     availability: [
         { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 20).toISOString(), status: 'booked' },
@@ -295,6 +298,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '919988776655',
     instagram: 'tasteoftradition_kerala',
     imageId: 'vendor-caterer-1',
+    listingType: 'Sponsored',
     location: 'Thrissur',
     availability: [
         { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 3).toISOString(), status: 'available' },
@@ -330,6 +334,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '918877665544',
     instagram: 'kochi_kitchen_stories',
     imageId: 'catering-kochi-1',
+    listingType: 'Premium',
     location: 'Kochi',
     availability: [
       { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 10).toISOString(), status: 'booked' },
@@ -361,6 +366,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '917766554433',
     instagram: 'malabar_culinary',
     imageId: 'category-catering',
+    listingType: 'Free',
     location: 'Kozhikode',
     availability: [
       { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 25).toISOString(), status: 'booked' },
@@ -392,6 +398,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '919123456789',
     instagram: 'backwater_ripples_resort',
     imageId: 'vendor-venue-1',
+    listingType: 'Sponsored',
     location: 'Kumarakom',
     availability: [
       { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 1).toISOString(), status: 'booked' },
@@ -427,6 +434,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '919876543211',
     instagram: 'lemeridienkochi',
     imageId: 'venue-kochi-1',
+    listingType: 'Premium',
     location: 'Kochi',
     availability: [
       { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 20).toISOString(), status: 'booked' },
@@ -458,6 +466,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '919876543212',
     instagram: 'theravizkovalam',
     imageId: 'venue-tvm-1',
+    listingType: 'Free',
     location: 'Thiruvananthapuram',
     availability: [
       { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 12).toISOString(), status: 'booked' },
@@ -489,6 +498,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '919898989898',
     instagram: 'glamourbygeetha',
     imageId: 'vendor-makeup-1',
+    listingType: 'Sponsored',
     location: 'Thiruvananthapuram',
     availability: [
       { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8).toISOString(), status: 'booked' },
@@ -524,6 +534,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '919876543213',
     instagram: 'facesbyremya',
     imageId: 'mua-tvm-1',
+    listingType: 'Premium',
     location: 'Kochi',
     availability: [
       { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 1).toISOString(), status: 'booked' },
@@ -555,6 +566,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '919876543214',
     instagram: 'unnismakeover',
     imageId: 'popular-groom-makeup',
+    listingType: 'Free',
     location: 'All Kerala',
     availability: [
       { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 16).toISOString(), status: 'limited' },
@@ -587,6 +599,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '919876543215',
     instagram: 'eventmakers_kochi',
     imageId: 'planner-kochi-1',
+    listingType: 'Sponsored',
     location: 'Kochi',
     availability: [],
     allowsMultipleBookings: true,
@@ -614,6 +627,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '919876543216',
     instagram: 'dreamaday_planners',
     imageId: 'category-planners',
+    listingType: 'Premium',
     location: 'All Kerala',
     availability: [],
     allowsMultipleBookings: true,
@@ -641,6 +655,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     whatsapp: '919876543217',
     instagram: 'celebrateinstyle_weddings',
     imageId: 'gallery-planner-3',
+    listingType: 'Free',
     location: 'Thiruvananthapuram',
     availability: [],
     allowsMultipleBookings: true,
@@ -1016,7 +1031,7 @@ export const vendorMenu = [
   {
     title: 'Food & Catering',
     href: '/vendors/catering',
-    description: 'Sadhya, Multi-cuisine, Wedding Cakes.',
+description: 'Sadhya, Multi-cuisine, Wedding Cakes.',
   },
   {
     title: 'Invites & Cars',
@@ -1082,4 +1097,3 @@ export const vendorCategories = [
   { name: "Rental Bridal Wear", icon: Shirt, slug: 'rental-bridal-wear', hidden: true },
   { name: "Rental Groom Wear", icon: PersonStanding, slug: 'rental-groom-wear', hidden: true },
 ];
-

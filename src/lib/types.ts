@@ -3,6 +3,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -66,6 +67,7 @@ export interface Vendor {
   socialMediaLinks?: string[];
   dateOfRegistration: any; // serverTimestamp
   status: 'Pending' | 'Approved' | 'Rejected' | 'Suspended';
+  listingType?: 'Free' | 'Premium' | 'Sponsored';
   // Fields from old Vendor type if you need to merge
   name?: string;
   service?: string;

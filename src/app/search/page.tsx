@@ -13,6 +13,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import type { Vendor } from '@/lib/types';
+
 
 // Helper to parse price string like "₹50,000 - ₹1,50,000" into a number
 const getMinPrice = (priceRange: string): number => {
@@ -22,6 +24,7 @@ const getMinPrice = (priceRange: string): number => {
     return isNaN(price) ? Infinity : price;
 };
 
+const listingOrder = { 'Sponsored': 1, 'Premium': 2, 'Free': 3 };
 
 function SearchResults() {
   const searchParams = useSearchParams();
@@ -34,18 +37,40 @@ function SearchResults() {
   );
 
   const filteredVendors = useMemo(() => {
-    let initialVendors = vendors.filter((vendor) => {
+    let initialVendors: Vendor[] = vendors.filter((vendor) => {
         const categoryMatch = categorySlug ? vendor.categorySlug === categorySlug : true;
         const cityMatch = city
-        ? vendor.location.toLowerCase().includes(city.toLowerCase()) || vendor.location === "All Kerala"
+        ? vendor.location?.toLowerCase().includes(city.toLowerCase()) || vendor.location === "All Kerala"
         : true;
         return categoryMatch && cityMatch;
     });
 
+    // Primary sort by listing type, then by rating
+    initialVendors.sort((a, b) => {
+        const aListingValue = listingOrder[a.listingType || 'Free'];
+        const bListingValue = listingOrder[b.listingType || 'Free'];
+        
+        if (aListingValue !== bListingValue) {
+            return aListingValue - bListingValue;
+        }
+        
+        return (b.rating || 0) - (a.rating || 0);
+    });
+
     if (sortOrder === 'price-asc') {
-      initialVendors.sort((a, b) => getMinPrice(a.priceRange) - getMinPrice(b.priceRange));
+      initialVendors.sort((a, b) => {
+        const aListingValue = listingOrder[a.listingType || 'Free'];
+        const bListingValue = listingOrder[b.listingType || 'Free'];
+        if (aListingValue !== bListingValue) return 0; // Keep primary sort
+        return getMinPrice(a.priceRange) - getMinPrice(b.priceRange);
+      });
     } else if (sortOrder === 'price-desc') {
-      initialVendors.sort((a, b) => getMinPrice(b.priceRange) - getMinPrice(a.priceRange));
+      initialVendors.sort((a, b) => {
+        const aListingValue = listingOrder[a.listingType || 'Free'];
+        const bListingValue = listingOrder[b.listingType || 'Free'];
+        if (aListingValue !== bListingValue) return 0; // Keep primary sort
+        return getMinPrice(b.priceRange) - getMinPrice(a.priceRange);
+      });
     }
     
     return initialVendors;
