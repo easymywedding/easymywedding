@@ -27,6 +27,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { vendorCategories } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { useEffect } from 'react';
+import { Switch } from '@/components/ui/switch';
 
 const editVendorSchema = z.object({
   vendorName: z.string().min(2, { message: 'Vendor name must be at least 2 characters.' }),
@@ -41,6 +42,7 @@ const editVendorSchema = z.object({
   description: z.string().min(20, { message: 'Description must be at least 20 characters.' }).max(500),
   websiteUrl: z.string().url({ message: 'Please enter a valid URL.' }).optional().or(z.literal('')),
   listingType: z.enum(['Free', 'Premium', 'Sponsored']),
+  featured: z.boolean().optional(),
 });
 
 type EditVendorFormValues = z.infer<typeof editVendorSchema>;
@@ -61,6 +63,9 @@ export default function EditVendorPage() {
 
   const form = useForm<EditVendorFormValues>({
     resolver: zodResolver(editVendorSchema),
+    defaultValues: {
+      featured: false,
+    },
   });
 
   useEffect(() => {
@@ -71,6 +76,7 @@ export default function EditVendorPage() {
         servicesOffered: Array.isArray(vendorData.servicesOffered) 
           ? vendorData.servicesOffered.join(', ') 
           : '',
+        featured: vendorData.featured || false,
       });
     }
   }, [vendorData, form]);
@@ -254,6 +260,26 @@ export default function EditVendorPage() {
                       <FormLabel>Price Range</FormLabel>
                       <FormControl><Input {...field} /></FormControl>
                       <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="featured"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
+                      <div className="space-y-0.5">
+                        <FormLabel>Mark as Featured</FormLabel>
+                        <FormDescription>
+                          Show this vendor on the homepage featured section.
+                        </FormDescription>
+                      </div>
+                      <FormControl>
+                        <Switch
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
                     </FormItem>
                   )}
                 />

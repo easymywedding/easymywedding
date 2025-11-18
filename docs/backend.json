@@ -105,6 +105,10 @@
         "priorityRank": {
             "type": "number",
             "description": "A manually set rank to control sorting within a subscription tier."
+        },
+        "featured": {
+            "type": "boolean",
+            "description": "Whether the vendor should be displayed in the featured section on the homepage."
         }
       },
       "required": [

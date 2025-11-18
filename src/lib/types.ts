@@ -6,6 +6,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -72,6 +73,7 @@ export interface Vendor {
   status: 'Pending' | 'Approved' | 'Rejected' | 'Suspended';
   listingType: ListingType;
   priorityRank?: number;
+  featured?: boolean;
   // Fields from old Vendor type if you need to merge
   name?: string;
   service?: string;

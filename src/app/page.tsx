@@ -36,7 +36,7 @@ import {
   PiggyBank,
   Check,
 } from 'lucide-react';
-import { featuredVendors, weddingThemes, popularSearches, vendorCategories, keralaCities, planningTools, vendors } from '@/lib/data';
+import { weddingThemes, popularSearches, vendorCategories, keralaCities, planningTools, vendors } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
 import Autoplay from 'embla-carousel-autoplay';
 import React, { useState } from 'react';
@@ -70,6 +70,7 @@ export default function Home() {
   const realWeddingsToolImage = getImageById('planning-tool-real-weddings');
 
   const vendorsOnPromotion = vendors.filter(vendor => vendor.promotion).slice(0, 3);
+  const featuredVendors = vendors.filter(vendor => vendor.featured);
 
 
   const handleSearch = () => {
@@ -418,5 +419,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
