@@ -40,6 +40,7 @@ const editVendorSchema = z.object({
   priceRange: z.string().min(3, { message: 'Price range is required.' }),
   description: z.string().min(20, { message: 'Description must be at least 20 characters.' }).max(500),
   websiteUrl: z.string().url({ message: 'Please enter a valid URL.' }).optional().or(z.literal('')),
+  listingType: z.enum(['Free', 'Premium', 'Sponsored']),
 });
 
 type EditVendorFormValues = z.infer<typeof editVendorSchema>;
@@ -66,6 +67,7 @@ export default function EditVendorPage() {
     if (vendorData) {
       form.reset({
         ...vendorData,
+        listingType: vendorData.listingType || 'Free',
         servicesOffered: Array.isArray(vendorData.servicesOffered) 
           ? vendorData.servicesOffered.join(', ') 
           : '',
@@ -176,6 +178,25 @@ export default function EditVendorPage() {
                           ))}
                         </SelectContent>
                       </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="listingType"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Listing Type</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl><SelectTrigger><SelectValue placeholder="Select a listing type" /></SelectTrigger></FormControl>
+                        <SelectContent>
+                            <SelectItem value="Free">Free</SelectItem>
+                            <SelectItem value="Premium">Premium</SelectItem>
+                            <SelectItem value="Sponsored">Sponsored</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormDescription>Determines vendor priority in listings.</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}

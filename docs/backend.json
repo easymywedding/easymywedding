@@ -118,7 +118,8 @@
         "businessLogo",
         "galleryImages",
         "dateOfRegistration",
-        "status"
+        "status",
+        "listingType"
       ]
     },
     "User": {
