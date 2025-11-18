@@ -1,3 +1,4 @@
+
 'use client';
 import type { Metadata } from 'next';
 import './globals.css';
@@ -7,6 +8,9 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 import { Chatbot } from '@/components/chatbot';
+import Loading from './loading';
+import { useState } from 'react';
+
 
 const metadata: Metadata = {
   title: 'Ease My Wedding',
@@ -18,6 +22,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [isLoading, setIsLoading] = useState(false);
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -38,11 +43,12 @@ export default function RootLayout({
         )}
       >
         <FirebaseClientProvider>
-          <Header />
+          <Header setIsLoading={setIsLoading} />
           <main className="flex-grow">{children}</main>
           <Footer />
           <Toaster />
           <Chatbot />
+          <Loading isLoading={isLoading} />
         </FirebaseClientProvider>
       </body>
     </html>

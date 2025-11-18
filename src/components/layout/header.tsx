@@ -61,6 +61,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { AutocompleteSearch } from './autocomplete-search';
+import { usePathname, useRouter } from 'next/navigation';
 
 
 const ListItem = React.forwardRef<
@@ -332,7 +333,7 @@ const DesktopNav = () => (
             </NavigationMenuItem>
             <NavigationMenuItem>
                 <Link href="/blog" legacyBehavior passHref>
-                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                  <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent text-foreground hover:bg-muted focus:bg-muted data-[state=open]:bg-muted")}>
                     Blog
                   </NavigationMenuLink>
                 </Link>
@@ -396,9 +397,22 @@ const MobileNav = () => (
 )
 
 
-export function Header() {
+export function Header({ setIsLoading }: { setIsLoading: (isLoading: boolean) => void; }) {
   const [show, setShow] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const pathname = usePathname();
+  const router = useRouter();
+
+
+  useEffect(() => {
+    setIsLoading(false);
+  }, [pathname, setIsLoading]);
+
+  const handleLinkClick = (href: string) => {
+    if (pathname !== href) {
+      setIsLoading(true);
+    }
+  };
 
   useEffect(() => {
     const controlNavbar = () => {
@@ -420,6 +434,10 @@ export function Header() {
     }
   }, [lastScrollY]);
 
+  const wrapWithLoading = (href: string, children: React.ReactNode) => (
+    <div onClick={() => handleLinkClick(href)}>{children}</div>
+  );
+
 
   return (
     <header className={cn("header-container", !show && "header-hidden")}>
@@ -427,9 +445,9 @@ export function Header() {
         <div className="header-top-bar">
             <div className="container flex h-full items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <Link href="#" className="text-primary-foreground hover:opacity-80"><FacebookIcon /></Link>
-                    <Link href="#" className="text-primary-foreground hover:opacity-80"><InstagramIcon /></Link>
-                    <Link href="#" className="text-primary-foreground hover:opacity-80"><XIcon /></Link>
+                    {wrapWithLoading("#", <Link href="#" className="text-primary-foreground hover:opacity-80"><FacebookIcon /></Link>)}
+                    {wrapWithLoading("#", <Link href="#" className="text-primary-foreground hover:opacity-80"><InstagramIcon /></Link>)}
+                    {wrapWithLoading("#", <Link href="#" className="text-primary-foreground hover:opacity-80"><XIcon /></Link>)}
                 </div>
                 <p className="text-sm hidden md:block">Your one-stop platform for planning the perfect Kerala wedding.</p>
                 <div className="flex items-center gap-4 text-sm">
@@ -443,7 +461,7 @@ export function Header() {
         <div className="header-main">
             <div className="container flex h-full items-center gap-4">
                 <MobileNav />
-                <Link href="/" className="items-center gap-2 hidden lg:flex">
+                 <Link href="/" onClick={() => handleLinkClick('/')} className="items-center gap-2 hidden lg:flex">
                     <NilavilakkuIcon className="h-8 w-8 text-primary" />
                     <span className="font-bold font-headline text-2xl">
                         Ease My Wedding
@@ -470,7 +488,7 @@ export function Header() {
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
-                     <Link href="/favorites" className="flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent">
+                    <Link href="/favorites" onClick={() => handleLinkClick('/favorites')} className="flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent">
                         <Heart className="h-5 w-5"/>
                         <span className="text-xs font-medium">Favorites</span>
                     </Link>
@@ -484,11 +502,11 @@ export function Header() {
             <div className="container flex h-full items-center justify-between">
                 <DesktopNav />
                 <div className="hidden lg:flex items-center gap-6">
-                    <Link href="/faq" className="flex items-center gap-2 text-sm font-medium hover:text-primary">
+                   <Link href="/faq" onClick={() => handleLinkClick('/faq')} className="flex items-center gap-2 text-sm font-medium hover:text-primary">
                         <HelpCircle className="h-5 w-5" />
                         FAQ
                     </Link>
-                    <Link href="/settings/customer-support" className="flex items-center gap-2 text-sm font-medium hover:text-primary">
+                    <Link href="/settings/customer-support" onClick={() => handleLinkClick('/settings/customer-support')} className="flex items-center gap-2 text-sm font-medium hover:text-primary">
                         <Phone className="h-5 w-5" />
                         Contact Us
                     </Link>
