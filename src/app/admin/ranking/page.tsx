@@ -31,6 +31,8 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ChevronsUpDown, Save } from 'lucide-react';
 import { vendorCategories } from '@/lib/data';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 
 type VendorWithChanges = Vendor & { hasChanged?: boolean };
 
@@ -99,6 +101,7 @@ export default function VendorRankManagementPage() {
         const vendorsWithDefaults = initialVendors.map(v => ({
             ...v,
             listingType: v.listingType || 'Free',
+            featured: v.featured || false,
         }));
         
         const rebalancedVendors = rebalanceRanks(vendorsWithDefaults);
@@ -118,6 +121,15 @@ export default function VendorRankManagementPage() {
         );
         return rebalanceRanks(vendorsWithChange);
     });
+    setHasChanges(true);
+  };
+
+  const handleFeaturedChange = (vendorId: string, isFeatured: boolean) => {
+    setVendors(prevVendors => 
+        prevVendors.map(v =>
+            v.id === vendorId ? { ...v, featured: isFeatured, hasChanged: true } : v
+        )
+    );
     setHasChanges(true);
   };
 
@@ -154,7 +166,8 @@ export default function VendorRankManagementPage() {
         const vendorRef = doc(firestore, 'vendors', vendor.id);
         batch.update(vendorRef, { 
             listingType: vendor.listingType,
-            priorityRank: vendor.priorityRank 
+            priorityRank: vendor.priorityRank,
+            featured: vendor.featured,
         });
     });
 
@@ -205,6 +218,7 @@ export default function VendorRankManagementPage() {
                         <TableHead className="w-[80px]">Rank</TableHead>
                         <TableHead>Vendor</TableHead>
                         <TableHead>Listing Type</TableHead>
+                        <TableHead>Featured</TableHead>
                         <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
                 </TableHeader>
@@ -234,6 +248,18 @@ export default function VendorRankManagementPage() {
                                         <SelectItem value="Free">Free</SelectItem>
                                     </SelectContent>
                                 </Select>
+                            </TableCell>
+                            <TableCell>
+                                <div className="flex items-center space-x-2">
+                                    <Switch
+                                        id={`featured-${vendor.id}`}
+                                        checked={vendor.featured}
+                                        onCheckedChange={(checked) => handleFeaturedChange(vendor.id, checked)}
+                                    />
+                                    <Label htmlFor={`featured-${vendor.id}`} className="sr-only">
+                                        Featured
+                                    </Label>
+                                </div>
                             </TableCell>
                             <TableCell className="text-right">
                                 <Button asChild variant="outline" size="sm">
