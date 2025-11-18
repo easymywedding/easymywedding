@@ -231,11 +231,9 @@ export default function AdminVendorsPage() {
                       <TableHead>Reg. No.</TableHead>
                       <TableHead>Business Name</TableHead>
                       <TableHead>Category</TableHead>
-                      <TableHead>Contact Person</TableHead>
-                      <TableHead>Email</TableHead>
-                      <TableHead>Phone</TableHead>
                       <TableHead>City</TableHead>
                       <TableHead>Status</TableHead>
+                      <TableHead>Listing Type</TableHead>
                       <TableHead>
                         <span className="sr-only">Actions</span>
                       </TableHead>
@@ -245,7 +243,7 @@ export default function AdminVendorsPage() {
                     {isUserLoading || isVendorsLoading ? (
                       [...Array(5)].map((_, i) => (
                         <TableRow key={i}>
-                          <TableCell colSpan={9}><Skeleton className="h-8 w-full" /></TableCell>
+                          <TableCell colSpan={7}><Skeleton className="h-8 w-full" /></TableCell>
                         </TableRow>
                       ))
                     ) : filteredVendors && filteredVendors.length > 0 ? (
@@ -254,13 +252,15 @@ export default function AdminVendorsPage() {
                           <TableCell className="font-mono text-xs">{vendor.registrationNumber || 'N/A'}</TableCell>
                           <TableCell className="font-medium">{vendor.businessName}</TableCell>
                           <TableCell>{vendor.category}</TableCell>
-                          <TableCell>{vendor.contactPerson}</TableCell>
-                          <TableCell>{vendor.emailId}</TableCell>
-                          <TableCell>{vendor.phoneNumber}</TableCell>
                           <TableCell>{vendor.city}</TableCell>
                           <TableCell>
                             <Badge variant={getStatusVariant(vendor.status)}>
                               {vendor.status}
+                            </Badge>
+                          </TableCell>
+                           <TableCell>
+                            <Badge variant={vendor.listingType === 'Sponsored' ? 'default' : vendor.listingType === 'Premium' ? 'secondary' : 'outline'}>
+                              {vendor.listingType || 'Free'}
                             </Badge>
                           </TableCell>
                           <TableCell>
@@ -313,7 +313,7 @@ export default function AdminVendorsPage() {
                       ))
                     ) : (
                       <TableRow>
-                        <TableCell colSpan={9} className="h-24 text-center">
+                        <TableCell colSpan={7} className="h-24 text-center">
                           No vendors found.
                         </TableCell>
                       </TableRow>
