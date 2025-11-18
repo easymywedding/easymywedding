@@ -4,7 +4,7 @@
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, doc, writeBatch } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, useCallback } from 'react';
 import {
   Table,
   TableBody,
@@ -43,6 +43,8 @@ export default function VendorRankManagementPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [vendors, setVendors] = useState<VendorWithChanges[]>([]);
   const [hasChanges, setHasChanges] = useState(false);
+  const [isInitialRebalanceDone, setIsInitialRebalanceDone] = useState(false);
+
 
   const vendorsQuery = useMemoFirebase(
     () => (firestore ? collection(firestore, 'vendors') : null),
@@ -51,17 +53,7 @@ export default function VendorRankManagementPage() {
   
   const { data: initialVendors, isLoading: isVendorsLoading } = useCollection<Vendor>(vendorsQuery);
 
-  useEffect(() => {
-    if (initialVendors) {
-      setVendors(initialVendors);
-    }
-  }, [initialVendors]);
-
-  if (!isUserLoading && !user) {
-    router.push('/login?redirect=/admin/ranking');
-  }
-
-  const rebalanceRanks = (currentVendors: VendorWithChanges[]): VendorWithChanges[] => {
+  const rebalanceRanks = useCallback((currentVendors: VendorWithChanges[]): VendorWithChanges[] => {
     const listingOrder: ListingType[] = ['Sponsored', 'Premium', 'Free'];
     let globalRank = 1;
     let changed = false;
@@ -70,7 +62,7 @@ export default function VendorRankManagementPage() {
 
     listingOrder.forEach(tier => {
         const tierVendors = newVendors
-            .filter(v => v.listingType === tier)
+            .filter(v => v.listingType === tier || (tier === 'Free' && !v.listingType))
             .sort((a, b) => (a.priorityRank || Infinity) - (b.priorityRank || Infinity));
 
         tierVendors.forEach(vendor => {
@@ -87,7 +79,34 @@ export default function VendorRankManagementPage() {
         setHasChanges(true);
     }
     return newVendors;
-  };
+  }, []);
+
+
+  useEffect(() => {
+    if (initialVendors && !isInitialRebalanceDone) {
+        // Automatically assign Free to any vendor without a listingType
+        const vendorsWithDefaults = initialVendors.map(v => ({
+            ...v,
+            listingType: v.listingType || 'Free',
+        }));
+        const rebalancedVendors = rebalanceRanks(vendorsWithDefaults);
+        setVendors(rebalancedVendors);
+        setIsInitialRebalanceDone(true); // Mark initial rebalance as done
+    } else if (initialVendors) {
+        // For subsequent updates from Firestore, just update the list
+        // without losing local changes. This part can be enhanced if needed.
+        const updatedVendors = initialVendors.map(iv => {
+            const localVendor = vendors.find(v => v.id === iv.id);
+            return localVendor && localVendor.hasChanged ? localVendor : { ...iv, listingType: iv.listingType || 'Free' };
+        });
+         setVendors(updatedVendors);
+    }
+  }, [initialVendors, isInitialRebalanceDone, rebalanceRanks]);
+
+
+  if (!isUserLoading && !user) {
+    router.push('/login?redirect=/admin/ranking');
+  }
 
   const handleListingTypeChange = (vendorId: string, newType: ListingType) => {
     setVendors(prevVendors => {
@@ -99,14 +118,20 @@ export default function VendorRankManagementPage() {
     setHasChanges(true);
   };
 
-  const handleRankChange = (vendorId: string, newRank: number) => {
-    setVendors(prevVendors => {
-        let vendorToMove = prevVendors.find(v => v.id === vendorId);
-        if (!vendorToMove) return prevVendors;
+  const handleRankChange = (vendorId: string, newRankStr: string) => {
+     if (newRankStr === '') {
+        // Handle case where input is cleared
+        return;
+    }
+    const newRank = parseInt(newRankStr, 10);
+    if (isNaN(newRank)) return;
 
-        const updatedVendors = prevVendors.map(v => 
-            v.id === vendorId ? { ...v, priorityRank: newRank, hasChanged: true } : v
-        );
+    setVendors(prevVendors => {
+        const vendorToMoveIdx = prevVendors.findIndex(v => v.id === vendorId);
+        if (vendorToMoveIdx === -1) return prevVendors;
+
+        const updatedVendors = [...prevVendors];
+        updatedVendors[vendorToMoveIdx] = { ...updatedVendors[vendorToMoveIdx], priorityRank: newRank, hasChanged: true };
         
         return rebalanceRanks(updatedVendors);
     });
@@ -175,7 +200,7 @@ export default function VendorRankManagementPage() {
             <Table>
                 <TableHeader>
                     <TableRow>
-                        <TableHead className="w-[50px]">Rank</TableHead>
+                        <TableHead className="w-[80px]">Rank</TableHead>
                         <TableHead>Vendor</TableHead>
                         <TableHead>Listing Type</TableHead>
                         <TableHead className="text-right">Actions</TableHead>
@@ -183,12 +208,12 @@ export default function VendorRankManagementPage() {
                 </TableHeader>
                 <TableBody>
                     {tierVendors.map(vendor => (
-                        <TableRow key={vendor.id} className={vendor.hasChanged ? 'bg-yellow-100/50' : ''}>
+                        <TableRow key={vendor.id} className={vendor.hasChanged ? 'bg-yellow-100/50 dark:bg-yellow-900/20' : ''}>
                             <TableCell>
                                 <Input
                                     type="number"
                                     value={vendor.priorityRank || ''}
-                                    onChange={(e) => handleRankChange(vendor.id, parseInt(e.target.value, 10))}
+                                    onChange={(e) => handleRankChange(vendor.id, e.target.value)}
                                     className="h-8 w-16"
                                 />
                             </TableCell>
