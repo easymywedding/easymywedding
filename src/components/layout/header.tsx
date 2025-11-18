@@ -332,9 +332,9 @@ const DesktopNav = () => (
             </NavigationMenuItem>
             <NavigationMenuItem>
                 <Link href="/blog" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                        Blog
-                    </NavigationMenuLink>
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Blog
+                  </NavigationMenuLink>
                 </Link>
             </NavigationMenuItem>
         </NavigationMenuList>
