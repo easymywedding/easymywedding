@@ -4,7 +4,6 @@
 import { Suspense, useState, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { vendorCategories, vendors } from '@/lib/data';
-import { VendorCard } from '@/components/vendor-card';
 import { Search, ArrowDownUp } from 'lucide-react';
 import {
   Select,
@@ -14,7 +13,17 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import type { Vendor } from '@/lib/types';
-
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 // Helper to parse price string like "₹50,000 - ₹1,50,000" into a number
 const getMinPrice = (priceRange: string): number => {
@@ -40,7 +49,7 @@ function SearchResults() {
     let initialVendors: Vendor[] = vendors.filter((vendor) => {
         const categoryMatch = categorySlug ? vendor.categorySlug === categorySlug : true;
         const cityMatch = city
-        ? vendor.location?.toLowerCase().includes(city.toLowerCase()) || vendor.location === "All Kerala"
+        ? vendor.city?.toLowerCase().includes(city.toLowerCase())
         : true;
         return categoryMatch && cityMatch;
     });
@@ -92,6 +101,14 @@ function SearchResults() {
 
   const title = `Showing ${categoryDetails ? `${categoryDetails.name} ` : ''}${categoryDetails && city ? 'in ' : ''}${city || ''}`;
 
+  const getListingTypeVariant = (listingType?: 'Free' | 'Premium' | 'Sponsored') => {
+    switch (listingType) {
+      case 'Sponsored': return 'default';
+      case 'Premium': return 'secondary';
+      default: return 'outline';
+    }
+  }
+
   return (
     <div className="container py-12 md:py-16">
       <div className="text-center max-w-2xl mx-auto mb-8">
@@ -120,10 +137,39 @@ function SearchResults() {
       </div>
 
       {filteredVendors.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredVendors.map((vendor) => (
-            <VendorCard key={vendor.id} vendor={vendor} />
-          ))}
+        <div className="rounded-md border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Vendor Name</TableHead>
+                <TableHead>Location</TableHead>
+                <TableHead>Listing Type</TableHead>
+                <TableHead>Rank</TableHead>
+                <TableHead>Starting Price</TableHead>
+                <TableHead></TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {filteredVendors.map((vendor) => (
+                <TableRow key={vendor.id}>
+                  <TableCell className="font-medium">{vendor.name}</TableCell>
+                  <TableCell>{vendor.location}</TableCell>
+                  <TableCell>
+                    <Badge variant={getListingTypeVariant(vendor.listingType)}>
+                      {vendor.listingType || 'Free'}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>{vendor.priorityRank || '-'}</TableCell>
+                  <TableCell>{vendor.priceRange.split('-')[0].trim()}</TableCell>
+                  <TableCell className="text-right">
+                    <Button asChild variant="outline" size="sm">
+                      <Link href={`/vendors/${vendor.categorySlug}/${vendor.id}`}>View Profile</Link>
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
       ) : (
         <div className="text-center py-16 border-2 border-dashed rounded-lg flex flex-col items-center">
