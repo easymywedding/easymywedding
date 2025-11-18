@@ -2,7 +2,7 @@
 
 'use client';
 import { vendors } from '@/lib/data';
-import type { Vendor, UserProfile, FavoriteVendor, FavoriteStatus, Review } from '@/lib/types';
+import type { Vendor, UserProfile, FavoriteVendor, FavoriteStatus, Review, VendorImage } from '@/lib/types';
 import { getImageById } from '@/lib/placeholder-images';
 import { notFound, useRouter, useParams } from 'next/navigation';
 import ImageWithFallback from '@/components/image-with-fallback';
@@ -21,6 +21,9 @@ import {
   Check,
   Hourglass,
   Trash2,
+  ChevronLeft,
+  ChevronRight,
+  X,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -49,7 +52,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Calendar } from '@/components/ui/calendar';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -93,6 +96,8 @@ export default function VendorDetailPage() {
   const [showReviewDialog, setShowReviewDialog] = useState(false);
   const [showReviewInfoDialog, setShowReviewInfoDialog] = useState(false);
   const [reviewToDelete, setReviewToDelete] = useState<Review | null>(null);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
   const isAdmin = userData?.role === 'Admin';
   
@@ -154,6 +159,43 @@ export default function VendorDetailPage() {
 
   const [date, setDate] = useState<Date | undefined>();
   const [visiblePhotos, setVisiblePhotos] = useState(INITIAL_VISIBLE_PHOTOS);
+  
+  const approvedImages = useMemo(() => vendor?.galleryImages.filter(img => img.status === 'approved') || [], [vendor]);
+
+  const openLightbox = (index: number) => {
+    setSelectedImageIndex(index);
+    setIsLightboxOpen(true);
+  };
+
+  const closeLightbox = () => {
+    setIsLightboxOpen(false);
+  };
+
+  const goToNextImage = useCallback(() => {
+    setSelectedImageIndex((prevIndex) => (prevIndex + 1) % approvedImages.length);
+  }, [approvedImages.length]);
+
+  const goToPreviousImage = useCallback(() => {
+    setSelectedImageIndex((prevIndex) => (prevIndex - 1 + approvedImages.length) % approvedImages.length);
+  }, [approvedImages.length]);
+  
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isLightboxOpen) return;
+      if (e.key === 'ArrowRight') {
+        goToNextImage();
+      } else if (e.key === 'ArrowLeft') {
+        goToPreviousImage();
+      } else if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isLightboxOpen, goToNextImage, goToPreviousImage]);
 
   const showMorePhotos = () => {
     setVisiblePhotos(vendor?.galleryImages.length || INITIAL_VISIBLE_PHOTOS);
@@ -339,8 +381,8 @@ export default function VendorDetailPage() {
           <section>
             <h2 className="font-headline text-3xl font-bold mb-6">Gallery</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {vendor.galleryImages.filter(img => img.status === 'approved').slice(0, visiblePhotos).map((image, index) => (
-                  <div key={index} className="relative aspect-square overflow-hidden rounded-lg shadow-md">
+              {approvedImages.slice(0, visiblePhotos).map((image, index) => (
+                  <div key={index} className="relative aspect-square overflow-hidden rounded-lg shadow-md cursor-pointer" onClick={() => openLightbox(index)}>
                     <ImageWithFallback
                         src={image.url}
                         alt={`${vendor.name} gallery image ${index + 1}`}
@@ -352,7 +394,7 @@ export default function VendorDetailPage() {
                 )
               )}
             </div>
-            {visiblePhotos < vendor.galleryImages.filter(img => img.status === 'approved').length && (
+            {visiblePhotos < approvedImages.length && (
                 <div className="mt-8 text-center">
                     <Button onClick={showMorePhotos} variant="outline">View More</Button>
                 </div>
@@ -629,6 +671,46 @@ export default function VendorDetailPage() {
         </aside>
       </div>
     </div>
+    
+    {/* Lightbox Dialog */}
+    <Dialog open={isLightboxOpen} onOpenChange={setIsLightboxOpen}>
+        <DialogContent className="max-w-5xl h-[90vh] p-0 border-0 bg-transparent flex flex-col items-center justify-center">
+            <div className="relative w-full h-full flex items-center justify-center">
+                <ImageWithFallback
+                    src={approvedImages[selectedImageIndex]?.url || ''}
+                    alt={`${vendor.name} gallery image ${selectedImageIndex + 1}`}
+                    fill
+                    className="object-contain"
+                />
+            </div>
+             <Button
+                variant="ghost"
+                size="icon"
+                className="absolute left-2 top-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white"
+                onClick={(e) => { e.stopPropagation(); goToPreviousImage(); }}
+                >
+                <ChevronLeft className="h-8 w-8" />
+            </Button>
+            <Button
+                variant="ghost"
+                size="icon"
+                className="absolute right-2 top-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white"
+                onClick={(e) => { e.stopPropagation(); goToNextImage(); }}
+                >
+                <ChevronRight className="h-8 w-8" />
+            </Button>
+             <Button
+                variant="ghost"
+                size="icon"
+                className="absolute top-2 right-2 h-12 w-12 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white"
+                onClick={(e) => { e.stopPropagation(); closeLightbox(); }}
+                >
+                <X className="h-8 w-8" />
+            </Button>
+        </DialogContent>
+    </Dialog>
+
+
     <AlertDialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
