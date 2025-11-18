@@ -3,7 +3,7 @@
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, doc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useCallback, ChangeEvent } from 'react';
 import {
   Table,
   TableBody,
@@ -38,7 +38,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { MoreHorizontal, PenSquare, Eye, Download, Users, Mail, Phone } from 'lucide-react';
+import { MoreHorizontal, PenSquare, Eye, Download, Users, Mail, Phone, ChevronsUpDown, Check } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -47,9 +47,15 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/com
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { VendorTableToolbar } from '@/components/vendors/vendor-table-toolbar';
+import { Input } from '@/components/ui/input';
+import { useDebounce } from 'use-debounce';
 
 type GroupedVendors = {
-  [category: string]: Vendor[];
+  [category: string]: {
+    Sponsored: Vendor[];
+    Premium: Vendor[];
+    Free: Vendor[];
+  };
 };
 
 export default function AdminVendorsPage() {
@@ -69,12 +75,49 @@ export default function AdminVendorsPage() {
     status: '',
   });
 
+  const [localRanks, setLocalRanks] = useState<Record<string, number | undefined>>({});
+  const [debouncedRanks] = useDebounce(localRanks, 1000);
+
   const vendorsQuery = useMemoFirebase(
     () => (firestore ? collection(firestore, 'vendors') : null),
     [firestore]
   );
   
   const { data: vendors, isLoading: isVendorsLoading } = useCollection<Vendor>(vendorsQuery);
+
+  const handleRankChange = (vendorId: string, e: ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    const rank = value === '' ? undefined : parseInt(value, 10);
+    setLocalRanks(prev => ({ ...prev, [vendorId]: rank }));
+  };
+
+  const updateRankInFirestore = useCallback(async (vendorId: string, rank: number | undefined) => {
+    if (!firestore) return;
+    const vendorDocRef = doc(firestore, 'vendors', vendorId);
+    try {
+      await updateDoc(vendorDocRef, { priorityRank: rank ?? null });
+      toast({
+        title: 'Rank Updated',
+        description: `Priority rank for the vendor has been updated.`,
+      });
+    } catch (error) {
+      console.error('Error updating vendor rank:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not update vendor rank.',
+      });
+    }
+  }, [firestore, toast]);
+  
+  useEffect(() => {
+    Object.keys(debouncedRanks).forEach(vendorId => {
+      const rank = debouncedRanks[vendorId];
+      if (vendors?.find(v => v.id === vendorId)?.priorityRank !== rank) {
+        updateRankInFirestore(vendorId, rank);
+      }
+    });
+  }, [debouncedRanks, vendors, updateRankInFirestore]);
 
   const filteredVendors = useMemo(() => {
     if (!vendors) return [];
@@ -92,9 +135,17 @@ export default function AdminVendorsPage() {
     return vendors.reduce((acc, vendor) => {
         const category = vendor.category || 'Uncategorized';
         if (!acc[category]) {
-            acc[category] = [];
+            acc[category] = { Sponsored: [], Premium: [], Free: [] };
         }
-        acc[category].push(vendor);
+        const listingType = vendor.listingType || 'Free';
+        acc[category][listingType].push(vendor);
+        
+        // Sort within each listing type
+        Object.keys(acc[category]).forEach(key => {
+            const typedKey = key as keyof typeof acc[typeof category];
+            acc[category][typedKey].sort((a,b) => (a.priorityRank || 999) - (b.priorityRank || 999))
+        });
+        
         return acc;
     }, {} as GroupedVendors);
   }, [vendors]);
@@ -251,12 +302,12 @@ export default function AdminVendorsPage() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>Business Name</TableHead>
-                      <TableHead>Contact Person</TableHead>
                       <TableHead>Contact Info</TableHead>
                       <TableHead>Category</TableHead>
                       <TableHead>City</TableHead>
                       <TableHead>Status</TableHead>
                       <TableHead>Listing</TableHead>
+                      <TableHead>Rank</TableHead>
                       <TableHead>
                         <span className="sr-only">Actions</span>
                       </TableHead>
@@ -273,7 +324,6 @@ export default function AdminVendorsPage() {
                       filteredVendors.map((vendor) => (
                         <TableRow key={vendor.id}>
                           <TableCell className="font-medium">{vendor.businessName}</TableCell>
-                          <TableCell>{vendor.contactPerson}</TableCell>
                           <TableCell>
                             <div className="flex flex-col gap-1">
                                 <span className="flex items-center gap-2 text-xs"><Mail className="h-3 w-3"/>{vendor.emailId}</span>
@@ -291,6 +341,15 @@ export default function AdminVendorsPage() {
                             <Badge variant={vendor.listingType === 'Sponsored' ? 'default' : vendor.listingType === 'Premium' ? 'secondary' : 'outline'}>
                               {vendor.listingType || 'Free'}
                             </Badge>
+                          </TableCell>
+                          <TableCell>
+                             <Input 
+                                type="number" 
+                                className="h-8 w-16" 
+                                value={localRanks[vendor.id] ?? vendor.priorityRank ?? ''} 
+                                onChange={(e) => handleRankChange(vendor.id, e)}
+                                placeholder="N/A"
+                              />
                           </TableCell>
                           <TableCell>
                             <DropdownMenu>
@@ -356,48 +415,59 @@ export default function AdminVendorsPage() {
           <Card className="mt-8">
             <CardHeader>
                 <CardTitle>Vendors by Category</CardTitle>
-                <CardDescription>View and manage vendors grouped by their service category.</CardDescription>
+                <CardDescription>View and manage vendor priority within each category and subscription tier.</CardDescription>
             </CardHeader>
             <CardContent>
                 <Accordion type="multiple" className="w-full space-y-4">
-                    {Object.entries(vendorsByCategory).map(([category, categoryVendors]) => (
+                    {Object.entries(vendorsByCategory).map(([category, listings]) => (
                         <AccordionItem value={category} key={category} className="border-b-0">
                             <div className="border rounded-lg">
                                 <AccordionTrigger className="p-4 hover:no-underline data-[state=open]:border-b">
                                     <div className="flex justify-between items-center w-full">
                                         <h3 className="font-headline text-xl">{category}</h3>
-                                        <Badge variant="secondary">{categoryVendors.length} vendors</Badge>
+                                        <Badge variant="secondary">{Object.values(listings).flat().length} vendors</Badge>
                                     </div>
                                 </AccordionTrigger>
-                                <AccordionContent className="p-0">
-                                    <div className="border-t">
-                                        <Table>
-                                            <TableHeader>
-                                                <TableRow>
-                                                    <TableHead>Business Name</TableHead>
-                                                    <TableHead>City</TableHead>
-                                                    <TableHead>Status</TableHead>
-                                                    <TableHead>Listing</TableHead>
-                                                    <TableHead className="text-right">Actions</TableHead>
-                                                </TableRow>
-                                            </TableHeader>
-                                            <TableBody>
-                                                {categoryVendors.map(vendor => (
-                                                    <TableRow key={vendor.id}>
-                                                        <TableCell className="font-medium">{vendor.businessName}</TableCell>
-                                                        <TableCell>{vendor.city}</TableCell>
-                                                        <TableCell><Badge variant={getStatusVariant(vendor.status)}>{vendor.status}</Badge></TableCell>
-                                                        <TableCell><Badge variant={vendor.listingType === 'Sponsored' ? 'default' : vendor.listingType === 'Premium' ? 'secondary' : 'outline'}>{vendor.listingType || 'Free'}</Badge></TableCell>
-                                                        <TableCell className="text-right">
-                                                            <Button variant="outline" size="sm" asChild>
-                                                                <Link href={`/admin/vendors/${vendor.id}/edit`}>Manage</Link>
-                                                            </Button>
-                                                        </TableCell>
-                                                    </TableRow>
-                                                ))}
-                                            </TableBody>
-                                        </Table>
-                                    </div>
+                                <AccordionContent className="p-4 space-y-6">
+                                    {(['Sponsored', 'Premium', 'Free'] as const).map(tier => (
+                                        listings[tier].length > 0 && (
+                                            <div key={tier}>
+                                                <h4 className="font-semibold mb-2 flex items-center">
+                                                    <Badge variant={tier === 'Sponsored' ? 'default' : tier === 'Premium' ? 'secondary' : 'outline'} className="mr-2">{tier}</Badge>
+                                                    Vendors
+                                                </h4>
+                                                <div className="border rounded-md">
+                                                    <Table>
+                                                         <TableBody>
+                                                            {listings[tier].map(vendor => (
+                                                                <TableRow key={vendor.id}>
+                                                                    <TableCell className="font-medium w-1/3">{vendor.businessName}</TableCell>
+                                                                    <TableCell><Badge variant={getStatusVariant(vendor.status)}>{vendor.status}</Badge></TableCell>
+                                                                    <TableCell>
+                                                                        <div className="flex items-center gap-2">
+                                                                            <span className="text-sm text-muted-foreground">Rank:</span>
+                                                                            <Input 
+                                                                                type="number" 
+                                                                                className="h-8 w-20" 
+                                                                                value={localRanks[vendor.id] ?? vendor.priorityRank ?? ''}
+                                                                                onChange={(e) => handleRankChange(vendor.id, e)}
+                                                                                placeholder="N/A"
+                                                                            />
+                                                                        </div>
+                                                                    </TableCell>
+                                                                    <TableCell className="text-right">
+                                                                        <Button variant="outline" size="sm" asChild>
+                                                                            <Link href={`/admin/vendors/${vendor.id}/edit`}>Manage</Link>
+                                                                        </Button>
+                                                                    </TableCell>
+                                                                </TableRow>
+                                                            ))}
+                                                        </TableBody>
+                                                    </Table>
+                                                </div>
+                                            </div>
+                                        )
+                                    ))}
                                 </AccordionContent>
                             </div>
                         </AccordionItem>

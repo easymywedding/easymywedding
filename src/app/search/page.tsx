@@ -24,7 +24,7 @@ const getMinPrice = (priceRange: string): number => {
     return isNaN(price) ? Infinity : price;
 };
 
-const listingOrder = { 'Sponsored': 1, 'Premium': 2, 'Free': 3 };
+const listingOrder: Record<string, number> = { 'Sponsored': 1, 'Premium': 2, 'Free': 3 };
 
 function SearchResults() {
   const searchParams = useSearchParams();
@@ -45,13 +45,20 @@ function SearchResults() {
         return categoryMatch && cityMatch;
     });
 
-    // Primary sort by listing type, then by rating
+    // Primary sort by listing type, then by priority rank, then by rating
     initialVendors.sort((a, b) => {
         const aListingValue = listingOrder[a.listingType || 'Free'];
         const bListingValue = listingOrder[b.listingType || 'Free'];
         
         if (aListingValue !== bListingValue) {
             return aListingValue - bListingValue;
+        }
+
+        const aRank = a.priorityRank ?? 999;
+        const bRank = b.priorityRank ?? 999;
+
+        if(aRank !== bRank) {
+            return aRank - bRank;
         }
         
         return (b.rating || 0) - (a.rating || 0);
@@ -62,6 +69,9 @@ function SearchResults() {
         const aListingValue = listingOrder[a.listingType || 'Free'];
         const bListingValue = listingOrder[b.listingType || 'Free'];
         if (aListingValue !== bListingValue) return 0; // Keep primary sort
+        const aRank = a.priorityRank ?? 999;
+        const bRank = b.priorityRank ?? 999;
+        if (aRank !== bRank) return 0;
         return getMinPrice(a.priceRange) - getMinPrice(b.priceRange);
       });
     } else if (sortOrder === 'price-desc') {
@@ -69,6 +79,9 @@ function SearchResults() {
         const aListingValue = listingOrder[a.listingType || 'Free'];
         const bListingValue = listingOrder[b.listingType || 'Free'];
         if (aListingValue !== bListingValue) return 0; // Keep primary sort
+        const aRank = a.priorityRank ?? 999;
+        const bRank = b.priorityRank ?? 999;
+        if (aRank !== bRank) return 0;
         return getMinPrice(b.priceRange) - getMinPrice(a.priceRange);
       });
     }

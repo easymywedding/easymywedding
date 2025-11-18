@@ -101,6 +101,10 @@
             "type": "string",
             "description": "The subscription or listing type of the vendor.",
             "enum": ["Free", "Premium", "Sponsored"]
+        },
+        "priorityRank": {
+            "type": "number",
+            "description": "A manually set rank to control sorting within a subscription tier."
         }
       },
       "required": [
