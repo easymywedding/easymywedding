@@ -43,8 +43,6 @@ export default function VendorRankManagementPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [vendors, setVendors] = useState<VendorWithChanges[]>([]);
   const [hasChanges, setHasChanges] = useState(false);
-  const [isInitialRebalanceDone, setIsInitialRebalanceDone] = useState(false);
-
 
   const vendorsQuery = useMemoFirebase(
     () => (firestore ? collection(firestore, 'vendors') : null),
@@ -58,19 +56,31 @@ export default function VendorRankManagementPage() {
     let globalRank = 1;
     let changed = false;
 
-    const newVendors = [...currentVendors];
+    const newVendors = [...currentVendors].sort((a, b) => {
+        const tierIndexA = listingOrder.indexOf(a.listingType || 'Free');
+        const tierIndexB = listingOrder.indexOf(b.listingType || 'Free');
+        if (tierIndexA !== tierIndexB) {
+            return tierIndexA - tierIndexB;
+        }
+        return (a.priorityRank || Infinity) - (b.priorityRank || Infinity);
+    });
+
+    const finalVendors: VendorWithChanges[] = [];
 
     listingOrder.forEach(tier => {
         const tierVendors = newVendors
-            .filter(v => v.listingType === tier || (tier === 'Free' && !v.listingType))
+            .filter(v => (v.listingType || 'Free') === tier)
             .sort((a, b) => (a.priorityRank || Infinity) - (b.priorityRank || Infinity));
 
         tierVendors.forEach(vendor => {
             if (vendor.priorityRank !== globalRank) {
                 vendor.priorityRank = globalRank;
-                vendor.hasChanged = true;
-                changed = true;
+                if (!vendor.hasChanged) { // Only mark as changed if it's an auto-rebalance, not a user-initiated one.
+                    vendor.hasChanged = true;
+                    changed = true;
+                }
             }
+            finalVendors.push(vendor);
             globalRank++;
         });
     });
@@ -78,30 +88,23 @@ export default function VendorRankManagementPage() {
     if (changed) {
         setHasChanges(true);
     }
-    return newVendors;
+    
+    // Sort final array by rank for display
+    return finalVendors.sort((a,b) => (a.priorityRank || Infinity) - (b.priorityRank || Infinity));
   }, []);
 
-
   useEffect(() => {
-    if (initialVendors && !isInitialRebalanceDone) {
-        // Automatically assign Free to any vendor without a listingType
+    if (initialVendors) {
+        // Ensure every vendor has a listingType, defaulting to 'Free'.
         const vendorsWithDefaults = initialVendors.map(v => ({
             ...v,
             listingType: v.listingType || 'Free',
         }));
+        
         const rebalancedVendors = rebalanceRanks(vendorsWithDefaults);
         setVendors(rebalancedVendors);
-        setIsInitialRebalanceDone(true); // Mark initial rebalance as done
-    } else if (initialVendors) {
-        // For subsequent updates from Firestore, just update the list
-        // without losing local changes. This part can be enhanced if needed.
-        const updatedVendors = initialVendors.map(iv => {
-            const localVendor = vendors.find(v => v.id === iv.id);
-            return localVendor && localVendor.hasChanged ? localVendor : { ...iv, listingType: iv.listingType || 'Free' };
-        });
-         setVendors(updatedVendors);
     }
-  }, [initialVendors, isInitialRebalanceDone, rebalanceRanks]);
+  }, [initialVendors, rebalanceRanks]);
 
 
   if (!isUserLoading && !user) {
@@ -120,7 +123,6 @@ export default function VendorRankManagementPage() {
 
   const handleRankChange = (vendorId: string, newRankStr: string) => {
      if (newRankStr === '') {
-        // Handle case where input is cleared
         return;
     }
     const newRank = parseInt(newRankStr, 10);
@@ -192,7 +194,7 @@ export default function VendorRankManagementPage() {
     const tierVendors = vendorsByTier(tier);
     
     if(tierVendors.length === 0) {
-        return <div className="text-center text-muted-foreground py-8">No vendors in this tier.</div>
+        return <div className="text-center text-muted-foreground py-8">No vendors in this tier for the selected category.</div>
     }
 
     return (
