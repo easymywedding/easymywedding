@@ -331,7 +331,7 @@ const DesktopNav = () => (
                 </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-                <Link href="/blog" legacyBehavior={false} passHref>
+                <Link href="/blog" legacyBehavior passHref>
                     <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "bg-transparent text-foreground hover:bg-muted focus:bg-muted data-[state=open]:bg-muted")}>
                         Blog
                     </NavigationMenuLink>
