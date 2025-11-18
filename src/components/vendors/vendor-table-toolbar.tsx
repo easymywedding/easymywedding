@@ -27,7 +27,9 @@ const statuses = ['Pending', 'Approved', 'Rejected', 'Suspended'];
 export function VendorTableToolbar({ filters, onFilterChange }: VendorTableToolbarProps) {
   
   const handleInputChange = (field: keyof typeof filters, value: string) => {
-    onFilterChange({ ...filters, [field]: value });
+    // If user selects the placeholder value, treat it as an empty string for filtering
+    const effectiveValue = value === 'all' ? '' : value;
+    onFilterChange({ ...filters, [field]: effectiveValue });
   };
 
   const clearFilters = () => {
@@ -45,34 +47,34 @@ export function VendorTableToolbar({ filters, onFilterChange }: VendorTableToolb
           onChange={(event) => handleInputChange('name', event.target.value)}
           className="h-8 w-[150px] lg:w-[250px]"
         />
-        <Select value={filters.category} onValueChange={(value) => handleInputChange('category', value)}>
+        <Select value={filters.category || 'all'} onValueChange={(value) => handleInputChange('category', value)}>
             <SelectTrigger className="h-8 w-[150px]">
                 <SelectValue placeholder="Category" />
             </SelectTrigger>
             <SelectContent>
-                <SelectItem value="">All Categories</SelectItem>
+                <SelectItem value="all">All Categories</SelectItem>
                 {vendorCategories.filter(cat => !cat.hidden).map(cat => (
                     <SelectItem key={cat.slug} value={cat.name}>{cat.name}</SelectItem>
                 ))}
             </SelectContent>
         </Select>
-         <Select value={filters.city} onValueChange={(value) => handleInputChange('city', value)}>
+         <Select value={filters.city || 'all'} onValueChange={(value) => handleInputChange('city', value)}>
             <SelectTrigger className="h-8 w-[150px]">
                 <SelectValue placeholder="City" />
             </SelectTrigger>
             <SelectContent>
-                <SelectItem value="">All Cities</SelectItem>
+                <SelectItem value="all">All Cities</SelectItem>
                 {keralaCities.map(city => (
                     <SelectItem key={city} value={city}>{city}</SelectItem>
                 ))}
             </SelectContent>
         </Select>
-        <Select value={filters.status} onValueChange={(value) => handleInputChange('status', value)}>
+        <Select value={filters.status || 'all'} onValueChange={(value) => handleInputChange('status', value)}>
             <SelectTrigger className="h-8 w-[120px]">
                 <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
-                <SelectItem value="">All Statuses</SelectItem>
+                <SelectItem value="all">All Statuses</SelectItem>
                 {statuses.map(status => (
                     <SelectItem key={status} value={status}>{status}</SelectItem>
                 ))}
