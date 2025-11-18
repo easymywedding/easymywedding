@@ -1,39 +1,84 @@
+
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useState, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { vendorCategories, vendors } from '@/lib/data';
 import { VendorCard } from '@/components/vendor-card';
-import { Search } from 'lucide-react';
+import { Search, ArrowDownUp } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+
+// Helper to parse price string like "₹50,000 - ₹1,50,000" into a number
+const getMinPrice = (priceRange: string): number => {
+    if (!priceRange) return Infinity;
+    const numericString = priceRange.replace(/[^0-9-]/g, '').split('-')[0];
+    const price = parseInt(numericString, 10);
+    return isNaN(price) ? Infinity : price;
+};
+
 
 function SearchResults() {
   const searchParams = useSearchParams();
   const categorySlug = searchParams.get('category');
   const city = searchParams.get('city');
+  const [sortOrder, setSortOrder] = useState('default');
 
   const categoryDetails = vendorCategories.find(
     (cat) => cat.slug === categorySlug
   );
 
-  const filteredVendors = vendors.filter((vendor) => {
-    const categoryMatch = categorySlug ? vendor.categorySlug === categorySlug : true;
-    const cityMatch = city
-      ? vendor.location.toLowerCase().includes(city.toLowerCase()) || vendor.location === "All Kerala"
-      : true;
-    return categoryMatch && cityMatch;
-  });
+  const filteredVendors = useMemo(() => {
+    let initialVendors = vendors.filter((vendor) => {
+        const categoryMatch = categorySlug ? vendor.categorySlug === categorySlug : true;
+        const cityMatch = city
+        ? vendor.location.toLowerCase().includes(city.toLowerCase()) || vendor.location === "All Kerala"
+        : true;
+        return categoryMatch && cityMatch;
+    });
+
+    if (sortOrder === 'price-asc') {
+      initialVendors.sort((a, b) => getMinPrice(a.priceRange) - getMinPrice(b.priceRange));
+    } else if (sortOrder === 'price-desc') {
+      initialVendors.sort((a, b) => getMinPrice(b.priceRange) - getMinPrice(a.priceRange));
+    }
+    
+    return initialVendors;
+  }, [categorySlug, city, sortOrder]);
+
 
   const title = `Showing ${categoryDetails ? `${categoryDetails.name} ` : ''}${categoryDetails && city ? 'in ' : ''}${city || ''}`;
 
   return (
     <div className="container py-12 md:py-16">
-      <div className="text-center max-w-2xl mx-auto mb-12">
+      <div className="text-center max-w-2xl mx-auto mb-8">
         <h1 className="font-headline text-4xl md:text-5xl font-bold">
           {categorySlug || city ? title : 'All Vendors'}
         </h1>
         <p className="mt-4 text-muted-foreground text-lg">
           {`Found ${filteredVendors.length} vendor(s) matching your criteria.`}
         </p>
+      </div>
+
+       <div className="flex justify-end mb-8">
+        <div className="flex items-center gap-2">
+            <ArrowDownUp className="h-4 w-4 text-muted-foreground" />
+            <Select onValueChange={setSortOrder} value={sortOrder}>
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Sort by" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="default">Default</SelectItem>
+                <SelectItem value="price-asc">Price: Low to High</SelectItem>
+                <SelectItem value="price-desc">Price: High to Low</SelectItem>
+              </SelectContent>
+            </Select>
+        </div>
       </div>
 
       {filteredVendors.length > 0 ? (

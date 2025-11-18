@@ -5,7 +5,23 @@ import type { Vendor } from '@/lib/types';
 import { VendorCard } from '@/components/vendor-card';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowDownUp } from 'lucide-react';
+import { useState, useMemo } from 'react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+
+// Helper to parse price string like "₹50,000 - ₹1,50,000" into a number
+const getMinPrice = (priceRange: string): number => {
+    if (!priceRange) return Infinity;
+    const numericString = priceRange.replace(/[^0-9-]/g, '').split('-')[0];
+    const price = parseInt(numericString, 10);
+    return isNaN(price) ? Infinity : price;
+};
 
 export default function VendorCategoryPage({
   params,
@@ -13,14 +29,26 @@ export default function VendorCategoryPage({
   params: { category: string };
 }) {
   const { category: categorySlug } = params;
+  const [sortOrder, setSortOrder] = useState('default');
 
   const categoryDetails = vendorCategories.find(
     (cat) => cat.slug === categorySlug
   );
 
-  const filteredVendors = vendors.filter(
-    (vendor) => vendor.categorySlug === categorySlug
-  );
+  const filteredVendors = useMemo(() => {
+    let initialVendors = vendors.filter(
+        (vendor) => vendor.categorySlug === categorySlug
+    );
+
+    if (sortOrder === 'price-asc') {
+      initialVendors.sort((a, b) => getMinPrice(a.priceRange) - getMinPrice(b.priceRange));
+    } else if (sortOrder === 'price-desc') {
+      initialVendors.sort((a, b) => getMinPrice(b.priceRange) - getMinPrice(a.priceRange));
+    }
+    
+    return initialVendors;
+
+  }, [categorySlug, sortOrder]);
 
   if (!categoryDetails) {
     notFound();
@@ -38,13 +66,29 @@ export default function VendorCategoryPage({
         </Link>
       </div>
 
-      <div className="text-center max-w-2xl mx-auto mb-12">
+      <div className="text-center max-w-2xl mx-auto mb-8">
         <h1 className="font-headline text-4xl md:text-5xl font-bold">
           {categoryDetails.name}
         </h1>
         <p className="mt-4 text-muted-foreground text-lg">
           {`Browse through the best ${categoryDetails.name.toLowerCase()} for your special day.`}
         </p>
+      </div>
+      
+       <div className="flex justify-end mb-8">
+        <div className="flex items-center gap-2">
+            <ArrowDownUp className="h-4 w-4 text-muted-foreground" />
+            <Select onValueChange={setSortOrder} value={sortOrder}>
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Sort by" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="default">Default</SelectItem>
+                <SelectItem value="price-asc">Price: Low to High</SelectItem>
+                <SelectItem value="price-desc">Price: High to Low</SelectItem>
+              </SelectContent>
+            </Select>
+        </div>
       </div>
 
       {filteredVendors.length > 0 ? (
