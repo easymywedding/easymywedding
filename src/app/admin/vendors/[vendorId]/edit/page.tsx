@@ -30,7 +30,7 @@ import { useEffect } from 'react';
 import { Switch } from '@/components/ui/switch';
 
 const editVendorSchema = z.object({
-  vendorName: z.string().min(2, { message: 'Vendor name must be at least 2 characters.' }),
+  vendorName: z.string().min(2, { message: 'Owner name must be at least 2 characters.' }),
   businessName: z.string().min(2, { message: 'Business name must be at least 2 characters.' }),
   category: z.string({ required_error: 'Please select a category.' }),
   city: z.string().min(2, { message: 'City is required.' }),
@@ -133,13 +133,14 @@ export default function EditVendorPage() {
   return (
     <div className="container py-12 md:py-16">
       <div className="mb-8">
-        <h1 className="font-headline text-4xl md:text-5xl font-bold">Edit Vendor Profile</h1>
-        <p className="text-muted-foreground mt-2">Editing for "{vendorData.businessName}"</p>
+        <Button variant="outline" asChild>
+          <Link href="/admin/vendors">Back to Vendor List</Link>
+        </Button>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Vendor Details</CardTitle>
+          <CardTitle className="font-headline text-3xl">Edit Vendor: {vendorData.businessName}</CardTitle>
           <CardDescription>
             Make changes to the vendor's profile below. Click save when you're done.
           </CardDescription>
@@ -147,178 +148,212 @@ export default function EditVendorPage() {
         <CardContent>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <FormField
-                  control={form.control}
-                  name="vendorName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Owner Name</FormLabel>
-                      <FormControl><Input {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="businessName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Business Name</FormLabel>
-                      <FormControl><Input {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="category"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Service Category</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl><SelectTrigger><SelectValue placeholder="Select a service" /></SelectTrigger></FormControl>
-                        <SelectContent>
-                          {vendorCategories.filter(cat => !cat.hidden).map((cat) => (
-                            <SelectItem key={cat.slug} value={cat.name}>{cat.name}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="listingType"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Listing Type</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl><SelectTrigger><SelectValue placeholder="Select a listing type" /></SelectTrigger></FormControl>
-                        <SelectContent>
-                            <SelectItem value="Free">Free</SelectItem>
-                            <SelectItem value="Premium">Premium</SelectItem>
-                            <SelectItem value="Sponsored">Sponsored</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormDescription>Determines vendor priority in listings.</FormDescription>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="city"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>City / Location</FormLabel>
-                      <FormControl><Input {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="contactPerson"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Contact Person</FormLabel>
-                      <FormControl><Input {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="emailId"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Login Email</FormLabel>
-                      <FormControl><Input readOnly disabled {...field} /></FormControl>
-                      <FormDescription>The login email cannot be changed.</FormDescription>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="phoneNumber"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Phone Number</FormLabel>
-                      <FormControl><Input type="tel" {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="priceRange"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Price Range</FormLabel>
-                      <FormControl><Input {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="featured"
-                  render={({ field }) => (
-                    <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
-                      <div className="space-y-0.5">
-                        <FormLabel>Mark as Featured</FormLabel>
-                        <FormDescription>
-                          Show this vendor on the homepage featured section.
-                        </FormDescription>
-                      </div>
-                      <FormControl>
-                        <Switch
-                          checked={field.value}
-                          onCheckedChange={field.onChange}
-                        />
-                      </FormControl>
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="servicesOffered"
-                  render={({ field }) => (
-                    <FormItem className="md:col-span-2">
-                      <FormLabel>Services Offered</FormLabel>
-                      <FormControl><Textarea placeholder="List services, separated by commas." {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="description"
-                  render={({ field }) => (
-                    <FormItem className="md:col-span-2">
-                      <FormLabel>Short Description / Bio</FormLabel>
-                      <FormControl><Textarea rows={5} className="resize-none" {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="websiteUrl"
-                  render={({ field }) => (
-                    <FormItem className="md:col-span-2">
-                      <FormLabel>Website or Social Media Link</FormLabel>
-                      <FormControl><Input {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+              
+              {/* Business and Owner Info */}
+              <div className="p-6 border rounded-lg">
+                <h3 className="text-lg font-semibold mb-4 border-b pb-2">Business Information</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="businessName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Business Name</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="vendorName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Owner Name</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
               </div>
+
+              {/* Contact Info */}
+              <div className="p-6 border rounded-lg">
+                <h3 className="text-lg font-semibold mb-4 border-b pb-2">Contact & Location</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                   <FormField
+                    control={form.control}
+                    name="contactPerson"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Contact Person</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="phoneNumber"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Phone Number</FormLabel>
+                        <FormControl><Input type="tel" {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                   <FormField
+                    control={form.control}
+                    name="emailId"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Login Email</FormLabel>
+                        <FormControl><Input readOnly disabled {...field} /></FormControl>
+                        <FormDescription>The login email cannot be changed.</FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                   <FormField
+                    control={form.control}
+                    name="city"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>City / Location</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="websiteUrl"
+                    render={({ field }) => (
+                      <FormItem className="md:col-span-2">
+                        <FormLabel>Website or Social Media Link</FormLabel>
+                        <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              </div>
+
+               {/* Service Details */}
+              <div className="p-6 border rounded-lg">
+                <h3 className="text-lg font-semibold mb-4 border-b pb-2">Service Details</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <FormField
+                      control={form.control}
+                      name="category"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Service Category</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl><SelectTrigger><SelectValue placeholder="Select a service" /></SelectTrigger></FormControl>
+                            <SelectContent>
+                              {vendorCategories.filter(cat => !cat.hidden).map((cat) => (
+                                <SelectItem key={cat.slug} value={cat.name}>{cat.name}</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="priceRange"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Pricing Details (e.g., "Starts at ₹50,000")</FormLabel>
+                          <FormControl><Input {...field} /></FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                     <FormField
+                      control={form.control}
+                      name="servicesOffered"
+                      render={({ field }) => (
+                        <FormItem className="md:col-span-2">
+                          <FormLabel>Services Offered</FormLabel>
+                          <FormControl><Textarea placeholder="List services, separated by commas." {...field} /></FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                     <FormField
+                      control={form.control}
+                      name="description"
+                      render={({ field }) => (
+                        <FormItem className="md:col-span-2">
+                          <FormLabel>Description / Bio</FormLabel>
+                          <FormControl><Textarea rows={5} className="resize-none" {...field} /></FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                </div>
+                 <div className="mt-6 border-t pt-6">
+                    <Button asChild variant="secondary">
+                        <Link href={`/admin/vendors/media`}>Manage Portfolio Photos & Videos</Link>
+                    </Button>
+                    <p className="text-sm text-muted-foreground mt-2">To manage gallery images, go to the Vendor Media page.</p>
+                </div>
+              </div>
+
+               {/* Admin Controls */}
+              <div className="p-6 border rounded-lg">
+                <h3 className="text-lg font-semibold mb-4 border-b pb-2">Admin Controls</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                     <FormField
+                      control={form.control}
+                      name="listingType"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Listing Type</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl><SelectTrigger><SelectValue placeholder="Select a listing type" /></SelectTrigger></FormControl>
+                            <SelectContent>
+                                <SelectItem value="Free">Free</SelectItem>
+                                <SelectItem value="Premium">Premium</SelectItem>
+                                <SelectItem value="Sponsored">Sponsored</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormDescription>Determines vendor priority in listings.</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="featured"
+                      render={({ field }) => (
+                        <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
+                          <div className="space-y-0.5">
+                            <FormLabel>Feature on Homepage</FormLabel>
+                            <FormDescription>
+                              Show this vendor in the featured section.
+                            </FormDescription>
+                          </div>
+                          <FormControl>
+                            <Switch
+                              checked={field.value}
+                              onCheckedChange={field.onChange}
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                </div>
+              </div>
+
+
               <div className="flex justify-end gap-4 mt-8">
-                <Button type="button" variant="outline" onClick={() => router.push('/admin/dashboard')}>
+                <Button type="button" variant="outline" onClick={() => router.push('/admin/vendors')}>
                   Cancel
                 </Button>
                 <Button type="submit" disabled={form.formState.isSubmitting}>
@@ -332,3 +367,5 @@ export default function EditVendorPage() {
     </div>
   );
 }
+
+    

@@ -8,6 +8,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -180,3 +181,5 @@ export interface SearchableItem {
   href: string;
   icon?: React.ElementType;
 }
+
+    
