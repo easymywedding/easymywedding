@@ -1,16 +1,16 @@
 
 'use client';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, doc, getDoc, setDoc } from 'firebase/firestore';
+import { collection, doc, getDoc, setDoc, where, query } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Users, Building, PenSquare, Eye, Image, Download, FileImage, BarChart } from 'lucide-react';
+import { Users, Building, PenSquare, Eye, Image, Download, FileImage, BarChart, AlertTriangle, CheckCircle, Clock } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import type { Vendor } from '@/lib/types';
+import type { Vendor, UserProfile } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 
 
 export default function AdminDashboardPage() {
@@ -47,7 +47,28 @@ export default function AdminDashboardPage() {
     [firestore, isAdmin]
   );
   
+  const usersCollectionRef = useMemoFirebase(
+    () => (firestore && isAdmin ? collection(firestore, 'users') : null),
+    [firestore, isAdmin]
+  );
+
+  const clientsQuery = useMemoFirebase(
+    () => usersCollectionRef ? query(usersCollectionRef, where('role', '==', 'Customer')) : null,
+    [usersCollectionRef]
+  );
+
   const { data: vendors, isLoading: isVendorsLoading } = useCollection<Vendor>(vendorsQuery);
+  const { data: clients, isLoading: areClientsLoading } = useCollection<UserProfile>(clientsQuery);
+  
+  const pendingVendors = useMemo(() => vendors?.filter(v => v.status === 'Pending') || [], [vendors]);
+  const pendingMediaCount = useMemo(() => {
+    if (!vendors) return 0;
+    return vendors.reduce((count, vendor) => {
+      const logoPending = vendor.businessLogo?.status === 'pending' ? 1 : 0;
+      const galleryPending = vendor.galleryImages.filter(img => img.status === 'pending').length;
+      return count + logoPending + galleryPending;
+    }, 0);
+  }, [vendors]);
 
 
   useEffect(() => {
@@ -81,8 +102,9 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const isLoading = isUserLoading || isCheckingAdmin || isVendorsLoading || areClientsLoading;
 
-  if (isUserLoading || isCheckingAdmin) {
+  if (isLoading && !user) {
     return (
       <div className="container py-12 pt-24">
         <Skeleton className="h-8 w-1/4 mb-4" />
@@ -96,11 +118,11 @@ export default function AdminDashboardPage() {
     );
   }
 
-  if (!user) {
+  if (!user && !isUserLoading) {
     return null;
   }
 
-  if (!isAdmin) {
+  if (!isAdmin && !isCheckingAdmin) {
     return (
       <div className="container py-16 text-center pt-24">
         <h1 className="font-headline text-4xl font-bold text-destructive">
@@ -127,80 +149,164 @@ export default function AdminDashboardPage() {
                   <h1 className="font-headline text-4xl md:text-5xl font-bold">
                   Admin Dashboard
                   </h1>
-                  <p className="text-muted-foreground mt-2">Manage your platform content and users.</p>
+                  <p className="text-muted-foreground mt-2">An overview of your platform's activity.</p>
                 </div>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                <Card className="hover:bg-muted/50 transition-colors">
+            {/* Key Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <Card>
+                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                        <CardTitle className="text-sm font-medium">Total Vendors</CardTitle>
+                        <Building className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        {isLoading ? <Skeleton className="h-8 w-1/2"/> : <div className="text-2xl font-bold">{(vendors || []).length}</div>}
+                        <p className="text-xs text-muted-foreground">All registered vendors</p>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                        <CardTitle className="text-sm font-medium">Total Clients</CardTitle>
+                        <Users className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        {isLoading ? <Skeleton className="h-8 w-1/2"/> : <div className="text-2xl font-bold">{(clients || []).length}</div>}
+                        <p className="text-xs text-muted-foreground">All registered customers</p>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                        <CardTitle className="text-sm font-medium">Pending Approvals</CardTitle>
+                        <Clock className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        {isLoading ? <Skeleton className="h-8 w-1/2"/> : <div className="text-2xl font-bold">{pendingVendors.length}</div>}
+                        <p className="text-xs text-muted-foreground">Vendors waiting for review</p>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                        <CardTitle className="text-sm font-medium">Pending Media</CardTitle>
+                        <Image className="h-4 w-4 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        {isLoading ? <Skeleton className="h-8 w-1/2"/> : <div className="text-2xl font-bold">{pendingMediaCount}</div>}
+                        <p className="text-xs text-muted-foreground">Images needing approval</p>
+                    </CardContent>
+                </Card>
+            </div>
+
+            {/* Alerts & Quick Actions */}
+            <Card className="mb-8">
+                <CardHeader>
+                    <CardTitle>Alerts & Quick Actions</CardTitle>
+                </CardHeader>
+                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {pendingVendors.length > 0 ? (
+                        <Link href="/admin/vendors" className="block p-4 bg-yellow-50 border border-yellow-200 rounded-lg hover:bg-yellow-100 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:hover:bg-yellow-900/30">
+                            <div className="flex items-center">
+                                <AlertTriangle className="h-6 w-6 text-yellow-600 mr-4" />
+                                <div>
+                                    <p className="font-semibold text-yellow-800 dark:text-yellow-300">{pendingVendors.length} New Vendor(s) Pending Approval</p>
+                                    <p className="text-sm text-yellow-600 dark:text-yellow-400">Click here to review and approve new vendors.</p>
+                                </div>
+                            </div>
+                        </Link>
+                    ) : (
+                         <div className="p-4 bg-green-50 border border-green-200 rounded-lg dark:bg-green-900/20 dark:border-green-800/50">
+                            <div className="flex items-center">
+                                <CheckCircle className="h-6 w-6 text-green-600 mr-4" />
+                                <div>
+                                    <p className="font-semibold text-green-800 dark:text-green-300">Vendor Queue is Clear</p>
+                                    <p className="text-sm text-green-600 dark:text-green-400">No new vendors are waiting for approval.</p>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                    {pendingMediaCount > 0 ? (
+                         <Link href="/admin/vendors/media" className="block p-4 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 dark:bg-blue-900/20 dark:border-blue-800/50 dark:hover:bg-blue-900/30">
+                            <div className="flex items-center">
+                                <AlertTriangle className="h-6 w-6 text-blue-600 mr-4" />
+                                <div>
+                                    <p className="font-semibold text-blue-800 dark:text-blue-300">{pendingMediaCount} New Media Pending Approval</p>
+                                    <p className="text-sm text-blue-600 dark:text-blue-400">Click here to review and approve new images.</p>
+                                </div>
+                            </div>
+                        </Link>
+                    ) : (
+                         <div className="p-4 bg-green-50 border border-green-200 rounded-lg dark:bg-green-900/20 dark:border-green-800/50">
+                            <div className="flex items-center">
+                                <CheckCircle className="h-6 w-6 text-green-600 mr-4" />
+                                <div>
+                                    <p className="font-semibold text-green-800 dark:text-green-300">Media Queue is Clear</p>
+                                    <p className="text-sm text-green-600 dark:text-green-400">No new media is waiting for approval.</p>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </CardContent>
+            </Card>
+            
+            {/* Management Panels */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                 <Card className="hover:bg-muted/50 transition-colors">
                     <Link href="/admin/vendors">
-                        <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Vendor Management</CardTitle>
-                            <Building className="h-4 w-4 text-muted-foreground" />
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-lg flex items-center gap-2"><Building className="h-5 w-5" /> Vendor Management</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold">{(vendors || []).length} Vendors</div>
-                            <p className="text-xs text-muted-foreground">Approve, edit, and manage vendors</p>
+                            <p className="text-sm text-muted-foreground">Approve, edit, and manage all vendors</p>
                         </CardContent>
                     </Link>
                 </Card>
                  <Card className="hover:bg-muted/50 transition-colors">
                     <Link href="/admin/ranking">
-                        <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Vendor Rank Management</CardTitle>
-                            <BarChart className="h-4 w-4 text-muted-foreground" />
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-lg flex items-center gap-2"><BarChart className="h-5 w-5" /> Vendor Ranking</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold">-</div>
-                            <p className="text-xs text-muted-foreground">Prioritize vendor listings</p>
+                            <p className="text-sm text-muted-foreground">Prioritize and reorder vendor listings</p>
                         </CardContent>
                     </Link>
                 </Card>
                 <Card className="hover:bg-muted/50 transition-colors">
                     <Link href="/admin/clients">
-                        <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Client Management</CardTitle>
-                            <Users className="h-4 w-4 text-muted-foreground" />
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-lg flex items-center gap-2"><Users className="h-5 w-5" /> Client Management</CardTitle>
                         </CardHeader>
                         <CardContent>
-                           <div className="text-2xl font-bold">-</div>
-                            <p className="text-xs text-muted-foreground">View and manage customer accounts</p>
+                           <p className="text-sm text-muted-foreground">View and manage customer accounts</p>
                         </CardContent>
                     </Link>
                 </Card>
                  <Card className="hover:bg-muted/50 transition-colors">
                     <Link href="/admin/blog">
-                        <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Blog Management</CardTitle>
-                            <PenSquare className="h-4 w-4 text-muted-foreground" />
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-lg flex items-center gap-2"><PenSquare className="h-5 w-5" /> Blog Management</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold">-</div>
-                            <p className="text-xs text-muted-foreground">Create, edit, and manage posts</p>
+                            <p className="text-sm text-muted-foreground">Create, edit, and manage posts</p>
                         </CardContent>
                     </Link>
                 </Card>
                 <Card className="hover:bg-muted/50 transition-colors">
                     <Link href="/admin/vendors/media">
-                        <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Vendor Media</CardTitle>
-                            <FileImage className="h-4 w-4 text-muted-foreground" />
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-lg flex items-center gap-2"><FileImage className="h-5 w-5" /> Vendor Media</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold">-</div>
-                            <p className="text-xs text-muted-foreground">Approve vendor images</p>
+                            <p className="text-sm text-muted-foreground">Approve vendor-uploaded images</p>
                         </CardContent>
                     </Link>
                 </Card>
                 <Card className="hover:bg-muted/50 transition-colors">
                     <Link href="/admin/media">
-                        <CardHeader className="flex flex-row items-center justify-between pb-2">
-                            <CardTitle className="text-sm font-medium">Site Media</CardTitle>
-                            <Image className="h-4 w-4 text-muted-foreground" />
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-lg flex items-center gap-2"><Image className="h-5 w-5" /> Site Media</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold">-</div>
-                            <p className="text-xs text-muted-foreground">Manage common site images</p>
+                            <p className="text-sm text-muted-foreground">Manage common site images</p>
                         </CardContent>
                     </Link>
                 </Card>
