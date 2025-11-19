@@ -65,7 +65,7 @@ export default function AdminDashboardPage() {
     if (!vendors) return 0;
     return vendors.reduce((count, vendor) => {
       const logoPending = vendor.businessLogo?.status === 'pending' ? 1 : 0;
-      const galleryPending = vendor.galleryImages.filter(img => img.status === 'pending').length;
+      const galleryPending = (vendor.galleryImages || []).filter(img => img.status === 'pending').length;
       return count + logoPending + galleryPending;
     }, 0);
   }, [vendors]);
