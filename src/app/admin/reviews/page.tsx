@@ -28,6 +28,7 @@ import { vendors as initialVendors } from '@/lib/data'; // Using static data
 
 type ReviewWithVendor = Review & {
   vendorName: string;
+  vendorCategory: string;
   vendorId: string;
 };
 
@@ -40,6 +41,7 @@ export default function ReviewsPage() {
         (vendor.reviewsData || []).map(review => ({
             ...review,
             vendorName: vendor.name || 'Unknown Vendor',
+            vendorCategory: vendor.category || 'N/A',
             vendorId: vendor.id,
             status: review.status || 'pending', // Default to pending if no status
         }))
@@ -121,6 +123,7 @@ export default function ReviewsPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Vendor</TableHead>
+                    <TableHead>Category</TableHead>
                     <TableHead>Customer</TableHead>
                     <TableHead>Rating</TableHead>
                     <TableHead>Review</TableHead>
@@ -135,6 +138,7 @@ export default function ReviewsPage() {
                   {allReviews.map((review) => (
                     <TableRow key={review.id}>
                       <TableCell className="font-medium">{review.vendorName}</TableCell>
+                      <TableCell><Badge variant="outline">{review.vendorCategory}</Badge></TableCell>
                       <TableCell>{review.name}</TableCell>
                       <TableCell>
                         <div className="flex items-center">
