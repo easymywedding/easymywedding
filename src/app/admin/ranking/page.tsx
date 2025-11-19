@@ -97,7 +97,6 @@ export default function VendorRankManagementPage() {
 
   useEffect(() => {
     if (initialVendors) {
-        // Ensure every vendor has a listingType, defaulting to 'Free'.
         const vendorsWithDefaults = initialVendors.map(v => ({
             ...v,
             listingType: v.listingType || 'Free',
