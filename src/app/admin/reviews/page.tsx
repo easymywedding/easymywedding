@@ -24,7 +24,9 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import type { Review, Vendor, ReviewStatus } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
-import { vendors as initialVendors } from '@/lib/data'; // Using static data
+import { vendors as initialVendors, vendorCategories } from '@/lib/data'; // Using static data
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 type ReviewWithVendor = Review & {
   vendorName: string;
@@ -35,6 +37,12 @@ type ReviewWithVendor = Review & {
 export default function ReviewsPage() {
   const [vendors, setVendors] = useState<Vendor[]>(initialVendors);
   const { toast } = useToast();
+  const [filters, setFilters] = useState({
+    vendorName: '',
+    category: '',
+    rating: '',
+    status: '',
+  });
 
   const allReviews: ReviewWithVendor[] = useMemo(() => {
     return vendors.flatMap(vendor => 
@@ -47,6 +55,27 @@ export default function ReviewsPage() {
         }))
     );
   }, [vendors]);
+
+  const filteredReviews = useMemo(() => {
+    return allReviews.filter(review => {
+      const vendorNameMatch = filters.vendorName ? review.vendorName.toLowerCase().includes(filters.vendorName.toLowerCase()) : true;
+      const categoryMatch = filters.category ? review.vendorCategory === filters.category : true;
+      const ratingMatch = filters.rating ? review.rating === parseInt(filters.rating, 10) : true;
+      const statusMatch = filters.status ? review.status === filters.status : true;
+      return vendorNameMatch && categoryMatch && ratingMatch && statusMatch;
+    });
+  }, [allReviews, filters]);
+
+  const handleFilterChange = (field: keyof typeof filters, value: string) => {
+    const effectiveValue = value === 'all' ? '' : value;
+    setFilters(prev => ({ ...prev, [field]: effectiveValue }));
+  };
+
+  const clearFilters = () => {
+    setFilters({ vendorName: '', category: '', rating: '', status: '' });
+  };
+  
+  const isFiltered = Object.values(filters).some(value => value !== '');
 
   const handleStatusChange = (vendorId: string, reviewId: string, newStatus: ReviewStatus) => {
     setVendors(currentVendors => 
@@ -115,7 +144,54 @@ export default function ReviewsPage() {
         <Card>
           <CardHeader>
             <CardTitle>All User Reviews</CardTitle>
-            <CardDescription>A list of all reviews submitted on the platform.</CardDescription>
+            <CardDescription>A list of all reviews submitted on the platform. Use the filters to narrow your search.</CardDescription>
+            <div className="flex flex-wrap items-center gap-2 pt-4">
+                <Input
+                    placeholder="Filter by vendor name..."
+                    value={filters.vendorName}
+                    onChange={(e) => handleFilterChange('vendorName', e.target.value)}
+                    className="h-8 w-full sm:w-[150px] lg:w-[250px]"
+                />
+                 <Select value={filters.category || 'all'} onValueChange={(value) => handleFilterChange('category', value)}>
+                    <SelectTrigger className="h-8 w-full sm:w-[150px]">
+                        <SelectValue placeholder="Category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="all">All Categories</SelectItem>
+                        {vendorCategories.filter(cat => !cat.hidden).map(cat => (
+                            <SelectItem key={cat.slug} value={cat.name}>{cat.name}</SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+                 <Select value={filters.rating || 'all'} onValueChange={(value) => handleFilterChange('rating', value)}>
+                    <SelectTrigger className="h-8 w-full sm:w-[120px]">
+                        <SelectValue placeholder="Rating" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="all">All Ratings</SelectItem>
+                        {[5, 4, 3, 2, 1].map(r => (
+                            <SelectItem key={r} value={String(r)}>{r} Star{r > 1 ? 's' : ''}</SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+                 <Select value={filters.status || 'all'} onValueChange={(value) => handleFilterChange('status', value)}>
+                    <SelectTrigger className="h-8 w-full sm:w-[120px]">
+                        <SelectValue placeholder="Status" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="all">All Statuses</SelectItem>
+                        <SelectItem value="approved">Approved</SelectItem>
+                        <SelectItem value="pending">Pending</SelectItem>
+                        <SelectItem value="rejected">Rejected</SelectItem>
+                    </SelectContent>
+                </Select>
+                 {isFiltered && (
+                    <Button variant="ghost" onClick={clearFilters} className="h-8 px-2 lg:px-3">
+                        Reset
+                        <X className="ml-2 h-4 w-4" />
+                    </Button>
+                )}
+            </div>
           </CardHeader>
           <CardContent>
             <div className="rounded-md border">
@@ -135,7 +211,7 @@ export default function ReviewsPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {allReviews.map((review) => (
+                  {filteredReviews.length > 0 ? filteredReviews.map((review) => (
                     <TableRow key={review.id}>
                       <TableCell className="font-medium">{review.vendorName}</TableCell>
                       <TableCell><Badge variant="outline">{review.vendorCategory}</Badge></TableCell>
@@ -182,7 +258,13 @@ export default function ReviewsPage() {
                         </DropdownMenu>
                       </TableCell>
                     </TableRow>
-                  ))}
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={8} className="h-24 text-center">
+                        No reviews found matching your criteria.
+                      </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
             </div>
