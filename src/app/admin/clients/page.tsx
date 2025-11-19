@@ -1,7 +1,7 @@
 
 'use client';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, query, where, doc, deleteDoc } from 'firebase/firestore';
+import { collection, query, where, doc, deleteDoc, Timestamp } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import {
@@ -22,6 +22,13 @@ import {
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+  } from '@/components/ui/select';
+import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -31,12 +38,14 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { MoreHorizontal, Users, Building, PenSquare, Trash2 } from 'lucide-react';
+import { MoreHorizontal, Trash2, X } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { UserProfile } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
+import { startOfDay, startOfWeek, startOfMonth, startOfYear, endOfDay, endOfWeek, endOfMonth, endOfYear } from 'date-fns';
+
 
 export default function ClientsPage() {
   const { user, isUserLoading } = useUser();
@@ -47,6 +56,7 @@ export default function ClientsPage() {
   const [isAlertOpen, setIsAlertOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState<UserProfile | null>(null);
   const [actionType, setActionType] = useState<'delete' | 'suspend' | null>(null);
+  const [dateFilter, setDateFilter] = useState('all');
 
   const usersCollectionRef = useMemoFirebase(
     () => (firestore ? collection(firestore, 'users') : null),
@@ -63,6 +73,38 @@ export default function ClientsPage() {
   if (!user && !isUserLoading) {
       router.push('/login?redirect=/admin/clients');
   }
+
+  const filteredClients = useMemo(() => {
+    if (!clients) return [];
+    if (dateFilter === 'all') return clients;
+
+    const now = new Date();
+    let startDate: Date;
+
+    switch (dateFilter) {
+        case 'daily':
+            startDate = startOfDay(now);
+            break;
+        case 'weekly':
+            startDate = startOfWeek(now);
+            break;
+        case 'monthly':
+            startDate = startOfMonth(now);
+            break;
+        case 'yearly':
+            startDate = startOfYear(now);
+            break;
+        default:
+            return clients;
+    }
+
+    return clients.filter(client => {
+        if (!client.dateOfRegistration?.seconds) return false;
+        const joinDate = new Date(client.dateOfRegistration.seconds * 1000);
+        return joinDate >= startDate;
+    });
+  }, [clients, dateFilter]);
+
 
   const handleDeleteUser = async (userId: string) => {
     if (!firestore) return;
@@ -124,6 +166,26 @@ export default function ClientsPage() {
                 <CardHeader>
                     <CardTitle>Client List</CardTitle>
                      <CardDescription>A list of all registered customers.</CardDescription>
+                     <div className="flex items-center gap-4 pt-4">
+                        <Select value={dateFilter} onValueChange={setDateFilter}>
+                            <SelectTrigger className="w-[180px]">
+                                <SelectValue placeholder="Filter by date" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="all">All Time</SelectItem>
+                                <SelectItem value="daily">Today</SelectItem>
+                                <SelectItem value="weekly">This Week</SelectItem>
+                                <SelectItem value="monthly">This Month</SelectItem>
+                                <SelectItem value="yearly">This Year</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        {dateFilter !== 'all' && (
+                            <Button variant="ghost" onClick={() => setDateFilter('all')} className="h-8 px-2 lg:px-3">
+                                Reset
+                                <X className="ml-2 h-4 w-4" />
+                            </Button>
+                        )}
+                    </div>
                 </CardHeader>
                 <CardContent>
                 <div className="rounded-md border">
@@ -131,6 +193,7 @@ export default function ClientsPage() {
                     <TableHeader>
                         <TableRow>
                         <TableHead>Email</TableHead>
+                        <TableHead>Date Joined</TableHead>
                         <TableHead>Wedding Date</TableHead>
                         <TableHead>
                             <span className="sr-only">Actions</span>
@@ -141,13 +204,19 @@ export default function ClientsPage() {
                         {isUserLoading || areClientsLoading ? (
                             [...Array(5)].map((_, i) => (
                             <TableRow key={i}>
-                                <TableCell colSpan={3}><Skeleton className="h-8 w-full" /></TableCell>
+                                <TableCell colSpan={4}><Skeleton className="h-8 w-full" /></TableCell>
                             </TableRow>
                             ))
-                        ) : clients && clients.length > 0 ? (
-                        clients.map((client) => (
+                        ) : filteredClients && filteredClients.length > 0 ? (
+                        filteredClients.map((client) => (
                             <TableRow key={client.id}>
                             <TableCell className="font-medium">{client.email || 'N/A'}</TableCell>
+                             <TableCell>
+                                {client.dateOfRegistration?.seconds
+                                ? new Date(client.dateOfRegistration.seconds * 1000).toLocaleDateString()
+                                : 'N/A'
+                                }
+                            </TableCell>
                             <TableCell>
                               {client.weddingDate 
                                 ? new Date(client.weddingDate).toLocaleDateString()
@@ -183,7 +252,7 @@ export default function ClientsPage() {
                         ))
                         ) : (
                         <TableRow>
-                            <TableCell colSpan={3} className="h-24 text-center">
+                            <TableCell colSpan={4} className="h-24 text-center">
                             No clients found.
                             </TableCell>
                         </TableRow>

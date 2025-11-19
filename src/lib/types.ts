@@ -7,6 +7,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -169,6 +170,7 @@ export interface UserProfile {
     checklist?: ChecklistCategory[];
     guests?: Guest[];
     websiteSlug?: string;
+    dateOfRegistration?: any; // serverTimestamp
 }
 
 export interface SearchableItem {

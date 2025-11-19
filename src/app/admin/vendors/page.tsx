@@ -49,6 +49,7 @@ import autoTable from 'jspdf-autotable';
 import { VendorTableToolbar } from '@/components/vendors/vendor-table-toolbar';
 import { Input } from '@/components/ui/input';
 import { useDebounce } from 'use-debounce';
+import { startOfDay, startOfWeek, startOfMonth, startOfYear } from 'date-fns';
 
 type GroupedVendors = {
   [category: string]: {
@@ -73,6 +74,7 @@ export default function AdminVendorsPage() {
     category: '',
     city: '',
     status: '',
+    dateRange: '',
   });
 
   const [localRanks, setLocalRanks] = useState<Record<string, number | undefined>>({});
@@ -121,12 +123,40 @@ export default function AdminVendorsPage() {
 
   const filteredVendors = useMemo(() => {
     if (!vendors) return [];
+    
+    const now = new Date();
+    let startDate: Date | null = null;
+
+    switch (filters.dateRange) {
+        case 'daily':
+            startDate = startOfDay(now);
+            break;
+        case 'weekly':
+            startDate = startOfWeek(now);
+            break;
+        case 'monthly':
+            startDate = startOfMonth(now);
+            break;
+        case 'yearly':
+            startDate = startOfYear(now);
+            break;
+    }
+
     return vendors.filter(vendor => {
         const nameMatch = filters.name ? vendor.businessName.toLowerCase().includes(filters.name.toLowerCase()) : true;
         const categoryMatch = filters.category ? vendor.category === filters.category : true;
         const cityMatch = filters.city ? vendor.city === filters.city : true;
         const statusMatch = filters.status ? vendor.status === filters.status : true;
-        return nameMatch && categoryMatch && cityMatch && statusMatch;
+        
+        let dateMatch = true;
+        if (startDate && vendor.dateOfRegistration?.seconds) {
+            const joinDate = new Date(vendor.dateOfRegistration.seconds * 1000);
+            dateMatch = joinDate >= startDate;
+        } else if (startDate && !vendor.dateOfRegistration) {
+            dateMatch = false; // Don't include vendors without a join date if filtering by date
+        }
+
+        return nameMatch && categoryMatch && cityMatch && statusMatch && dateMatch;
     });
   }, [vendors, filters]);
 
@@ -311,8 +341,7 @@ export default function AdminVendorsPage() {
                     <TableRow>
                       <TableHead>Business Name</TableHead>
                       <TableHead>Contact Info</TableHead>
-                      <TableHead>Category</TableHead>
-                      <TableHead>City</TableHead>
+                      <TableHead>Date Joined</TableHead>
                       <TableHead>Status</TableHead>
                       <TableHead>Listing</TableHead>
                       <TableHead>Rank</TableHead>
@@ -325,7 +354,7 @@ export default function AdminVendorsPage() {
                     {isUserLoading || isVendorsLoading ? (
                       [...Array(5)].map((_, i) => (
                         <TableRow key={i}>
-                          <TableCell colSpan={8}><Skeleton className="h-8 w-full" /></TableCell>
+                          <TableCell colSpan={7}><Skeleton className="h-8 w-full" /></TableCell>
                         </TableRow>
                       ))
                     ) : filteredVendors && filteredVendors.length > 0 ? (
@@ -338,8 +367,12 @@ export default function AdminVendorsPage() {
                                 <span className="flex items-center gap-2 text-xs"><Phone className="h-3 w-3"/>{vendor.phoneNumber}</span>
                             </div>
                           </TableCell>
-                          <TableCell>{vendor.category}</TableCell>
-                          <TableCell>{vendor.city}</TableCell>
+                          <TableCell>
+                            {vendor.dateOfRegistration?.seconds
+                                ? new Date(vendor.dateOfRegistration.seconds * 1000).toLocaleDateString()
+                                : 'N/A'
+                            }
+                          </TableCell>
                           <TableCell>
                             <Badge variant={getStatusVariant(vendor.status)}>
                               {vendor.status}
@@ -409,7 +442,7 @@ export default function AdminVendorsPage() {
                       ))
                     ) : (
                       <TableRow>
-                        <TableCell colSpan={8} className="h-24 text-center">
+                        <TableCell colSpan={7} className="h-24 text-center">
                           No vendors found.
                         </TableCell>
                       </TableRow>

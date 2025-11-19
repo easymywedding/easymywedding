@@ -152,12 +152,18 @@
         "vendorId": {
           "type": "string",
           "description": "Reference to Vendor entity. (Relationship: User 1:1 Vendor). Nullable if not a vendor."
+        },
+        "dateOfRegistration": {
+          "type": "string",
+          "description": "The date the user registered.",
+          "format": "date-time"
         }
       },
       "required": [
         "id",
         "email",
-        "role"
+        "role",
+        "dateOfRegistration"
       ]
     },
     "BlogPost": {

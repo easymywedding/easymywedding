@@ -12,28 +12,31 @@ import {
 import { vendorCategories, keralaCities } from '@/lib/data';
 import { X } from 'lucide-react';
 
-interface VendorTableToolbarProps {
-  filters: {
+type Filters = {
     name: string;
     category: string;
     city: string;
     status: string;
-  };
-  onFilterChange: (filters: { name: string; category: string; city: string; status: string; }) => void;
+    dateRange: string;
+};
+
+interface VendorTableToolbarProps {
+  filters: Filters;
+  onFilterChange: (filters: Filters) => void;
 }
 
 const statuses = ['Pending', 'Approved', 'Rejected', 'Suspended'];
 
 export function VendorTableToolbar({ filters, onFilterChange }: VendorTableToolbarProps) {
   
-  const handleInputChange = (field: keyof typeof filters, value: string) => {
+  const handleInputChange = (field: keyof Filters, value: string) => {
     // If user selects the placeholder value, treat it as an empty string for filtering
     const effectiveValue = value === 'all' ? '' : value;
     onFilterChange({ ...filters, [field]: effectiveValue });
   };
 
   const clearFilters = () => {
-    onFilterChange({ name: '', category: '', city: '', status: '' });
+    onFilterChange({ name: '', category: '', city: '', status: '', dateRange: '' });
   };
 
   const isFiltered = Object.values(filters).some(value => value !== '');
@@ -78,6 +81,18 @@ export function VendorTableToolbar({ filters, onFilterChange }: VendorTableToolb
                 {statuses.map(status => (
                     <SelectItem key={status} value={status}>{status}</SelectItem>
                 ))}
+            </SelectContent>
+        </Select>
+        <Select value={filters.dateRange || 'all'} onValueChange={(value) => handleInputChange('dateRange', value)}>
+            <SelectTrigger className="h-8 w-[150px]">
+                <SelectValue placeholder="Date Joined" />
+            </SelectTrigger>
+            <SelectContent>
+                <SelectItem value="all">All Time</SelectItem>
+                <SelectItem value="daily">Today</SelectItem>
+                <SelectItem value="weekly">This Week</SelectItem>
+                <SelectItem value="monthly">This Month</SelectItem>
+                <SelectItem value="yearly">This Year</SelectItem>
             </SelectContent>
         </Select>
         {isFiltered && (

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -154,6 +155,7 @@ export default function LoginPage() {
             id: user.uid,
             email: user.email,
             role: 'Customer',
+            dateOfRegistration: serverTimestamp(),
         });
 
         toast({
@@ -220,6 +222,7 @@ export default function LoginPage() {
             email: user.email, // This will be null for phone auth
             phone: user.phoneNumber,
             role: 'Customer',
+            dateOfRegistration: serverTimestamp(),
         });
 
       router.push('/welcome');
@@ -246,6 +249,7 @@ export default function LoginPage() {
             id: user.uid,
             email: user.email,
             role: 'Customer',
+            dateOfRegistration: serverTimestamp(),
           }, { merge: true });
 
           router.push(redirectUrl);
