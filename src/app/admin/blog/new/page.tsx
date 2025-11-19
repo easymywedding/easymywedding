@@ -1,8 +1,8 @@
+
 'use client';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { blogPosts } from '@/lib/blog-data';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -20,6 +20,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useRouter } from 'next/navigation';
 import type { BlogPost } from '@/lib/types';
+import { useFirestore } from '@/firebase';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 const blogPostSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters.'),
@@ -35,6 +37,7 @@ type BlogPostFormValues = z.infer<typeof blogPostSchema>;
 export default function NewBlogPostPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const firestore = useFirestore();
 
   const form = useForm<BlogPostFormValues>({
     resolver: zodResolver(blogPostSchema),
@@ -47,9 +50,13 @@ export default function NewBlogPostPage() {
     },
   });
   
-  function onSubmit(values: BlogPostFormValues) {
-    // In a real app, this would create a new post in Firestore
-    if (blogPosts.find(p => p.slug === values.slug)) {
+  async function onSubmit(values: BlogPostFormValues) {
+    if (!firestore) return;
+    
+    const postRef = doc(firestore, 'posts', values.slug);
+    const docSnap = await getDoc(postRef);
+
+    if (docSnap.exists()) {
         form.setError('slug', {
             type: 'manual',
             message: 'This slug is already in use. Please choose a unique one.',
@@ -57,20 +64,29 @@ export default function NewBlogPostPage() {
         return;
     }
 
-    const newPost: BlogPost = {
-        ...values,
-        date: new Date().toISOString(),
-        imageId: 'blog-destinations', // Default placeholder
-    };
-    
-    console.log('Creating new post:', newPost);
-    blogPosts.unshift(newPost); // Add to the start of the array
+    try {
+        const newPost: BlogPost = {
+            ...values,
+            date: new Date().toISOString(),
+            imageId: 'blog-destinations', // Default placeholder
+        };
+        
+        await setDoc(postRef, newPost);
 
-    toast({
-      title: 'Post Created!',
-      description: 'Your new blog post has been published.',
-    });
-    router.push('/admin/blog');
+        toast({
+        title: 'Post Created!',
+        description: 'Your new blog post has been published.',
+        });
+        router.push('/admin/blog');
+
+    } catch (error) {
+        console.error("Error creating post:", error);
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'There was a problem creating your post.',
+        });
+    }
   }
 
   return (

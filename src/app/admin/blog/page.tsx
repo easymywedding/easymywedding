@@ -1,6 +1,7 @@
 
 'use client';
-import { useUser } from '@/firebase';
+import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, deleteDoc, doc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import {
@@ -30,36 +31,46 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { MoreHorizontal, Users, Building, PenSquare, Plus, Trash2, Eye } from 'lucide-react';
+import { MoreHorizontal, PenSquare, Plus, Trash2, Eye } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { BlogPost } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
-import { blogPosts } from '@/lib/blog-data';
 import { Badge } from '@/components/ui/badge';
 
 export default function AdminBlogPage() {
   const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
   const router = useRouter();
   const { toast } = useToast();
 
-  // In a real app, this would use useCollection from Firebase
-  const [posts, setPosts] = useState<BlogPost[]>(blogPosts);
-  const [isPostsLoading, setIsPostsLoading] = useState(false);
+  const postsQuery = useMemoFirebase(() => (firestore ? collection(firestore, 'posts') : null), [firestore]);
+  const { data: posts, isLoading: isPostsLoading } = useCollection<BlogPost>(postsQuery);
 
   const [isAlertOpen, setIsAlertOpen] = useState(false);
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
 
-  const handleDeletePost = (slug: string) => {
-    // This is a mock deletion. In a real app, you'd call deleteDoc from Firestore.
-    setPosts(posts.filter(p => p.slug !== slug));
-    toast({
-        title: "Post Deleted",
-        description: "The blog post has been removed.",
-    });
-    setIsAlertOpen(false);
-    setSelectedPost(null);
+  const handleDeletePost = async (slug: string) => {
+    if (!firestore) return;
+    try {
+      const postDocRef = doc(firestore, 'posts', slug);
+      await deleteDoc(postDocRef);
+      toast({
+        title: 'Post Deleted',
+        description: 'The blog post has been removed.',
+      });
+    } catch (error) {
+      console.error('Error deleting post:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not delete post.',
+      });
+    } finally {
+      setIsAlertOpen(false);
+      setSelectedPost(null);
+    }
   };
 
   const openConfirmationDialog = (post: BlogPost) => {

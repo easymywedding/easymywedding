@@ -1,9 +1,9 @@
+
 'use client';
 import { useParams, useRouter, notFound } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { blogPosts } from '@/lib/blog-data';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -19,6 +19,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc, setDoc } from 'firebase/firestore';
+import type { BlogPost } from '@/lib/types';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useEffect } from 'react';
 
 const blogPostSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters.'),
@@ -35,32 +40,62 @@ export default function EditBlogPostPage() {
   const params = useParams();
   const router = useRouter();
   const { toast } = useToast();
+  const firestore = useFirestore();
   const slug = params.slug as string;
 
-  const post = blogPosts.find((p) => p.slug === slug);
+  const postDocRef = useMemoFirebase(() => (firestore && slug ? doc(firestore, 'posts', slug) : null), [firestore, slug]);
+  const { data: post, isLoading } = useDoc<BlogPost>(postDocRef);
 
   const form = useForm<BlogPostFormValues>({
     resolver: zodResolver(blogPostSchema),
-    defaultValues: post,
   });
 
-  if (!post) {
-    notFound();
+  useEffect(() => {
+    if (post) {
+      form.reset(post);
+    }
+  }, [post, form]);
+
+  async function onSubmit(values: BlogPostFormValues) {
+    if (!firestore) return;
+    
+    try {
+      // If the slug is changed, we need to create a new document and delete the old one.
+      // This is a complex operation and for simplicity, we'll assume the slug is not changed or handle it as an update.
+      // For a real-world scenario, you'd need a more robust slug change strategy.
+      if (post && values.slug !== post.slug) {
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'Changing the URL slug is not supported in this simple editor. Please create a new post.',
+        });
+        return;
+      }
+      
+      const postRef = doc(firestore, 'posts', values.slug);
+      await setDoc(postRef, { ...post, ...values }, { merge: true });
+
+      toast({
+        title: 'Post Updated!',
+        description: 'Your blog post has been successfully updated.',
+      });
+      router.push('/admin/blog');
+    } catch (error) {
+        console.error("Error updating post:", error);
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'There was a problem updating your post.',
+        });
+    }
+  }
+  
+  if (isLoading) {
+    return <div className="container py-12"><Skeleton className="h-96 w-full" /></div>
   }
 
-  function onSubmit(values: BlogPostFormValues) {
-    // In a real app, this would update the post in Firestore
-    console.log('Updating post:', values);
-    const postIndex = blogPosts.findIndex(p => p.slug === slug);
-    if (postIndex !== -1) {
-        blogPosts[postIndex] = { ...blogPosts[postIndex], ...values };
-    }
-
-    toast({
-      title: 'Post Updated!',
-      description: 'Your blog post has been successfully updated.',
-    });
-    router.push('/admin/blog');
+  if (!post && !isLoading) {
+    notFound();
   }
 
   return (
@@ -91,8 +126,8 @@ export default function EditBlogPostPage() {
                     render={({ field }) => (
                     <FormItem>
                         <FormLabel>URL Slug</FormLabel>
-                        <FormControl><Input {...field} /></FormControl>
-                        <FormDescription>This is the unique identifier for the URL (e.g., "my-first-post").</FormDescription>
+                        <FormControl><Input {...field} readOnly disabled /></FormControl>
+                        <FormDescription>The slug cannot be changed after creation.</FormDescription>
                         <FormMessage />
                     </FormItem>
                     )}
