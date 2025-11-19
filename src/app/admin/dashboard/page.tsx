@@ -5,7 +5,7 @@ import { collection, doc, getDoc, setDoc, where, query } from 'firebase/firestor
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Users, Building, PenSquare, Eye, Image, Download, FileImage, BarChart, AlertTriangle, CheckCircle, Clock } from 'lucide-react';
+import { Users, Building, PenSquare, Eye, Image, Download, FileImage, BarChart, AlertTriangle, CheckCircle, Clock, FileText, CalendarCheck2 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor, UserProfile } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -281,6 +281,26 @@ export default function AdminDashboardPage() {
                     </Link>
                 </Card>
                  <Card className="hover:bg-muted/50 transition-colors">
+                    <Link href="/admin/leads">
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-lg flex items-center gap-2"><FileText className="h-5 w-5" /> Lead Management</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-muted-foreground">Track and manage customer inquiries</p>
+                        </CardContent>
+                    </Link>
+                </Card>
+                 <Card className="hover:bg-muted/50 transition-colors">
+                    <Link href="/admin/bookings">
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-lg flex items-center gap-2"><CalendarCheck2 className="h-5 w-5" /> Booking Management</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-muted-foreground">View and confirm vendor bookings</p>
+                        </CardContent>
+                    </Link>
+                </Card>
+                 <Card className="hover:bg-muted/50 transition-colors">
                     <Link href="/admin/blog">
                         <CardHeader className="pb-2">
                             <CardTitle className="text-lg flex items-center gap-2"><PenSquare className="h-5 w-5" /> Blog Management</CardTitle>
@@ -316,3 +336,5 @@ export default function AdminDashboardPage() {
     </>
   );
 }
+
+    

@@ -9,6 +9,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -180,6 +181,41 @@ export interface SearchableItem {
   category?: string;
   href: string;
   icon?: React.ElementType;
+}
+
+export interface Lead {
+  id: string;
+  customerId: string;
+  customerName?: string; // Denormalized for easy display
+  vendorId: string;
+  vendorName?: string; // Denormalized for easy display
+  service: string;
+  message: string;
+  status: 'New' | 'Contacted' | 'In-progress' | 'Converted' | 'Closed';
+  createdAt: any; // serverTimestamp
+  history?: {
+    status: string;
+    date: any;
+    notes?: string;
+  }[];
+}
+
+export interface Booking {
+  bookingId: string;
+  vendorId: string;
+  vendorName?: string;
+  customerId: string;
+  customerName?: string;
+  serviceBooked: string;
+  amount: number;
+  status: 'Pending' | 'Confirmed' | 'Completed' | 'Cancelled';
+  bookingDate: any; // serverTimestamp
+  createdAt: any; // serverTimestamp
+  chatHistory?: {
+    senderId: string;
+    message: string;
+    timestamp: any;
+  }[];
 }
 
     

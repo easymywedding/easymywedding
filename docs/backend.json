@@ -216,6 +216,61 @@
         "category",
         "content"
       ]
+    },
+    "Lead": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Lead",
+      "type": "object",
+      "description": "Represents a customer inquiry or lead for a vendor.",
+      "properties": {
+        "id": { "type": "string" },
+        "customerId": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "service": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["New", "Contacted", "In-progress", "Converted", "Closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "status": { "type": "string" },
+              "date": { "type": "string", "format": "date-time" },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["id", "customerId", "vendorId", "service", "status", "createdAt"]
+    },
+    "Booking": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Booking",
+      "type": "object",
+      "description": "Represents a confirmed booking between a customer and a vendor.",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "serviceBooked": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Completed", "Cancelled"] },
+        "bookingDate": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "chatHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "senderId": { "type": "string" },
+              "message": { "type": "string" },
+              "timestamp": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      },
+      "required": ["bookingId", "vendorId", "customerId", "serviceBooked", "amount", "status", "bookingDate", "createdAt"]
     }
   },
   "auth": {
@@ -309,8 +364,26 @@
             }
           ]
         }
+      },
+       {
+        "path": "/leads/{leadId}",
+        "definition": {
+          "entityName": "Lead",
+          "schema": { "$ref": "#/backend/entities/Lead" },
+          "description": "Stores customer leads for vendors. Writable by customers, readable by involved vendor and admins."
+        }
+      },
+      {
+        "path": "/bookings/{bookingId}",
+        "definition": {
+          "entityName": "Booking",
+          "schema": { "$ref": "#/backend/entities/Booking" },
+          "description": "Stores confirmed bookings. Writable by admins or involved vendors, readable by involved parties."
+        }
       }
     ],
-    "reasoning": "This Firestore data structure is designed to support a wedding vendor platform with secure role-based access control and vendor management. The design prioritizes authorization independence and facilitates robust security rules. We are employing denormalization of authorization data to avoid `get()` calls in security rules. The structure also uses structural segregation, access modeling, and data clarity to ensure maintainability and predictability.\n\nKey structural decisions:\n\n*   **/users/{userId}:** Stores user profiles. This is private user data, accessible only to the user or admins.\n*   **/roles_admin/{userId}:**  Indicates admin roles based on document existence. This simplifies admin role checks in security rules (existence check vs. data content check).\n*   **/vendors/{vendorId}:** Stores vendor profiles and associated data.\n*   **/vendors/{vendorId}/gallery/{imageId}:** Stores vendor specific images. Vendor Id is denormalized into gallery object for authorization independence. \n\n\nQAPs (Rules are not Filters) are supported as follows:\n\n*   **List Vendors:**  Listing vendors will respect the vendor's status (Pending, Approved, Rejected) and vendorId to filter on them.  Rules can easily check `get(/databases/$(database)/documents/roles_admin/$(request.auth.uid))`. This ensures secure listing without relying on filtering data in the client.\n*   **Vendor data access:** Vendor id will be denormalized to its associated documents. This approach supports access control based on the vendor id and simplifies authorization rules."
+    "reasoning": "This Firestore data structure is designed to support a wedding vendor platform with secure role-based access control and vendor management. The design prioritizes authorization independence and facilitates robust security rules. We are employing denormalization of authorization data to avoid `get()` calls in security rules. The structure also uses structural segregation, access modeling, and data clarity to ensure maintainability and predictability.\n\nKey structural decisions:\n\n*   **/users/{userId}:** Stores user profiles. This is private user data, accessible only to the user or admins.\n*   **/roles_admin/{userId}:**  Indicates admin roles based on document existence. This simplifies admin role checks in security rules (existence check vs. data content check).\n*   **/vendors/{vendorId}:** Stores vendor profiles and associated data.\n*   **/vendors/{vendorId}/gallery/{imageId}:** Stores vendor specific images. Vendor Id is denormalized into gallery object for authorization independence. \n*   **/leads/{leadId}:** Manages customer inquiries to vendors. Access is controlled so customers can create, and vendors/admins can manage.\n*   **/bookings/{bookingId}:** Manages confirmed bookings, accessible by the involved parties and admins.\n\n\nQAPs (Rules are not Filters) are supported as follows:\n\n*   **List Vendors:**  Listing vendors will respect the vendor's status (Pending, Approved, Rejected) and vendorId to filter on them.  Rules can easily check `get(/databases/$(database)/documents/roles_admin/$(request.auth.uid))`. This ensures secure listing without relying on filtering data in the client.\n*   **Vendor data access:** Vendor id will be denormalized to its associated documents. This approach supports access control based on the vendor id and simplifies authorization rules."
   }
 }
+
+    
