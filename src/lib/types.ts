@@ -10,6 +10,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -31,6 +32,8 @@ export interface Guest {
     side: 'Bride' | 'Groom' | 'Couple';
 }
 
+export type ReviewStatus = 'approved' | 'pending' | 'rejected';
+
 export interface Review {
   id: string;
   userId: string;
@@ -39,6 +42,7 @@ export interface Review {
   review: string;
   avatarId: string;
   date: string; // ISO string
+  status?: ReviewStatus;
 }
 
 export type AvailabilityStatus = 'available' | 'limited' | 'booked';

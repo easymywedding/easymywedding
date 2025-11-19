@@ -5,7 +5,7 @@ import { collection, doc, getDoc, setDoc, where, query } from 'firebase/firestor
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Users, Building, PenSquare, Eye, Image, Download, FileImage, BarChart, AlertTriangle, CheckCircle, Clock, FileText, CalendarCheck2 } from 'lucide-react';
+import { Users, Building, PenSquare, Eye, Image, Download, FileImage, BarChart, AlertTriangle, CheckCircle, Clock, FileText, CalendarCheck2, Star } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor, UserProfile } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -300,6 +300,16 @@ export default function AdminDashboardPage() {
                         </CardContent>
                     </Link>
                 </Card>
+                <Card className="hover:bg-muted/50 transition-colors">
+                    <Link href="/admin/reviews">
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-lg flex items-center gap-2"><Star className="h-5 w-5" /> Review Management</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-muted-foreground">Moderate and manage user reviews</p>
+                        </CardContent>
+                    </Link>
+                </Card>
                  <Card className="hover:bg-muted/50 transition-colors">
                     <Link href="/admin/blog">
                         <CardHeader className="pb-2">
@@ -336,5 +346,3 @@ export default function AdminDashboardPage() {
     </>
   );
 }
-
-    
