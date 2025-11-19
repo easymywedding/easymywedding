@@ -38,7 +38,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { MoreHorizontal, PenSquare, Eye, Download, Users, Mail, Phone, ChevronsUpDown, Check } from 'lucide-react';
+import { MoreHorizontal, PenSquare, Eye, Download, Users, Mail, Phone, ChevronsUpDown, Check, Star } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -339,12 +339,14 @@ export default function AdminVendorsPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Business Name</TableHead>
-                      <TableHead>Contact Info</TableHead>
-                      <TableHead>Date Joined</TableHead>
+                      <TableHead>Vendor Name</TableHead>
+                      <TableHead>Category</TableHead>
                       <TableHead>Status</TableHead>
-                      <TableHead>Listing</TableHead>
                       <TableHead>Rank</TableHead>
+                      <TableHead>Membership</TableHead>
+                      <TableHead>Leads</TableHead>
+                      <TableHead>Rating</TableHead>
+                      <TableHead>Date Joined</TableHead>
                       <TableHead>
                         <span className="sr-only">Actions</span>
                       </TableHead>
@@ -354,17 +356,32 @@ export default function AdminVendorsPage() {
                     {isUserLoading || isVendorsLoading ? (
                       [...Array(5)].map((_, i) => (
                         <TableRow key={i}>
-                          <TableCell colSpan={7}><Skeleton className="h-8 w-full" /></TableCell>
+                          <TableCell colSpan={9}><Skeleton className="h-8 w-full" /></TableCell>
                         </TableRow>
                       ))
                     ) : filteredVendors && filteredVendors.length > 0 ? (
                       filteredVendors.map((vendor) => (
                         <TableRow key={vendor.id}>
                           <TableCell className="font-medium">{vendor.businessName}</TableCell>
+                           <TableCell>
+                            <Badge variant="outline">{vendor.category}</Badge>
+                          </TableCell>
                           <TableCell>
-                            <div className="flex flex-col gap-1">
-                                <span className="flex items-center gap-2 text-xs"><Mail className="h-3 w-3"/>{vendor.emailId}</span>
-                                <span className="flex items-center gap-2 text-xs"><Phone className="h-3 w-3"/>{vendor.phoneNumber}</span>
+                            <Badge variant={getStatusVariant(vendor.status)}>
+                              {vendor.status}
+                            </Badge>
+                          </TableCell>
+                          <TableCell>{vendor.priorityRank || '-'}</TableCell>
+                           <TableCell>
+                            <Badge variant={getListingTypeVariant(vendor.listingType)}>
+                              {vendor.listingType || 'Free'}
+                            </Badge>
+                          </TableCell>
+                          <TableCell>N/A</TableCell>
+                          <TableCell>
+                            <div className="flex items-center gap-1">
+                                <Star className="h-4 w-4 text-yellow-400 fill-yellow-400" />
+                                {vendor.rating || 'N/A'}
                             </div>
                           </TableCell>
                           <TableCell>
@@ -372,25 +389,6 @@ export default function AdminVendorsPage() {
                                 ? new Date(vendor.dateOfRegistration.seconds * 1000).toLocaleDateString()
                                 : 'N/A'
                             }
-                          </TableCell>
-                          <TableCell>
-                            <Badge variant={getStatusVariant(vendor.status)}>
-                              {vendor.status}
-                            </Badge>
-                          </TableCell>
-                           <TableCell>
-                            <Badge variant={getListingTypeVariant(vendor.listingType)}>
-                              {vendor.listingType || 'Free'}
-                            </Badge>
-                          </TableCell>
-                          <TableCell>
-                             <Input 
-                                type="number" 
-                                className="h-8 w-16" 
-                                value={localRanks[vendor.id] ?? vendor.priorityRank ?? ''} 
-                                onChange={(e) => handleRankChange(vendor.id, e)}
-                                placeholder="N/A"
-                              />
                           </TableCell>
                           <TableCell>
                             <DropdownMenu>
@@ -442,7 +440,7 @@ export default function AdminVendorsPage() {
                       ))
                     ) : (
                       <TableRow>
-                        <TableCell colSpan={7} className="h-24 text-center">
+                        <TableCell colSpan={9} className="h-24 text-center">
                           No vendors found.
                         </TableCell>
                       </TableRow>
@@ -450,75 +448,6 @@ export default function AdminVendorsPage() {
                   </TableBody>
                 </Table>
               </div>
-            </CardContent>
-          </Card>
-
-          <Card className="mt-8">
-            <CardHeader>
-                <CardTitle>Vendors by Category</CardTitle>
-                <CardDescription>View and manage vendor priority within each category and subscription tier.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <Accordion type="multiple" className="w-full space-y-4">
-                    {Object.entries(vendorsByCategory).map(([category, listings]) => (
-                        <AccordionItem value={category} key={category} className="border-b-0">
-                            <div className="border rounded-lg">
-                                <AccordionTrigger className="p-4 hover:no-underline data-[state=open]:border-b">
-                                    <div className="flex justify-between items-center w-full">
-                                        <h3 className="font-headline text-xl">{category}</h3>
-                                        <Badge variant="secondary">{Object.values(listings).flat().length} vendors</Badge>
-                                    </div>
-                                </AccordionTrigger>
-                                <AccordionContent className="p-4 space-y-6">
-                                    {(['Sponsored', 'Premium', 'Free'] as const).map(tier => (
-                                        listings[tier].length > 0 && (
-                                            <div key={tier}>
-                                                <h4 className="font-semibold mb-2 flex items-center">
-                                                    <Badge variant={getListingTypeVariant(tier)} className="mr-2">{tier}</Badge>
-                                                    Vendors
-                                                </h4>
-                                                <div className="border rounded-md">
-                                                    <Table>
-                                                        <TableHeader>
-                                                            <TableRow>
-                                                                <TableHead>Vendor Name</TableHead>
-                                                                <TableHead>Status</TableHead>
-                                                                <TableHead>Priority Rank</TableHead>
-                                                                <TableHead className="text-right">Actions</TableHead>
-                                                            </TableRow>
-                                                        </TableHeader>
-                                                         <TableBody>
-                                                            {listings[tier].map(vendor => (
-                                                                <TableRow key={vendor.id}>
-                                                                    <TableCell className="font-medium">{vendor.businessName}</TableCell>
-                                                                    <TableCell><Badge variant={getStatusVariant(vendor.status)}>{vendor.status}</Badge></TableCell>
-                                                                    <TableCell>
-                                                                        <Input 
-                                                                            type="number" 
-                                                                            className="h-8 w-20" 
-                                                                            value={localRanks[vendor.id] ?? vendor.priorityRank ?? ''}
-                                                                            onChange={(e) => handleRankChange(vendor.id, e)}
-                                                                            placeholder="N/A"
-                                                                        />
-                                                                    </TableCell>
-                                                                    <TableCell className="text-right">
-                                                                        <Button variant="outline" size="sm" asChild>
-                                                                            <Link href={`/admin/vendors/${vendor.id}/edit`}>Manage</Link>
-                                                                        </Button>
-                                                                    </TableCell>
-                                                                </TableRow>
-                                                            ))}
-                                                        </TableBody>
-                                                    </Table>
-                                                </div>
-                                            </div>
-                                        )
-                                    ))}
-                                </AccordionContent>
-                            </div>
-                        </AccordionItem>
-                    ))}
-                </Accordion>
             </CardContent>
           </Card>
         </main>
