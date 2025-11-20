@@ -11,6 +11,7 @@
 
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -210,10 +211,11 @@ export interface Booking {
   vendorName?: string;
   customerId: string;
   customerName?: string;
+  customerPhone?: string;
   serviceBooked: string;
   amount: number;
   status: 'Pending' | 'Confirmed' | 'Completed' | 'Cancelled';
-  bookingDate: any; // serverTimestamp
+  bookingDate: any; // Can be Date or serverTimestamp
   createdAt: any; // serverTimestamp
   chatHistory?: {
     senderId: string;
