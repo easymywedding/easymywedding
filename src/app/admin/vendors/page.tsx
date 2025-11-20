@@ -38,7 +38,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { MoreHorizontal, PenSquare, Eye, Download, Users, Mail, Phone, ChevronsUpDown, Check, Star } from 'lucide-react';
+import { MoreHorizontal, PenSquare, Eye, Download, Users, Mail, Phone, ChevronsUpDown, Check, Star, FileSpreadsheet } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -46,6 +46,7 @@ import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import * as XLSX from 'xlsx';
 import { VendorTableToolbar } from '@/components/vendors/vendor-table-toolbar';
 import { Input } from '@/components/ui/input';
 import { useDebounce } from 'use-debounce';
@@ -313,6 +314,47 @@ export default function AdminVendorsPage() {
     doc.save('vendor_summary.pdf');
   };
 
+  const handleDownloadExcel = () => {
+    const dataToExport = filteredVendors.length > 0 ? filteredVendors : vendors;
+    if (!dataToExport || dataToExport.length === 0) {
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: "No vendor data available to download.",
+        });
+        return;
+    }
+
+    const worksheetData = dataToExport.map(vendor => ({
+        'Vendor Name': vendor.businessName,
+        'Category': vendor.category,
+        'Rank': vendor.priorityRank || 'N/A',
+        'Membership Type': vendor.listingType || 'Free',
+        'Contact Number': vendor.phoneNumber,
+        'Address': vendor.city,
+        'Date of Joining': vendor.dateOfRegistration?.seconds 
+            ? new Date(vendor.dateOfRegistration.seconds * 1000).toLocaleDateString()
+            : 'N/A',
+        'Rating': vendor.rating || 'N/A',
+        'Status': vendor.status,
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(worksheetData);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Vendors");
+
+    // Let's style the headers
+    const headerCellStyle = { font: { bold: true } };
+    const range = XLSX.utils.decode_range(worksheet['!ref'] || 'A1');
+    for(let C = range.s.c; C <= range.e.c; ++C) {
+        const address = XLSX.utils.encode_cell({r:0, c:C});
+        if(!worksheet[address]) continue;
+        worksheet[address].s = headerCellStyle;
+    }
+
+    XLSX.writeFile(workbook, "Vendor_Master_Data.xlsx");
+  };
+
   return (
     <>
       <div className="min-h-screen bg-muted/40">
@@ -329,9 +371,14 @@ export default function AdminVendorsPage() {
                   </Button>
                 </div>
             </div>
-            <Button onClick={handleDownloadPdf}>
-              <Download className="mr-2 h-4 w-4" /> Download PDF
-            </Button>
+            <div className="flex items-center gap-2">
+                <Button onClick={handleDownloadExcel}>
+                    <FileSpreadsheet className="mr-2 h-4 w-4" /> Download Excel
+                </Button>
+                <Button onClick={handleDownloadPdf}>
+                    <Download className="mr-2 h-4 w-4" /> Download PDF
+                </Button>
+            </div>
           </div>
 
           <Card>
