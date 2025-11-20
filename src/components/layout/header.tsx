@@ -24,6 +24,9 @@ import {
   HelpCircle,
   Bell,
   ShieldCheck,
+  FileText,
+  MessageSquare,
+  CheckCircle,
 } from 'lucide-react';
 import {
   NavigationMenu,
@@ -92,6 +95,13 @@ const ListItem = React.forwardRef<
   );
 });
 ListItem.displayName = 'ListItem';
+
+const mockNotifications = [
+    { type: 'lead', text: 'New lead from Anjali for photography services.', time: '5m ago', icon: FileText },
+    { type: 'message', text: 'Rohan sent you a message about catering.', time: '2h ago', icon: MessageSquare },
+    { type: 'booking', text: 'Booking request for Dec 15th received.', time: '1d ago', icon: CheckCircle },
+    { type: 'review', text: 'Priya Nair left you a 5-star review!', time: '3d ago', icon: Heart }
+];
 
 const UserMenu = () => {
     const { user, isUserLoading } = useUser();
@@ -473,19 +483,43 @@ export function Header({ setIsLoading }: { setIsLoading: (isLoading: boolean) =>
                 <div className="flex items-center gap-2">
                      <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" className="flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent h-auto">
+                            <Button variant="ghost" className="relative flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent h-auto">
                                 <Bell className="h-5 w-5"/>
+                                <span className="absolute top-1 right-2 flex h-2 w-2">
+                                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                                </span>
                                 <span className="text-xs font-medium">Notifications</span>
                             </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
+                        <DropdownMenuContent align="end" className="w-80">
                             <DropdownMenuLabel>Notifications</DropdownMenuLabel>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem>
-                                <div className="text-center text-sm text-muted-foreground p-4">
-                                    No new notifications
-                                </div>
-                            </DropdownMenuItem>
+                            <div className="max-h-96 overflow-y-auto">
+                                {mockNotifications.length > 0 ? mockNotifications.map((notif, index) => (
+                                    <DropdownMenuItem key={index} asChild>
+                                        <Link href="#" className="flex items-start gap-3 py-2 px-3">
+                                            <div className="mt-1">
+                                                <notif.icon className="w-4 h-4 text-primary" />
+                                            </div>
+                                            <div className="flex-grow">
+                                                <p className="text-sm leading-snug">{notif.text}</p>
+                                                <p className="text-xs text-muted-foreground">{notif.time}</p>
+                                            </div>
+                                        </Link>
+                                    </DropdownMenuItem>
+                                )) : (
+                                    <div className="text-center text-sm text-muted-foreground p-4">
+                                        No new notifications
+                                    </div>
+                                )}
+                            </div>
+                             <DropdownMenuSeparator />
+                             <DropdownMenuItem asChild>
+                                <Link href="#" className="justify-center">
+                                    <span className="text-sm font-medium">View All Notifications</span>
+                                </Link>
+                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
                     <Link href="/favorites" onClick={() => handleLinkClick('/favorites')} className="flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent">
