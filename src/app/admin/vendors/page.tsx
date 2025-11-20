@@ -50,6 +50,8 @@ import { VendorTableToolbar } from '@/components/vendors/vendor-table-toolbar';
 import { Input } from '@/components/ui/input';
 import { useDebounce } from 'use-debounce';
 import { startOfDay, startOfWeek, startOfMonth, startOfYear } from 'date-fns';
+import { NotoSansDevanagari } from '@/lib/noto-sans-devanagari';
+
 
 type GroupedVendors = {
   [category: string]: {
@@ -278,6 +280,10 @@ export default function AdminVendorsPage() {
     }
     
     const doc = new jsPDF();
+
+    doc.addFileToVFS('NotoSansDevanagari-Regular.ttf', NotoSansDevanagari);
+    doc.addFont('NotoSansDevanagari-Regular.ttf', 'NotoSansDevanagari', 'normal');
+    doc.setFont('NotoSansDevanagari');
     
     doc.setFontSize(22);
     doc.text("Vendor Summary", 14, 20);
