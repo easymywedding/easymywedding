@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -10,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import type { Vendor } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Eye, Edit, Image } from 'lucide-react';
+import { Eye, Edit, Image, FileText, CalendarCheck, Star, Trash2 } from 'lucide-react';
 
 export default function VendorDashboardPage() {
     const { user, isUserLoading } = useUser();
@@ -83,12 +82,13 @@ export default function VendorDashboardPage() {
                         <CardDescription className="text-primary-foreground/80">See how your profile appears to customers.</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <Button asChild variant="secondary" className="w-full">
+                        <Button asChild variant="secondary" className="w-full" disabled={vendorData.status !== 'Approved'}>
                            <Link href={`/vendors/${vendorData.categorySlug}/${vendorData.id}`} target="_blank">
                                 <Eye className="mr-2 h-4 w-4" />
                                 View Live Profile
                             </Link>
                         </Button>
+                         {vendorData.status !== 'Approved' && <p className="text-xs text-primary-foreground/80 mt-2">Your profile must be approved to be visible.</p>}
                     </CardContent>
                 </Card>
                 <Card>
@@ -131,7 +131,11 @@ export default function VendorDashboardPage() {
                     </CardHeader>
                     <CardContent>
                          <p className="text-muted-foreground">No new inquiries.</p>
-                        <Button className="mt-4" disabled>View Inquiries</Button>
+                        <Button asChild className="mt-4">
+                            <Link href="/vendors/dashboard/leads">
+                                <FileText className="mr-2 h-4 w-4" /> View Inquiries
+                            </Link>
+                        </Button>
                     </CardContent>
                 </Card>
                  <Card>
@@ -141,7 +145,11 @@ export default function VendorDashboardPage() {
                     </CardHeader>
                     <CardContent>
                          <p className="text-muted-foreground">No new booking requests.</p>
-                        <Button className="mt-4" disabled>View Requests</Button>
+                        <Button asChild className="mt-4">
+                           <Link href="/vendors/dashboard/bookings">
+                               <CalendarCheck className="mr-2 h-4 w-4" /> View Requests
+                           </Link>
+                        </Button>
                     </CardContent>
                 </Card>
                  <Card>
@@ -151,7 +159,11 @@ export default function VendorDashboardPage() {
                     </CardHeader>
                     <CardContent>
                          <p className="text-muted-foreground">No reviews yet.</p>
-                        <Button className="mt-4" disabled>View Reviews</Button>
+                        <Button asChild className="mt-4">
+                           <Link href="/vendors/dashboard/reviews">
+                                <Star className="mr-2 h-4 w-4" /> View Reviews
+                           </Link>
+                        </Button>
                     </CardContent>
                 </Card>
                  <Card className="border-destructive">
@@ -160,7 +172,11 @@ export default function VendorDashboardPage() {
                         <CardDescription>Permanently remove your vendor profile.</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <Button variant="destructive" disabled>Delete Account</Button>
+                         <Button asChild variant="destructive">
+                           <Link href="/vendors/dashboard/delete-account">
+                               <Trash2 className="mr-2 h-4 w-4" /> Delete Account
+                           </Link>
+                        </Button>
                     </CardContent>
                 </Card>
             </div>
