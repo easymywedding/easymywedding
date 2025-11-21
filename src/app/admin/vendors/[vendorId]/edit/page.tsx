@@ -59,8 +59,15 @@ export default function EditVendorPage() {
     () => (firestore && vendorId ? doc(firestore, 'vendors', vendorId) : null),
     [firestore, vendorId]
   );
+  const userDocRef = useMemoFirebase(
+    () => (user ? doc(firestore, 'users', user.uid) : null),
+    [user, firestore]
+  );
+
 
   const { data: vendorData, isLoading: isVendorLoading } = useDoc<Vendor>(vendorDocRef);
+  const { data: userData } = useDoc(userDocRef);
+
 
   const form = useForm<EditVendorFormValues>({
     resolver: zodResolver(editVendorSchema),
@@ -84,7 +91,6 @@ export default function EditVendorPage() {
 
   const canEdit = user && (user.uid === vendorId || userData?.role === 'Admin');
 
-  const { data: userData } = useDoc(user ? doc(firestore, 'users', user.uid) : null);
   
   async function onSubmit(values: EditVendorFormValues) {
     if (!vendorDocRef || !canEdit) {
@@ -386,4 +392,3 @@ export default function EditVendorPage() {
     </div>
   );
 }
-
