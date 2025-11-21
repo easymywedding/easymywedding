@@ -36,17 +36,16 @@ export function VendorCard({ vendor }: VendorCardProps) {
             )}
           </div>
           {vendor.promotion && (
-             <div className="absolute top-2 right-2 bg-red-600 text-white text-sm font-bold px-3 py-1.5 rounded-full shadow-lg -rotate-12 transform">
+             <div className="absolute top-2 left-2 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">
               {vendor.promotion}
             </div>
           )}
         </CardHeader>
         <CardContent className="p-6 flex-grow flex flex-col">
-          <Badge variant="outline" className="mb-2 w-fit">{vendor.service}</Badge>
-          <CardTitle className="font-headline text-2xl mt-1 leading-tight group-hover:text-primary transition-colors">
+          <CardTitle className="font-headline text-xl mt-1 leading-tight group-hover:text-primary transition-colors">
             {vendor.name}
           </CardTitle>
-          <CardDescription className="mt-3 text-base text-muted-foreground flex-grow">
+          <CardDescription className="mt-2 text-sm text-muted-foreground flex-grow">
             {shortAbout}
           </CardDescription>
         </CardContent>
