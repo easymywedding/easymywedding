@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import type { Vendor } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Eye } from 'lucide-react';
+import { Eye, Edit } from 'lucide-react';
 
 export default function VendorDashboardPage() {
     const { user, isUserLoading } = useUser();
@@ -101,7 +101,12 @@ export default function VendorDashboardPage() {
                         <p><strong>Category:</strong> {vendorData.category}</p>
                         <p><strong>Contact:</strong> {vendorData.contactPerson}</p>
                         <p><strong>Email:</strong> {vendorData.emailId}</p>
-                        <Button className="mt-4" disabled>Edit Profile</Button>
+                         <Button asChild className="mt-4">
+                           <Link href={`/admin/vendors/${vendorData.id}/edit`}>
+                                <Edit className="mr-2 h-4 w-4" />
+                                Edit Profile
+                            </Link>
+                        </Button>
                     </CardContent>
                 </Card>
                  <Card>

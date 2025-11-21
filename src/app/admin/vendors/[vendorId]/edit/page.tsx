@@ -2,7 +2,7 @@
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
-import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, updateDoc } from 'firebase/firestore';
 import type { Vendor } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -41,7 +41,7 @@ const editVendorSchema = z.object({
   priceRange: z.string().min(3, { message: 'Price range is required.' }),
   description: z.string().min(20, { message: 'Description must be at least 20 characters.' }).max(500),
   websiteUrl: z.string().url({ message: 'Please enter a valid URL.' }).optional().or(z.literal('')),
-  listingType: z.enum(['Free', 'Premium', 'Sponsored']),
+  listingType: z.enum(['Free', 'Premium', 'Sponsored']).optional(),
   featured: z.boolean().optional(),
 });
 
@@ -51,6 +51,7 @@ export default function EditVendorPage() {
   const params = useParams();
   const router = useRouter();
   const { toast } = useToast();
+  const { user, isUserLoading } = useUser();
   const vendorId = params.vendorId as string;
   const firestore = useFirestore();
 
@@ -81,23 +82,37 @@ export default function EditVendorPage() {
     }
   }, [vendorData, form]);
 
+  const canEdit = user && (user.uid === vendorId || userData?.role === 'Admin');
+
+  const { data: userData } = useDoc(user ? doc(firestore, 'users', user.uid) : null);
+  
   async function onSubmit(values: EditVendorFormValues) {
-    if (!vendorDocRef) return;
+    if (!vendorDocRef || !canEdit) {
+        toast({ variant: 'destructive', title: 'Error', description: 'You do not have permission to edit this profile.'});
+        return;
+    }
     try {
       const selectedCategory = vendorCategories.find(cat => cat.name === values.category);
 
-      const dataToUpdate = {
+      const dataToUpdate: Partial<Vendor> = {
         ...values,
         servicesOffered: values.servicesOffered.split(',').map(s => s.trim()),
         service: values.category, // also update the `service` field
         categorySlug: selectedCategory?.slug, // also update the `categorySlug`
       };
+      
+      // Non-admins cannot change these fields
+      if (userData?.role !== 'Admin') {
+          delete dataToUpdate.listingType;
+          delete dataToUpdate.featured;
+      }
+
       await updateDoc(vendorDocRef, dataToUpdate);
       toast({
-        title: 'Vendor Updated',
+        title: 'Profile Updated',
         description: `Successfully updated ${values.businessName}.`,
       });
-      router.push('/admin/dashboard');
+      router.push(userData?.role === 'Admin' ? '/admin/vendors' : '/vendors/dashboard');
     } catch (error) {
       console.error('Error updating vendor:', error);
       toast({
@@ -108,7 +123,9 @@ export default function EditVendorPage() {
     }
   }
 
-  if (isVendorLoading) {
+  const isLoading = isUserLoading || isVendorLoading;
+
+  if (isLoading) {
     return (
       <div className="container py-12">
         <Skeleton className="h-8 w-1/4 mb-4" />
@@ -118,13 +135,13 @@ export default function EditVendorPage() {
     );
   }
 
-  if (!vendorData) {
+  if (!vendorData || !canEdit) {
     return (
       <div className="container py-16 text-center">
-        <h1 className="font-headline text-3xl font-bold">Vendor Not Found</h1>
-        <p className="mt-4 text-muted-foreground">The vendor you are trying to edit does not exist.</p>
+        <h1 className="font-headline text-3xl font-bold">Access Denied</h1>
+        <p className="mt-4 text-muted-foreground">You do not have permission to view or edit this page.</p>
         <Button asChild className="mt-6">
-          <Link href="/admin/dashboard">Back to Dashboard</Link>
+          <Link href="/">Back to Home</Link>
         </Button>
       </div>
     );
@@ -134,15 +151,15 @@ export default function EditVendorPage() {
     <div className="container py-12 md:py-16">
       <div className="mb-8">
         <Button variant="outline" asChild>
-          <Link href="/admin/vendors">Back to Vendor List</Link>
+          <Link href={userData?.role === 'Admin' ? '/admin/vendors' : '/vendors/dashboard'}>Back to Dashboard</Link>
         </Button>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline text-3xl">Edit Vendor: {vendorData.businessName}</CardTitle>
+          <CardTitle className="font-headline text-3xl">Edit Profile: {vendorData.businessName}</CardTitle>
           <CardDescription>
-            Make changes to the vendor's profile below. Click save when you're done.
+            Make changes to your profile below. Click save when you're done.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -298,62 +315,64 @@ export default function EditVendorPage() {
                     />
                 </div>
                  <div className="mt-6 border-t pt-6">
-                    <Button asChild variant="secondary">
-                        <Link href={`/admin/vendors/media`}>Manage Portfolio Photos & Videos</Link>
+                    <Button asChild variant="secondary" disabled>
+                        <Link href={`#`}>Manage Portfolio Photos & Videos</Link>
                     </Button>
-                    <p className="text-sm text-muted-foreground mt-2">To manage gallery images, go to the Vendor Media page.</p>
+                    <p className="text-sm text-muted-foreground mt-2">Gallery management is coming soon.</p>
                 </div>
               </div>
-
-               {/* Admin Controls */}
-              <div className="p-6 border rounded-lg">
-                <h3 className="text-lg font-semibold mb-4 border-b pb-2">Admin Controls</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                     <FormField
-                      control={form.control}
-                      name="listingType"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Listing Type</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl><SelectTrigger><SelectValue placeholder="Select a listing type" /></SelectTrigger></FormControl>
-                            <SelectContent>
-                                <SelectItem value="Free">Free</SelectItem>
-                                <SelectItem value="Premium">Premium</SelectItem>
-                                <SelectItem value="Sponsored">Sponsored</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormDescription>Determines vendor priority in listings.</FormDescription>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="featured"
-                      render={({ field }) => (
-                        <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
-                          <div className="space-y-0.5">
-                            <FormLabel>Feature on Homepage</FormLabel>
-                            <FormDescription>
-                              Show this vendor in the featured section.
-                            </FormDescription>
-                          </div>
-                          <FormControl>
-                            <Switch
-                              checked={field.value}
-                              onCheckedChange={field.onChange}
-                            />
-                          </FormControl>
-                        </FormItem>
-                      )}
-                    />
+                
+              {/* Admin Controls - Only visible to Admins */}
+              {userData?.role === 'Admin' && (
+                <div className="p-6 border rounded-lg">
+                    <h3 className="text-lg font-semibold mb-4 border-b pb-2">Admin Controls</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <FormField
+                        control={form.control}
+                        name="listingType"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Listing Type</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl><SelectTrigger><SelectValue placeholder="Select a listing type" /></SelectTrigger></FormControl>
+                                <SelectContent>
+                                    <SelectItem value="Free">Free</SelectItem>
+                                    <SelectItem value="Premium">Premium</SelectItem>
+                                    <SelectItem value="Sponsored">Sponsored</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormDescription>Determines vendor priority in listings.</FormDescription>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                        <FormField
+                        control={form.control}
+                        name="featured"
+                        render={({ field }) => (
+                            <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
+                            <div className="space-y-0.5">
+                                <FormLabel>Feature on Homepage</FormLabel>
+                                <FormDescription>
+                                Show this vendor in the featured section.
+                                </FormDescription>
+                            </div>
+                            <FormControl>
+                                <Switch
+                                checked={field.value}
+                                onCheckedChange={field.onChange}
+                                />
+                            </FormControl>
+                            </FormItem>
+                        )}
+                        />
+                    </div>
                 </div>
-              </div>
+              )}
 
 
               <div className="flex justify-end gap-4 mt-8">
-                <Button type="button" variant="outline" onClick={() => router.push('/admin/vendors')}>
+                <Button type="button" variant="outline" onClick={() => router.push(userData?.role === 'Admin' ? '/admin/vendors' : '/vendors/dashboard')}>
                   Cancel
                 </Button>
                 <Button type="submit" disabled={form.formState.isSubmitting}>
@@ -368,4 +387,3 @@ export default function EditVendorPage() {
   );
 }
 
-    
