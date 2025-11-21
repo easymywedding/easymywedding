@@ -1,4 +1,3 @@
-
 'use client';
 import ImageWithFallback from '@/components/image-with-fallback';
 import Link from 'next/link';
@@ -215,33 +214,11 @@ export default function Home() {
               Handpicked professionals to bring your wedding vision to life.
             </p>
           </div>
-          <Carousel
-            opts={{
-              align: 'start',
-              loop: true,
-            }}
-            plugins={[
-              Autoplay({
-                delay: 3500,
-              }),
-            ]}
-            className="w-full mt-12"
-          >
-            <CarouselContent className="-ml-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
               {featuredVendors.map((vendor) => (
-                <CarouselItem
-                  key={vendor.id}
-                  className="pl-4 md:basis-1/2 lg:basis-1/3"
-                >
-                  <div className="p-1">
-                    <VendorCard vendor={vendor} />
-                  </div>
-                </CarouselItem>
+                <VendorCard key={vendor.id} vendor={vendor} />
               ))}
-            </CarouselContent>
-            <CarouselPrevious className="hidden sm:flex" />
-            <CarouselNext className="hidden sm:flex" />
-          </Carousel>
+          </div>
           <div className="mt-12 text-center">
             <Button size="lg" variant="outline" asChild>
               <Link href="/vendors">

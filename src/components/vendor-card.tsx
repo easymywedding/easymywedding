@@ -1,4 +1,3 @@
-
 'use client';
 
 import ImageWithFallback from './image-with-fallback';
@@ -12,25 +11,26 @@ import {
 } from '@/components/ui/card';
 import type { Vendor } from '@/lib/types';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 interface VendorCardProps {
   vendor: Vendor;
 }
 
 export function VendorCard({ vendor }: VendorCardProps) {
+  const shortAbout = vendor.about ? vendor.about.substring(0, 100) + (vendor.about.length > 100 ? '...' : '') : 'No description available.';
 
   return (
-    <Link href={`/vendors/${vendor.categorySlug}/${vendor.id}`} className="group">
-      <Card className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-2xl h-full">
+    <Link href={`/vendors/${vendor.categorySlug}/${vendor.id}`} className="group h-full">
+      <Card className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl h-full">
         <CardHeader className="p-0 relative">
-          <div className="overflow-hidden rounded-t-lg">
+          <div className="aspect-[4/3] w-full overflow-hidden rounded-t-lg">
             {vendor.businessLogo && (
               <ImageWithFallback
                 src={vendor.businessLogo.url}
                 alt={vendor.name || 'Vendor'}
-                width={400}
-                height={300}
-                className="object-cover w-full h-56 transition-transform duration-300 group-hover:scale-105"
+                fill
+                className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
               />
             )}
           </div>
@@ -40,16 +40,17 @@ export function VendorCard({ vendor }: VendorCardProps) {
             </div>
           )}
         </CardHeader>
-        <CardContent className="p-6 flex-grow">
-          <p className="text-sm font-semibold text-primary">{vendor.service}</p>
+        <CardContent className="p-6 flex-grow flex flex-col">
           <CardTitle className="font-headline text-2xl mt-1 leading-tight">
             {vendor.name}
           </CardTitle>
-          <CardDescription className="mt-2">{vendor.priceRange}</CardDescription>
+          <CardDescription className="mt-2 text-base text-muted-foreground flex-grow">
+            {shortAbout}
+          </CardDescription>
         </CardContent>
         <CardFooter className="p-6 pt-0">
-          <div className="text-sm font-medium text-primary group-hover:underline">
-            View Details &rarr;
+           <div className="flex items-center text-sm font-semibold text-primary group-hover:underline">
+            Learn More <ArrowRight className="ml-2 h-4 w-4" />
           </div>
         </CardFooter>
       </Card>
