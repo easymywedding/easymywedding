@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import type { Vendor } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Eye, Edit } from 'lucide-react';
+import { Eye, Edit, Image } from 'lucide-react';
 
 export default function VendorDashboardPage() {
     const { user, isUserLoading } = useUser();
@@ -116,7 +116,12 @@ export default function VendorDashboardPage() {
                     </CardHeader>
                     <CardContent>
                         <p className="text-muted-foreground">You have {vendorData.galleryImages?.length || 0} images in your gallery.</p>
-                        <Button className="mt-4" disabled>Manage Gallery</Button>
+                        <Button asChild className="mt-4">
+                            <Link href="/vendors/dashboard/media">
+                                <Image className="mr-2 h-4 w-4" />
+                                Manage Gallery
+                            </Link>
+                        </Button>
                     </CardContent>
                 </Card>
                  <Card>
