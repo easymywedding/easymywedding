@@ -32,9 +32,10 @@ import {
   signInWithPopup,
   GoogleAuthProvider,
   FacebookAuthProvider,
+  signOut,
 } from 'firebase/auth';
 import { useFirestore } from '@/firebase';
-import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { FirebaseError } from 'firebase/app';
@@ -166,12 +167,26 @@ export default function LoginPage() {
         router.push('/welcome');
         
       } else {
-        await signInWithEmailAndPassword(auth, values.email, values.password);
-        router.push(redirectUrl);
-        toast({
-          title: 'Logged In!',
-          description: 'Welcome back!',
-        });
+        const userCredential = await signInWithEmailAndPassword(auth, values.email, values.password);
+        const user = userCredential.user;
+
+        const userDocRef = doc(firestore, 'users', user.uid);
+        const userDocSnap = await getDoc(userDocRef);
+
+        if (userDocSnap.exists() && userDocSnap.data().role === 'Vendor') {
+            await signOut(auth);
+            toast({
+                variant: 'destructive',
+                title: 'Login Error',
+                description: 'This is a vendor account. Please use the vendor login page.',
+            });
+        } else {
+            router.push(redirectUrl);
+            toast({
+                title: 'Logged In!',
+                description: 'Welcome back!',
+            });
+        }
       }
     } catch (error) {
       handleAuthError(error);
@@ -244,19 +259,31 @@ export default function LoginPage() {
           const result = await signInWithPopup(auth, authProvider);
           const user = result.user;
 
-          // Create user profile if it doesn't exist
-          await setDoc(doc(firestore, "users", user.uid), {
-            id: user.uid,
-            email: user.email,
-            role: 'Customer',
-            dateOfRegistration: serverTimestamp(),
-          }, { merge: true });
+          const userDocRef = doc(firestore, 'users', user.uid);
+          const userDocSnap = await getDoc(userDocRef);
 
-          router.push(redirectUrl);
-          toast({
-              title: 'Logged In!',
-              description: `You have been successfully signed in with ${provider.charAt(0).toUpperCase() + provider.slice(1)}.`,
-          });
+          if (userDocSnap.exists() && userDocSnap.data().role === 'Vendor') {
+              await signOut(auth);
+              toast({
+                  variant: 'destructive',
+                  title: 'Login Error',
+                  description: 'This is a vendor account. Please use the vendor login page.',
+              });
+          } else {
+            // Create or merge user profile
+             await setDoc(userDocRef, {
+                id: user.uid,
+                email: user.email,
+                role: 'Customer',
+                dateOfRegistration: serverTimestamp(),
+             }, { merge: true });
+
+            router.push(redirectUrl);
+            toast({
+                title: 'Logged In!',
+                description: `You have been successfully signed in with ${provider.charAt(0).toUpperCase() + provider.slice(1)}.`,
+            });
+          }
       } catch (error) {
           handleAuthError(error);
       } finally {

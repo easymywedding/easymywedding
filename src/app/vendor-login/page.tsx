@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -24,7 +25,10 @@ import {
 import {
   getAuth,
   signInWithEmailAndPassword,
+  signOut,
 } from 'firebase/auth';
+import { useFirestore } from '@/firebase';
+import { doc, getDoc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { FirebaseError } from 'firebase/app';
@@ -40,6 +44,7 @@ const formSchema = z.object({
 export default function VendorLoginPage() {
   const { toast } = useToast();
   const router = useRouter();
+  const firestore = useFirestore();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const auth = getAuth();
@@ -55,12 +60,26 @@ export default function VendorLoginPage() {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
     try {
-      await signInWithEmailAndPassword(auth, values.email, values.password);
-      router.push('/vendors/dashboard');
-      toast({
-        title: 'Logged In!',
-        description: 'Welcome back, Vendor!',
-      });
+      const userCredential = await signInWithEmailAndPassword(auth, values.email, values.password);
+      const user = userCredential.user;
+
+      const userDocRef = doc(firestore, 'users', user.uid);
+      const userDocSnap = await getDoc(userDocRef);
+
+      if (userDocSnap.exists() && userDocSnap.data().role !== 'Vendor' && userDocSnap.data().role !== 'Admin') {
+        await signOut(auth);
+        toast({
+          variant: 'destructive',
+          title: 'Login Error',
+          description: 'This is a customer account. Please use the customer login page.',
+        });
+      } else {
+        router.push('/admin/dashboard');
+        toast({
+          title: 'Logged In!',
+          description: 'Welcome back, Vendor!',
+        });
+      }
     } catch (error) {
       handleAuthError(error);
     } finally {
