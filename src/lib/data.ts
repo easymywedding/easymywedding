@@ -201,6 +201,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     instagram: 'pixelperfectsnaps',
     imageId: 'vendor-photographer-1',
     listingType: 'Sponsored',
+    featured: true,
     location: 'Kochi',
     availability: [
         { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8).toISOString(), status: 'booked' },
@@ -239,6 +240,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     instagram: 'lensqueen_anjali',
     imageId: 'category-photographers',
     listingType: 'Premium',
+    featured: true,
     location: 'Thiruvananthapuram',
     availability: [
       { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 5).toISOString(), status: 'booked' },
@@ -265,6 +267,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     instagram: 'eternalframes_official',
     imageId: 'category-pre-wedding',
     listingType: 'Free',
+    featured: true,
     location: 'Kozhikode',
     availability: [
         { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 20).toISOString(), status: 'booked' },
@@ -299,6 +302,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     instagram: 'tasteoftradition_kerala',
     imageId: 'vendor-caterer-1',
     listingType: 'Sponsored',
+    featured: true,
     location: 'Thrissur',
     availability: [
         { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 3).toISOString(), status: 'available' },
@@ -399,6 +403,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     instagram: 'backwater_ripples_resort',
     imageId: 'vendor-venue-1',
     listingType: 'Sponsored',
+    featured: true,
     location: 'Kumarakom',
     availability: [
       { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 1).toISOString(), status: 'booked' },
@@ -499,6 +504,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     instagram: 'glamourbygeetha',
     imageId: 'vendor-makeup-1',
     listingType: 'Sponsored',
+    featured: true,
     location: 'Thiruvananthapuram',
     availability: [
       { date: new Date(nextMonth.getFullYear(), nextMonth.getMonth(), 8).toISOString(), status: 'booked' },
@@ -600,6 +606,7 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
     instagram: 'eventmakers_kochi',
     imageId: 'planner-kochi-1',
     listingType: 'Sponsored',
+    featured: true,
     location: 'Kochi',
     availability: [],
     allowsMultipleBookings: true,
