@@ -204,6 +204,54 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Featured Vendors Section */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="container">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">
+              Featured Vendors
+            </h2>
+            <p className="mt-4 text-muted-foreground text-lg">
+              Handpicked professionals to bring your wedding vision to life.
+            </p>
+          </div>
+          <Carousel
+            opts={{
+              align: 'start',
+              loop: true,
+            }}
+            plugins={[
+              Autoplay({
+                delay: 3500,
+              }),
+            ]}
+            className="w-full mt-12"
+          >
+            <CarouselContent className="-ml-4">
+              {featuredVendors.map((vendor) => (
+                <CarouselItem
+                  key={vendor.id}
+                  className="pl-4 md:basis-1/2 lg:basis-1/3"
+                >
+                  <div className="p-1">
+                    <VendorCard vendor={vendor} />
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden sm:flex" />
+            <CarouselNext className="hidden sm:flex" />
+          </Carousel>
+          <div className="mt-12 text-center">
+            <Button size="lg" variant="outline" asChild>
+              <Link href="/vendors">
+                View All Vendors <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
        {/* Offer Zone Section */}
       {vendorsOnPromotion.length > 0 && (
         <section className="bg-card dark:bg-gray-900">
@@ -293,54 +341,6 @@ export default function Home() {
                 </div>
             </div>
         </section>
-
-      {/* Featured Vendors Section */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="container">
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">
-              Featured Vendors
-            </h2>
-            <p className="mt-4 text-muted-foreground text-lg">
-              Handpicked professionals to bring your wedding vision to life.
-            </p>
-          </div>
-          <Carousel
-            opts={{
-              align: 'start',
-              loop: true,
-            }}
-            plugins={[
-              Autoplay({
-                delay: 3500,
-              }),
-            ]}
-            className="w-full mt-12"
-          >
-            <CarouselContent className="-ml-4">
-              {featuredVendors.map((vendor) => (
-                <CarouselItem
-                  key={vendor.id}
-                  className="pl-4 md:basis-1/2 lg:basis-1/3"
-                >
-                  <div className="p-1">
-                    <VendorCard vendor={vendor} />
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="hidden sm:flex" />
-            <CarouselNext className="hidden sm:flex" />
-          </Carousel>
-          <div className="mt-12 text-center">
-            <Button size="lg" variant="outline" asChild>
-              <Link href="/vendors">
-                View All Vendors <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
 
       {/* Why Choose Us Section */}
       <section className="bg-white py-16 md:py-24">
