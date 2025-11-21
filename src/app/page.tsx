@@ -79,8 +79,10 @@ export default function Home() {
   
   useEffect(() => {
     if (!isUserLoading && user && !isUserDataLoading && userData) {
-      if (userData.role === 'Vendor' || userData.role === 'Admin') {
+      if (userData.role === 'Admin') {
         router.replace('/admin/dashboard');
+      } else if (userData.role === 'Vendor') {
+        router.replace('/vendors/dashboard');
       }
     }
   }, [user, userData, isUserLoading, isUserDataLoading, router]);

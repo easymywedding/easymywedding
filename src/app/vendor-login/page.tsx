@@ -74,7 +74,7 @@ export default function VendorLoginPage() {
           description: 'This is a customer account. Please use the customer login page.',
         });
       } else {
-        router.push('/admin/dashboard');
+        router.push('/vendors/dashboard');
         toast({
           title: 'Logged In!',
           description: 'Welcome back!',
