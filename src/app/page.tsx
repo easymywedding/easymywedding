@@ -214,11 +214,31 @@ export default function Home() {
               Handpicked professionals to bring your wedding vision to life.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+          <Carousel
+            opts={{
+              align: 'start',
+              loop: true,
+            }}
+             plugins={[
+              Autoplay({
+                delay: 3000,
+                stopOnInteraction: false,
+              }),
+            ]}
+            className="w-full mt-12"
+          >
+            <CarouselContent className="-ml-4">
               {featuredVendors.map((vendor) => (
-                <VendorCard key={vendor.id} vendor={vendor} />
+                <CarouselItem key={vendor.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                  <div className="p-1 h-full">
+                    <VendorCard vendor={vendor} />
+                  </div>
+                </CarouselItem>
               ))}
-          </div>
+            </CarouselContent>
+            <CarouselPrevious className="hidden sm:flex" />
+            <CarouselNext className="hidden sm:flex" />
+          </Carousel>
           <div className="mt-12 text-center">
             <Button size="lg" variant="outline" asChild>
               <Link href="/vendors">

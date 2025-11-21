@@ -12,6 +12,7 @@ import {
 import type { Vendor } from '@/lib/types';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { Badge } from './ui/badge';
 
 interface VendorCardProps {
   vendor: Vendor;
@@ -41,10 +42,11 @@ export function VendorCard({ vendor }: VendorCardProps) {
           )}
         </CardHeader>
         <CardContent className="p-6 flex-grow flex flex-col">
-          <CardTitle className="font-headline text-2xl mt-1 leading-tight">
+          <Badge variant="outline" className="mb-2 w-fit">{vendor.service}</Badge>
+          <CardTitle className="font-headline text-2xl mt-1 leading-tight group-hover:text-primary transition-colors">
             {vendor.name}
           </CardTitle>
-          <CardDescription className="mt-2 text-base text-muted-foreground flex-grow">
+          <CardDescription className="mt-3 text-base text-muted-foreground flex-grow">
             {shortAbout}
           </CardDescription>
         </CardContent>
