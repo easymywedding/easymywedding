@@ -1,3 +1,4 @@
+
 'use client';
 import ImageWithFallback from '@/components/image-with-fallback';
 import Link from 'next/link';
@@ -204,7 +205,7 @@ export default function Home() {
       </section>
       
        {/* Featured Vendors Section */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="bg-secondary py-16 md:py-24">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-center">
             <div className="lg:col-span-1 text-center lg:text-left">
