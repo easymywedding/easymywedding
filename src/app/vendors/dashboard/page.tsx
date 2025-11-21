@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import type { Vendor } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { Eye } from 'lucide-react';
 
 export default function VendorDashboardPage() {
     const { user, isUserLoading } = useUser();
@@ -76,6 +77,20 @@ export default function VendorDashboardPage() {
             </div>
 
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                 <Card className="bg-primary text-primary-foreground">
+                    <CardHeader>
+                        <CardTitle>View Your Public Profile</CardTitle>
+                        <CardDescription className="text-primary-foreground/80">See how your profile appears to customers.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Button asChild variant="secondary" className="w-full">
+                           <Link href={`/vendors/${vendorData.categorySlug}/${vendorData.id}`} target="_blank">
+                                <Eye className="mr-2 h-4 w-4" />
+                                View Live Profile
+                            </Link>
+                        </Button>
+                    </CardContent>
+                </Card>
                 <Card>
                     <CardHeader>
                         <CardTitle>Profile Information</CardTitle>
