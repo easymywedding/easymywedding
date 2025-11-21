@@ -39,9 +39,13 @@ import {
 import { weddingThemes, popularSearches, vendorCategories, keralaCities, planningTools, vendors } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
 import Autoplay from 'embla-carousel-autoplay';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { VendorCard } from '@/components/vendor-card';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
+import type { UserProfile } from '@/lib/types';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const OfferZoneBar = () => {
   const offerText = "Offer Zone";
@@ -60,11 +64,29 @@ const OfferZoneBar = () => {
 
 
 export default function Home() {
-  const heroImage = getImageById('hero-hindu-wedding');
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState('');
   const [selectedCity, setSelectedCity] = useState('');
   
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+
+  const userDocRef = useMemoFirebase(
+    () => (user ? doc(firestore, 'users', user.uid) : null),
+    [firestore, user]
+  );
+  const { data: userData, isLoading: isUserDataLoading } = useDoc<UserProfile>(userDocRef);
+  
+  useEffect(() => {
+    if (!isUserLoading && user && !isUserDataLoading && userData) {
+      if (userData.role === 'Vendor' || userData.role === 'Admin') {
+        router.replace('/admin/dashboard');
+      }
+    }
+  }, [user, userData, isUserLoading, isUserDataLoading, router]);
+
+
+  const heroImage = getImageById('hero-hindu-wedding');
   const websiteToolImage = getImageById('planning-tool-website');
   const checklistToolImage = getImageById('planning-tool-checklist');
   const realWeddingsToolImage = getImageById('planning-tool-real-weddings');
@@ -82,6 +104,28 @@ export default function Home() {
       router.push(`/search?${query}`);
     }
   };
+
+  if (isUserLoading || isUserDataLoading) {
+    return (
+       <div className="container py-12">
+        <div className="space-y-8">
+          <Skeleton className="h-[80vh] w-full" />
+          <Skeleton className="h-64 w-full" />
+          <Skeleton className="h-96 w-full" />
+        </div>
+      </div>
+    );
+  }
+  
+  if (userData?.role === 'Vendor' || userData?.role === 'Admin') {
+     return (
+      <div className="container py-12">
+        <div className="space-y-8">
+          <Skeleton className="h-[80vh] w-full" />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -205,7 +249,7 @@ export default function Home() {
       </section>
       
        {/* Featured Vendors Section */}
-      <section className="bg-card py-16 md:py-24">
+      <section className="bg-background py-16 md:py-24">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-center">
             <div className="lg:col-span-1 text-center lg:text-left">

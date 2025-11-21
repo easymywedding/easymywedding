@@ -77,7 +77,7 @@ export default function VendorLoginPage() {
         router.push('/admin/dashboard');
         toast({
           title: 'Logged In!',
-          description: 'Welcome back, Vendor!',
+          description: 'Welcome back!',
         });
       }
     } catch (error) {
