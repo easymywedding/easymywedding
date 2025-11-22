@@ -1,3 +1,4 @@
+
 'use client';
 
 import ImageWithFallback from './image-with-fallback';
@@ -11,7 +12,7 @@ import {
 } from '@/components/ui/card';
 import type { Vendor } from '@/lib/types';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin, Star } from 'lucide-react';
 import { Badge } from './ui/badge';
 
 interface VendorCardProps {
@@ -42,10 +43,29 @@ export function VendorCard({ vendor }: VendorCardProps) {
           )}
         </CardHeader>
         <CardContent className="p-6 flex-grow flex flex-col">
+           <Badge variant="outline" className="mb-2 w-fit">{vendor.service}</Badge>
           <CardTitle className="font-headline text-xl mt-1 leading-tight group-hover:text-primary transition-colors">
             {vendor.name}
           </CardTitle>
-          <CardDescription className="mt-2 text-sm text-muted-foreground flex-grow">
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+             {vendor.location && (
+                <div className="flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>{vendor.location}</span>
+                </div>
+            )}
+            {vendor.rating && (
+                <div className="flex items-center gap-1">
+                    <Star className="w-3.5 h-3.5 text-accent" fill="hsl(var(--accent))" />
+                    <span className="font-semibold">{vendor.rating}</span>
+                    <span className="text-xs">({vendor.reviews} reviews)</span>
+                </div>
+            )}
+          </div>
+           {vendor.priceRange && (
+            <p className="mt-3 font-semibold text-foreground">{vendor.priceRange}</p>
+          )}
+          <CardDescription className="mt-3 text-sm text-muted-foreground flex-grow">
             {shortAbout}
           </CardDescription>
         </CardContent>
