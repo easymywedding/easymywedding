@@ -54,33 +54,21 @@ export default function BudgetPage() {
   const [editingCategory, setEditingCategory] = useState<BudgetCategory | null>(null);
 
   useEffect(() => {
-    if (!isUserDataLoading && userData) {
-      if (userData.budget && userData.budget.categories.length > 0) {
-        setCategories(userData.budget.categories || []);
-        setTotalBudget(userData.budget.totalBudget || 0);
-      } else {
-        // If no budget exists, initialize with default categories
-        const initialCategories = defaultCategories.map((cat, index) => ({
-          ...cat,
-          id: `cat_default_${index}_${Date.now()}`,
-        }));
-        setCategories(initialCategories);
-        setTotalBudget(userData.budget?.totalBudget || 0);
-        // Save this initial state to Firestore immediately
-        if (user && userDocRef) {
-          handleSaveChanges(initialCategories, userData.budget?.totalBudget || 0);
-        }
-      }
-    } else if (!isUserLoading && !isUserDataLoading && !userData) {
-       // New user with no data at all
-       const initialCategories = defaultCategories.map((cat, index) => ({
+    if (isUserDataLoading) return;
+
+    if (userData?.budget?.categories) {
+      setCategories(userData.budget.categories);
+      setTotalBudget(userData.budget.totalBudget || 0);
+    } else {
+      // If no budget exists, or categories are missing, initialize with default categories
+      const initialCategories = defaultCategories.map((cat, index) => ({
         ...cat,
         id: `cat_default_${index}_${Date.now()}`,
       }));
       setCategories(initialCategories);
-      setTotalBudget(0);
+      setTotalBudget(userData?.budget?.totalBudget || 0);
     }
-  }, [userData, isUserDataLoading, isUserLoading, user, userDocRef]);
+  }, [userData, isUserDataLoading]);
 
 
   const totalSpent = useMemo(() => {
@@ -371,5 +359,3 @@ export default function BudgetPage() {
     </div>
   );
 }
-
-    
