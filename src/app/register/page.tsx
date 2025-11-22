@@ -329,12 +329,15 @@ export default function RegisterPage() {
           vendorId: user.uid, // Link to the vendors collection
         });
 
+        const selectedCategory = vendorCategories.find(cat => cat.name === finalData.category);
+
         // Create the vendor document
         const vendorData = {
             id: user.uid,
             vendorName: finalData.vendorName,
             businessName: finalData.businessName,
             category: finalData.category,
+            categorySlug: selectedCategory?.slug,
             contactPerson: finalData.contactPerson,
             emailId: finalData.emailId,
             phoneNumber: finalData.phoneNumber,
