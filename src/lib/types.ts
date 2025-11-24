@@ -1,17 +1,4 @@
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -56,9 +43,19 @@ export interface VendorAvailability {
 export interface VendorImage {
   url: string;
   status: 'pending' | 'approved' | 'rejected';
+  thumbnailUrl?: string;
+  uploadDate?: any; // serverTimestamp
 }
 
 export type ListingType = 'Sponsored' | 'Premium' | 'Free';
+
+export interface VendorPlan {
+    name: string;
+    price: string;
+    features: string[];
+    materials?: string;
+    addOns?: string;
+}
 
 export interface Vendor {
   id: string;
@@ -96,14 +93,11 @@ export interface Vendor {
   location?: string;
   experience?: string;
   about?: string;
-  plans?: {
-    name: string;
-    price: string;
-    features: string[];
-  }[];
+  plans?: VendorPlan[];
   reviewsData?: Review[];
   promotion?: string;
   allowsMultipleBookings?: boolean;
+  autoSyncGoogleCalendar?: boolean;
 }
 
 export interface BlogPost {
@@ -223,5 +217,3 @@ export interface Booking {
     timestamp: any;
   }[];
 }
-
-    

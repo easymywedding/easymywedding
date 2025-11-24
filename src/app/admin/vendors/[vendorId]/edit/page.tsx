@@ -4,13 +4,13 @@
 import { useParams, useRouter } from 'next/navigation';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, updateDoc } from 'firebase/firestore';
-import type { Vendor } from '@/lib/types';
+import type { Vendor, VendorPlan } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, useFieldArray } from 'react-hook-form';
 import * as z from 'zod';
 import {
   Form,
@@ -28,6 +28,15 @@ import { vendorCategories } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { useEffect } from 'react';
 import { Switch } from '@/components/ui/switch';
+import { Plus, Trash2 } from 'lucide-react';
+
+const vendorPlanSchema = z.object({
+  name: z.string().min(2, 'Package name is required.'),
+  price: z.string().min(1, 'Price is required.'),
+  features: z.string().min(10, 'Features are required.'),
+  materials: z.string().optional(),
+  addOns: z.string().optional(),
+});
 
 const editVendorSchema = z.object({
   vendorName: z.string().min(2, { message: 'Owner name must be at least 2 characters.' }),
@@ -40,9 +49,13 @@ const editVendorSchema = z.object({
   servicesOffered: z.string().min(1, { message: 'Please list at least one service.' }),
   priceRange: z.string().min(3, { message: 'Price range is required.' }),
   description: z.string().min(20, { message: 'Description must be at least 20 characters.' }).max(500),
+  about: z.string().min(20, { message: 'About section must be at least 20 characters.' }),
   websiteUrl: z.string().url({ message: 'Please enter a valid URL.' }).optional().or(z.literal('')),
+  whatsapp: z.string().optional(),
+  instagram: z.string().optional(),
   listingType: z.enum(['Free', 'Premium', 'Sponsored']).optional(),
   featured: z.boolean().optional(),
+  plans: z.array(vendorPlanSchema).optional(),
 });
 
 type EditVendorFormValues = z.infer<typeof editVendorSchema>;
@@ -64,17 +77,22 @@ export default function EditVendorPage() {
     [user, firestore]
   );
 
-
   const { data: vendorData, isLoading: isVendorLoading } = useDoc<Vendor>(vendorDocRef);
   const { data: userData } = useDoc(userDocRef);
-
 
   const form = useForm<EditVendorFormValues>({
     resolver: zodResolver(editVendorSchema),
     defaultValues: {
       featured: false,
+      plans: [],
     },
   });
+  
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: "plans"
+  });
+
 
   useEffect(() => {
     if (vendorData) {
@@ -85,13 +103,13 @@ export default function EditVendorPage() {
           ? vendorData.servicesOffered.join(', ') 
           : '',
         featured: vendorData.featured || false,
+        plans: vendorData.plans?.map(p => ({...p, features: p.features.join('\n')})) || [],
       });
     }
   }, [vendorData, form]);
 
   const canEdit = user && (user.uid === vendorId || userData?.role === 'Admin');
 
-  
   async function onSubmit(values: EditVendorFormValues) {
     if (!vendorDocRef || !canEdit) {
         toast({ variant: 'destructive', title: 'Error', description: 'You do not have permission to edit this profile.'});
@@ -105,6 +123,7 @@ export default function EditVendorPage() {
         servicesOffered: values.servicesOffered.split(',').map(s => s.trim()),
         service: values.category, // also update the `service` field
         categorySlug: selectedCategory?.slug, // also update the `categorySlug`
+        plans: values.plans?.map(p => ({...p, features: p.features.split('\n').map(f => f.trim()).filter(f => f)})) || [],
       };
       
       // Non-admins cannot change these fields
@@ -254,9 +273,31 @@ export default function EditVendorPage() {
                     control={form.control}
                     name="websiteUrl"
                     render={({ field }) => (
-                      <FormItem className="md:col-span-2">
-                        <FormLabel>Website or Social Media Link</FormLabel>
+                      <FormItem>
+                        <FormLabel>Website Link</FormLabel>
                         <FormControl><Input {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="whatsapp"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>WhatsApp Number (with country code)</FormLabel>
+                        <FormControl><Input placeholder='e.g., 919876543210' {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                   <FormField
+                    control={form.control}
+                    name="instagram"
+                    render={({ field }) => (
+                      <FormItem className='md:col-span-2'>
+                        <FormLabel>Instagram Username (without @)</FormLabel>
+                        <FormControl><Input placeholder='e.g., myvendorprofile' {...field} /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -310,21 +351,77 @@ export default function EditVendorPage() {
                     />
                      <FormField
                       control={form.control}
-                      name="description"
+                      name="about"
                       render={({ field }) => (
                         <FormItem className="md:col-span-2">
-                          <FormLabel>Description / Bio</FormLabel>
-                          <FormControl><Textarea rows={5} className="resize-none" {...field} /></FormControl>
+                          <FormLabel>About Section</FormLabel>
+                          <FormControl><Textarea rows={8} className="resize-none" {...field} /></FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
                 </div>
                  <div className="mt-6 border-t pt-6">
-                    <Button asChild variant="secondary" disabled>
-                        <Link href={`#`}>Manage Portfolio Photos & Videos</Link>
+                    <Button asChild variant="secondary">
+                        <Link href={`/vendors/dashboard/media`}>Manage Portfolio Photos & Videos</Link>
                     </Button>
-                    <p className="text-sm text-muted-foreground mt-2">Gallery management is coming soon.</p>
+                    <p className="text-sm text-muted-foreground mt-2">Manage your logo and gallery from the media dashboard.</p>
+                </div>
+              </div>
+              
+              {/* Packages Section */}
+              <div className="p-6 border rounded-lg">
+                <h3 className="text-lg font-semibold mb-4 border-b pb-2">Pricing & Packages</h3>
+                <div className="space-y-6">
+                  {fields.map((field, index) => (
+                    <div key={field.id} className="p-4 border rounded-md relative space-y-4">
+                      <h4 className="font-medium">Package {index + 1}</h4>
+                       <FormField
+                        control={form.control}
+                        name={`plans.${index}.name`}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Package Name</FormLabel>
+                            <FormControl><Input placeholder="e.g., Basic, Premium" {...field} /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name={`plans.${index}.price`}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Price</FormLabel>
+                            <FormControl><Input placeholder="e.g., 50,000 or 1,200/plate" {...field} /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name={`plans.${index}.features`}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Features / Services Included</FormLabel>
+                            <FormControl><Textarea placeholder="Enter one feature per line." {...field} /></FormControl>
+                             <FormDescription>Each line will be shown as a separate bullet point.</FormDescription>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                       <Button type="button" variant="destructive" size="icon" className="absolute top-2 right-2 h-7 w-7" onClick={() => remove(index)}>
+                          <Trash2 className="h-4 w-4" />
+                       </Button>
+                    </div>
+                  ))}
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => append({ name: '', price: '', features: '' })}
+                  >
+                    <Plus className="mr-2 h-4 w-4" /> Add Package
+                  </Button>
                 </div>
               </div>
                 
