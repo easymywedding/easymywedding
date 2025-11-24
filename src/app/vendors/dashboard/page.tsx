@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -9,7 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import type { Vendor } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Eye, Edit, Image, FileText, CalendarCheck, Star, Trash2 } from 'lucide-react';
+import { Eye, Edit, Image, FileText, CalendarCheck, Star, Trash2, Megaphone } from 'lucide-react';
 
 export default function VendorDashboardPage() {
     const { user, isUserLoading } = useUser();
@@ -121,6 +122,20 @@ export default function VendorDashboardPage() {
                                 <Image className="mr-2 h-4 w-4" />
                                 Manage Gallery
                             </Link>
+                        </Button>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Updates & Offers</CardTitle>
+                        <CardDescription>Manage your latest updates and promotions.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                         <p className="text-muted-foreground">Post updates for your customers.</p>
+                        <Button asChild className="mt-4">
+                           <Link href="/vendors/dashboard/updates">
+                               <Megaphone className="mr-2 h-4 w-4" /> Manage Updates
+                           </Link>
                         </Button>
                     </CardContent>
                 </Card>
