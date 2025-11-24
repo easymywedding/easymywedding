@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -198,3 +199,5 @@ export default function VendorDashboardPage() {
         </div>
     );
 }
+
+    

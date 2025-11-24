@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
@@ -34,8 +35,6 @@ const vendorPlanSchema = z.object({
   name: z.string().min(2, 'Package name is required.'),
   price: z.string().min(1, 'Price is required.'),
   features: z.string().min(10, 'Features are required.'),
-  materials: z.string().optional(),
-  addOns: z.string().optional(),
 });
 
 const editVendorSchema = z.object({
@@ -489,3 +488,5 @@ export default function EditVendorPage() {
     </div>
   );
 }
+
+    

@@ -631,20 +631,22 @@ export default function VendorDetailPage() {
                     </a>
                   </Button>
                 )}
-                <Button
-                  asChild
-                  variant="secondary"
-                  className="w-full bg-green-500 hover:bg-green-600 text-white"
-                >
-                  <a
-                    href={`https://wa.me/${vendor.whatsapp}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Contact ${vendor.name} on WhatsApp`}
+                {vendor.whatsapp && (
+                  <Button
+                    asChild
+                    variant="secondary"
+                    className="w-full bg-green-500 hover:bg-green-600 text-white"
                   >
-                    <MessageCircle className="mr-2 h-4 w-4" /> Chat on WhatsApp
-                  </a>
-                </Button>
+                    <a
+                      href={`https://wa.me/${vendor.whatsapp}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Contact ${vendor.name} on WhatsApp`}
+                    >
+                      <MessageCircle className="mr-2 h-4 w-4" /> Chat on WhatsApp
+                    </a>
+                  </Button>
+                )}
               </CardContent>
             </Card>
 
@@ -771,3 +773,5 @@ export default function VendorDetailPage() {
     </>
   );
 }
+
+    

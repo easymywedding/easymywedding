@@ -1,4 +1,5 @@
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -73,7 +74,8 @@ export interface Vendor {
   businessLogo: VendorImage | null;
   galleryImages: VendorImage[];
   websiteUrl: string;
-  socialMediaLinks?: string[];
+  whatsapp?: string;
+  instagram?: string;
   dateOfRegistration: any; // serverTimestamp
   status: 'Pending' | 'Approved' | 'Rejected' | 'Suspended';
   listingType: ListingType;
@@ -84,9 +86,6 @@ export interface Vendor {
   service?: string;
   categorySlug?: string;
   contact?: string;
-  whatsapp?: string;
-  instagram?: string;
-  imageId?: string;
   availability?: VendorAvailability[];
   rating?: number;
   reviews?: number;
@@ -217,3 +216,5 @@ export interface Booking {
     timestamp: any;
   }[];
 }
+
+    

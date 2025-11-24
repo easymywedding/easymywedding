@@ -53,7 +53,11 @@
         },
         "description": {
           "type": "string",
-          "description": "A description/bio of the vendor."
+          "description": "A short description/bio of the vendor."
+        },
+        "about": {
+            "type": "string",
+            "description": "A detailed section about the vendor's business, experience, and services."
         },
         "businessLogo": {
           "type": "object",
@@ -81,12 +85,13 @@
           "description": "The URL of the vendor's website.",
           "format": "uri"
         },
-        "socialMediaLinks": {
-          "type": "array",
-          "description": "Links to social media profiles.",
-          "items": {
-            "type": "string"
-          }
+        "whatsapp": {
+            "type": "string",
+            "description": "WhatsApp number with country code."
+        },
+        "instagram": {
+            "type": "string",
+            "description": "Instagram username without the '@'."
         },
         "dateOfRegistration": {
           "type": "string",
@@ -109,6 +114,29 @@
         "featured": {
             "type": "boolean",
             "description": "Whether the vendor should be displayed in the featured section on the homepage."
+        },
+        "plans": {
+            "type": "array",
+            "description": "Pricing plans or packages offered by the vendor.",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": { "type": "string" },
+                    "price": { "type": "string" },
+                    "features": { "type": "array", "items": { "type": "string" } }
+                }
+            }
+        },
+        "availability": {
+            "type": "array",
+            "description": "Dates the vendor is booked, limited, or available.",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "date": { "type": "string", "format": "date-time" },
+                    "status": { "type": "string", "enum": ["available", "limited", "booked"] }
+                }
+            }
         }
       },
       "required": [
@@ -386,4 +414,5 @@
   }
 }
 
+    
     
