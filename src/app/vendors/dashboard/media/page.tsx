@@ -54,7 +54,7 @@ export default function VendorMediaDashboardPage() {
         if (!vendorDocRef || !vendorData || !imageToDelete) return;
         
         try {
-            const updatedGallery = vendorData.galleryImages.filter(img => img.url !== imageToDelete.url);
+            const updatedGallery = (vendorData.galleryImages || []).filter(img => img.url !== imageToDelete.url);
             let updatedLogo = vendorData.businessLogo;
             if (vendorData.businessLogo?.url === imageToDelete.url) {
                 updatedLogo = null;
@@ -98,7 +98,7 @@ export default function VendorMediaDashboardPage() {
 
     const allImages = [
         ...(vendorData.businessLogo ? [{...vendorData.businessLogo, isLogo: true}] : []),
-        ...vendorData.galleryImages.map(img => ({...img, isLogo: false}))
+        ...(vendorData.galleryImages || []).map(img => ({...img, isLogo: false}))
     ];
 
     return (
