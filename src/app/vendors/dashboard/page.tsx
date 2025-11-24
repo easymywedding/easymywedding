@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -78,7 +77,7 @@ export default function VendorDashboardPage() {
             </div>
 
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                 <Card className="bg-primary text-primary-foreground">
+                 <Card className="bg-primary text-primary-foreground lg:col-span-1">
                     <CardHeader>
                         <CardTitle>View Your Public Profile</CardTitle>
                         <CardDescription className="text-primary-foreground/80">See how your profile appears to customers.</CardDescription>
@@ -93,20 +92,19 @@ export default function VendorDashboardPage() {
                          {vendorData.status !== 'Approved' && <p className="text-xs text-primary-foreground/80 mt-2">Your profile must be approved to be visible.</p>}
                     </CardContent>
                 </Card>
-                <Card>
+                <Card className="lg:col-span-2">
                     <CardHeader>
-                        <CardTitle>Profile Information</CardTitle>
-                        <CardDescription>Review and edit your business details.</CardDescription>
+                        <CardTitle>Manage Your Vendor Page</CardTitle>
+                        <CardDescription>Update your profile information, gallery, packages, and more to attract customers.</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <p><strong>Business Name:</strong> {vendorData.businessName}</p>
                         <p><strong>Category:</strong> {vendorData.category}</p>
                         <p><strong>Contact:</strong> {vendorData.contactPerson}</p>
-                        <p><strong>Email:</strong> {vendorData.emailId}</p>
                          <Button asChild className="mt-4">
                            <Link href={`/admin/vendors/${vendorData.id}/edit`}>
                                 <Edit className="mr-2 h-4 w-4" />
-                                Edit Profile
+                                Edit Your Page
                             </Link>
                         </Button>
                     </CardContent>
@@ -114,7 +112,7 @@ export default function VendorDashboardPage() {
                  <Card>
                     <CardHeader>
                         <CardTitle>Image Gallery</CardTitle>
-                        <CardDescription>Manage your portfolio images.</CardDescription>
+                        <CardDescription>Manage your portfolio images and logo.</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <p className="text-muted-foreground">You have {vendorData.galleryImages?.length || 0} images in your gallery.</p>
@@ -199,5 +197,3 @@ export default function VendorDashboardPage() {
         </div>
     );
 }
-
-    
