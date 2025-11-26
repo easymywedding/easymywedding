@@ -1,9 +1,10 @@
 
 'use client';
 
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { useUser, useFirestore, useDoc, useMemoFirebase, useStorage } from '@/firebase';
 import { doc, updateDoc, arrayUnion } from 'firebase/firestore';
-import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { ref, getDownloadURL } from 'firebase/storage';
+import { useUploadFile } from 'react-firebase-hooks/storage';
 import { useRouter } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -29,7 +30,6 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Input } from '@/components/ui/input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { getApp } from 'firebase/app';
 
 const getStatusVariant = (status: VendorImage['status']) => {
     switch (status) {
@@ -43,12 +43,14 @@ const getStatusVariant = (status: VendorImage['status']) => {
 export default function VendorMediaDashboardPage() {
     const { user, isUserLoading } = useUser();
     const firestore = useFirestore();
+    const storage = useStorage();
     const router = useRouter();
     const { toast } = useToast();
 
     const [imageToDelete, setImageToDelete] = useState<VendorImage | null>(null);
     const [isUploadDialogOpen, setIsUploadDialogOpen] = useState(false);
-    const [isUploading, setIsUploading] = useState(false);
+    
+    const [uploadFile, isUploading, snapshot, error] = useUploadFile();
     const [uploadType, setUploadType] = useState<'logo' | 'gallery'>('gallery');
     const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -83,22 +85,21 @@ export default function VendorMediaDashboardPage() {
     };
     
     const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
-        if (!event.target.files || event.target.files.length === 0 || !user) {
+        if (!event.target.files || event.target.files.length === 0 || !user || !vendorDocRef) {
             return;
         }
 
-        setIsUploading(true);
         const files = Array.from(event.target.files);
         
-        // Correctly initialize storage with the app instance
-        const storage = getStorage(getApp());
-
         try {
             const uploadPromises = files.map(async (file) => {
                 const imageId = `${Date.now()}-${file.name}`;
                 const storageRef = ref(storage, `vendors/${user.uid}/${uploadType}/${imageId}`);
-                await uploadBytes(storageRef, file);
-                const downloadURL = await getDownloadURL(storageRef);
+                const result = await uploadFile(storageRef, file, { contentType: file.type });
+                if(!result) {
+                    throw new Error("Upload failed, result is undefined.");
+                }
+                const downloadURL = await getDownloadURL(result.ref);
                 return {
                     url: downloadURL,
                     status: 'pending' as const,
@@ -108,18 +109,17 @@ export default function VendorMediaDashboardPage() {
 
             const uploadedImages = await Promise.all(uploadPromises);
 
-            if (uploadType === 'logo') {
-                await updateDoc(vendorDocRef!, { businessLogo: uploadedImages[0] });
+            if (uploadType === 'logo' && uploadedImages[0]) {
+                await updateDoc(vendorDocRef, { businessLogo: uploadedImages[0] });
                 toast({ title: 'Logo uploaded!', description: 'Your new logo is pending approval.' });
             } else {
-                await updateDoc(vendorDocRef!, { galleryImages: arrayUnion(...uploadedImages) });
+                await updateDoc(vendorDocRef, { galleryImages: arrayUnion(...uploadedImages) });
                 toast({ title: `${uploadedImages.length} image(s) uploaded!`, description: 'Your new images are pending approval.' });
             }
         } catch (error) {
             console.error('Error uploading files:', error);
             toast({ variant: 'destructive', title: 'Upload Failed', description: 'Could not upload images.' });
         } finally {
-            setIsUploading(false);
             setIsUploadDialogOpen(false);
         }
     };
