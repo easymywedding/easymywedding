@@ -47,7 +47,6 @@ const editVendorSchema = z.object({
   phoneNumber: z.string().min(10, { message: 'Phone number is required.' }),
   servicesOffered: z.string().min(1, { message: 'Please list at least one service.' }),
   priceRange: z.string().min(3, { message: 'Price range is required.' }),
-  description: z.string().min(20, { message: 'Description must be at least 20 characters.' }).max(500),
   about: z.string().min(20, { message: 'About section must be at least 20 characters.' }),
   websiteUrl: z.string().url({ message: 'Please enter a valid URL.' }).optional().or(z.literal('')),
   whatsapp: z.string().optional(),
@@ -117,7 +116,7 @@ export default function EditVendorPage() {
     try {
       const selectedCategory = vendorCategories.find(cat => cat.name === values.category);
 
-      const dataToUpdate: Partial<Vendor> = {
+      const dataToUpdate: Partial<Omit<Vendor, 'description'>> = {
         ...values,
         servicesOffered: values.servicesOffered.split(',').map(s => s.trim()),
         service: values.category, // also update the `service` field
