@@ -116,21 +116,31 @@ export default function EditVendorPage() {
     try {
       const selectedCategory = vendorCategories.find(cat => cat.name === values.category);
 
-      const dataToUpdate: Partial<Omit<Vendor, 'description'>> = {
-        ...values,
+      const vendorDataToSave: Partial<Vendor> = {
+        vendorName: values.vendorName,
+        businessName: values.businessName,
+        category: values.category,
+        city: values.city,
+        contactPerson: values.contactPerson,
+        emailId: values.emailId,
+        phoneNumber: values.phoneNumber,
         servicesOffered: values.servicesOffered.split(',').map(s => s.trim()),
-        service: values.category, // also update the `service` field
-        categorySlug: selectedCategory?.slug, // also update the `categorySlug`
+        priceRange: values.priceRange,
+        about: values.about,
+        websiteUrl: values.websiteUrl,
+        whatsapp: values.whatsapp,
+        instagram: values.instagram,
+        service: values.category,
+        categorySlug: selectedCategory?.slug,
         plans: values.plans?.map(p => ({...p, features: p.features.split('\n').map(f => f.trim()).filter(f => f)})) || [],
       };
       
-      // Non-admins cannot change these fields
-      if (userData?.role !== 'Admin') {
-          delete dataToUpdate.listingType;
-          delete dataToUpdate.featured;
+      if (userData?.role === 'Admin') {
+          vendorDataToSave.listingType = values.listingType;
+          vendorDataToSave.featured = values.featured;
       }
 
-      await updateDoc(vendorDocRef, dataToUpdate);
+      await updateDoc(vendorDocRef, vendorDataToSave);
       toast({
         title: 'Profile Updated',
         description: `Successfully updated ${values.businessName}.`,
