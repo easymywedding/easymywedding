@@ -3,7 +3,7 @@
 
 import { useUser, useFirestore, useDoc, useMemoFirebase, useStorage } from '@/firebase';
 import { doc, updateDoc, arrayUnion, serverTimestamp } from 'firebase/firestore';
-import { ref, getDownloadURL, uploadBytesResumable, type UploadTaskSnapshot } from 'firebase/storage';
+import { ref, getDownloadURL, type UploadTaskSnapshot } from 'firebase/storage';
 import { useUploadFile } from 'react-firebase-hooks/storage';
 import { useRouter } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -15,7 +15,7 @@ import Link from 'next/link';
 import { Image, Upload, Trash2, Loader2, FileImage, Check, AlertCircle } from 'lucide-react';
 import ImageWithFallback from '@/components/image-with-fallback';
 import { useToast } from '@/hooks/use-toast';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -43,49 +43,49 @@ const getStatusVariant = (status: VendorImage['status']) => {
 
 interface UploadProgressItemProps {
   file: File;
-  uploadType: 'logo' | 'gallery';
   onUploadComplete: (file: File, downloadURL: string) => void;
-  onUploadError: (file: File) => void;
+  onUploadError: (file: File, error: Error) => void;
+  onCancel: (file: File) => void;
 }
 
-function UploadProgressItem({ file, uploadType, onUploadComplete, onUploadError }: UploadProgressItemProps) {
+function UploadProgressItem({ file, onUploadComplete, onUploadError, onCancel }: UploadProgressItemProps) {
   const { user } = useUser();
   const storage = useStorage();
+  const [uploadFile, uploading, snapshot, error] = useUploadFile();
   const [progress, setProgress] = useState(0);
-  const [error, setError] = useState<string | null>(null);
 
+  // Effect to start the upload
   useEffect(() => {
-    if (!user || !storage) return;
-
+    if (!user || !storage || !file) return;
+    
     const imageId = `${Date.now()}-${file.name}`;
     const storageRef = ref(storage, `vendors/${user.uid}/${imageId}`);
-    const uploadTask = uploadBytesResumable(storageRef, file, { contentType: file.type });
-
-    const unsubscribe = uploadTask.on('state_changed',
-      (snapshot) => {
-        const prog = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-        setProgress(prog);
-      },
-      (err) => {
-        console.error("Upload error in item:", err);
-        setError("Upload failed. Please try again.");
-        onUploadError(file);
-      },
-      async () => {
-        try {
-          const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-          onUploadComplete(file, downloadURL);
-        } catch (err) {
-            console.error("Error getting download URL:", err);
-            setError("Could not finalize upload.");
-            onUploadError(file);
-        }
-      }
-    );
-
-    return () => unsubscribe();
+    uploadFile(storageRef, file, { contentType: file.type });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [file, user, storage]);
+  }, [file, user, storage]); // Only run when these dependencies change
+
+  // Effect to monitor the upload snapshot
+  useEffect(() => {
+    if (!snapshot) return;
+
+    const currentProgress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+    setProgress(currentProgress);
+
+    if (snapshot.state === 'success') {
+      getDownloadURL(snapshot.ref).then(downloadURL => {
+        onUploadComplete(file, downloadURL);
+      }).catch(err => {
+        onUploadError(file, err);
+      });
+    }
+  }, [snapshot, onUploadComplete, onUploadError, file]);
+  
+  // Effect to handle errors from the hook
+  useEffect(() => {
+    if (error) {
+        onUploadError(file, error);
+    }
+  }, [error, file, onUploadError]);
 
   return (
     <div className="border p-4 rounded-lg">
@@ -93,14 +93,14 @@ function UploadProgressItem({ file, uploadType, onUploadComplete, onUploadError 
         <p className="text-sm font-medium truncate w-40">{file.name}</p>
         {error ? (
           <AlertCircle className="h-5 w-5 text-destructive" />
-        ) : progress < 100 ? (
+        ) : uploading ? (
           <Loader2 className="h-5 w-5 animate-spin" />
         ) : (
           <Check className="h-5 w-5 text-green-500" />
         )}
       </div>
       {error ? (
-        <p className="text-xs text-destructive mt-1">{error}</p>
+        <p className="text-xs text-destructive mt-1">{error.message}</p>
       ) : (
         <Progress value={progress} className="w-full mt-2 h-2" />
       )}
@@ -137,11 +137,11 @@ export default function VendorMediaDashboardPage() {
                 return;
             }
             setPendingFiles(prev => [...prev, ...files]);
-            setIsUploadDialogOpen(false); // Close dialog to show progress
+            setIsUploadDialogOpen(false); // Close dialog to show progress list
         }
     };
 
-    const handleUploadComplete = async (file: File, downloadURL: string) => {
+    const handleUploadComplete = useCallback(async (file: File, downloadURL: string) => {
         const newImage: VendorImage = {
             url: downloadURL,
             status: 'pending' as const,
@@ -164,13 +164,25 @@ export default function VendorMediaDashboardPage() {
         } finally {
             setPendingFiles(prev => prev.filter(f => f.name !== file.name));
         }
-    };
+    }, [vendorDocRef, uploadType, toast]);
     
-    const handleUploadError = (file: File) => {
+    const handleUploadError = useCallback((file: File, error: Error) => {
+        console.error(`Upload error for ${file.name}:`, error);
+        toast({
+            variant: 'destructive',
+            title: `Upload Failed: ${file.name}`,
+            description: "Please check your connection and try again. Ensure you are logged in.",
+        });
+        // Optionally remove the file from pending after a delay
         setTimeout(() => {
             setPendingFiles(prev => prev.filter(f => f.name !== file.name));
-        }, 5000); // Remove errored item after 5 seconds
-    };
+        }, 5000);
+    }, [toast]);
+    
+    const handleCancelUpload = (file: File) => {
+        setPendingFiles(prev => prev.filter(f => f.name !== file.name));
+    }
+
 
     const handleImageDelete = async () => {
         if (!vendorDocRef || !vendorData || !imageToDelete) return;
@@ -289,11 +301,11 @@ export default function VendorMediaDashboardPage() {
                                 <h4 className="font-medium">Current Uploads</h4>
                                 {pendingFiles.map(file => (
                                     <UploadProgressItem 
-                                        key={file.name} 
+                                        key={file.name + file.lastModified} 
                                         file={file} 
-                                        uploadType={uploadType}
                                         onUploadComplete={handleUploadComplete}
                                         onUploadError={handleUploadError}
+                                        onCancel={handleCancelUpload}
                                     />
                                 ))}
                             </div>
