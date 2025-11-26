@@ -29,6 +29,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Input } from '@/components/ui/input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
+import { getApp } from 'firebase/app';
 
 const getStatusVariant = (status: VendorImage['status']) => {
     switch (status) {
@@ -88,7 +89,9 @@ export default function VendorMediaDashboardPage() {
 
         setIsUploading(true);
         const files = Array.from(event.target.files);
-        const storage = getStorage();
+        
+        // Correctly initialize storage with the app instance
+        const storage = getStorage(getApp());
 
         try {
             const uploadPromises = files.map(async (file) => {
