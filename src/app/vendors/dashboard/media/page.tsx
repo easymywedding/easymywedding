@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useUser, useFirestore, useDoc, useMemoFirebase, useStorage } from '@/firebase';
@@ -15,7 +14,7 @@ import Link from 'next/link';
 import { Image, Upload, Trash2, Loader2, FileImage } from 'lucide-react';
 import ImageWithFallback from '@/components/image-with-fallback';
 import { useToast } from '@/hooks/use-toast';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -50,8 +49,9 @@ export default function VendorMediaDashboardPage() {
     const [imageToDelete, setImageToDelete] = useState<VendorImage | null>(null);
     const [isUploadDialogOpen, setIsUploadDialogOpen] = useState(false);
     
-    const [uploadFile, isUploading, snapshot, error] = useUploadFile();
+    const [uploadFile, isUploading] = useUploadFile();
     const [uploadType, setUploadType] = useState<'logo' | 'gallery'>('gallery');
+    const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     const vendorDocRef = useMemoFirebase(
@@ -61,6 +61,57 @@ export default function VendorMediaDashboardPage() {
 
     const { data: vendorData, isLoading: isVendorLoading } = useDoc<Vendor>(vendorDocRef);
     
+    useEffect(() => {
+        const upload = async () => {
+            if (selectedFiles.length === 0 || !user || !storage || !vendorDocRef) {
+                return;
+            }
+
+            try {
+                const uploadPromises = selectedFiles.map(async (file) => {
+                    const imageId = `${Date.now()}-${file.name}`;
+                    const storageRef = ref(storage, `vendors/${user.uid}/${imageId}`);
+                    const result = await uploadFile(storageRef, file, { contentType: file.type });
+                    if(!result) {
+                        throw new Error("Upload failed, result is undefined.");
+                    }
+                    const downloadURL = await getDownloadURL(result.ref);
+                    return {
+                        url: downloadURL,
+                        status: 'pending' as const,
+                        uploadDate: new Date().toISOString(),
+                    };
+                });
+
+                const uploadedImages = await Promise.all(uploadPromises);
+
+                if (uploadType === 'logo' && uploadedImages[0]) {
+                    await updateDoc(vendorDocRef, { businessLogo: uploadedImages[0] });
+                    toast({ title: 'Logo uploaded!', description: 'Your new logo is pending approval.' });
+                } else {
+                    await updateDoc(vendorDocRef, { galleryImages: arrayUnion(...uploadedImages) });
+                    toast({ title: `${uploadedImages.length} image(s) uploaded!`, description: 'Your new images are pending approval.' });
+                }
+            } catch (uploadError) {
+                console.error('Error uploading files:', uploadError);
+                toast({ variant: 'destructive', title: 'Upload Failed', description: 'Could not upload images. Please check your connection and try again.' });
+            } finally {
+                setSelectedFiles([]); // Reset after upload attempt
+                setIsUploadDialogOpen(false);
+            }
+        };
+
+        upload();
+    }, [selectedFiles, user, storage, vendorDocRef, uploadFile, toast, uploadType]);
+
+
+    const handleFileSelection = (event: React.ChangeEvent<HTMLInputElement>) => {
+        if (event.target.files) {
+            setSelectedFiles(Array.from(event.target.files));
+        }
+    };
+    
+
     const handleImageDelete = async () => {
         if (!vendorDocRef || !vendorData || !imageToDelete) return;
         
@@ -81,47 +132,6 @@ export default function VendorMediaDashboardPage() {
             toast({ variant: "destructive", title: "Error", description: "Could not delete image." });
         } finally {
             setImageToDelete(null);
-        }
-    };
-    
-    const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
-        if (!event.target.files || event.target.files.length === 0 || !user || !vendorDocRef || !storage) {
-            return;
-        }
-
-        const files = Array.from(event.target.files);
-        
-        try {
-            const uploadPromises = files.map(async (file) => {
-                const imageId = `${Date.now()}-${file.name}`;
-                // Correctly structured path for security rules: vendors/{userId}/{filename}
-                const storageRef = ref(storage, `vendors/${user.uid}/${imageId}`);
-                const result = await uploadFile(storageRef, file, { contentType: file.type });
-                if(!result) {
-                    throw new Error("Upload failed, result is undefined.");
-                }
-                const downloadURL = await getDownloadURL(result.ref);
-                return {
-                    url: downloadURL,
-                    status: 'pending' as const,
-                    uploadDate: new Date().toISOString(),
-                };
-            });
-
-            const uploadedImages = await Promise.all(uploadPromises);
-
-            if (uploadType === 'logo' && uploadedImages[0]) {
-                await updateDoc(vendorDocRef, { businessLogo: uploadedImages[0] });
-                toast({ title: 'Logo uploaded!', description: 'Your new logo is pending approval.' });
-            } else {
-                await updateDoc(vendorDocRef, { galleryImages: arrayUnion(...uploadedImages) });
-                toast({ title: `${uploadedImages.length} image(s) uploaded!`, description: 'Your new images are pending approval.' });
-            }
-        } catch (uploadError) {
-            console.error('Error uploading files:', uploadError);
-            toast({ variant: 'destructive', title: 'Upload Failed', description: 'Could not upload images. Please check your connection and try again.' });
-        } finally {
-            setIsUploadDialogOpen(false);
         }
     };
 
@@ -201,7 +211,7 @@ export default function VendorMediaDashboardPage() {
                                             ref={fileInputRef}
                                             multiple={uploadType === 'gallery'}
                                             accept="image/*"
-                                            onChange={handleFileUpload}
+                                            onChange={handleFileSelection}
                                             className="hidden"
                                         />
                                         <Button onClick={() => fileInputRef.current?.click()} disabled={isUploading} className="w-full">
@@ -226,7 +236,7 @@ export default function VendorMediaDashboardPage() {
                                         <CardFooter className="p-2 flex justify-end">
                                             <AlertDialog>
                                                 <AlertDialogTrigger asChild>
-                                                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive">
+                                                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => setImageToDelete(image)}>
                                                         <Trash2 className="h-4 w-4" />
                                                     </Button>
                                                 </AlertDialogTrigger>
@@ -239,7 +249,7 @@ export default function VendorMediaDashboardPage() {
                                                     </AlertDialogHeader>
                                                     <AlertDialogFooter>
                                                         <AlertDialogCancel onClick={() => setImageToDelete(null)}>Cancel</AlertDialogCancel>
-                                                        <AlertDialogAction onClick={() => { setImageToDelete(image); handleImageDelete(); }} className="bg-destructive hover:bg-destructive/90">
+                                                        <AlertDialogAction onClick={handleImageDelete} className="bg-destructive hover:bg-destructive/90">
                                                             Confirm Delete
                                                         </AlertDialogAction>
                                                     </AlertDialogFooter>
