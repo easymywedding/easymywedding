@@ -85,7 +85,7 @@ export default function VendorMediaDashboardPage() {
     };
     
     const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
-        if (!event.target.files || event.target.files.length === 0 || !user || !vendorDocRef) {
+        if (!event.target.files || event.target.files.length === 0 || !user || !vendorDocRef || !storage) {
             return;
         }
 
@@ -94,6 +94,7 @@ export default function VendorMediaDashboardPage() {
         try {
             const uploadPromises = files.map(async (file) => {
                 const imageId = `${Date.now()}-${file.name}`;
+                // Correctly structured path for security rules
                 const storageRef = ref(storage, `vendors/${user.uid}/${uploadType}/${imageId}`);
                 const result = await uploadFile(storageRef, file, { contentType: file.type });
                 if(!result) {
@@ -116,9 +117,9 @@ export default function VendorMediaDashboardPage() {
                 await updateDoc(vendorDocRef, { galleryImages: arrayUnion(...uploadedImages) });
                 toast({ title: `${uploadedImages.length} image(s) uploaded!`, description: 'Your new images are pending approval.' });
             }
-        } catch (error) {
-            console.error('Error uploading files:', error);
-            toast({ variant: 'destructive', title: 'Upload Failed', description: 'Could not upload images.' });
+        } catch (uploadError) {
+            console.error('Error uploading files:', uploadError);
+            toast({ variant: 'destructive', title: 'Upload Failed', description: 'Could not upload images. Please check your connection and try again.' });
         } finally {
             setIsUploadDialogOpen(false);
         }

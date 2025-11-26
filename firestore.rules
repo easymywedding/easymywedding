@@ -152,3 +152,13 @@ service cloud.firestore {
     }
   }
 }
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Allow vendors to write only to their own folder.
+    // The path contains the vendor's user ID.
+    match /vendors/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
