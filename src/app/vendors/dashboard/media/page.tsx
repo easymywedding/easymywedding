@@ -3,7 +3,7 @@
 
 import { useUser, useFirestore, useDoc, useMemoFirebase, useStorage } from '@/firebase';
 import { doc, updateDoc, arrayUnion, serverTimestamp } from 'firebase/firestore';
-import { ref, getDownloadURL } from 'firebase/storage';
+import { ref, getDownloadURL, uploadBytesResumable, type UploadTaskSnapshot } from 'firebase/storage';
 import { useUploadFile } from 'react-firebase-hooks/storage';
 import { useRouter } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -12,7 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import type { Vendor, VendorImage } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Image, Upload, Trash2, Loader2, FileImage } from 'lucide-react';
+import { Image, Upload, Trash2, Loader2, FileImage, Check, AlertCircle } from 'lucide-react';
 import ImageWithFallback from '@/components/image-with-fallback';
 import { useToast } from '@/hooks/use-toast';
 import { useState, useRef, useEffect } from 'react';
@@ -30,6 +30,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Input } from '@/components/ui/input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
+import { Progress } from '@/components/ui/progress';
 
 const getStatusVariant = (status: VendorImage['status']) => {
     switch (status) {
@@ -40,19 +41,85 @@ const getStatusVariant = (status: VendorImage['status']) => {
     }
 }
 
+interface UploadProgressItemProps {
+  file: File;
+  uploadType: 'logo' | 'gallery';
+  onUploadComplete: (file: File, downloadURL: string) => void;
+  onUploadError: (file: File) => void;
+}
+
+function UploadProgressItem({ file, uploadType, onUploadComplete, onUploadError }: UploadProgressItemProps) {
+  const { user } = useUser();
+  const storage = useStorage();
+  const [progress, setProgress] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!user || !storage) return;
+
+    const imageId = `${Date.now()}-${file.name}`;
+    const storageRef = ref(storage, `vendors/${user.uid}/${imageId}`);
+    const uploadTask = uploadBytesResumable(storageRef, file, { contentType: file.type });
+
+    const unsubscribe = uploadTask.on('state_changed',
+      (snapshot) => {
+        const prog = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+        setProgress(prog);
+      },
+      (err) => {
+        console.error("Upload error in item:", err);
+        setError("Upload failed. Please try again.");
+        onUploadError(file);
+      },
+      async () => {
+        try {
+          const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+          onUploadComplete(file, downloadURL);
+        } catch (err) {
+            console.error("Error getting download URL:", err);
+            setError("Could not finalize upload.");
+            onUploadError(file);
+        }
+      }
+    );
+
+    return () => unsubscribe();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [file, user, storage]);
+
+  return (
+    <div className="border p-4 rounded-lg">
+      <div className="flex justify-between items-center">
+        <p className="text-sm font-medium truncate w-40">{file.name}</p>
+        {error ? (
+          <AlertCircle className="h-5 w-5 text-destructive" />
+        ) : progress < 100 ? (
+          <Loader2 className="h-5 w-5 animate-spin" />
+        ) : (
+          <Check className="h-5 w-5 text-green-500" />
+        )}
+      </div>
+      {error ? (
+        <p className="text-xs text-destructive mt-1">{error}</p>
+      ) : (
+        <Progress value={progress} className="w-full mt-2 h-2" />
+      )}
+    </div>
+  );
+}
+
+
 export default function VendorMediaDashboardPage() {
     const { user, isUserLoading } = useUser();
     const firestore = useFirestore();
-    const storage = useStorage();
     const router = useRouter();
     const { toast } = useToast();
 
     const [imageToDelete, setImageToDelete] = useState<VendorImage | null>(null);
     const [isUploadDialogOpen, setIsUploadDialogOpen] = useState(false);
     
-    const [uploadFile, isUploading, snapshot] = useUploadFile();
     const [uploadType, setUploadType] = useState<'logo' | 'gallery'>('gallery');
-    const [selectedFile, setSelectedFile] = useState<File | null>(null);
+    const [pendingFiles, setPendingFiles] = useState<File[]>([]);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     const vendorDocRef = useMemoFirebase(
@@ -64,53 +131,46 @@ export default function VendorMediaDashboardPage() {
     
     const handleFileSelection = (event: React.ChangeEvent<HTMLInputElement>) => {
         if (event.target.files && event.target.files.length > 0) {
-            if (uploadType === 'logo' && event.target.files.length > 1) {
+            const files = Array.from(event.target.files);
+            if (uploadType === 'logo' && files.length > 1) {
                 toast({ variant: 'destructive', title: 'Single File Only', description: 'You can only upload one file for the logo.' });
                 return;
             }
-            // For now, let's just handle single file uploads to keep it simple and robust
-            setSelectedFile(event.target.files[0]);
-            setIsUploadDialogOpen(false); // Close dialog to trigger upload
+            setPendingFiles(prev => [...prev, ...files]);
+            setIsUploadDialogOpen(false); // Close dialog to show progress
+        }
+    };
+
+    const handleUploadComplete = async (file: File, downloadURL: string) => {
+        const newImage: VendorImage = {
+            url: downloadURL,
+            status: 'pending' as const,
+            uploadDate: serverTimestamp(),
+        };
+
+        if (!vendorDocRef) return;
+
+        try {
+            if (uploadType === 'logo') {
+                await updateDoc(vendorDocRef, { businessLogo: newImage });
+                toast({ title: 'Logo uploaded!', description: 'Your new logo is pending approval.' });
+            } else {
+                await updateDoc(vendorDocRef, { galleryImages: arrayUnion(newImage) });
+                toast({ title: 'Image uploaded!', description: 'Your new image is pending approval.' });
+            }
+        } catch (error) {
+            console.error("Firestore update error:", error);
+            toast({ variant: 'destructive', title: 'Database Error', description: 'Could not save the uploaded image.' });
+        } finally {
+            setPendingFiles(prev => prev.filter(f => f.name !== file.name));
         }
     };
     
-    useEffect(() => {
-        if (selectedFile && user && storage) {
-            const imageId = `${Date.now()}-${selectedFile.name}`;
-            const storageRef = ref(storage, `vendors/${user.uid}/${imageId}`);
-            uploadFile(storageRef, selectedFile, { contentType: selectedFile.type });
-            setSelectedFile(null); // Reset after initiating upload
-        }
-    }, [selectedFile, user, storage, uploadFile]);
-
-    useEffect(() => {
-        const handleUploadCompletion = async () => {
-             if (snapshot && snapshot.state === 'success') {
-                const downloadURL = await getDownloadURL(snapshot.ref);
-                const newImage: VendorImage = {
-                    url: downloadURL,
-                    status: 'pending' as const,
-                    uploadDate: serverTimestamp(),
-                };
-
-                if (!vendorDocRef) return;
-
-                if (uploadType === 'logo') {
-                    await updateDoc(vendorDocRef, { businessLogo: newImage });
-                    toast({ title: 'Logo uploaded!', description: 'Your new logo is pending approval.' });
-                } else {
-                    await updateDoc(vendorDocRef, { galleryImages: arrayUnion(newImage) });
-                    toast({ title: 'Image uploaded!', description: 'Your new image is pending approval.' });
-                }
-            } else if (snapshot && snapshot.state === 'error') {
-                 console.error('Upload error:', snapshot.error);
-                 toast({ variant: 'destructive', title: 'Upload Failed', description: snapshot.error.message || 'Could not upload image. Please check your connection and try again.' });
-            }
-        };
-        
-        handleUploadCompletion();
-    }, [snapshot, vendorDocRef, uploadType, toast]);
-
+    const handleUploadError = (file: File) => {
+        setTimeout(() => {
+            setPendingFiles(prev => prev.filter(f => f.name !== file.name));
+        }, 5000); // Remove errored item after 5 seconds
+    };
 
     const handleImageDelete = async () => {
         if (!vendorDocRef || !vendorData || !imageToDelete) return;
@@ -183,9 +243,9 @@ export default function VendorMediaDashboardPage() {
                         <div className="flex justify-end mb-6">
                             <Dialog open={isUploadDialogOpen} onOpenChange={setIsUploadDialogOpen}>
                                 <DialogTrigger asChild>
-                                    <Button>
-                                        {isUploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
-                                        {isUploading ? 'Uploading...' : 'Upload New Images'}
+                                    <Button disabled={pendingFiles.length > 0}>
+                                        {pendingFiles.length > 0 ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
+                                        {pendingFiles.length > 0 ? 'Uploading...' : 'Upload New Images'}
                                     </Button>
                                 </DialogTrigger>
                                 <DialogContent>
@@ -196,7 +256,7 @@ export default function VendorMediaDashboardPage() {
                                         </DialogDescription>
                                     </DialogHeader>
                                     <div className="space-y-4 py-4">
-                                        <RadioGroup defaultValue="gallery" onValueChange={(value: 'logo' | 'gallery') => setUploadType(value)}>
+                                        <RadioGroup value={uploadType} onValueChange={(value: 'logo' | 'gallery') => setUploadType(value)}>
                                             <div className="flex items-center space-x-2">
                                                 <RadioGroupItem value="logo" id="r1" />
                                                 <Label htmlFor="r1">Business Logo (replaces current one)</Label>
@@ -223,6 +283,22 @@ export default function VendorMediaDashboardPage() {
                                 </DialogContent>
                             </Dialog>
                         </div>
+
+                         {pendingFiles.length > 0 && (
+                            <div className="mb-6 space-y-2">
+                                <h4 className="font-medium">Current Uploads</h4>
+                                {pendingFiles.map(file => (
+                                    <UploadProgressItem 
+                                        key={file.name} 
+                                        file={file} 
+                                        uploadType={uploadType}
+                                        onUploadComplete={handleUploadComplete}
+                                        onUploadError={handleUploadError}
+                                    />
+                                ))}
+                            </div>
+                        )}
+
                         {allImages.length > 0 ? (
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                                 {allImages.map((image, index) => (
