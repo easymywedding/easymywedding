@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useUser, useFirestore, useDoc, useMemoFirebase, useStorage } from '@/firebase';
@@ -49,9 +50,9 @@ export default function VendorMediaDashboardPage() {
     const [imageToDelete, setImageToDelete] = useState<VendorImage | null>(null);
     const [isUploadDialogOpen, setIsUploadDialogOpen] = useState(false);
     
-    const [uploadFile, isUploading] = useUploadFile();
+    const [uploadFile, isUploading, snapshot] = useUploadFile();
     const [uploadType, setUploadType] = useState<'logo' | 'gallery'>('gallery');
-    const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+    const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     const vendorDocRef = useMemoFirebase(
@@ -61,70 +62,55 @@ export default function VendorMediaDashboardPage() {
 
     const { data: vendorData, isLoading: isVendorLoading } = useDoc<Vendor>(vendorDocRef);
     
-    useEffect(() => {
-        const upload = async () => {
-            if (selectedFiles.length === 0 || !user || !storage || !vendorDocRef) {
-                return;
-            }
-
-            try {
-                for (const file of selectedFiles) {
-                    const imageId = `${Date.now()}-${file.name}`;
-                    const storageRef = ref(storage, `vendors/${user.uid}/${imageId}`);
-                    const result = await uploadFile(storageRef, file, { contentType: file.type });
-                    if(!result) {
-                        throw new Error("Upload failed, result is undefined.");
-                    }
-                    const downloadURL = await getDownloadURL(result.ref);
-                    
-                    const newImage: VendorImage = {
-                        url: downloadURL,
-                        status: 'pending' as const,
-                        uploadDate: serverTimestamp(),
-                    };
-
-                    if (uploadType === 'logo') {
-                        await updateDoc(vendorDocRef, { businessLogo: newImage });
-                        toast({ title: 'Logo uploaded!', description: 'Your new logo is pending approval.' });
-                        // Only upload one logo
-                        break;
-                    } else {
-                        await updateDoc(vendorDocRef, { galleryImages: arrayUnion(newImage) });
-                    }
-                }
-
-                if (uploadType === 'gallery') {
-                    toast({ title: `${selectedFiles.length} image(s) uploaded!`, description: 'Your new images are pending approval.' });
-                }
-
-            } catch (uploadError) {
-                console.error('Error uploading files:', uploadError);
-                toast({ variant: 'destructive', title: 'Upload Failed', description: 'Could not upload images. Please check your connection and try again.' });
-            } finally {
-                setSelectedFiles([]); // Reset after upload attempt
-                setIsUploadDialogOpen(false);
-                if (fileInputRef.current) {
-                    fileInputRef.current.value = "";
-                }
-            }
-        };
-
-        if (selectedFiles.length > 0) {
-            upload();
-        }
-    }, [selectedFiles, user, storage, vendorDocRef, uploadFile, toast, uploadType]);
-
-
     const handleFileSelection = (event: React.ChangeEvent<HTMLInputElement>) => {
-        if (event.target.files) {
+        if (event.target.files && event.target.files.length > 0) {
             if (uploadType === 'logo' && event.target.files.length > 1) {
                 toast({ variant: 'destructive', title: 'Single File Only', description: 'You can only upload one file for the logo.' });
                 return;
             }
-            setSelectedFiles(Array.from(event.target.files));
+            // For now, let's just handle single file uploads to keep it simple and robust
+            setSelectedFile(event.target.files[0]);
+            setIsUploadDialogOpen(false); // Close dialog to trigger upload
         }
     };
     
+    useEffect(() => {
+        if (selectedFile && user && storage) {
+            const imageId = `${Date.now()}-${selectedFile.name}`;
+            const storageRef = ref(storage, `vendors/${user.uid}/${imageId}`);
+            uploadFile(storageRef, selectedFile, { contentType: selectedFile.type });
+            setSelectedFile(null); // Reset after initiating upload
+        }
+    }, [selectedFile, user, storage, uploadFile]);
+
+    useEffect(() => {
+        const handleUploadCompletion = async () => {
+             if (snapshot && snapshot.state === 'success') {
+                const downloadURL = await getDownloadURL(snapshot.ref);
+                const newImage: VendorImage = {
+                    url: downloadURL,
+                    status: 'pending' as const,
+                    uploadDate: serverTimestamp(),
+                };
+
+                if (!vendorDocRef) return;
+
+                if (uploadType === 'logo') {
+                    await updateDoc(vendorDocRef, { businessLogo: newImage });
+                    toast({ title: 'Logo uploaded!', description: 'Your new logo is pending approval.' });
+                } else {
+                    await updateDoc(vendorDocRef, { galleryImages: arrayUnion(newImage) });
+                    toast({ title: 'Image uploaded!', description: 'Your new image is pending approval.' });
+                }
+            } else if (snapshot && snapshot.state === 'error') {
+                 console.error('Upload error:', snapshot.error);
+                 toast({ variant: 'destructive', title: 'Upload Failed', description: snapshot.error.message || 'Could not upload image. Please check your connection and try again.' });
+            }
+        };
+        
+        handleUploadCompletion();
+    }, [snapshot, vendorDocRef, uploadType, toast]);
+
 
     const handleImageDelete = async () => {
         if (!vendorDocRef || !vendorData || !imageToDelete) return;
@@ -198,7 +184,8 @@ export default function VendorMediaDashboardPage() {
                             <Dialog open={isUploadDialogOpen} onOpenChange={setIsUploadDialogOpen}>
                                 <DialogTrigger asChild>
                                     <Button>
-                                        <Upload className="mr-2 h-4 w-4" /> Upload New Images
+                                        {isUploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
+                                        {isUploading ? 'Uploading...' : 'Upload New Images'}
                                     </Button>
                                 </DialogTrigger>
                                 <DialogContent>
@@ -216,7 +203,7 @@ export default function VendorMediaDashboardPage() {
                                             </div>
                                             <div className="flex items-center space-x-2">
                                                 <RadioGroupItem value="gallery" id="r2" />
-                                                <Label htmlFor="r2">Gallery Images (adds to existing gallery)</Label>
+                                                <Label htmlFor="r2">Gallery Images</Label>
                                             </div>
                                         </RadioGroup>
                                         <Input
@@ -228,9 +215,9 @@ export default function VendorMediaDashboardPage() {
                                             onChange={handleFileSelection}
                                             className="hidden"
                                         />
-                                        <Button onClick={() => fileInputRef.current?.click()} disabled={isUploading} className="w-full">
-                                            {isUploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileImage className="mr-2 h-4 w-4" />}
-                                            {isUploading ? 'Uploading...' : 'Choose File(s)'}
+                                        <Button onClick={() => fileInputRef.current?.click()} className="w-full">
+                                            <FileImage className="mr-2 h-4 w-4" />
+                                            Choose File(s)
                                         </Button>
                                     </div>
                                 </DialogContent>
