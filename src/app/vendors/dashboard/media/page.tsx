@@ -2,7 +2,8 @@
 'use client';
 
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc, updateDoc } from 'firebase/firestore';
+import { doc, updateDoc, arrayUnion } from 'firebase/firestore';
+import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { useRouter } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -10,10 +11,10 @@ import { Badge } from '@/components/ui/badge';
 import type { Vendor, VendorImage } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Image, Upload, Trash2, Check, X } from 'lucide-react';
+import { Image, Upload, Trash2, Loader2, FileImage } from 'lucide-react';
 import ImageWithFallback from '@/components/image-with-fallback';
 import { useToast } from '@/hooks/use-toast';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -23,8 +24,11 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
 
 const getStatusVariant = (status: VendorImage['status']) => {
     switch (status) {
@@ -42,6 +46,10 @@ export default function VendorMediaDashboardPage() {
     const { toast } = useToast();
 
     const [imageToDelete, setImageToDelete] = useState<VendorImage | null>(null);
+    const [isUploadDialogOpen, setIsUploadDialogOpen] = useState(false);
+    const [isUploading, setIsUploading] = useState(false);
+    const [uploadType, setUploadType] = useState<'logo' | 'gallery'>('gallery');
+    const fileInputRef = useRef<HTMLInputElement>(null);
 
     const vendorDocRef = useMemoFirebase(
         () => (user ? doc(firestore, 'vendors', user.uid) : null),
@@ -72,6 +80,47 @@ export default function VendorMediaDashboardPage() {
             setImageToDelete(null);
         }
     };
+    
+    const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+        if (!event.target.files || event.target.files.length === 0 || !user) {
+            return;
+        }
+
+        setIsUploading(true);
+        const files = Array.from(event.target.files);
+        const storage = getStorage();
+
+        try {
+            const uploadPromises = files.map(async (file) => {
+                const imageId = `${Date.now()}-${file.name}`;
+                const storageRef = ref(storage, `vendors/${user.uid}/${uploadType}/${imageId}`);
+                await uploadBytes(storageRef, file);
+                const downloadURL = await getDownloadURL(storageRef);
+                return {
+                    url: downloadURL,
+                    status: 'pending' as const,
+                    uploadDate: new Date().toISOString(),
+                };
+            });
+
+            const uploadedImages = await Promise.all(uploadPromises);
+
+            if (uploadType === 'logo') {
+                await updateDoc(vendorDocRef!, { businessLogo: uploadedImages[0] });
+                toast({ title: 'Logo uploaded!', description: 'Your new logo is pending approval.' });
+            } else {
+                await updateDoc(vendorDocRef!, { galleryImages: arrayUnion(...uploadedImages) });
+                toast({ title: `${uploadedImages.length} image(s) uploaded!`, description: 'Your new images are pending approval.' });
+            }
+        } catch (error) {
+            console.error('Error uploading files:', error);
+            toast({ variant: 'destructive', title: 'Upload Failed', description: 'Could not upload images.' });
+        } finally {
+            setIsUploading(false);
+            setIsUploadDialogOpen(false);
+        }
+    };
+
 
     if (isUserLoading || isVendorLoading) {
         return (
@@ -118,9 +167,46 @@ export default function VendorMediaDashboardPage() {
                     </CardHeader>
                     <CardContent>
                         <div className="flex justify-end mb-6">
-                            <Button disabled>
-                                <Upload className="mr-2 h-4 w-4" /> Upload New Images
-                            </Button>
+                            <Dialog open={isUploadDialogOpen} onOpenChange={setIsUploadDialogOpen}>
+                                <DialogTrigger asChild>
+                                    <Button>
+                                        <Upload className="mr-2 h-4 w-4" /> Upload New Images
+                                    </Button>
+                                </DialogTrigger>
+                                <DialogContent>
+                                    <DialogHeader>
+                                        <DialogTitle>Upload Images</DialogTitle>
+                                        <DialogDescription>
+                                            Choose whether to upload a new business logo or add images to your gallery.
+                                        </DialogDescription>
+                                    </DialogHeader>
+                                    <div className="space-y-4 py-4">
+                                        <RadioGroup defaultValue="gallery" onValueChange={(value: 'logo' | 'gallery') => setUploadType(value)}>
+                                            <div className="flex items-center space-x-2">
+                                                <RadioGroupItem value="logo" id="r1" />
+                                                <Label htmlFor="r1">Business Logo (replaces current one)</Label>
+                                            </div>
+                                            <div className="flex items-center space-x-2">
+                                                <RadioGroupItem value="gallery" id="r2" />
+                                                <Label htmlFor="r2">Gallery Images (adds to existing gallery)</Label>
+                                            </div>
+                                        </RadioGroup>
+                                        <Input
+                                            id="picture"
+                                            type="file"
+                                            ref={fileInputRef}
+                                            multiple={uploadType === 'gallery'}
+                                            accept="image/*"
+                                            onChange={handleFileUpload}
+                                            className="hidden"
+                                        />
+                                        <Button onClick={() => fileInputRef.current?.click()} disabled={isUploading} className="w-full">
+                                            {isUploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileImage className="mr-2 h-4 w-4" />}
+                                            {isUploading ? 'Uploading...' : 'Choose File(s)'}
+                                        </Button>
+                                    </div>
+                                </DialogContent>
+                            </Dialog>
                         </div>
                         {allImages.length > 0 ? (
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -134,11 +220,27 @@ export default function VendorMediaDashboardPage() {
                                             </div>
                                         </div>
                                         <CardFooter className="p-2 flex justify-end">
-                                            <AlertDialogTrigger asChild>
-                                                <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => setImageToDelete(image)}>
-                                                    <Trash2 className="h-4 w-4" />
-                                                </Button>
-                                            </AlertDialogTrigger>
+                                            <AlertDialog>
+                                                <AlertDialogTrigger asChild>
+                                                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive">
+                                                        <Trash2 className="h-4 w-4" />
+                                                    </Button>
+                                                </AlertDialogTrigger>
+                                                <AlertDialogContent>
+                                                    <AlertDialogHeader>
+                                                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                                        <AlertDialogDescription>
+                                                            This will permanently delete the image. This action cannot be undone.
+                                                        </AlertDialogDescription>
+                                                    </AlertDialogHeader>
+                                                    <AlertDialogFooter>
+                                                        <AlertDialogCancel onClick={() => setImageToDelete(null)}>Cancel</AlertDialogCancel>
+                                                        <AlertDialogAction onClick={() => { setImageToDelete(image); handleImageDelete(); }} className="bg-destructive hover:bg-destructive/90">
+                                                            Confirm Delete
+                                                        </AlertDialogAction>
+                                                    </AlertDialogFooter>
+                                                </AlertDialogContent>
+                                            </AlertDialog>
                                         </CardFooter>
                                     </Card>
                                 ))}
@@ -153,22 +255,6 @@ export default function VendorMediaDashboardPage() {
                     </CardContent>
                 </Card>
             </div>
-             <AlertDialog open={!!imageToDelete} onOpenChange={(open) => !open && setImageToDelete(null)}>
-                <AlertDialogContent>
-                    <AlertDialogHeader>
-                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                            This will permanently delete the image. This action cannot be undone.
-                        </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={handleImageDelete} className="bg-destructive hover:bg-destructive/90">
-                            Confirm Delete
-                        </AlertDialogAction>
-                    </AlertDialogFooter>
-                </AlertDialogContent>
-            </AlertDialog>
         </>
     );
 }
