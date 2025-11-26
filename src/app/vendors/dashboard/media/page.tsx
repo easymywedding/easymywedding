@@ -94,8 +94,8 @@ export default function VendorMediaDashboardPage() {
         try {
             const uploadPromises = files.map(async (file) => {
                 const imageId = `${Date.now()}-${file.name}`;
-                // Correctly structured path for security rules
-                const storageRef = ref(storage, `vendors/${user.uid}/${uploadType}/${imageId}`);
+                // Correctly structured path for security rules: vendors/{userId}/{filename}
+                const storageRef = ref(storage, `vendors/${user.uid}/${imageId}`);
                 const result = await uploadFile(storageRef, file, { contentType: file.type });
                 if(!result) {
                     throw new Error("Upload failed, result is undefined.");
