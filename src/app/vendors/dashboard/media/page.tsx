@@ -1,7 +1,7 @@
 'use client';
 
 import { useUser, useFirestore, useDoc, useMemoFirebase, useStorage } from '@/firebase';
-import { doc, updateDoc, arrayUnion } from 'firebase/firestore';
+import { doc, updateDoc, arrayUnion, serverTimestamp } from 'firebase/firestore';
 import { ref, getDownloadURL } from 'firebase/storage';
 import { useUploadFile } from 'react-firebase-hooks/storage';
 import { useRouter } from 'next/navigation';
@@ -68,7 +68,7 @@ export default function VendorMediaDashboardPage() {
             }
 
             try {
-                const uploadPromises = selectedFiles.map(async (file) => {
+                for (const file of selectedFiles) {
                     const imageId = `${Date.now()}-${file.name}`;
                     const storageRef = ref(storage, `vendors/${user.uid}/${imageId}`);
                     const result = await uploadFile(storageRef, file, { contentType: file.type });
@@ -76,37 +76,51 @@ export default function VendorMediaDashboardPage() {
                         throw new Error("Upload failed, result is undefined.");
                     }
                     const downloadURL = await getDownloadURL(result.ref);
-                    return {
+                    
+                    const newImage: VendorImage = {
                         url: downloadURL,
                         status: 'pending' as const,
-                        uploadDate: new Date().toISOString(),
+                        uploadDate: serverTimestamp(),
                     };
-                });
 
-                const uploadedImages = await Promise.all(uploadPromises);
-
-                if (uploadType === 'logo' && uploadedImages[0]) {
-                    await updateDoc(vendorDocRef, { businessLogo: uploadedImages[0] });
-                    toast({ title: 'Logo uploaded!', description: 'Your new logo is pending approval.' });
-                } else {
-                    await updateDoc(vendorDocRef, { galleryImages: arrayUnion(...uploadedImages) });
-                    toast({ title: `${uploadedImages.length} image(s) uploaded!`, description: 'Your new images are pending approval.' });
+                    if (uploadType === 'logo') {
+                        await updateDoc(vendorDocRef, { businessLogo: newImage });
+                        toast({ title: 'Logo uploaded!', description: 'Your new logo is pending approval.' });
+                        // Only upload one logo
+                        break;
+                    } else {
+                        await updateDoc(vendorDocRef, { galleryImages: arrayUnion(newImage) });
+                    }
                 }
+
+                if (uploadType === 'gallery') {
+                    toast({ title: `${selectedFiles.length} image(s) uploaded!`, description: 'Your new images are pending approval.' });
+                }
+
             } catch (uploadError) {
                 console.error('Error uploading files:', uploadError);
                 toast({ variant: 'destructive', title: 'Upload Failed', description: 'Could not upload images. Please check your connection and try again.' });
             } finally {
                 setSelectedFiles([]); // Reset after upload attempt
                 setIsUploadDialogOpen(false);
+                if (fileInputRef.current) {
+                    fileInputRef.current.value = "";
+                }
             }
         };
 
-        upload();
+        if (selectedFiles.length > 0) {
+            upload();
+        }
     }, [selectedFiles, user, storage, vendorDocRef, uploadFile, toast, uploadType]);
 
 
     const handleFileSelection = (event: React.ChangeEvent<HTMLInputElement>) => {
         if (event.target.files) {
+            if (uploadType === 'logo' && event.target.files.length > 1) {
+                toast({ variant: 'destructive', title: 'Single File Only', description: 'You can only upload one file for the logo.' });
+                return;
+            }
             setSelectedFiles(Array.from(event.target.files));
         }
     };
