@@ -3,8 +3,7 @@
 
 import { useUser, useFirestore, useDoc, useMemoFirebase, useStorage } from '@/firebase';
 import { doc, updateDoc, arrayUnion, serverTimestamp } from 'firebase/firestore';
-import { ref, getDownloadURL, type UploadTaskSnapshot } from 'firebase/storage';
-import { useUploadFile } from 'react-firebase-hooks/storage';
+import { ref, getDownloadURL, uploadBytesResumable, type UploadTask } from 'firebase/storage';
 import { useRouter } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -45,47 +44,53 @@ interface UploadProgressItemProps {
   file: File;
   onUploadComplete: (file: File, downloadURL: string) => void;
   onUploadError: (file: File, error: Error) => void;
-  onCancel: (file: File) => void;
 }
 
-function UploadProgressItem({ file, onUploadComplete, onUploadError, onCancel }: UploadProgressItemProps) {
+function UploadProgressItem({ file, onUploadComplete, onUploadError }: UploadProgressItemProps) {
   const { user } = useUser();
   const storage = useStorage();
-  const [uploadFile, uploading, snapshot, error] = useUploadFile();
   const [progress, setProgress] = useState(0);
+  const [error, setError] = useState<Error | null>(null);
+  const [uploadTask, setUploadTask] = useState<UploadTask | null>(null);
 
-  // Effect to start the upload
   useEffect(() => {
     if (!user || !storage || !file) return;
-    
+
     const imageId = `${Date.now()}-${file.name}`;
     const storageRef = ref(storage, `vendors/${user.uid}/${imageId}`);
-    uploadFile(storageRef, file, { contentType: file.type });
+    const task = uploadBytesResumable(storageRef, file);
+    setUploadTask(task);
+
+    const unsubscribe = task.on('state_changed',
+      (snapshot) => {
+        // Progress function
+        const currentProgress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+        setProgress(currentProgress);
+      },
+      (uploadError) => {
+        // Error function
+        console.error("Upload error in listener:", uploadError);
+        setError(uploadError);
+        onUploadError(file, uploadError);
+      },
+      async () => {
+        // Completion function
+        try {
+          const downloadURL = await getDownloadURL(task.snapshot.ref);
+          onUploadComplete(file, downloadURL);
+        } catch (urlError) {
+            console.error("Get Download URL error:", urlError);
+            setError(urlError as Error);
+            onUploadError(file, urlError as Error);
+        }
+      }
+    );
+
+    return () => {
+      unsubscribe();
+    };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [file, user, storage]); // Only run when these dependencies change
-
-  // Effect to monitor the upload snapshot
-  useEffect(() => {
-    if (!snapshot) return;
-
-    const currentProgress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-    setProgress(currentProgress);
-
-    if (snapshot.state === 'success') {
-      getDownloadURL(snapshot.ref).then(downloadURL => {
-        onUploadComplete(file, downloadURL);
-      }).catch(err => {
-        onUploadError(file, err);
-      });
-    }
-  }, [snapshot, onUploadComplete, onUploadError, file]);
-  
-  // Effect to handle errors from the hook
-  useEffect(() => {
-    if (error) {
-        onUploadError(file, error);
-    }
-  }, [error, file, onUploadError]);
+  }, [file, user, storage]); 
 
   return (
     <div className="border p-4 rounded-lg">
@@ -93,10 +98,10 @@ function UploadProgressItem({ file, onUploadComplete, onUploadError, onCancel }:
         <p className="text-sm font-medium truncate w-40">{file.name}</p>
         {error ? (
           <AlertCircle className="h-5 w-5 text-destructive" />
-        ) : uploading ? (
-          <Loader2 className="h-5 w-5 animate-spin" />
-        ) : (
+        ) : progress === 100 ? (
           <Check className="h-5 w-5 text-green-500" />
+        ) : (
+          <Loader2 className="h-5 w-5 animate-spin" />
         )}
       </div>
       {error ? (
@@ -305,7 +310,6 @@ export default function VendorMediaDashboardPage() {
                                         file={file} 
                                         onUploadComplete={handleUploadComplete}
                                         onUploadError={handleUploadError}
-                                        onCancel={handleCancelUpload}
                                     />
                                 ))}
                             </div>
