@@ -290,6 +290,34 @@ const tempVendors: Omit<Vendor, 'registrationNumber' | 'businessLogo' | 'gallery
       { id: 'rev10', userId: 'user10', date: '2024-03-25T00:00:00.000Z', name: 'Anna & Thomas', rating: 5, review: 'From our pre-wedding shoot to the final album, everything was perfect. Thank you Eternal Frames for the beautiful memories!', avatarId: 'avatar-4' }
     ]
   },
+  {
+    id: 'vendor-photographers-4',
+    name: 'Shamil Photography',
+    service: 'Photography',
+    categorySlug: 'photographers',
+    priceRange: '₹60,000 - ₹1,80,000',
+    contact: 'contact@shamilphotography.com',
+    whatsapp: '919876543220',
+    instagram: 'shamilphotography',
+    imageId: 'vendor-photographer-2',
+    listingType: 'Premium',
+    location: 'Malappuram',
+    availability: [],
+    allowsMultipleBookings: true,
+    rating: 4.8,
+    reviews: 88,
+    experience: '6+ years',
+    about: 'Specializing in vibrant and emotive wedding photography, Shamil Photography brings a fresh and modern perspective to capturing your special day. We love working with couples to create a fun, relaxed, and creative experience.',
+    galleryImageIds: ['vendor-photographer-2', 'gallery-photographer-1', 'gallery-photographer-3', 'gallery-photographer-4', 'gallery-photographer-5', 'gallery-photographer-6'],
+    plans: [
+      { name: 'Candid Moments', price: '60,000', features: ['1 Day Candid Photography', '100 Edited Photos', 'Online Gallery'] },
+      { name: 'Full Story', price: '1,10,000', features: ['1 Day Photo & Video', 'Candid & Traditional Coverage', 'Highlight Film', '200 Edited Photos'] }
+    ],
+    reviewsData: [
+      { id: 'rev_shamil_1', userId: 'user_s1', date: '2024-06-10T00:00:00.000Z', name: 'Aisha & Nabeel', rating: 5, review: 'Shamil was amazing to work with! The photos are so full of life and color. He made us feel so comfortable.', avatarId: 'avatar-1' },
+      { id: 'rev_shamil_2', userId: 'user_s2', date: '2024-05-20T00:00:00.000Z', name: 'Sanjay P.', rating: 5, review: 'Highly professional and creative. The wedding album is fantastic. We couldn\'t be happier with the results.', avatarId: 'avatar-2' }
+    ]
+  },
    // Caterers
   {
     id: 'vendor-caterers-1',
