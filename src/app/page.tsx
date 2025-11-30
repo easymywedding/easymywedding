@@ -283,7 +283,7 @@ export default function Home() {
               >
                 <CarouselContent className="-ml-4">
                   {featuredVendors.map((vendor) => (
-                    <CarouselItem key={vendor.id} className="pl-4 md:basis-1/2 lg:basis-1/2">
+                    <CarouselItem key={vendor.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
                       <div className="p-1 h-full">
                         <VendorCard vendor={vendor} />
                       </div>
@@ -303,7 +303,7 @@ export default function Home() {
         <section className="bg-card dark:bg-gray-900">
           <OfferZoneBar />
           <div className="container py-12 md:py-16">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {vendorsOnPromotion.map((vendor) => (
                 <VendorCard key={vendor.id} vendor={vendor} />
               ))}
