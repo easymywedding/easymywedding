@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -102,7 +103,7 @@ export default function VendorDashboardPage() {
                         <p><strong>Category:</strong> {vendorData.category}</p>
                         <p><strong>Contact:</strong> {vendorData.contactPerson}</p>
                          <Button asChild className="mt-4">
-                           <Link href={`/admin/vendors/${vendorData.id}/edit`}>
+                           <Link href={`/vendors/dashboard/edit`}>
                                 <Edit className="mr-2 h-4 w-4" />
                                 Edit Your Page
                             </Link>
