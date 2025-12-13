@@ -98,8 +98,8 @@ service cloud.firestore {
      * @principle Enforces ownership and admin-level control for writes, public read for approved vendors.
      */
     match /vendors/{vendorId} {
-      allow get: if isSignedIn();
-      allow list: if isSignedIn();
+      allow get: if true;
+      allow list: if true;
       allow create: if isSignedIn() && request.auth.uid == vendorId;
       allow update: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
       allow delete: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
