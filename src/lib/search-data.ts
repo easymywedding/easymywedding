@@ -7,7 +7,7 @@ const allSearchableItems: SearchableItem[] = [
   ...vendors.map(
     (vendor): SearchableItem => ({
       type: 'Vendor',
-      name: vendor.name,
+      name: vendor.businessName,
       category: vendor.service,
       href: `/vendors/${vendor.categorySlug}/${vendor.id}`,
       icon: Camera,
