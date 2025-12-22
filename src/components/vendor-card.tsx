@@ -21,16 +21,19 @@ interface VendorCardProps {
 
 export function VendorCard({ vendor }: VendorCardProps) {
   const shortAbout = vendor.about ? vendor.about.substring(0, 100) + (vendor.about.length > 100 ? '...' : '') : 'No description available.';
+  
+  // Create a URL-friendly slug from the category name
+  const categorySlug = vendor.category.toLowerCase().replace(/\s+/g, '-');
 
   return (
-    <Link href={`/vendors/${vendor.categorySlug}/${vendor.id}`} className="group h-full">
+    <Link href={`/vendors/${categorySlug}/${vendor.id}`} className="group h-full">
       <Card className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl h-full">
         <CardHeader className="p-0 relative">
           <div className="aspect-[4/3] w-full overflow-hidden rounded-t-lg">
             {vendor.businessLogo && (
               <ImageWithFallback
                 src={vendor.businessLogo.url}
-                alt={vendor.name || 'Vendor'}
+                alt={vendor.businessName || 'Vendor'}
                 fill
                 className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
               />
@@ -43,15 +46,15 @@ export function VendorCard({ vendor }: VendorCardProps) {
           )}
         </CardHeader>
         <CardContent className="p-6 flex-grow flex flex-col">
-           <Badge variant="outline" className="mb-2 w-fit">{vendor.service}</Badge>
+           <Badge variant="outline" className="mb-2 w-fit">{vendor.category}</Badge>
           <CardTitle className="font-headline text-xl mt-1 leading-tight group-hover:text-primary transition-colors">
-            {vendor.name}
+            {vendor.businessName}
           </CardTitle>
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-             {vendor.location && (
+             {vendor.city && (
                 <div className="flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5" />
-                    <span>{vendor.location}</span>
+                    <span>{vendor.city}</span>
                 </div>
             )}
             {vendor.rating && (
