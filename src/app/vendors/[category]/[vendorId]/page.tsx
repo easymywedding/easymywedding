@@ -1,7 +1,5 @@
 
-
 'use client';
-import { vendors } from '@/lib/data';
 import type { Vendor, UserProfile, FavoriteVendor, FavoriteStatus, Review, VendorImage } from '@/lib/types';
 import { getImageById } from '@/lib/placeholder-images';
 import { notFound, useRouter, useParams } from 'next/navigation';
@@ -55,8 +53,8 @@ import { Calendar } from '@/components/ui/calendar';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc, setDoc, updateDoc, arrayUnion, arrayRemove } from 'firebase/firestore';
+import { useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
+import { doc, setDoc, updateDoc, arrayUnion, arrayRemove, collection, query, where } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { VendorCard } from '@/components/vendor-card';
 import { ReviewForm } from '@/components/review-form';
@@ -70,6 +68,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { DayPicker } from 'react-day-picker';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const INITIAL_VISIBLE_PHOTOS = 10;
 
@@ -78,18 +77,31 @@ export default function VendorDetailPage() {
   const vendorId = Array.isArray(params.vendorId) ? params.vendorId[0] : params.vendorId;
   const category = Array.isArray(params.category) ? params.category[0] : params.category;
   
-  const vendor = vendors.find((v) => v.id === vendorId) as Vendor | undefined;
-
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
   const router = useRouter();
+
+  const vendorDocRef = useMemoFirebase(() => (firestore && vendorId ? doc(firestore, 'vendors', vendorId) : null), [firestore, vendorId]);
+  const { data: vendor, isLoading: isVendorLoading } = useDoc<Vendor>(vendorDocRef);
 
   const userDocRef = useMemoFirebase(
     () => (user ? doc(firestore, 'users', user.uid) : null),
     [firestore, user]
   );
   const { data: userData } = useDoc<UserProfile>(userDocRef);
+
+  const similarVendorsQuery = useMemoFirebase(() => {
+    if (!firestore || !vendor) return null;
+    return query(
+        collection(firestore, 'vendors'), 
+        where('category', '==', vendor.category), 
+        where('status', '==', 'Approved'),
+        where('id', '!=', vendor.id)
+    );
+  }, [firestore, vendor]);
+
+  const {data: similarVendors, isLoading: areSimilarVendorsLoading} = useCollection<Vendor>(similarVendorsQuery);
   
   const [favoriteStatus, setFavoriteStatus] = useState<FavoriteStatus | null>(null);
   const [showLoginDialog, setShowLoginDialog] = useState(false);
@@ -262,10 +274,6 @@ export default function VendorDetailPage() {
         setReviewToDelete(null);
     }
   };
-
-  if (!vendor) {
-    notFound();
-  }
   
   const availabilityModifiers = useMemo(() => {
     if (!vendor || !vendor.availability) return {};
@@ -290,10 +298,6 @@ export default function VendorDetailPage() {
     // The default available style is now handled by the component's CSS
   };
 
-  const similarVendors = vendors
-    .filter((v) => v.categorySlug === category && v.id !== vendorId)
-    .slice(0, 6);
-  
   const getStatusButton = () => {
     if (favoriteStatus === 'Booked') {
         return <Button variant="secondary" className="bg-green-600 hover:bg-green-700 text-white"><Check className="mr-2 h-4 w-4" /> Booked</Button>;
@@ -308,6 +312,30 @@ export default function VendorDetailPage() {
         return <Button variant="secondary" className="bg-pink-100 text-pink-700 hover:bg-pink-200"><Heart className="mr-2 h-4 w-4 fill-current" /> Favorited</Button>;
     }
     return <Button variant="outline"><Heart className="mr-2 h-4 w-4" /> Add to Favorites</Button>;
+  }
+
+  if (isVendorLoading) {
+    return (
+        <div className="container py-12 md:py-16">
+            <Skeleton className="h-8 w-48 mb-8" />
+            <Skeleton className="h-12 w-3/4 mb-4" />
+            <Skeleton className="h-6 w-1/2 mb-12" />
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div className="lg:col-span-2 space-y-12">
+                    <Skeleton className="h-96 w-full" />
+                    <Skeleton className="h-64 w-full" />
+                </div>
+                <div className="lg:col-span-1 space-y-8">
+                    <Skeleton className="h-80 w-full" />
+                    <Skeleton className="h-40 w-full" />
+                </div>
+            </div>
+        </div>
+    )
+  }
+
+  if (!vendor) {
+    notFound();
   }
 
   return (
@@ -354,7 +382,7 @@ export default function VendorDetailPage() {
       {/* Header */}
       <header className="mb-8">
         <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">
-          {vendor.name}
+          {vendor.businessName}
         </h1>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground">
           <div className="flex items-center gap-1">
@@ -364,12 +392,12 @@ export default function VendorDetailPage() {
           </div>
           <div className="flex items-center gap-1">
             <MapPin className="w-4 h-4" />
-            <span>{vendor.location}</span>
+            <span>{vendor.city}</span>
           </div>
-          <div className="flex items-center gap-1">
+          {vendor.experience && <div className="flex items-center gap-1">
             <CheckCircle className="w-4 h-4" />
             <span>{vendor.experience} Experience</span>
-          </div>
+          </div>}
         </div>
       </header>
 
@@ -385,7 +413,7 @@ export default function VendorDetailPage() {
                   <div key={index} className="relative aspect-square overflow-hidden rounded-lg shadow-md cursor-pointer" onClick={() => openLightbox(index)}>
                     <ImageWithFallback
                         src={image.url}
-                        alt={`${vendor.name} gallery image ${index + 1}`}
+                        alt={`${vendor.businessName} gallery image ${index + 1}`}
                         fill
                         className="object-cover transition-transform duration-300 hover:scale-105"
                         sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -406,7 +434,7 @@ export default function VendorDetailPage() {
           {/* About Section */}
           <section>
             <h2 className="font-headline text-3xl font-bold mb-4">
-              About {vendor.name}
+              About {vendor.businessName}
             </h2>
             <p className="text-muted-foreground leading-relaxed">
               {vendor.about}
@@ -451,14 +479,14 @@ export default function VendorDetailPage() {
           <Separator />
           
           {/* Similar Vendors Section */}
-          {similarVendors.length > 0 && (
+          {similarVendors && similarVendors.length > 0 && (
               <section>
                 <div className="text-center max-w-2xl mx-auto">
                     <h2 className="font-headline text-3xl md:text-4xl font-bold">
                     Similar Vendors
                     </h2>
                     <p className="mt-4 text-muted-foreground text-lg">
-                    Explore other professionals in the {vendor.service.toLowerCase()} category.
+                    Explore other professionals in the {vendor.service?.toLowerCase()} category.
                     </p>
                 </div>
                 <Carousel
@@ -612,8 +640,8 @@ export default function VendorDetailPage() {
                 </Popover>
                 <Button asChild className="w-full">
                   <a
-                    href={`mailto:${vendor.contact}`}
-                    aria-label={`Contact ${vendor.name}`}
+                    href={`mailto:${vendor.emailId}`}
+                    aria-label={`Contact ${vendor.businessName}`}
                   >
                     <Mail className="mr-2 h-4 w-4" /> Send an Inquiry
                   </a>
@@ -624,7 +652,7 @@ export default function VendorDetailPage() {
                       href={`https://instagram.com/${vendor.instagram}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Follow ${vendor.name} on Instagram`}
+                      aria-label={`Follow ${vendor.businessName} on Instagram`}
                     >
                       <Instagram className="mr-2 h-4 w-4" /> Check us on
                       Instagram
@@ -641,7 +669,7 @@ export default function VendorDetailPage() {
                       href={`https://wa.me/${vendor.whatsapp}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Contact ${vendor.name} on WhatsApp`}
+                      aria-label={`Contact ${vendor.businessName} on WhatsApp`}
                     >
                       <MessageCircle className="mr-2 h-4 w-4" /> Chat on WhatsApp
                     </a>
@@ -662,7 +690,7 @@ export default function VendorDetailPage() {
                     </Button>
                     <DialogContent className='sm:max-w-md'>
                         <DialogHeader>
-                            <DialogTitle>Review {vendor.name}</DialogTitle>
+                            <DialogTitle>Review {vendor.businessName}</DialogTitle>
                         </DialogHeader>
                         <ReviewForm onSubmit={handleReviewSubmit} />
                     </DialogContent>
@@ -680,7 +708,7 @@ export default function VendorDetailPage() {
             <div className="relative w-full h-full flex items-center justify-center">
                 <ImageWithFallback
                     src={approvedImages[selectedImageIndex]?.url || ''}
-                    alt={`${vendor.name} gallery image ${selectedImageIndex + 1}`}
+                    alt={`${vendor.businessName} gallery image ${selectedImageIndex + 1}`}
                     fill
                     className="object-contain"
                 />
@@ -773,5 +801,3 @@ export default function VendorDetailPage() {
     </>
   );
 }
-
-    

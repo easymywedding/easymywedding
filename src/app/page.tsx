@@ -36,15 +36,15 @@ import {
   PiggyBank,
   Check,
 } from 'lucide-react';
-import { weddingThemes, popularSearches, vendorCategories, keralaCities, planningTools, vendors } from '@/lib/data';
+import { weddingThemes, popularSearches, vendorCategories, keralaCities, planningTools } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
 import Autoplay from 'embla-carousel-autoplay';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { VendorCard } from '@/components/vendor-card';
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
-import type { UserProfile } from '@/lib/types';
+import { useUser, useFirestore, useDoc, useMemoFirebase, useCollection } from '@/firebase';
+import { collection, query, where, doc } from 'firebase/firestore';
+import type { UserProfile, Vendor } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const OfferZoneBar = () => {
@@ -76,6 +76,13 @@ export default function Home() {
     [firestore, user]
   );
   const { data: userData, isLoading: isUserDataLoading } = useDoc<UserProfile>(userDocRef);
+
+  const vendorsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'vendors'), where('status', '==', 'Approved'));
+  }, [firestore]);
+
+  const { data: vendors, isLoading: areVendorsLoading } = useCollection<Vendor>(vendorsQuery);
   
   useEffect(() => {
     if (!isUserLoading && user && !isUserDataLoading && userData) {
@@ -93,9 +100,8 @@ export default function Home() {
   const checklistToolImage = getImageById('planning-tool-checklist');
   const realWeddingsToolImage = getImageById('planning-tool-real-weddings');
 
-  const vendorsOnPromotion = vendors.filter(vendor => vendor.promotion).slice(0, 3);
-  const featuredVendors = vendors.filter(vendor => vendor.featured);
-
+  const vendorsOnPromotion = useMemo(() => vendors?.filter(vendor => vendor.promotion).slice(0, 3) || [], [vendors]);
+  const featuredVendors = useMemo(() => vendors?.filter(vendor => vendor.featured) || [], [vendors]);
 
   const handleSearch = () => {
     if (selectedCategory || selectedCity) {
@@ -106,8 +112,10 @@ export default function Home() {
       router.push(`/search?${query}`);
     }
   };
+  
+  const isLoading = isUserLoading || isUserDataLoading || areVendorsLoading;
 
-  if (isUserLoading || isUserDataLoading) {
+  if (isLoading && (!vendors || !userDocRef)) {
     return (
        <div className="container py-12">
         <div className="space-y-8">

@@ -1,8 +1,8 @@
 
 'use client';
-import { vendorCategories, vendors } from '@/lib/data';
+import { vendorCategories } from '@/lib/data';
 import type { Vendor } from '@/lib/types';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, ArrowDownUp } from 'lucide-react';
 import { useState, useMemo } from 'react';
@@ -14,6 +14,9 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { VendorCard } from '@/components/vendor-card';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, query, where } from 'firebase/firestore';
+import { Skeleton } from '@/components/ui/skeleton';
 
 // Helper to parse price string like "₹50,000 - ₹1,50,000" into a number
 const getMinPrice = (priceRange: string): number => {
@@ -32,15 +35,27 @@ export default function VendorCategoryPage({
 }) {
   const { category: categorySlug } = params;
   const [sortOrder, setSortOrder] = useState('default');
+  const firestore = useFirestore();
 
   const categoryDetails = vendorCategories.find(
     (cat) => cat.slug === categorySlug
   );
 
-  const filteredVendors = useMemo(() => {
-    let initialVendors = vendors.filter(
-        (vendor) => vendor.categorySlug === categorySlug
+  const vendorsQuery = useMemoFirebase(() => {
+    if (!firestore || !categoryDetails) return null;
+    return query(
+      collection(firestore, 'vendors'),
+      where('category', '==', categoryDetails.name),
+      where('status', '==', 'Approved')
     );
+  }, [firestore, categoryDetails]);
+
+  const { data: vendors, isLoading } = useCollection<Vendor>(vendorsQuery);
+
+  const sortedVendors = useMemo(() => {
+    if (!vendors) return [];
+
+    let initialVendors = [...vendors];
 
     // Primary sort by listing type, then by priority rank, then by rating
     initialVendors.sort((a, b) => {
@@ -85,7 +100,7 @@ export default function VendorCategoryPage({
     
     return initialVendors;
 
-  }, [categorySlug, sortOrder]);
+  }, [vendors, sortOrder]);
 
   if (!categoryDetails) {
     notFound();
@@ -128,9 +143,13 @@ export default function VendorCategoryPage({
         </div>
       </div>
 
-      {filteredVendors.length > 0 ? (
+      {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredVendors.map((vendor) => (
+            {[...Array(6)].map((_, i) => <Skeleton key={i} className="h-96 w-full" />)}
+        </div>
+      ) : sortedVendors.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {sortedVendors.map((vendor) => (
             <VendorCard key={vendor.id} vendor={vendor} />
           ))}
         </div>
