@@ -24,9 +24,11 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import type { Review, Vendor, ReviewStatus } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
-import { vendors as initialVendors, vendorCategories } from '@/lib/data'; // Using static data
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { vendorCategories } from '@/lib/data';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { collection, updateDoc, doc } from 'firebase/firestore';
 
 type ReviewWithVendor = Review & {
   vendorName: string;
@@ -35,7 +37,8 @@ type ReviewWithVendor = Review & {
 };
 
 export default function ReviewsPage() {
-  const [vendors, setVendors] = useState<Vendor[]>(initialVendors);
+  const firestore = useFirestore();
+  const { data: vendors, isLoading: areVendorsLoading } = useCollection<Vendor>(useMemoFirebase(() => firestore ? collection(firestore, 'vendors') : null, [firestore]));
   const { toast } = useToast();
   const [filters, setFilters] = useState({
     vendorName: '',
@@ -45,10 +48,11 @@ export default function ReviewsPage() {
   });
 
   const allReviews: ReviewWithVendor[] = useMemo(() => {
+    if (!vendors) return [];
     return vendors.flatMap(vendor => 
         (vendor.reviewsData || []).map(review => ({
             ...review,
-            vendorName: vendor.name || 'Unknown Vendor',
+            vendorName: vendor.businessName || 'Unknown Vendor',
             vendorCategory: vendor.category || 'N/A',
             vendorId: vendor.id,
             status: review.status || 'pending', // Default to pending if no status
@@ -77,43 +81,47 @@ export default function ReviewsPage() {
   
   const isFiltered = Object.values(filters).some(value => value !== '');
 
-  const handleStatusChange = (vendorId: string, reviewId: string, newStatus: ReviewStatus) => {
-    setVendors(currentVendors => 
-      currentVendors.map(vendor => {
-        if (vendor.id === vendorId) {
-          return {
-            ...vendor,
-            reviewsData: vendor.reviewsData?.map(review => 
-              review.id === reviewId ? { ...review, status: newStatus } : review
-            )
-          };
-        }
-        return vendor;
-      })
+  const handleStatusChange = async (vendorId: string, reviewId: string, newStatus: ReviewStatus) => {
+    if (!firestore || !vendors) return;
+    const vendorDocRef = doc(firestore, 'vendors', vendorId);
+    const vendor = vendors.find(v => v.id === vendorId);
+    if (!vendor) return;
+
+    const updatedReviews = vendor.reviewsData?.map(review => 
+      review.id === reviewId ? { ...review, status: newStatus } : review
     );
-    toast({
-      title: 'Review Status Updated',
-      description: `The review has been marked as "${newStatus}".`,
-    });
+
+    try {
+        await updateDoc(vendorDocRef, { reviewsData: updatedReviews });
+        toast({
+          title: 'Review Status Updated',
+          description: `The review has been marked as "${newStatus}".`,
+        });
+    } catch (error) {
+        console.error(error);
+        toast({ variant: 'destructive', title: 'Error updating review' });
+    }
   };
 
-  const handleDeleteReview = (vendorId: string, reviewId: string) => {
-    setVendors(currentVendors => 
-      currentVendors.map(vendor => {
-        if (vendor.id === vendorId) {
-          return {
-            ...vendor,
-            reviewsData: vendor.reviewsData?.filter(review => review.id !== reviewId)
-          };
-        }
-        return vendor;
-      })
-    );
-    toast({
-      variant: 'destructive',
-      title: 'Review Deleted',
-      description: 'The review has been permanently removed.',
-    });
+  const handleDeleteReview = async (vendorId: string, reviewId: string) => {
+    if (!firestore || !vendors) return;
+    const vendorDocRef = doc(firestore, 'vendors', vendorId);
+    const vendor = vendors.find(v => v.id === vendorId);
+    if (!vendor) return;
+
+    const updatedReviews = vendor.reviewsData?.filter(review => review.id !== reviewId);
+    
+    try {
+        await updateDoc(vendorDocRef, { reviewsData: updatedReviews });
+        toast({
+          variant: 'destructive',
+          title: 'Review Deleted',
+          description: 'The review has been permanently removed.',
+        });
+    } catch (error) {
+        console.error(error);
+        toast({ variant: 'destructive', title: 'Error deleting review' });
+    }
   };
 
   const getStatusVariant = (status: ReviewStatus) => {
@@ -211,7 +219,9 @@ export default function ReviewsPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filteredReviews.length > 0 ? filteredReviews.map((review) => (
+                  {areVendorsLoading ? (
+                      <TableRow><TableCell colSpan={8} className="h-24 text-center">Loading reviews...</TableCell></TableRow>
+                  ) : filteredReviews.length > 0 ? filteredReviews.map((review) => (
                     <TableRow key={review.id}>
                       <TableCell className="font-medium">{review.vendorName}</TableCell>
                       <TableCell><Badge variant="outline">{review.vendorCategory}</Badge></TableCell>

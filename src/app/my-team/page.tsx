@@ -1,9 +1,8 @@
 
 'use client';
-import { useUser, useDoc, useMemoFirebase, useFirestore } from '@/firebase';
-import { doc } from 'firebase/firestore';
-import { useEffect, useState } from 'react';
-import { vendors as allVendors } from '@/lib/data';
+import { useUser, useDoc, useMemoFirebase, useFirestore, useCollection } from '@/firebase';
+import { doc, collection, query, where, documentId } from 'firebase/firestore';
+import { useEffect, useState, useMemo } from 'react';
 import type { Vendor, UserProfile } from '@/lib/types';
 import { VendorCard } from '@/components/vendor-card';
 import { Hourglass, HeartHandshake } from 'lucide-react';
@@ -29,8 +28,17 @@ export default function MyTeamPage() {
   );
   const { data: userData, isLoading: isUserDataLoading } = useDoc<UserProfile>(userDocRef);
 
+  const favoriteVendorIds = useMemo(() => userData?.favoriteVendors?.map(fav => fav.vendorId) || [], [userData]);
+
+  const vendorsQuery = useMemoFirebase(() => {
+    if (!firestore || favoriteVendorIds.length === 0) return null;
+    return query(collection(firestore, 'vendors'), where(documentId(), 'in', favoriteVendorIds));
+  }, [firestore, favoriteVendorIds]);
+
+  const { data: fetchedVendors, isLoading: areVendorsLoading } = useCollection<Vendor>(vendorsQuery);
+
   useEffect(() => {
-    if (isUserLoading || isUserDataLoading) return;
+    if (isUserLoading || isUserDataLoading || areVendorsLoading) return;
     if (!user) {
         setIsLoading(false);
         setBookedVendors([]);
@@ -38,7 +46,7 @@ export default function MyTeamPage() {
         return;
     }
     
-    if (userData && userData.favoriteVendors) {
+    if (userData && userData.favoriteVendors && fetchedVendors) {
         const bookedVendorIds = userData.favoriteVendors
             .filter(fav => fav.status === 'Booked')
             .map(fav => fav.vendorId);
@@ -46,8 +54,8 @@ export default function MyTeamPage() {
             .filter(fav => fav.status === 'Booking Requested')
             .map(fav => fav.vendorId);
             
-        const bookedVendorsData = allVendors.filter(v => bookedVendorIds.includes(v.id));
-        const requestedVendorsData = allVendors.filter(v => requestedVendorIds.includes(v.id));
+        const bookedVendorsData = fetchedVendors.filter(v => bookedVendorIds.includes(v.id));
+        const requestedVendorsData = fetchedVendors.filter(v => requestedVendorIds.includes(v.id));
 
         setBookedVendors(bookedVendorsData);
         setRequestedVendors(requestedVendorsData);
@@ -57,10 +65,10 @@ export default function MyTeamPage() {
     }
     setIsLoading(false);
 
-  }, [userData, user, isUserLoading, isUserDataLoading]);
+  }, [userData, user, isUserLoading, isUserDataLoading, fetchedVendors, areVendorsLoading]);
   
   const groupVendors = (vendors: Vendor[]) => vendors.reduce<GroupedVendors>((acc, vendor) => {
-      const category = vendor.service;
+      const category = vendor.service || 'Uncategorized';
       if (!acc[category]) {
         acc[category] = [];
       }
@@ -92,7 +100,7 @@ export default function MyTeamPage() {
   };
 
 
-  if (isLoading || isUserLoading) {
+  if (isLoading || isUserLoading || areVendorsLoading) {
     return (
         <div className="container py-12 md:py-16">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">

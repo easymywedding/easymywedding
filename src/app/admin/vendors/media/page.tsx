@@ -1,6 +1,6 @@
 
 'use client';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -8,7 +8,6 @@ import { Input } from '@/components/ui/input';
 import ImageWithFallback from '@/components/image-with-fallback';
 import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { vendors } from '@/lib/data';
 import type { Vendor, VendorImage } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import { Check, X, Trash2 } from 'lucide-react';
@@ -21,8 +20,9 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection, doc, updateDoc } from 'firebase/firestore';
 
 
 const getStatusVariant = (status: VendorImage['status']) => {
@@ -37,67 +37,94 @@ const getStatusVariant = (status: VendorImage['status']) => {
 export default function VendorMediaPage() {
   const { toast } = useToast();
   const [filter, setFilter] = useState('');
-  const [vendorList, setVendorList] = useState<Vendor[]>(vendors);
+  const firestore = useFirestore();
+
+  const vendorsQuery = useMemoFirebase(() => firestore ? collection(firestore, 'vendors') : null, [firestore]);
+  const { data: vendorList, isLoading: areVendorsLoading } = useCollection<Vendor>(vendorsQuery);
   
-  const [alertState, setAlertState] = useState<{ isOpen: boolean; vendorId?: string; imageUrl?: string }>({ isOpen: false });
+  const [alertState, setAlertState] = useState<{ isOpen: boolean; vendorId?: string; imageUrl?: string, isLogo?: boolean }>({ isOpen: false });
 
-  const filteredVendors = vendorList.filter(vendor =>
-    vendor.businessName.toLowerCase().includes(filter.toLowerCase())
-  );
-  const activeAccordionItems = filteredVendors.map(v => v.id);
+  const filteredVendors = useMemo(() => {
+      if (!vendorList) return [];
+      return vendorList.filter(vendor =>
+        vendor.businessName.toLowerCase().includes(filter.toLowerCase())
+      );
+  }, [vendorList, filter]);
 
-  const handleStatusChange = (vendorId: string, imageUrl: string, newStatus: 'approved' | 'rejected') => {
-      // This is a simulation. In a real app, this would update Firestore.
-      setVendorList(prevVendors => prevVendors.map(vendor => {
-          if (vendor.id === vendorId) {
-              const updatedGallery = vendor.galleryImages.map(image => 
-                  image.url === imageUrl ? { ...image, status: newStatus } : image
-              );
-              let updatedLogo = vendor.businessLogo;
-              if (vendor.businessLogo && vendor.businessLogo.url === imageUrl) {
-                  updatedLogo = { ...vendor.businessLogo, status: newStatus };
-              }
-              return { ...vendor, galleryImages: updatedGallery, businessLogo: updatedLogo };
-          }
-          return vendor;
-      }));
-      toast({
-          title: 'Status Updated!',
-          description: `The image has been ${newStatus}.`,
-      });
-  };
+  const activeAccordionItems = useMemo(() => filteredVendors.map(v => v.id), [filteredVendors]);
 
-  const handleImageDelete = (vendorId: string, imageUrl: string) => {
-    setVendorList(prevVendors => prevVendors.map(vendor => {
-        if (vendor.id === vendorId) {
-            const updatedGallery = vendor.galleryImages.filter(image => image.url !== imageUrl);
-            let updatedLogo = vendor.businessLogo;
+  const handleStatusChange = async (vendorId: string, imageUrl: string, newStatus: 'approved' | 'rejected', isLogo: boolean) => {
+      if (!firestore || !vendorList) return;
+      const vendor = vendorList.find(v => v.id === vendorId);
+      if (!vendor) return;
+
+      const vendorDocRef = doc(firestore, 'vendors', vendorId);
+
+      try {
+        if (isLogo) {
             if (vendor.businessLogo && vendor.businessLogo.url === imageUrl) {
-                updatedLogo = null;
+                await updateDoc(vendorDocRef, { 'businessLogo.status': newStatus });
             }
-            return { ...vendor, galleryImages: updatedGallery, businessLogo: updatedLogo };
+        } else {
+            const updatedGallery = vendor.galleryImages.map(image => 
+                image.url === imageUrl ? { ...image, status: newStatus } : image
+            );
+            await updateDoc(vendorDocRef, { galleryImages: updatedGallery });
         }
-        return vendor;
-    }));
-    toast({
-        title: 'Image Deleted!',
-        description: `The image has been removed from the vendor's profile.`,
-    });
-    setAlertState({ isOpen: false });
+        toast({
+            title: 'Status Updated!',
+            description: `The image has been ${newStatus}.`,
+        });
+      } catch (error) {
+          console.error(error);
+          toast({ variant: 'destructive', title: 'Error updating image status.' });
+      }
+  };
+
+  const handleImageDelete = async () => {
+    const { vendorId, imageUrl, isLogo } = alertState;
+    if (!vendorId || !imageUrl || !firestore || !vendorList) return;
+    
+    const vendor = vendorList.find(v => v.id === vendorId);
+    if (!vendor) return;
+
+    const vendorDocRef = doc(firestore, 'vendors', vendorId);
+    
+    // In a real app, you would also delete from Firebase Storage here.
+    // const imageRef = ref(storage, imageUrl);
+    // await deleteObject(imageRef);
+
+    try {
+        if (isLogo) {
+            await updateDoc(vendorDocRef, { businessLogo: null });
+        } else {
+            const updatedGallery = vendor.galleryImages.filter(image => image.url !== imageUrl);
+            await updateDoc(vendorDocRef, { galleryImages: updatedGallery });
+        }
+        
+        toast({
+            title: 'Image Deleted!',
+            description: `The image has been removed from the vendor's profile.`,
+        });
+    } catch (error) {
+        console.error(error);
+        toast({ variant: 'destructive', title: 'Error deleting image.' });
+    } finally {
+        setAlertState({ isOpen: false });
+    }
   };
   
-  const openDeleteConfirmation = (vendorId: string, imageUrl: string) => {
-    setAlertState({ isOpen: true, vendorId, imageUrl });
+  const openDeleteConfirmation = (vendorId: string, imageUrl: string, isLogo: boolean) => {
+    setAlertState({ isOpen: true, vendorId, imageUrl, isLogo });
   };
 
 
-  const allImages = (vendor: Vendor): VendorImage[] => {
-      const images: VendorImage[] = [];
-      // Use a unique key for the logo to avoid conflicts with gallery images having the same URL
+  const allImages = (vendor: Vendor): (VendorImage & {isLogo: boolean})[] => {
+      const images: (VendorImage & {isLogo: boolean})[] = [];
       if (vendor.businessLogo) {
-          images.push({ ...vendor.businessLogo, url: `${vendor.businessLogo.url}#logo` }); 
+          images.push({ ...vendor.businessLogo, isLogo: true }); 
       }
-      return [...images, ...vendor.galleryImages];
+      return [...images, ...vendor.galleryImages.map(img => ({...img, isLogo: false}))];
   }
 
   return (
@@ -132,7 +159,9 @@ export default function VendorMediaPage() {
             </div>
           </CardHeader>
           <CardContent>
-            {filteredVendors.length > 0 ? (
+            {areVendorsLoading ? (
+                <div className="text-center py-16">Loading vendors...</div>
+            ) : filteredVendors.length > 0 ? (
                  <Accordion type="multiple" defaultValue={activeAccordionItems} className="w-full space-y-4">
                     {filteredVendors.map((vendor) => {
                         const images = allImages(vendor);
@@ -149,20 +178,19 @@ export default function VendorMediaPage() {
                                 <AccordionContent className="p-4">
                                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                         {images.map(image => {
-                                          const originalUrl = image.url.split('#')[0];
                                           return (
                                             <Card key={image.url} className="overflow-hidden">
                                                 <div className="relative h-48 w-full">
-                                                  <ImageWithFallback src={originalUrl} alt={vendor.businessName} fill className="object-cover" />
-                                                  <Badge className={getStatusVariant(image.status) + " absolute top-2 right-2"}>{image.status}</Badge>
+                                                  <ImageWithFallback src={image.url} alt={vendor.businessName} fill className="object-cover" />
+                                                  <Badge className={`${getStatusVariant(image.status)} absolute top-2 right-2`}>{image.status}</Badge>
                                                 </div>
                                                 <CardFooter className="p-4 flex justify-end gap-2">
                                                     {image.status === 'pending' && (
                                                         <>
-                                                            <Button size="sm" variant="outline" className="text-destructive" onClick={() => handleStatusChange(vendor.id, originalUrl, 'rejected')}>
+                                                            <Button size="sm" variant="outline" className="text-destructive" onClick={() => handleStatusChange(vendor.id, image.url, 'rejected', image.isLogo)}>
                                                                 <X className="mr-2 h-4 w-4" /> Reject
                                                             </Button>
-                                                             <Button size="sm" onClick={() => handleStatusChange(vendor.id, originalUrl, 'approved')}>
+                                                             <Button size="sm" onClick={() => handleStatusChange(vendor.id, image.url, 'approved', image.isLogo)}>
                                                                 <Check className="mr-2 h-4 w-4" /> Approve
                                                             </Button>
                                                         </>
@@ -171,7 +199,7 @@ export default function VendorMediaPage() {
                                                         <Button 
                                                             size="sm"
                                                             variant="destructive"
-                                                            onClick={() => openDeleteConfirmation(vendor.id, originalUrl)}
+                                                            onClick={() => openDeleteConfirmation(vendor.id, image.url, image.isLogo)}
                                                         >
                                                             <Trash2 className="mr-2 h-4 w-4" /> Delete
                                                         </Button>
@@ -205,7 +233,7 @@ export default function VendorMediaPage() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
-              onClick={() => handleImageDelete(alertState.vendorId!, alertState.imageUrl!)}
+              onClick={handleImageDelete}
               className={"bg-destructive hover:bg-destructive/90"}
             >
               Confirm Delete
