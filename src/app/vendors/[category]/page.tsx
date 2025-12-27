@@ -28,12 +28,9 @@ const getMinPrice = (priceRange: string): number => {
 
 const listingOrder: Record<string, number> = { 'Sponsored': 1, 'Premium': 2, 'Free': 3 };
 
-export default function VendorCategoryPage({
-  params,
-}: {
-  params: { category: string };
-}) {
-  const { category: categorySlug } = params;
+export default function VendorCategoryPage() {
+  const params = useParams();
+  const categorySlug = params.category as string;
   const [sortOrder, setSortOrder] = useState('default');
   const firestore = useFirestore();
 
@@ -45,10 +42,10 @@ export default function VendorCategoryPage({
     if (!firestore || !categoryDetails) return null;
     return query(
       collection(firestore, 'vendors'),
-      where('category', '==', categoryDetails.name),
+      where('categorySlug', '==', categorySlug),
       where('status', '==', 'Approved')
     );
-  }, [firestore, categoryDetails]);
+  }, [firestore, categoryDetails, categorySlug]);
 
   const { data: vendors, isLoading } = useCollection<Vendor>(vendorsQuery);
 

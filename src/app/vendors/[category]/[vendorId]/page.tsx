@@ -75,15 +75,28 @@ const INITIAL_VISIBLE_PHOTOS = 10;
 export default function VendorDetailPage() {
   const params = useParams();
   const vendorId = Array.isArray(params.vendorId) ? params.vendorId[0] : params.vendorId;
-  const category = Array.isArray(params.category) ? params.category[0] : params.category;
+  const categorySlug = Array.isArray(params.category) ? params.category[0] : params.category;
   
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
   const router = useRouter();
 
-  const vendorDocRef = useMemoFirebase(() => (firestore && vendorId ? doc(firestore, 'vendors', vendorId) : null), [firestore, vendorId]);
-  const { data: vendor, isLoading: isVendorLoading } = useDoc<Vendor>(vendorDocRef);
+  const vendorDocRef = useMemoFirebase(() => {
+    if (!firestore || !vendorId || !categorySlug) return null;
+    // This query ensures we only get the vendor if it matches the category slug from the URL
+    const q = query(
+      collection(firestore, 'vendors'),
+      where('__name__', '==', vendorId),
+      where('categorySlug', '==', categorySlug)
+    );
+    // Since we're querying by ID and slug, we can conceptually treat it like a doc ref,
+    // but we'll use useCollection and take the first result.
+    return q;
+  }, [firestore, vendorId, categorySlug]);
+
+  const { data: vendorData, isLoading: isVendorLoading } = useCollection<Vendor>(vendorDocRef);
+  const vendor = vendorData?.[0]; // Get the single vendor from the query result
 
   const userDocRef = useMemoFirebase(
     () => (user ? doc(firestore, 'users', user.uid) : null),
@@ -95,7 +108,7 @@ export default function VendorDetailPage() {
     if (!firestore || !vendor) return null;
     return query(
         collection(firestore, 'vendors'), 
-        where('category', '==', vendor.category), 
+        where('categorySlug', '==', vendor.categorySlug),
         where('status', '==', 'Approved'),
         where('id', '!=', vendor.id)
     );
@@ -334,7 +347,7 @@ export default function VendorDetailPage() {
     )
   }
 
-  if (!vendor || vendor.status !== 'Approved') {
+  if ((!vendor && !isVendorLoading) || vendor?.status !== 'Approved') {
     notFound();
   }
 
@@ -801,5 +814,3 @@ export default function VendorDetailPage() {
     </>
   );
 }
-
-    
