@@ -334,7 +334,7 @@ export default function VendorDetailPage() {
     )
   }
 
-  if (!vendor) {
+  if (!vendor || vendor.status !== 'Approved') {
     notFound();
   }
 
@@ -440,6 +440,41 @@ export default function VendorDetailPage() {
               {vendor.about}
             </p>
           </section>
+          
+           <Separator className="my-12" />
+
+        {/* Packages & Pricing Section */}
+          {vendor.plans && vendor.plans.length > 0 && (
+            <section>
+                <h2 className="font-headline text-3xl font-bold mb-6 text-center">
+                Packages & Pricing
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                {vendor.plans.map((plan) => (
+                    <Card key={plan.name} className="flex flex-col">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl text-primary">
+                        {plan.name}
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                        <p className="text-3xl font-bold mb-4">₹{plan.price}</p>
+                        <ul className="space-y-3">
+                        {plan.features.map((feature, i) => (
+                            <li key={i} className="flex items-start gap-3">
+                            <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 shrink-0" />
+                            <span className="text-muted-foreground">
+                                {feature}
+                            </span>
+                            </li>
+                        ))}
+                        </ul>
+                    </CardContent>
+                    </Card>
+                ))}
+                </div>
+            </section>
+          )}
         </div>
 
         {/* Sidebar */}
@@ -501,7 +536,7 @@ export default function VendorDetailPage() {
                     </div>
                   </PopoverContent>
                 </Popover>
-                <Button asChild className="w-full" variant="secondary" style={{backgroundColor: '#FF69B4'}}>
+                <Button asChild className="w-full" variant="secondary">
                   <a
                     href={`mailto:${vendor.emailId}`}
                     aria-label={`Contact ${vendor.businessName}`}
@@ -509,19 +544,6 @@ export default function VendorDetailPage() {
                     <Mail className="mr-2 h-4 w-4" /> Send an Inquiry
                   </a>
                 </Button>
-                {vendor.instagram && (
-                  <Button asChild variant="secondary" className="w-full" style={{backgroundColor: '#FFF8E1'}}>
-                    <a
-                      href={`https://instagram.com/${vendor.instagram}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Follow ${vendor.businessName} on Instagram`}
-                    >
-                      <Instagram className="mr-2 h-4 w-4" /> Check us on
-                      Instagram
-                    </a>
-                  </Button>
-                )}
                 {vendor.whatsapp && (
                   <Button
                     asChild
@@ -538,6 +560,18 @@ export default function VendorDetailPage() {
                     </a>
                   </Button>
                 )}
+                 {vendor.instagram && (
+                  <Button asChild variant="secondary" className="w-full bg-gradient-to-r from-pink-500 to-yellow-500 text-white hover:opacity-90">
+                    <a
+                      href={`https://instagram.com/${vendor.instagram}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Follow ${vendor.businessName} on Instagram`}
+                    >
+                      <Instagram className="mr-2 h-4 w-4" /> Follow on Instagram
+                    </a>
+                  </Button>
+                )}
               </CardContent>
             </Card>
 
@@ -548,7 +582,7 @@ export default function VendorDetailPage() {
               </CardHeader>
               <CardContent>
                  <Dialog open={showReviewDialog} onOpenChange={setShowReviewDialog}>
-                    <Button className='w-full' onClick={handleReviewClick} variant="secondary" style={{backgroundColor: '#FF69B4'}}>
+                    <Button className='w-full' onClick={handleReviewClick} variant="outline">
                         <Edit className='mr-2 h-4 w-4'/> Write a Review
                     </Button>
                     <DialogContent className='sm:max-w-md'>
@@ -565,41 +599,6 @@ export default function VendorDetailPage() {
       </div>
 
         <Separator className="my-12" />
-
-        {/* Packages & Pricing Section */}
-          {vendor.plans && vendor.plans.length > 0 && (
-            <section>
-                <h2 className="font-headline text-3xl font-bold mb-6 text-center">
-                Packages & Pricing
-                </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                {vendor.plans.map((plan) => (
-                    <Card key={plan.name} className="flex flex-col">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl text-primary">
-                        {plan.name}
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex-grow">
-                        <p className="text-3xl font-bold mb-4">₹{plan.price}</p>
-                        <ul className="space-y-3">
-                        {plan.features.map((feature, i) => (
-                            <li key={i} className="flex items-start gap-3">
-                            <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 shrink-0" />
-                            <span className="text-muted-foreground">
-                                {feature}
-                            </span>
-                            </li>
-                        ))}
-                        </ul>
-                    </CardContent>
-                    </Card>
-                ))}
-                </div>
-            </section>
-          )}
-
-          <Separator className="my-12" />
 
       {/* Customer Reviews Section */}
         {vendor.reviewsData && vendor.reviewsData.length > 0 && (
@@ -802,3 +801,5 @@ export default function VendorDetailPage() {
     </>
   );
 }
+
+    
