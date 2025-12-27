@@ -1,28 +1,41 @@
-
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Input } from '@/components/ui/input';
 import { Search } from 'lucide-react';
-import type { SearchableItem } from '@/lib/types';
-import { getSearchSuggestions } from '@/lib/search-data';
+import type { SearchableItem, Vendor } from '@/lib/types';
+import { getSearchSuggestions, staticSearchableItems, createVendorSearchItems } from '@/lib/search-data';
 import { cn } from '@/lib/utils';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection, query, where } from 'firebase/firestore';
 
 export function AutocompleteSearch() {
-  const [query, setQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
   const [suggestions, setSuggestions] = useState<SearchableItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const router = useRouter();
   const searchContainerRef = useRef<HTMLDivElement>(null);
 
+  const firestore = useFirestore();
+  const vendorsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'vendors'), where('status', '==', 'Approved'));
+  }, [firestore]);
+  const { data: vendors } = useCollection<Vendor>(vendorsQuery);
+
+  const allSearchableItems = useMemo(() => {
+    const vendorItems = vendors ? createVendorSearchItems(vendors) : [];
+    return [...vendorItems, ...staticSearchableItems];
+  }, [vendors]);
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
-    setQuery(value);
+    setSearchQuery(value);
     if (value.length > 1) {
-      const newSuggestions = getSearchSuggestions(value);
+      const newSuggestions = getSearchSuggestions(value, allSearchableItems);
       setSuggestions(newSuggestions);
       setIsOpen(true);
       setActiveIndex(-1);
@@ -48,11 +61,11 @@ export function AutocompleteSearch() {
       if (activeIndex >= 0 && suggestions[activeIndex]) {
         router.push(suggestions[activeIndex].href);
         setIsOpen(false);
-        setQuery('');
-      } else if (query.trim()) {
-        router.push(`/search?q=${encodeURIComponent(query)}`);
+        setSearchQuery('');
+      } else if (searchQuery.trim()) {
+        router.push(`/search?q=${encodeURIComponent(searchQuery)}`);
         setIsOpen(false);
-        setQuery('');
+        setSearchQuery('');
       }
     } else if (e.key === 'Escape') {
       setIsOpen(false);
@@ -83,10 +96,10 @@ export function AutocompleteSearch() {
           type="search"
           placeholder="Search for vendors, services, and tools..."
           className="pl-10 h-12 w-full rounded-full bg-muted"
-          value={query}
+          value={searchQuery}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
-          onFocus={() => query.length > 1 && setIsOpen(true)}
+          onFocus={() => searchQuery.length > 1 && setIsOpen(true)}
         />
       </div>
       {isOpen && suggestions.length > 0 && (
@@ -95,12 +108,12 @@ export function AutocompleteSearch() {
             {suggestions.map((item, index) => {
               const Icon = item.icon;
               return (
-                <li key={item.href}>
+                <li key={item.href + item.name}>
                   <Link
                     href={item.href}
                     onClick={() => {
                         setIsOpen(false);
-                        setQuery('');
+                        setSearchQuery('');
                     }}
                     className={cn(
                       'flex items-center gap-3 px-4 py-2 text-sm hover:bg-accent',

@@ -337,7 +337,7 @@ export default function RegisterPage() {
             vendorName: finalData.vendorName,
             businessName: finalData.businessName,
             category: finalData.category,
-            categorySlug: selectedCategory?.slug,
+            categorySlug: selectedCategory?.slug, // Use the slug from the data file
             contactPerson: finalData.contactPerson,
             emailId: finalData.emailId,
             phoneNumber: finalData.phoneNumber,

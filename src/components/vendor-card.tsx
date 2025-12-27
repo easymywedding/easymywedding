@@ -22,11 +22,8 @@ interface VendorCardProps {
 export function VendorCard({ vendor }: VendorCardProps) {
   const shortAbout = vendor.about ? vendor.about.substring(0, 100) + (vendor.about.length > 100 ? '...' : '') : 'No description available.';
   
-  // Create a URL-friendly slug from the category name
-  const categorySlug = vendor.category.toLowerCase().replace(/\s+/g, '-').replace(/&/g, 'and');
-
   return (
-    <Link href={`/vendors/${categorySlug}/${vendor.id}`} className="group h-full">
+    <Link href={`/vendors/${vendor.categorySlug}/${vendor.id}`} className="group h-full">
       <Card className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl h-full">
         <CardHeader className="p-0 relative">
           <div className="aspect-[4/3] w-full overflow-hidden rounded-t-lg">
