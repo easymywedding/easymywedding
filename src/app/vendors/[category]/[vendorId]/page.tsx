@@ -440,143 +440,6 @@ export default function VendorDetailPage() {
               {vendor.about}
             </p>
           </section>
-
-          <Separator />
-
-          {/* Plans Section */}
-          {vendor.plans && vendor.plans.length > 0 && (
-            <section>
-                <h2 className="font-headline text-3xl font-bold mb-6">
-                Packages & Pricing
-                </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {vendor.plans.map((plan) => (
-                    <Card key={plan.name} className="flex flex-col">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-2xl text-primary">
-                        {plan.name}
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex-grow">
-                        <p className="text-3xl font-bold mb-4">₹{plan.price}</p>
-                        <ul className="space-y-3">
-                        {plan.features.map((feature, i) => (
-                            <li key={i} className="flex items-start gap-3">
-                            <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 shrink-0" />
-                            <span className="text-muted-foreground">
-                                {feature}
-                            </span>
-                            </li>
-                        ))}
-                        </ul>
-                    </CardContent>
-                    </Card>
-                ))}
-                </div>
-            </section>
-          )}
-
-          <Separator />
-          
-          {/* Similar Vendors Section */}
-          {similarVendors && similarVendors.length > 0 && (
-              <section>
-                <div className="text-center max-w-2xl mx-auto">
-                    <h2 className="font-headline text-3xl md:text-4xl font-bold">
-                    Similar Vendors
-                    </h2>
-                    <p className="mt-4 text-muted-foreground text-lg">
-                    Explore other professionals in the {vendor.service?.toLowerCase()} category.
-                    </p>
-                </div>
-                <Carousel
-                    opts={{
-                    align: 'start',
-                    loop: true,
-                    }}
-                    className="w-full mt-12"
-                >
-                    <CarouselContent className="-ml-4">
-                    {similarVendors.map((vendor) => (
-                        <CarouselItem
-                        key={vendor.id}
-                        className="pl-4 md:basis-1/2 lg:basis-1/2"
-                        >
-                        <div className="p-1">
-                            <VendorCard vendor={vendor} />
-                        </div>
-                        </CarouselItem>
-                    ))}
-                    </CarouselContent>
-                    <CarouselPrevious className="hidden sm:flex" />
-                    <CarouselNext className="hidden sm:flex" />
-                </Carousel>
-            </section>
-          )}
-
-          <Separator />
-
-           {/* Customer Reviews Section */}
-          {vendor.reviewsData && vendor.reviewsData.length > 0 && (
-            <section>
-              <h2 className="font-headline text-3xl font-bold mb-6">
-                  What Our Customers Say
-                </h2>
-                <Carousel
-                  opts={{ align: "start", loop: true }}
-                  className="w-full"
-                >
-                  <CarouselContent>
-                    {vendor.reviewsData.map((review, index) => {
-                      const avatarImg = getImageById(review.avatarId);
-                      return (
-                      <CarouselItem key={review.id} className="md:basis-1/2 lg:basis-1/2">
-                        <div className="p-2 h-full">
-                          <Card className="h-full flex flex-col justify-between group">
-                            <CardContent className="p-6 relative">
-                              {isAdmin && (
-                                  <Button 
-                                    variant="ghost" 
-                                    size="icon" 
-                                    className="absolute top-2 right-2 h-7 w-7 opacity-0 group-hover:opacity-100"
-                                    onClick={() => setReviewToDelete(review)}
-                                  >
-                                    <Trash2 className="h-4 w-4 text-destructive" />
-                                  </Button>
-                              )}
-                              <div className="flex items-center mb-4">
-                                <Avatar className="h-12 w-12 mr-4">
-                                  {avatarImg && <ImageWithFallback src={avatarImg.imageUrl} alt={review.name} data-ai-hint={avatarImg.imageHint} fill sizes="48px" />}
-                                  <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
-                                </Avatar>
-                                <div>
-                                  <CardTitle className="text-lg">{review.name}</CardTitle>
-                                  <div className="flex items-center">
-                                    {Array.from({ length: 5 }).map((_, i) => (
-                                      <Star
-                                        key={i}
-                                        className={`h-4 w-4 ${
-                                          i < review.rating
-                                            ? 'text-accent fill-accent'
-                                            : 'text-muted-foreground/50'
-                                        }`}
-                                      />
-                                    ))}
-                                  </div>
-                                </div>
-                              </div>
-                              <p className="text-muted-foreground italic">"{review.review}"</p>
-                            </CardContent>
-                          </Card>
-                        </div>
-                      </CarouselItem>
-                    )})}
-                  </CarouselContent>
-                  <CarouselPrevious className="hidden sm:flex" />
-                  <CarouselNext className="hidden sm:flex" />
-                </Carousel>
-            </section>
-          )}
         </div>
 
         {/* Sidebar */}
@@ -638,7 +501,7 @@ export default function VendorDetailPage() {
                     </div>
                   </PopoverContent>
                 </Popover>
-                <Button asChild className="w-full">
+                <Button asChild className="w-full" variant="secondary" style={{backgroundColor: '#FF69B4'}}>
                   <a
                     href={`mailto:${vendor.emailId}`}
                     aria-label={`Contact ${vendor.businessName}`}
@@ -647,7 +510,7 @@ export default function VendorDetailPage() {
                   </a>
                 </Button>
                 {vendor.instagram && (
-                  <Button asChild variant="secondary" className="w-full">
+                  <Button asChild variant="secondary" className="w-full" style={{backgroundColor: '#FFF8E1'}}>
                     <a
                       href={`https://instagram.com/${vendor.instagram}`}
                       target="_blank"
@@ -685,7 +548,7 @@ export default function VendorDetailPage() {
               </CardHeader>
               <CardContent>
                  <Dialog open={showReviewDialog} onOpenChange={setShowReviewDialog}>
-                    <Button className='w-full' onClick={handleReviewClick}>
+                    <Button className='w-full' onClick={handleReviewClick} variant="secondary" style={{backgroundColor: '#FF69B4'}}>
                         <Edit className='mr-2 h-4 w-4'/> Write a Review
                     </Button>
                     <DialogContent className='sm:max-w-md'>
@@ -700,6 +563,144 @@ export default function VendorDetailPage() {
           </div>
         </aside>
       </div>
+
+        <Separator className="my-12" />
+
+        {/* Packages & Pricing Section */}
+          {vendor.plans && vendor.plans.length > 0 && (
+            <section>
+                <h2 className="font-headline text-3xl font-bold mb-6 text-center">
+                Packages & Pricing
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                {vendor.plans.map((plan) => (
+                    <Card key={plan.name} className="flex flex-col">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl text-primary">
+                        {plan.name}
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                        <p className="text-3xl font-bold mb-4">₹{plan.price}</p>
+                        <ul className="space-y-3">
+                        {plan.features.map((feature, i) => (
+                            <li key={i} className="flex items-start gap-3">
+                            <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 shrink-0" />
+                            <span className="text-muted-foreground">
+                                {feature}
+                            </span>
+                            </li>
+                        ))}
+                        </ul>
+                    </CardContent>
+                    </Card>
+                ))}
+                </div>
+            </section>
+          )}
+
+          <Separator className="my-12" />
+
+      {/* Customer Reviews Section */}
+        {vendor.reviewsData && vendor.reviewsData.length > 0 && (
+        <section>
+            <h2 className="font-headline text-3xl font-bold mb-6">
+                What Our Customers Say
+            </h2>
+            <Carousel
+                opts={{ align: "start", loop: true }}
+                className="w-full"
+            >
+                <CarouselContent>
+                {vendor.reviewsData.map((review, index) => {
+                    const avatarImg = getImageById(review.avatarId);
+                    return (
+                    <CarouselItem key={review.id} className="md:basis-1/2 lg:basis-1/2">
+                    <div className="p-2 h-full">
+                        <Card className="h-full flex flex-col justify-between group">
+                        <CardContent className="p-6 relative">
+                            {isAdmin && (
+                                <Button 
+                                variant="ghost" 
+                                size="icon" 
+                                className="absolute top-2 right-2 h-7 w-7 opacity-0 group-hover:opacity-100"
+                                onClick={() => setReviewToDelete(review)}
+                                >
+                                <Trash2 className="h-4 w-4 text-destructive" />
+                                </Button>
+                            )}
+                            <div className="flex items-center mb-4">
+                            <Avatar className="h-12 w-12 mr-4">
+                                {avatarImg && <ImageWithFallback src={avatarImg.imageUrl} alt={review.name} data-ai-hint={avatarImg.imageHint} fill sizes="48px" />}
+                                <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <div>
+                                <CardTitle className="text-lg">{review.name}</CardTitle>
+                                <div className="flex items-center">
+                                {Array.from({ length: 5 }).map((_, i) => (
+                                    <Star
+                                    key={i}
+                                    className={`h-4 w-4 ${
+                                        i < review.rating
+                                        ? 'text-accent fill-accent'
+                                        : 'text-muted-foreground/50'
+                                    }`}
+                                    />
+                                ))}
+                                </div>
+                            </div>
+                            </div>
+                            <p className="text-muted-foreground italic">"{review.review}"</p>
+                        </CardContent>
+                        </Card>
+                    </div>
+                    </CarouselItem>
+                )})}
+                </CarouselContent>
+                <CarouselPrevious className="hidden sm:flex" />
+                <CarouselNext className="hidden sm:flex" />
+            </Carousel>
+        </section>
+        )}
+
+      <Separator className="my-12" />
+
+      {/* Similar Vendors Section */}
+      {similarVendors && similarVendors.length > 0 && (
+          <section>
+            <div className="text-center max-w-2xl mx-auto">
+                <h2 className="font-headline text-3xl md:text-4xl font-bold">
+                Similar Vendors
+                </h2>
+                <p className="mt-4 text-muted-foreground text-lg">
+                Explore other professionals in the {vendor.service?.toLowerCase()} category.
+                </p>
+            </div>
+            <Carousel
+                opts={{
+                align: 'start',
+                loop: true,
+                }}
+                className="w-full mt-12"
+            >
+                <CarouselContent className="-ml-4">
+                {similarVendors.map((vendor) => (
+                    <CarouselItem
+                    key={vendor.id}
+                    className="pl-4 md:basis-1/2 lg:basis-1/3"
+                    >
+                    <div className="p-1">
+                        <VendorCard vendor={vendor} />
+                    </div>
+                    </CarouselItem>
+                ))}
+                </CarouselContent>
+                <CarouselPrevious className="hidden sm:flex" />
+                <CarouselNext className="hidden sm:flex" />
+            </Carousel>
+        </section>
+      )}
+
     </div>
     
     {/* Lightbox Dialog */}
