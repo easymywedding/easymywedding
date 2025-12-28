@@ -330,10 +330,12 @@ export default function RegisterPage() {
         });
 
         const selectedCategory = vendorCategories.find(cat => cat.name === finalData.category);
+        const businessSlug = finalData.businessName.toLowerCase().replace(/ & /g, '-').replace(/\s+/g, '-');
 
         // Create the vendor document
         const vendorData = {
             id: user.uid,
+            slug: businessSlug,
             vendorName: finalData.vendorName,
             businessName: finalData.businessName,
             category: finalData.category,

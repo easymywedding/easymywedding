@@ -60,6 +60,7 @@ export interface VendorPlan {
 
 export interface Vendor {
   id: string;
+  slug: string;
   registrationNumber?: string;
   vendorName: string;
   businessName: string;

@@ -74,7 +74,7 @@ const INITIAL_VISIBLE_PHOTOS = 10;
 
 export default function VendorDetailPage() {
   const params = useParams();
-  const vendorId = Array.isArray(params.vendorId) ? params.vendorId[0] : params.vendorId;
+  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
   const categorySlug = Array.isArray(params.category) ? params.category[0] : params.category;
   
   const { user } = useUser();
@@ -82,21 +82,19 @@ export default function VendorDetailPage() {
   const { toast } = useToast();
   const router = useRouter();
 
-  const vendorDocRef = useMemoFirebase(() => {
-    if (!firestore || !vendorId || !categorySlug) return null;
-    // This query ensures we only get the vendor if it matches the category slug from the URL
-    const q = query(
+  const vendorQuery = useMemoFirebase(() => {
+    if (!firestore || !slug || !categorySlug) return null;
+    return query(
       collection(firestore, 'vendors'),
-      where('__name__', '==', vendorId),
-      where('categorySlug', '==', categorySlug)
+      where('slug', '==', slug),
+      where('categorySlug', '==', categorySlug),
+      where('status', '==', 'Approved')
     );
-    // Since we're querying by ID and slug, we can conceptually treat it like a doc ref,
-    // but we'll use useCollection and take the first result.
-    return q;
-  }, [firestore, vendorId, categorySlug]);
+  }, [firestore, slug, categorySlug]);
 
-  const { data: vendorData, isLoading: isVendorLoading } = useCollection<Vendor>(vendorDocRef);
+  const { data: vendorData, isLoading: isVendorLoading } = useCollection<Vendor>(vendorQuery);
   const vendor = vendorData?.[0]; // Get the single vendor from the query result
+  const vendorId = vendor?.id;
 
   const userDocRef = useMemoFirebase(
     () => (user ? doc(firestore, 'users', user.uid) : null),
@@ -127,7 +125,7 @@ export default function VendorDetailPage() {
   const isAdmin = userData?.role === 'Admin';
   
   useEffect(() => {
-    if (userData && userData.favoriteVendors) {
+    if (userData && userData.favoriteVendors && vendorId) {
       const favorite = userData.favoriteVendors.find(fav => fav.vendorId === vendorId);
       setFavoriteStatus(favorite ? favorite.status : null);
     } else {
@@ -141,7 +139,7 @@ export default function VendorDetailPage() {
       setShowLoginDialog(true);
       return;
     }
-    if (!userDocRef) return;
+    if (!userDocRef || !vendorId) return;
 
     try {
       const currentFavorites = userData?.favoriteVendors || [];
@@ -168,7 +166,7 @@ export default function VendorDetailPage() {
           await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
           toast({ title: toastMessages[newStatus] });
         } else { // Add new favorite
-          const favoriteObject: FavoriteVendor = { vendorId: vendorId as string, status: newStatus };
+          const favoriteObject: FavoriteVendor = { vendorId: vendorId, status: newStatus };
           await setDoc(userDocRef, {
               favoriteVendors: arrayUnion(favoriteObject)
           }, { merge: true });
@@ -347,7 +345,7 @@ export default function VendorDetailPage() {
     )
   }
 
-  if ((!vendor && !isVendorLoading) || vendor?.status !== 'Approved') {
+  if (!vendor && !isVendorLoading) {
     notFound();
   }
 

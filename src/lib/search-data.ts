@@ -1,4 +1,5 @@
 
+
 import { vendorCategories, planningTools } from '@/lib/data';
 import type { SearchableItem, Vendor } from '@/lib/types';
 import { Camera } from 'lucide-react';
@@ -9,7 +10,7 @@ export const createVendorSearchItems = (vendors: Vendor[]): SearchableItem[] => 
         type: 'Vendor',
         name: vendor.businessName,
         category: vendor.category,
-        href: `/vendors/${vendor.categorySlug}/${vendor.id}`,
+        href: `/vendors/${vendor.categorySlug}/${vendor.slug}`,
         icon: Camera, // Default icon
     }));
 };
