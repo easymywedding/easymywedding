@@ -26,7 +26,6 @@ import { VendorCard } from '@/components/vendor-card';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { collection, query, where, doc, updateDoc, arrayUnion, arrayRemove, setDoc, limit } from 'firebase/firestore';
 import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase } from '@/firebase';
-import { VendorPageClient } from '@/components/vendors/vendor-page-client';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
@@ -43,11 +42,12 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { cn } from '@/lib/utils';
 import ImageWithFallback from '@/components/image-with-fallback';
 import { getImageById } from '@/lib/placeholder-images';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
 
 const INITIAL_VISIBLE_PHOTOS = 10;
 
 
-// The main page component is now an async Server Component
 export default function VendorDetailPage() {
   const params = useParams();
   const router = useRouter();
@@ -55,19 +55,17 @@ export default function VendorDetailPage() {
   const firestore = useFirestore();
   const { user } = useUser();
 
-  const categorySlug = params.category as string;
   const slug = params.slug as string;
 
   const vendorQuery = useMemoFirebase(() => {
-    if (!firestore || !slug || !categorySlug) return null;
+    if (!firestore || !slug) return null;
     return query(
       collection(firestore, "vendors"),
       where("slug", "==", slug),
-      where("categorySlug", "==", categorySlug),
       where("status", "==", "Approved"),
       limit(1)
     );
-  }, [firestore, slug, categorySlug]);
+  }, [firestore, slug]);
 
   const { data: vendors, isLoading: isVendorLoading } = useCollection<Vendor>(vendorQuery);
   const vendor = vendors?.[0];
@@ -76,7 +74,7 @@ export default function VendorDetailPage() {
     if (!firestore || !vendor) return null;
     return query(
         collection(firestore, 'vendors'),
-        where('categorySlug', '==', vendor.categorySlug),
+        where('category', '==', vendor.category),
         where('status', '==', 'Approved'),
         where('id', '!=', vendor.id),
         limit(6)
@@ -267,8 +265,13 @@ export default function VendorDetailPage() {
     );
   }
 
-  if (!vendor) {
+  if (!vendor && !isVendorLoading) {
     notFound();
+  }
+  
+  if (!vendor) {
+    // This is to satisfy TypeScript, but notFound() above should prevent this from being reached.
+    return null;
   }
 
   return (
@@ -296,7 +299,7 @@ export default function VendorDetailPage() {
         </header>
 
          <div className="mb-8 flex justify-between items-center">
-            <Link href={`/vendors/${vendor.categorySlug}`} className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+            <Link href={`/vendors/${vendor.category}`} className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to {vendor.service}
             </Link>
@@ -513,3 +516,5 @@ export default function VendorDetailPage() {
     </>
   );
 }
+
+    
