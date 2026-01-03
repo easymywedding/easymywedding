@@ -1,16 +1,14 @@
 
+'use server';
 import type { Vendor } from '@/lib/types';
 import { notFound } from 'next/navigation';
 import { collection, query, where, getDocs, limit } from 'firebase/firestore';
 import { firestore } from '@/firebase/server-init';
 import { VendorPageClient } from '@/components/vendors/vendor-page-client';
 
-async function getVendor(slug: string, category: string): Promise<Vendor | null> {
+async function getVendor(slug: string): Promise<Vendor | null> {
   if (!slug) return null;
 
-  // Since slug is unique, we don't strictly need the category for the query,
-  // but it can be an extra layer of validation if desired.
-  // For now, we rely on the slug's uniqueness.
   const vendorQuery = query(
     collection(firestore, "vendors"),
     where("slug", "==", slug),
@@ -21,13 +19,12 @@ async function getVendor(slug: string, category: string): Promise<Vendor | null>
   try {
     const querySnapshot = await getDocs(vendorQuery);
     if (querySnapshot.empty) {
-      console.log(`No vendor found for slug: ${slug}`);
+      console.log(`No approved vendor found for slug: ${slug}`);
       return null;
     }
     const vendorDoc = querySnapshot.docs[0];
     const vendorData = vendorDoc.data() as Omit<Vendor, 'id'>;
     
-    // Manually construct the final object with ID
     return { id: vendorDoc.id, ...vendorData };
   } catch (error) {
     console.error("Error fetching vendor:", error);
@@ -36,7 +33,7 @@ async function getVendor(slug: string, category: string): Promise<Vendor | null>
 }
 
 async function getSimilarVendors(vendor: Vendor): Promise<Vendor[]> {
-    if (!vendor) return [];
+    if (!vendor || !vendor.categorySlug) return [];
     
     const similarVendorsQuery = query(
         collection(firestore, 'vendors'),
@@ -60,7 +57,7 @@ async function getSimilarVendors(vendor: Vendor): Promise<Vendor[]> {
 
 
 export default async function VendorDetailPage({ params }: { params: { slug: string; category: string } }) {
-  const vendor = await getVendor(params.slug, params.category);
+  const vendor = await getVendor(params.slug);
   
   if (!vendor) {
     notFound();
