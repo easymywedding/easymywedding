@@ -155,14 +155,14 @@ export default function VendorDashboardPage() {
                 </Card>
                  <Card>
                     <CardHeader>
-                        <CardTitle>Booking Requests</CardTitle>
+                        <CardTitle>Booking Management</CardTitle>
                         <CardDescription>Confirm or decline new bookings.</CardDescription>
                     </CardHeader>
                     <CardContent>
                          <p className="text-muted-foreground">No new booking requests.</p>
                         <Button asChild className="mt-4">
                            <Link href="/vendors/dashboard/bookings">
-                               <CalendarCheck className="mr-2 h-4 w-4" /> View Requests
+                               <CalendarCheck className="mr-2 h-4 w-4" /> View Bookings
                            </Link>
                         </Button>
                     </CardContent>

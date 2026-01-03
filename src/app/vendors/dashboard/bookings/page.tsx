@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,7 @@ export default function VendorBookingsPage() {
             </div>
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline text-3xl">Booking Requests</CardTitle>
+                    <CardTitle className="font-headline text-3xl">Booking Management</CardTitle>
                     <CardDescription>
                         This is where you will manage booking requests from customers.
                     </CardDescription>
