@@ -85,7 +85,7 @@ export default function VendorDashboardPage() {
                     </CardHeader>
                     <CardContent>
                         <Button asChild variant="secondary" className="w-full" disabled={vendorData.status !== 'Approved'}>
-                           <Link href={`/vendors/${vendorData.categorySlug}/${vendorData.id}`} target="_blank">
+                           <Link href={`/vendors/${vendorData.categorySlug}/${vendorData.slug}`} target="_blank">
                                 <Eye className="mr-2 h-4 w-4" />
                                 View Live Profile
                             </Link>
