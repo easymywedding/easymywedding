@@ -1,11 +1,10 @@
 
-
 'use client';
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CalendarCheck, FileText } from "lucide-react";
+import { CalendarCheck, FileText, Calendar as CalendarIcon, X } from "lucide-react";
 import Link from "next/link";
 import {
   Table,
@@ -15,14 +14,97 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useState, useMemo, useEffect } from "react";
+import { useUser, useFirestore, useDoc, useMemoFirebase } from "@/firebase";
+import { doc, updateDoc } from 'firebase/firestore';
+import type { Vendor, VendorAvailability, AvailabilityStatus } from "@/lib/types";
+import { Calendar } from "@/components/ui/calendar";
+import { cn } from "@/lib/utils";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter
+} from '@/components/ui/dialog';
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 
-// Mock data, to be replaced with Firestore data
+// Mock data, to be replaced with Firestore data for inquiries
 const mockInquiries = [
     { id: 'inq1', customer: 'Riya Sharma', date: '2024-07-28', service: 'Photography', status: 'New' },
     { id: 'inq2', customer: 'Arun Kumar', date: '2024-07-27', service: 'Photography', status: 'Contacted' },
 ];
 
 export default function VendorBookingManagementPage() {
+    const { user } = useUser();
+    const firestore = useFirestore();
+    const { toast } = useToast();
+    
+    const vendorDocRef = useMemoFirebase(() => user ? doc(firestore, 'vendors', user.uid) : null, [user, firestore]);
+    const { data: vendorData, isLoading } = useDoc<Vendor>(vendorDocRef);
+
+    const [availability, setAvailability] = useState<VendorAvailability[]>([]);
+    const [selectedDate, setSelectedDate] = useState<Date | undefined>();
+    const [isStatusDialogOpen, setIsStatusDialogOpen] = useState(false);
+    const [statusForSelectedDate, setStatusForSelectedDate] = useState<AvailabilityStatus>('available');
+
+    useEffect(() => {
+        if (vendorData?.availability) {
+            setAvailability(vendorData.availability);
+        }
+    }, [vendorData]);
+
+    const availabilityModifiers = useMemo(() => {
+        return availability.reduce((acc, avail) => {
+            if (!acc[avail.status]) acc[avail.status] = [];
+            acc[avail.status].push(new Date(avail.date));
+            return acc;
+        }, {} as Record<string, Date[]>);
+    }, [availability]);
+    
+    const modifierStyles = {
+        booked: { color: 'white', backgroundColor: '#dc2626' },
+        limited: { color: 'black', backgroundColor: '#f59e0b' },
+    };
+
+    const handleDateSelect = (date: Date | undefined) => {
+        if (!date) return;
+        setSelectedDate(date);
+        const existingStatus = availability.find(a => new Date(a.date).toDateString() === date.toDateString());
+        setStatusForSelectedDate(existingStatus?.status || 'available');
+        setIsStatusDialogOpen(true);
+    };
+
+    const handleStatusUpdate = async () => {
+        if (!selectedDate || !vendorDocRef) return;
+        
+        const newAvail: VendorAvailability = {
+            date: selectedDate.toISOString(),
+            status: statusForSelectedDate
+        };
+
+        const updatedAvailability = availability.filter(a => new Date(a.date).toDateString() !== selectedDate.toDateString());
+
+        if (statusForSelectedDate !== 'available') {
+            updatedAvailability.push(newAvail);
+        }
+
+        try {
+            await updateDoc(vendorDocRef, { availability: updatedAvailability });
+            setAvailability(updatedAvailability);
+            toast({ title: "Availability Updated!", description: `Date ${selectedDate.toLocaleDateString()} marked as ${statusForSelectedDate}.`});
+        } catch (error) {
+            console.error("Error updating availability:", error);
+            toast({ variant: "destructive", title: "Error", description: "Could not update availability." });
+        } finally {
+            setIsStatusDialogOpen(false);
+        }
+    };
+
+
     return (
         <div className="container py-12 md:py-16">
             <div className="mb-8">
@@ -32,16 +114,17 @@ export default function VendorBookingManagementPage() {
             </div>
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline text-3xl">Booking & Inquiry Management</CardTitle>
+                    <CardTitle className="font-headline text-3xl">Booking Management</CardTitle>
                     <CardDescription>
-                        Manage your customer inquiries and confirmed bookings.
+                        Manage customer inquiries, confirmed bookings, and your availability calendar.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
                    <Tabs defaultValue="inquiries" className="w-full">
-                        <TabsList className="grid w-full grid-cols-2">
+                        <TabsList className="grid w-full grid-cols-3">
                             <TabsTrigger value="inquiries">Inquiries</TabsTrigger>
                             <TabsTrigger value="bookings">Bookings</TabsTrigger>
+                            <TabsTrigger value="calendar">Your Calendar</TabsTrigger>
                         </TabsList>
                         <TabsContent value="inquiries">
                             <Card>
@@ -100,9 +183,63 @@ export default function VendorBookingManagementPage() {
                                 </CardContent>
                             </Card>
                         </TabsContent>
+                        <TabsContent value="calendar">
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>Your Availability Calendar</CardTitle>
+                                    <CardDescription>Click on a date to manually set its status. This will be visible to customers.</CardDescription>
+                                </CardHeader>
+                                <CardContent className="flex flex-col md:flex-row gap-8 items-start justify-center">
+                                    <Calendar
+                                        mode="single"
+                                        selected={selectedDate}
+                                        onSelect={handleDateSelect}
+                                        modifiers={availabilityModifiers}
+                                        modifiersStyles={modifierStyles}
+                                        className="rounded-md border"
+                                    />
+                                    <div className="p-4 border rounded-lg space-y-2 text-sm w-full md:w-auto">
+                                        <h4 className="font-semibold border-b pb-2 mb-2">Legend</h4>
+                                        <div className="flex items-center gap-2"><span className="w-4 h-4 rounded-full bg-background border"></span><span>Available</span></div>
+                                        <div className="flex items-center gap-2"><span className="w-4 h-4 rounded-full" style={{ backgroundColor: modifierStyles.limited.backgroundColor }}></span><span>Limited</span></div>
+                                        <div className="flex items-center gap-2"><span className="w-4 h-4 rounded-full" style={{ backgroundColor: modifierStyles.booked.backgroundColor }}></span><span>Booked</span></div>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </TabsContent>
                     </Tabs>
                 </CardContent>
             </Card>
+
+            <Dialog open={isStatusDialogOpen} onOpenChange={setIsStatusDialogOpen}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Update Status for {selectedDate?.toLocaleDateString()}</DialogTitle>
+                        <DialogDescription>
+                            Set your availability for this date. Customers will see this on your profile.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <RadioGroup value={statusForSelectedDate} onValueChange={(value: AvailabilityStatus) => setStatusForSelectedDate(value)} className="py-4 space-y-2">
+                        <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="available" id="available" />
+                            <Label htmlFor="available">Available</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="limited" id="limited" />
+                            <Label htmlFor="limited">Limited</Label>
+                        </div>
+                         <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="booked" id="booked" />
+                            <Label htmlFor="booked">Booked</Label>
+                        </div>
+                    </RadioGroup>
+                    <DialogFooter>
+                        <Button variant="outline" onClick={() => setIsStatusDialogOpen(false)}>Cancel</Button>
+                        <Button onClick={handleStatusUpdate}>Save Status</Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
         </div>
     )
 }
