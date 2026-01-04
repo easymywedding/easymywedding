@@ -80,18 +80,27 @@ export default function VendorBookingManagementPage() {
 
     const handleStatusUpdate = async () => {
         if (!selectedDate || !vendorDocRef) return;
-        
-        const newAvail: VendorAvailability = {
-            date: selectedDate.toISOString(),
-            status: statusForSelectedDate
-        };
-
-        const updatedAvailability = availability.filter(a => new Date(a.date).toDateString() !== selectedDate.toDateString());
-
-        if (statusForSelectedDate !== 'available') {
-            updatedAvailability.push(newAvail);
+    
+        const selectedDateString = selectedDate.toISOString();
+        let updatedAvailability = [...availability];
+        const existingIndex = updatedAvailability.findIndex(a => a.date.split('T')[0] === selectedDateString.split('T')[0]);
+    
+        if (statusForSelectedDate === 'available') {
+            // If setting to available, remove the entry if it exists
+            if (existingIndex !== -1) {
+                updatedAvailability.splice(existingIndex, 1);
+            }
+        } else {
+            // If setting to limited or booked
+            if (existingIndex !== -1) {
+                // Update existing entry
+                updatedAvailability[existingIndex] = { date: selectedDateString, status: statusForSelectedDate };
+            } else {
+                // Add new entry
+                updatedAvailability.push({ date: selectedDateString, status: statusForSelectedDate });
+            }
         }
-
+    
         try {
             await updateDoc(vendorDocRef, { availability: updatedAvailability });
             setAvailability(updatedAvailability);
