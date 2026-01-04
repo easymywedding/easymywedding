@@ -273,7 +273,7 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
         </header>
 
          <div className="mb-8 flex justify-between items-center">
-            <Link href={`/vendors/${vendor.category}`} className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+            <Link href={`/vendors/${vendor.categorySlug}`} className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to {vendor.service}
             </Link>
