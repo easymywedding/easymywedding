@@ -141,28 +141,14 @@ export default function VendorDashboardPage() {
                 </Card>
                  <Card>
                     <CardHeader>
-                        <CardTitle>Customer Inquiries</CardTitle>
-                        <CardDescription>View messages from potential clients.</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                         <p className="text-muted-foreground">No new inquiries.</p>
-                        <Button asChild className="mt-4">
-                            <Link href="/vendors/dashboard/leads">
-                                <FileText className="mr-2 h-4 w-4" /> View Inquiries
-                            </Link>
-                        </Button>
-                    </CardContent>
-                </Card>
-                 <Card>
-                    <CardHeader>
                         <CardTitle>Booking Management</CardTitle>
-                        <CardDescription>Confirm or decline new bookings.</CardDescription>
+                        <CardDescription>View inquiries and manage bookings.</CardDescription>
                     </CardHeader>
                     <CardContent>
-                         <p className="text-muted-foreground">No new booking requests.</p>
+                         <p className="text-muted-foreground">No new inquiries or bookings.</p>
                         <Button asChild className="mt-4">
                            <Link href="/vendors/dashboard/bookings">
-                               <CalendarCheck className="mr-2 h-4 w-4" /> View Bookings
+                               <CalendarCheck className="mr-2 h-4 w-4" /> View Bookings & Inquiries
                            </Link>
                         </Button>
                     </CardContent>
