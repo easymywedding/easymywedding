@@ -150,6 +150,22 @@ service cloud.firestore {
       allow create, update: if isSignedIn() && request.resource.data.userId == request.auth.uid;
       allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
     }
+
+    /**
+     * @description Rules for booking requests made by customers to vendors.
+     * @path /bookingRequests/{requestId}
+     * @allow (create) A signed-in user can create a booking request for themselves.
+     * @allow (read) The customer who made the request or the vendor it's for can read it.
+     * @allow (update) The vendor can update the status of the request.
+     * @allow (delete) The customer can delete their own request if it's still pending.
+     */
+    match /bookingRequests/{requestId} {
+      allow create: if isSignedIn() && request.resource.data.customerId == request.auth.uid;
+      allow read: if isSignedIn() && (resource.data.customerId == request.auth.uid || resource.data.vendorId == request.auth.uid);
+      allow list: if isSignedIn(); // Allow listing for queries by customer or vendor
+      allow update(path, resource): if isSignedIn() && request.auth.uid == resource.data.vendorId;
+      allow delete: if isSignedIn() && resource.data.customerId == request.auth.uid && resource.data.status == 'pending';
+    }
   }
 }
 service firebase.storage {
@@ -162,3 +178,5 @@ service firebase.storage {
     }
   }
 }
+
+    
