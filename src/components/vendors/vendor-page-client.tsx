@@ -1,6 +1,6 @@
 
 'use client';
-import type { Vendor, UserProfile, FavoriteVendor, FavoriteStatus, Review } from '@/lib/types';
+import type { Vendor, UserProfile, FavoriteVendor, FavoriteStatus, Review, BookingRequest, VendorPlan } from '@/lib/types';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -45,12 +45,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Calendar } from '@/components/ui/calendar';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc, setDoc, updateDoc, arrayUnion, arrayRemove } from 'firebase/firestore';
+import { doc, setDoc, updateDoc, arrayUnion, arrayRemove, collection, addDoc, serverTimestamp, query, where, getDocs } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { ReviewForm } from '@/components/review-form';
 import {
@@ -61,6 +61,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { cn } from '@/lib/utils';
 import ImageWithFallback from '../image-with-fallback';
 import { getImageById } from '@/lib/placeholder-images';
@@ -91,7 +98,11 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
   const [reviewToDelete, setReviewToDelete] = useState<Review | null>(null);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-  const [date, setDate] = useState<Date | undefined>();
+  
+  const [isBookingDialogOpen, setIsBookingDialogOpen] = useState(false);
+  const [bookingDate, setBookingDate] = useState<Date | undefined>();
+  const [selectedPlan, setSelectedPlan] = useState<string | undefined>();
+  
   const [visiblePhotos, setVisiblePhotos] = useState(INITIAL_VISIBLE_PHOTOS);
 
   const isAdmin = userData?.role === 'Admin';
@@ -125,7 +136,7 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
         const toastMessages = {
           'Favorited': 'Added to favorites!',
           'Contacted': 'Status updated to Contacted!',
-          'Booking Requested': 'Booking request sent to vendor!',
+          'Booking Requested': 'Status updated to Booking Requested!',
           'Booked': 'Vendor marked as Booked!'
         };
         if (existingFavorite) {
@@ -140,6 +151,43 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
     } catch (error) {
       console.error("Error updating favorites:", error);
       toast({ variant: 'destructive', title: 'Could not update status.' });
+    }
+  };
+  
+  const handleBookingRequest = async () => {
+    if (!user) {
+      setShowLoginDialog(true);
+      return;
+    }
+    if (!bookingDate || !selectedPlan || !vendor || !firestore) {
+      toast({ variant: 'destructive', title: 'Missing Information', description: 'Please select a date and a package.' });
+      return;
+    }
+
+    try {
+      const bookingRequestsRef = collection(firestore, 'bookingRequests');
+      await addDoc(bookingRequestsRef, {
+        customerId: user.uid,
+        customerName: userData?.brideName ? `${userData.brideName} & ${userData.groomName}` : user.displayName || user.email,
+        vendorId: vendor.id,
+        vendorName: vendor.businessName,
+        vendorCategory: vendor.category,
+        eventDate: bookingDate.toISOString(),
+        selectedPlan: selectedPlan,
+        status: 'pending',
+        createdAt: serverTimestamp(),
+        customerNotified: false,
+        vendorNotified: false,
+      });
+
+      toast({ title: 'Booking Request Sent!', description: `Your request has been sent to ${vendor.businessName}.` });
+      setIsBookingDialogOpen(false);
+      setBookingDate(undefined);
+      setSelectedPlan(undefined);
+      
+    } catch(error) {
+        console.error("Error creating booking request:", error);
+        toast({ variant: 'destructive', title: 'Booking Failed', description: 'There was an error sending your request.' });
     }
   };
   
@@ -238,7 +286,6 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
 
   const getStatusButton = () => {
     if (favoriteStatus === 'Booked') return <Button variant="secondary" className="bg-green-600 hover:bg-green-700 text-white"><Check className="mr-2 h-4 w-4" /> Booked</Button>;
-    if (favoriteStatus === 'Booking Requested') return <Button variant="secondary" className="bg-yellow-500 hover:bg-yellow-600 text-white"><Hourglass className="mr-2 h-4 w-4" /> Requested</Button>;
     if (favoriteStatus === 'Contacted') return <Button variant="secondary"><MessageCircle className="mr-2 h-4 w-4" /> Contacted</Button>;
     if (favoriteStatus === 'Favorited') return <Button variant="secondary" className="bg-pink-100 text-pink-700 hover:bg-pink-200"><Heart className="mr-2 h-4 w-4 fill-current" /> Favorited</Button>;
     return <Button variant="outline"><Heart className="mr-2 h-4 w-4" /> Add to Favorites</Button>;
@@ -277,17 +324,20 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to {vendor.service}
             </Link>
-            <DropdownMenu>
-            <DropdownMenuTrigger asChild>{getStatusButton()}</DropdownMenuTrigger>
-            <DropdownMenuContent>
-                <DropdownMenuLabel>Manage Status</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={() => handleStatusChange('Favorited')} disabled={favoriteStatus === 'Favorited'}><Heart className="mr-2 h-4 w-4" /> Mark as Favorited</DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => handleStatusChange('Contacted')} disabled={favoriteStatus === 'Contacted'}><MessageCircle className="mr-2 h-4 w-4" /> Mark as Contacted</DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => handleStatusChange('Booking Requested')} disabled={favoriteStatus === 'Booking Requested' || favoriteStatus === 'Booked'}><Check className="mr-2 h-4 w-4" /> Request Booking</DropdownMenuItem>
-                {favoriteStatus && <><DropdownMenuSeparator /><DropdownMenuItem className="text-red-500" onSelect={() => handleStatusChange(null)}>Remove from List</DropdownMenuItem></>}
-            </DropdownMenuContent>
-            </DropdownMenu>
+            <div className="flex items-center gap-2">
+                 <DropdownMenu>
+                    <DropdownMenuTrigger asChild>{getStatusButton()}</DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                        <DropdownMenuLabel>My Shortlist</DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onSelect={() => handleStatusChange('Favorited')} disabled={favoriteStatus === 'Favorited'}><Heart className="mr-2 h-4 w-4" /> Mark as Favorited</DropdownMenuItem>
+                        <DropdownMenuItem onSelect={() => handleStatusChange('Contacted')} disabled={favoriteStatus === 'Contacted'}><MessageCircle className="mr-2 h-4 w-4" /> Mark as Contacted</DropdownMenuItem>
+                        <DropdownMenuItem onSelect={() => handleStatusChange('Booked')} disabled={favoriteStatus === 'Booked'}><Check className="mr-2 h-4 w-4" /> Mark as Booked</DropdownMenuItem>
+                        {favoriteStatus && <><DropdownMenuSeparator /><DropdownMenuItem className="text-red-500" onSelect={() => handleStatusChange(null)}>Remove from List</DropdownMenuItem></>}
+                    </DropdownMenuContent>
+                </DropdownMenu>
+                 <Button onClick={() => user ? setIsBookingDialogOpen(true) : setShowLoginDialog(true)}>Request to Book</Button>
+            </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
@@ -383,33 +433,9 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
             <aside className="lg:col-span-1 space-y-8">
                 <div className="sticky top-24 space-y-8">
                     <Card className="shadow-lg">
-                        <CardHeader><CardTitle className="font-headline text-2xl">Interested? Get in touch!</CardTitle></CardHeader>
+                        <CardHeader><CardTitle className="font-headline text-2xl">Contact Information</CardTitle></CardHeader>
                         <CardContent className="space-y-4">
-                            <Popover>
-                                <PopoverTrigger asChild><Button variant="outline" className="w-full"><CalendarIcon className="mr-2 h-4 w-4" />Check Availability</Button></PopoverTrigger>
-                                <PopoverContent className="w-auto p-0">
-                                    <Calendar
-                                        mode="single" selected={date} onSelect={setDate} initialFocus
-                                        modifiers={availabilityModifiers} modifiersStyles={modifierStyles}
-                                        classNames={{
-                                        day: cn('h-9 w-9 p-0 font-normal aria-selected:opacity-100', '[&:not([aria-selected])]:bg-green-100/50 [&:not([aria-selected])]:text-green-900', 'hover:bg-accent'),
-                                        day_disabled: 'text-muted-foreground opacity-50 bg-background',
-                                        }}
-                                        disabled={(date) => {
-                                        const dateString = date.toDateString();
-                                        const isBooked = (availabilityModifiers.booked || []).some(a => a.toDateString() === dateString);
-                                        const isLimitedAndNoMultiBook = (availabilityModifiers.limited || []).some(a => a.toDateString() === dateString) && !vendor.allowsMultipleBookings;
-                                        return isBooked || isLimitedAndNoMultiBook;
-                                        }}
-                                    />
-                                    <div className="p-4 border-t space-y-2 text-sm">
-                                        <h4 className="font-semibold">Legend</h4>
-                                        <div className="flex items-center gap-2"><span className="w-4 h-4 rounded-full bg-green-200/50 border border-green-400"></span><span>Available</span></div>
-                                        <div className="flex items-center gap-2"><span className="w-4 h-4 rounded-full" style={{ backgroundColor: modifierStyles.limited.backgroundColor }}></span><span>Limited Availability</span></div>
-                                        <div className="flex items-center gap-2"><span className="w-4 h-4 rounded-full" style={{ backgroundColor: modifierStyles.booked.backgroundColor }}></span><span>Fully Booked</span></div>
-                                    </div>
-                                </PopoverContent>
-                            </Popover>
+                            
                             <Button asChild className="w-full" variant="secondary"><a href={`mailto:${vendor.emailId}`}><Mail className="mr-2 h-4 w-4" /> Send an Inquiry</a></Button>
                             {vendor.whatsapp && <Button asChild variant="secondary" className="w-full bg-green-500 hover:bg-green-600 text-white"><a href={`https://wa.me/${vendor.whatsapp}`} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" /> Chat on WhatsApp</a></Button>}
                             {vendor.instagram && <Button asChild variant="secondary" className="w-full bg-gradient-to-r from-pink-500 to-yellow-500 text-white hover:opacity-90"><a href={`https://instagram.com/${vendor.instagram}`} target="_blank" rel="noopener noreferrer"><Instagram className="mr-2 h-4 w-4" /> Follow on Instagram</a></Button>}
@@ -466,10 +492,68 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
                 <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-12 w-12 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white" onClick={(e) => { e.stopPropagation(); closeLightbox(); }}><X className="h-8 w-8" /></Button>
             </DialogContent>
         </Dialog>
+        
+        <Dialog open={isBookingDialogOpen} onOpenChange={setIsBookingDialogOpen}>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Request to Book {vendor.businessName}</DialogTitle>
+                    <DialogDescription>
+                        Select your event date and desired package. The vendor will confirm their availability.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="py-4 space-y-4">
+                    <div className="space-y-2">
+                        <p className="font-medium text-sm">Select Event Date</p>
+                        <Popover>
+                            <PopoverTrigger asChild>
+                                <Button
+                                variant={'outline'}
+                                className={cn(
+                                    'w-full justify-start text-left font-normal',
+                                    !bookingDate && 'text-muted-foreground'
+                                )}
+                                >
+                                <CalendarIcon className="mr-2 h-4 w-4" />
+                                {bookingDate ? bookingDate.toLocaleDateString() : <span>Pick a date</span>}
+                                </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0">
+                                <Calendar
+                                mode="single"
+                                selected={bookingDate}
+                                onSelect={setBookingDate}
+                                initialFocus
+                                modifiers={availabilityModifiers}
+                                modifiersStyles={modifierStyles}
+                                disabled={(date) => date < new Date() || (availabilityModifiers.booked || []).some(d => d.toDateString() === date.toDateString())}
+                                />
+                            </PopoverContent>
+                        </Popover>
+                    </div>
+                     <div className="space-y-2">
+                         <p className="font-medium text-sm">Select a Package</p>
+                        <Select onValueChange={setSelectedPlan} value={selectedPlan}>
+                            <SelectTrigger>
+                                <SelectValue placeholder="Choose a pricing plan" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {vendor.plans?.map((plan: VendorPlan) => (
+                                    <SelectItem key={plan.name} value={plan.name}>{plan.name} - ₹{plan.price}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </div>
+                <DialogFooter>
+                    <Button variant="outline" onClick={() => setIsBookingDialogOpen(false)}>Cancel</Button>
+                    <Button onClick={handleBookingRequest}>Send Request</Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
 
         <AlertDialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
             <AlertDialogContent>
-              <AlertDialogHeader><AlertDialogTitle>Login Required</AlertDialogTitle><AlertDialogDescription>Please log in to add this vendor to your favorites list.</AlertDialogDescription></AlertDialogHeader>
+              <AlertDialogHeader><AlertDialogTitle>Login Required</AlertDialogTitle><AlertDialogDescription>Please log in to perform this action.</AlertDialogDescription></AlertDialogHeader>
               <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => router.push('/login')}>Login</AlertDialogAction></AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
