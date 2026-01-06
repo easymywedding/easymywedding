@@ -540,6 +540,7 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
                                 {vendor.plans?.map((plan: VendorPlan) => (
                                     <SelectItem key={plan.name} value={plan.name}>{plan.name} - ₹{plan.price}</SelectItem>
                                 ))}
+                                <SelectItem value="custom">Customize package with vendor</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
