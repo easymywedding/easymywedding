@@ -161,10 +161,10 @@ service cloud.firestore {
      */
     match /bookingRequests/{requestId} {
       allow create: if isSignedIn() && request.resource.data.customerId == request.auth.uid;
-      allow read: if isSignedIn() && (resource.data.customerId == request.auth.uid || resource.data.vendorId == request.auth.uid);
+      allow read: if isSignedIn() && (resource.data.customerId == request.auth.uid || resource.data.vendorId == request.auth.uid || isAdmin());
       allow list: if isSignedIn(); // Allow listing for queries by customer or vendor
-      allow update(path, resource): if isSignedIn() && request.auth.uid == resource.data.vendorId;
-      allow delete: if isSignedIn() && resource.data.customerId == request.auth.uid && resource.data.status == 'pending';
+      allow update: if isSignedIn() && (request.auth.uid == resource.data.vendorId || isAdmin());
+      allow delete: if isSignedIn() && (resource.data.customerId == request.auth.uid && resource.data.status == 'pending' || isAdmin());
     }
   }
 }
@@ -178,5 +178,3 @@ service firebase.storage {
     }
   }
 }
-
-    
