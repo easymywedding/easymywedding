@@ -39,7 +39,7 @@ import {
 } from '@/components/ui/navigation-menu';
 import { vendorMenu, planningTools, brideMenu, groomMenu, preweddingMenu } from '@/lib/data';
 import React, { useState, useEffect } from 'react';
-import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { useUser, useFirestore, useDoc, useMemoFirebase, useCollection } from '@/firebase';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -54,8 +54,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { getAuth, signOut } from 'firebase/auth';
-import { doc } from 'firebase/firestore';
-import type { UserProfile } from '@/lib/types';
+import { doc, collection, query, where, updateDoc } from 'firebase/firestore';
+import type { UserProfile, BookingRequest } from '@/lib/types';
 import { HeartHandshake } from '../icons/heart-handshake-icon';
 import { FacebookIcon, InstagramIcon, XIcon } from '../icons/social-icons';
 import {
@@ -95,13 +95,6 @@ const ListItem = React.forwardRef<
   );
 });
 ListItem.displayName = 'ListItem';
-
-const mockNotifications = [
-    { type: 'lead', text: 'New lead from Anjali for photography services.', time: '5m ago', icon: FileText },
-    { type: 'message', text: 'Rohan sent you a message about catering.', time: '2h ago', icon: MessageSquare },
-    { type: 'booking', text: 'Booking request for Dec 15th received.', time: '1d ago', icon: CheckCircle },
-    { type: 'review', text: 'Priya Nair left you a 5-star review!', time: '3d ago', icon: Heart }
-];
 
 const UserMenu = () => {
     const { user, isUserLoading } = useUser();
@@ -411,7 +404,58 @@ export function Header({ setIsLoading }: { setIsLoading: (isLoading: boolean) =>
   const [show, setShow] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const pathname = usePathname();
-  const router = useRouter();
+  const { user } = useUser();
+  const firestore = useFirestore();
+
+  const userDocRef = useMemoFirebase(
+    () => (user ? doc(firestore, 'users', user.uid) : null),
+    [user, firestore]
+  );
+  const { data: userData } = useDoc<UserProfile>(userDocRef);
+
+  const notificationsQuery = useMemoFirebase(() => {
+    if (!firestore || !user) return null;
+    const role = userData?.role;
+
+    if (role === 'Vendor') {
+      return query(
+        collection(firestore, 'bookingRequests'),
+        where('vendorId', '==', user.uid),
+        where('vendorNotified', '==', false)
+      );
+    }
+    if (role === 'Customer') {
+      return query(
+        collection(firestore, 'bookingRequests'),
+        where('customerId', '==', user.uid),
+        where('customerNotified', '==', false),
+        where('status', 'in', ['confirmed', 'rejected'])
+      );
+    }
+    return null;
+  }, [firestore, user, userData]);
+
+  const { data: notifications } = useCollection<BookingRequest>(notificationsQuery);
+
+  const handleOpenNotifications = async () => {
+    if (!notifications || notifications.length === 0 || !firestore) return;
+
+    for (const notif of notifications) {
+      const notifRef = doc(firestore, 'bookingRequests', notif.id);
+      const fieldToUpdate = userData?.role === 'Vendor' ? { vendorNotified: true } : { customerNotified: true };
+      await updateDoc(notifRef, fieldToUpdate);
+    }
+  };
+
+  const getNotificationText = (notif: BookingRequest): string => {
+    if (userData?.role === 'Vendor') {
+      return `New booking request from ${notif.customerName} for ${new Date(notif.eventDate).toLocaleDateString()}.`;
+    }
+    if (userData?.role === 'Customer') {
+      return `Your booking for ${notif.vendorName} has been ${notif.status}.`;
+    }
+    return 'New notification.';
+  };
 
 
   useEffect(() => {
@@ -471,14 +515,16 @@ export function Header({ setIsLoading }: { setIsLoading: (isLoading: boolean) =>
                     <AutocompleteSearch />
                 </div>
                 <div className="flex items-center gap-2">
-                     <DropdownMenu>
+                     <DropdownMenu onOpenChange={(open) => { if (open) handleOpenNotifications(); }}>
                         <DropdownMenuTrigger asChild>
                             <Button variant="ghost" className="relative flex flex-col items-center justify-center p-2 rounded-md hover:bg-accent h-auto">
                                 <Bell className="h-5 w-5"/>
+                                {notifications && notifications.length > 0 && (
                                 <span className="absolute top-1 right-2 flex h-2 w-2">
                                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                                   <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                                 </span>
+                                )}
                                 <span className="text-xs font-medium">Notifications</span>
                             </Button>
                         </DropdownMenuTrigger>
@@ -486,15 +532,14 @@ export function Header({ setIsLoading }: { setIsLoading: (isLoading: boolean) =>
                             <DropdownMenuLabel>Notifications</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <div className="max-h-96 overflow-y-auto">
-                                {mockNotifications.length > 0 ? mockNotifications.map((notif, index) => (
-                                    <DropdownMenuItem key={index} asChild>
-                                        <Link href="#" className="flex items-start gap-3 py-2 px-3">
+                                {notifications && notifications.length > 0 ? notifications.map((notif) => (
+                                    <DropdownMenuItem key={notif.id} asChild>
+                                        <Link href={userData?.role === 'Vendor' ? '/vendors/dashboard/bookings' : '/my-team'} className="flex items-start gap-3 py-2 px-3">
                                             <div className="mt-1">
-                                                <notif.icon className="w-4 h-4 text-primary" />
+                                                <FileText className="w-4 h-4 text-primary" />
                                             </div>
                                             <div className="flex-grow">
-                                                <p className="text-sm leading-snug">{notif.text}</p>
-                                                <p className="text-xs text-muted-foreground">{notif.time}</p>
+                                                <p className="text-sm leading-snug">{getNotificationText(notif)}</p>
                                             </div>
                                         </Link>
                                     </DropdownMenuItem>
