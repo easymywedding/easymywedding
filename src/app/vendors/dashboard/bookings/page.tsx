@@ -22,6 +22,7 @@ import {
   Calendar as CalendarIcon,
   X,
   Check,
+  MessageCircle,
 } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -327,11 +328,12 @@ export default function VendorBookingManagementPage() {
                           <TableHead>Event Date</TableHead>
                           <TableHead>Event Plan</TableHead>
                           <TableHead>Selling Price</TableHead>
+                          <TableHead>Connect</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
                         {areBookingsLoading ? (
-                            <TableRow><TableCell colSpan={5} className="h-24 text-center">Loading confirmed bookings...</TableCell></TableRow>
+                            <TableRow><TableCell colSpan={6} className="h-24 text-center">Loading confirmed bookings...</TableCell></TableRow>
                         ) : confirmedRequests.length > 0 ? (
                           confirmedRequests.map((request) => (
                             <TableRow key={request.id}>
@@ -346,11 +348,19 @@ export default function VendorBookingManagementPage() {
                               </TableCell>
                               <TableCell>{request.selectedPlan}</TableCell>
                               <TableCell>{request.amount ? formatCurrency(request.amount) : 'N/A'}</TableCell>
+                              <TableCell>
+                                <Button asChild variant="outline" size="sm">
+                                  <a href={`https://wa.me/${request.customerPhone}`} target="_blank" rel="noopener noreferrer">
+                                    <MessageCircle className="mr-2 h-4 w-4" />
+                                    Connect
+                                  </a>
+                                </Button>
+                              </TableCell>
                             </TableRow>
                           ))
                         ) : (
                           <TableRow>
-                            <TableCell colSpan={5} className="h-24 text-center">
+                            <TableCell colSpan={6} className="h-24 text-center">
                               No confirmed bookings yet.
                             </TableCell>
                           </TableRow>
@@ -458,4 +468,5 @@ export default function VendorBookingManagementPage() {
     </div>
   );
 }
+
 
