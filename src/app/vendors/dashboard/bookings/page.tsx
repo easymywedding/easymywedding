@@ -35,8 +35,8 @@ import {
 } from '@/components/ui/table';
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
-import { doc, updateDoc, collection, query, where } from 'firebase/firestore';
-import type { Vendor, VendorAvailability, AvailabilityStatus, BookingRequest } from '@/lib/types';
+import { doc, updateDoc, collection, query, where, getDoc } from 'firebase/firestore';
+import type { Vendor, VendorAvailability, AvailabilityStatus, BookingRequest, UserProfile, FavoriteVendor } from '@/lib/types';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import {
@@ -215,37 +215,51 @@ export default function VendorBookingManagementPage() {
   const handleRequestStatusChange = async (requestId: string, newStatus: 'confirmed' | 'rejected') => {
       if (!firestore || !vendorDocRef || !bookingRequests) return;
       
+      const request = bookingRequests.find(req => req.id === requestId);
+      if (!request) return;
+
       const requestDocRef = doc(firestore, 'bookingRequests', requestId);
       
       try {
           // Update the booking request status
-          await updateDoc(requestDocRef, { status: newStatus });
+          await updateDoc(requestDocRef, { status: newStatus, vendorNotified: false });
 
-          // If confirmed, update the vendor's availability calendar
+          // If confirmed, update vendor's calendar and customer's favorite status
           if (newStatus === 'confirmed') {
-              const request = bookingRequests.find(req => req.id === requestId);
-              if (request) {
-                  const eventDate = new Date(request.eventDate);
-                  const eventDateString = eventDate.toISOString();
-                  
-                  let updatedAvailability = [...(vendorData?.availability || [])];
-                  const existingIndex = updatedAvailability.findIndex(
-                      (a) => new Date(a.date).toDateString() === eventDate.toDateString()
-                  );
+              const eventDate = new Date(request.eventDate);
+              const eventDateString = eventDate.toISOString();
+              
+              let updatedAvailability = [...(vendorData?.availability || [])];
+              const existingIndex = updatedAvailability.findIndex(
+                  (a) => new Date(a.date).toDateString() === eventDate.toDateString()
+              );
 
-                  if (existingIndex !== -1) {
-                      // Update existing date to limited, unless it's already booked
-                      if (updatedAvailability[existingIndex].status !== 'booked') {
-                         updatedAvailability[existingIndex].status = 'limited';
-                      }
-                  } else {
-                      // Add new date with limited status
-                      updatedAvailability.push({
-                          date: eventDateString,
-                          status: 'limited',
-                      });
+              if (existingIndex !== -1) {
+                  if (updatedAvailability[existingIndex].status !== 'booked') {
+                     updatedAvailability[existingIndex].status = 'limited';
                   }
-                  await updateDoc(vendorDocRef, { availability: updatedAvailability });
+              } else {
+                  updatedAvailability.push({
+                      date: eventDateString,
+                      status: 'limited',
+                  });
+              }
+              await updateDoc(vendorDocRef, { availability: updatedAvailability });
+
+              // Update the customer's favorite list
+              const customerDocRef = doc(firestore, 'users', request.customerId);
+              const customerDocSnap = await getDoc(customerDocRef);
+              if (customerDocSnap.exists()) {
+                  const customerData = customerDocSnap.data() as UserProfile;
+                  const currentFavorites = customerData.favoriteVendors || [];
+                  const updatedFavorites = currentFavorites.map(fav =>
+                      fav.vendorId === request.vendorId ? { ...fav, status: 'Booked' } : fav
+                  );
+                  // Ensure the vendor is in the list before updating
+                  if (!updatedFavorites.some(fav => fav.vendorId === request.vendorId)) {
+                      updatedFavorites.push({ vendorId: request.vendorId, status: 'Booked' });
+                  }
+                  await updateDoc(customerDocRef, { favoriteVendors: updatedFavorites });
               }
           }
 
@@ -525,6 +539,7 @@ export default function VendorBookingManagementPage() {
     </div>
   );
 }
+
 
 
 
