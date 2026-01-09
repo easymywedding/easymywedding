@@ -1,5 +1,4 @@
 
-
 'use client';
 import type { Vendor, UserProfile, FavoriteVendor, FavoriteStatus, Review, BookingRequest, VendorPlan } from '@/lib/types';
 import Link from 'next/link';
@@ -155,7 +154,7 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
     }
   };
   
-  const handleBookingRequest = async () => {
+const handleBookingRequest = async () => {
     if (!user || !userDocRef) {
       setShowLoginDialog(true);
       return;
@@ -190,8 +189,7 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
       const planDetails = vendor.plans?.find(p => p.name === selectedPlan);
       const planAmount = planDetails ? parseFloat(planDetails.price.replace(/[^0-9.-]+/g,"")) : 0;
 
-
-      // Add to bookingRequests collection
+      // 1. Create the booking request document
       const newBookingRef = doc(collection(firestore, 'bookingRequests'));
       await setDoc(newBookingRef, {
         id: newBookingRef.id,
@@ -210,30 +208,40 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
         vendorNotified: false,
       });
 
-      // Update favorite status to "Booking Requested"
-      const currentFavorites = userData?.favoriteVendors || [];
-      const existingFavorite = currentFavorites.find(v => v.vendorId === vendor.id);
-      
-      const newStatus: FavoriteStatus = 'Booking Requested';
-      let updatedFavorites;
-
-      if (existingFavorite) {
-         updatedFavorites = currentFavorites.map(fav => fav.vendorId === vendor.id ? { ...fav, status: newStatus } : fav);
-      } else {
-        const favoriteObject: FavoriteVendor = { vendorId: vendor.id, status: newStatus };
-        updatedFavorites = [...currentFavorites, favoriteObject];
-      }
-
-      await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
-
       toast({ title: 'Booking Request Sent!', description: `Your request has been sent to ${vendor.businessName}.` });
       setIsBookingDialogOpen(false);
-      setBookingDate(undefined);
-      setSelectedPlan(undefined);
       
+      // 2. Update the user's favorites list. This is now a separate step.
+      try {
+        const newStatus: FavoriteStatus = 'Booking Requested';
+        const currentFavorites = userData?.favoriteVendors || [];
+        const existingFavoriteIndex = currentFavorites.findIndex(v => v.vendorId === vendor.id);
+
+        let updatedFavorites;
+
+        if (existingFavoriteIndex > -1) {
+          // Update existing favorite
+          updatedFavorites = currentFavorites.map((fav, index) => 
+            index === existingFavoriteIndex ? { ...fav, status: newStatus } : fav
+          );
+        } else {
+          // Add new favorite
+          const favoriteObject: FavoriteVendor = { vendorId: vendor.id, status: newStatus };
+          updatedFavorites = [...currentFavorites, favoriteObject];
+        }
+
+        await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
+      } catch (favError) {
+        console.error("Could not update favorites list, but booking request was sent.", favError);
+        // Optional: toast a warning that the "My Team" page might not be up to date immediately.
+      }
+
     } catch(error) {
         console.error("Error creating booking request:", error);
         toast({ variant: 'destructive', title: 'Booking Failed', description: 'There was an error sending your request.' });
+    } finally {
+        setBookingDate(undefined);
+        setSelectedPlan(undefined);
     }
   };
   
