@@ -255,10 +255,6 @@ export default function VendorBookingManagementPage() {
                   const updatedFavorites = currentFavorites.map(fav =>
                       fav.vendorId === request.vendorId ? { ...fav, status: 'Booked' } : fav
                   );
-                  // Ensure the vendor is in the list before updating
-                  if (!updatedFavorites.some(fav => fav.vendorId === request.vendorId)) {
-                      updatedFavorites.push({ vendorId: request.vendorId, status: 'Booked' });
-                  }
                   await setDoc(customerDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
               }
           }
@@ -539,3 +535,4 @@ export default function VendorBookingManagementPage() {
     </div>
   );
 }
+
