@@ -262,7 +262,8 @@ export default function VendorBookingManagementPage() {
                           pendingRequests.map((request) => (
                             <TableRow key={request.id}>
                               <TableCell className="font-medium">
-                                {request.customerName}
+                                <div>{request.customerName}</div>
+                                <div className="text-xs text-muted-foreground">{request.customerPhone}</div>
                               </TableCell>
                               <TableCell>
                                 {new Date(request.eventDate).toLocaleDateString()}
@@ -319,7 +320,8 @@ export default function VendorBookingManagementPage() {
                           confirmedRequests.map((request) => (
                             <TableRow key={request.id}>
                               <TableCell className="font-medium">
-                                {request.customerName}
+                                <div>{request.customerName}</div>
+                                <div className="text-xs text-muted-foreground">{request.customerPhone}</div>
                               </TableCell>
                               <TableCell>
                                 {new Date(request.eventDate).toLocaleDateString()}

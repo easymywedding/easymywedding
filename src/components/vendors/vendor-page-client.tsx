@@ -191,6 +191,7 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
       await addDoc(bookingRequestsRef, {
         customerId: user.uid,
         customerName: userData?.brideName ? `${userData.brideName} & ${userData.groomName}` : user.displayName || user.email,
+        customerPhone: userData?.phone || '',
         vendorId: vendor.id,
         vendorName: vendor.businessName,
         vendorCategory: vendor.category,

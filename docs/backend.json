@@ -254,6 +254,7 @@
           "id": { "type": "string" },
           "customerId": { "type": "string" },
           "customerName": { "type": "string" },
+          "customerPhone": { "type": "string" },
           "vendorId": { "type": "string" },
           "vendorName": { "type": "string" },
           "vendorCategory": { "type": "string" },
@@ -372,5 +373,3 @@
     "reasoning": "This Firestore data structure is designed to support a wedding vendor platform with secure role-based access control and vendor management. The design prioritizes authorization independence and facilitates robust security rules. We are employing denormalization of authorization data to avoid `get()` calls in security rules. The structure also uses structural segregation, access modeling, and data clarity to ensure maintainability and predictability.\n\nKey structural decisions:\n\n*   **/users/{userId}:** Stores user profiles. This is private user data, accessible only to the user or admins.\n*   **/roles_admin/{userId}:**  Indicates admin roles based on document existence. This simplifies admin role checks in security rules (existence check vs. data content check).\n*   **/vendors/{vendorId}:** Stores vendor profiles and associated data.\n*   **/vendors/{vendorId}/gallery/{imageId}:** Stores vendor specific images. Vendor Id is denormalized into gallery object for authorization independence. \n*   **/bookingRequests/{requestId}:** Manages customer booking requests to vendors. Access is controlled so customers can create, and vendors/admins can manage."
   }
 }
-
-    

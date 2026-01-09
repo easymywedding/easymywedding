@@ -199,6 +199,24 @@ export interface Lead {
   }[];
 }
 
+export interface BookingRequest {
+  id: string;
+  customerId: string;
+  customerName: string;
+  customerPhone?: string;
+  vendorId: string;
+  vendorName: string;
+  vendorCategory: string;
+  eventDate: string; // ISO string
+  selectedPlan: string;
+  message?: string;
+  status: 'pending' | 'confirmed' | 'rejected';
+  createdAt: any; // serverTimestamp
+  customerNotified: boolean;
+  vendorNotified: boolean;
+}
+
+
 export interface Booking {
   bookingId: string;
   vendorId: string;
