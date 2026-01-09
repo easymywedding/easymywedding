@@ -192,8 +192,9 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
 
 
       // Add to bookingRequests collection
-      const bookingRequestsRef = collection(firestore, 'bookingRequests');
-      await addDoc(bookingRequestsRef, {
+      const newBookingRef = doc(collection(firestore, 'bookingRequests'));
+      await setDoc(newBookingRef, {
+        id: newBookingRef.id,
         customerId: user.uid,
         customerName: userData?.brideName ? `${userData.brideName} & ${userData.groomName}` : user.displayName || user.email,
         customerPhone: userData?.phone || '',
@@ -214,16 +215,16 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
       const existingFavorite = currentFavorites.find(v => v.vendorId === vendor.id);
       
       const newStatus: FavoriteStatus = 'Booking Requested';
+      let updatedFavorites;
 
       if (existingFavorite) {
-        if (existingFavorite.status !== newStatus) {
-          const updatedFavorites = currentFavorites.map(fav => fav.vendorId === vendor.id ? { ...fav, status: newStatus } : fav);
-          await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
-        }
+         updatedFavorites = currentFavorites.map(fav => fav.vendorId === vendor.id ? { ...fav, status: newStatus } : fav);
       } else {
         const favoriteObject: FavoriteVendor = { vendorId: vendor.id, status: newStatus };
-        await updateDoc(userDocRef, { favoriteVendors: arrayUnion(favoriteObject) });
+        updatedFavorites = [...currentFavorites, favoriteObject];
       }
+
+      await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
 
       toast({ title: 'Booking Request Sent!', description: `Your request has been sent to ${vendor.businessName}.` });
       setIsBookingDialogOpen(false);

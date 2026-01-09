@@ -236,5 +236,3 @@ export interface Booking {
     timestamp: any;
   }[];
 }
-
-    

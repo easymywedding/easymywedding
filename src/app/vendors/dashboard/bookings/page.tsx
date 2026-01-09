@@ -35,7 +35,7 @@ import {
 } from '@/components/ui/table';
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
-import { doc, updateDoc, collection, query, where, getDoc } from 'firebase/firestore';
+import { doc, updateDoc, collection, query, where, getDoc, setDoc } from 'firebase/firestore';
 import type { Vendor, VendorAvailability, AvailabilityStatus, BookingRequest, UserProfile, FavoriteVendor } from '@/lib/types';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
@@ -259,7 +259,7 @@ export default function VendorBookingManagementPage() {
                   if (!updatedFavorites.some(fav => fav.vendorId === request.vendorId)) {
                       updatedFavorites.push({ vendorId: request.vendorId, status: 'Booked' });
                   }
-                  await updateDoc(customerDocRef, { favoriteVendors: updatedFavorites });
+                  await setDoc(customerDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
               }
           }
 
@@ -539,7 +539,3 @@ export default function VendorBookingManagementPage() {
     </div>
   );
 }
-
-
-
-
