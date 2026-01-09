@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -149,14 +150,47 @@ export default function VendorBookingManagementPage() {
   };
 
   const handleRequestStatusChange = async (requestId: string, newStatus: 'confirmed' | 'rejected') => {
-      if (!firestore) return;
+      if (!firestore || !vendorDocRef || !bookingRequests) return;
+      
       const requestDocRef = doc(firestore, 'bookingRequests', requestId);
+      
       try {
+          // Update the booking request status
           await updateDoc(requestDocRef, { status: newStatus });
+
+          // If confirmed, update the vendor's availability calendar
+          if (newStatus === 'confirmed') {
+              const request = bookingRequests.find(req => req.id === requestId);
+              if (request) {
+                  const eventDate = new Date(request.eventDate);
+                  const eventDateString = eventDate.toISOString();
+                  
+                  let updatedAvailability = [...(vendorData?.availability || [])];
+                  const existingIndex = updatedAvailability.findIndex(
+                      (a) => new Date(a.date).toDateString() === eventDate.toDateString()
+                  );
+
+                  if (existingIndex !== -1) {
+                      // Update existing date to limited, unless it's already booked
+                      if (updatedAvailability[existingIndex].status !== 'booked') {
+                         updatedAvailability[existingIndex].status = 'limited';
+                      }
+                  } else {
+                      // Add new date with limited status
+                      updatedAvailability.push({
+                          date: eventDateString,
+                          status: 'limited',
+                      });
+                  }
+                  await updateDoc(vendorDocRef, { availability: updatedAvailability });
+              }
+          }
+
           toast({
               title: `Request ${newStatus}`,
               description: `The booking request has been successfully ${newStatus}.`
           });
+
       } catch (error) {
           console.error("Error updating booking status: ", error);
           toast({ variant: 'destructive', title: 'Error', description: 'Could not update booking status.'});
