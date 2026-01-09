@@ -67,6 +67,10 @@ export default function VendorBookingManagementPage() {
   }, [user, firestore]);
   
   const { data: bookingRequests, isLoading: areBookingsLoading } = useCollection<BookingRequest>(bookingRequestsQuery);
+  
+  const pendingRequests = useMemo(() => bookingRequests?.filter(req => req.status === 'pending') || [], [bookingRequests]);
+  const confirmedRequests = useMemo(() => bookingRequests?.filter(req => req.status === 'confirmed') || [], [bookingRequests]);
+
 
   const [availability, setAvailability] = useState<VendorAvailability[]>([]);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>();
@@ -234,7 +238,7 @@ export default function VendorBookingManagementPage() {
             <TabsContent value="inquiries">
               <Card>
                 <CardHeader>
-                  <CardTitle>Booking Requests</CardTitle>
+                  <CardTitle>Pending Booking Requests</CardTitle>
                   <CardDescription>
                     Respond to new booking requests from customers.
                   </CardDescription>
@@ -254,8 +258,8 @@ export default function VendorBookingManagementPage() {
                       <TableBody>
                         {areBookingsLoading ? (
                             <TableRow><TableCell colSpan={5} className="h-24 text-center">Loading requests...</TableCell></TableRow>
-                        ) : bookingRequests && bookingRequests.length > 0 ? (
-                          bookingRequests.map((request) => (
+                        ) : pendingRequests.length > 0 ? (
+                          pendingRequests.map((request) => (
                             <TableRow key={request.id}>
                               <TableCell className="font-medium">
                                 {request.customerName}
@@ -299,14 +303,39 @@ export default function VendorBookingManagementPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-center py-16 border-2 border-dashed rounded-lg">
-                    <CalendarCheck className="mx-auto h-12 w-12 text-muted-foreground" />
-                    <h3 className="mt-4 text-lg font-semibold">
-                      No Confirmed Bookings Yet
-                    </h3>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      Confirmed bookings will appear here.
-                    </p>
+                   <div className="rounded-md border">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Customer</TableHead>
+                          <TableHead>Event Date</TableHead>
+                          <TableHead>Plan</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {areBookingsLoading ? (
+                            <TableRow><TableCell colSpan={3} className="h-24 text-center">Loading confirmed bookings...</TableCell></TableRow>
+                        ) : confirmedRequests.length > 0 ? (
+                          confirmedRequests.map((request) => (
+                            <TableRow key={request.id}>
+                              <TableCell className="font-medium">
+                                {request.customerName}
+                              </TableCell>
+                              <TableCell>
+                                {new Date(request.eventDate).toLocaleDateString()}
+                              </TableCell>
+                              <TableCell>{request.selectedPlan}</TableCell>
+                            </TableRow>
+                          ))
+                        ) : (
+                          <TableRow>
+                            <TableCell colSpan={3} className="h-24 text-center">
+                              No confirmed bookings yet.
+                            </TableCell>
+                          </TableRow>
+                        )}
+                      </TableBody>
+                    </Table>
                   </div>
                 </CardContent>
               </Card>
