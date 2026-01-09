@@ -155,7 +155,7 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
   };
   
   const handleBookingRequest = async () => {
-    if (!user) {
+    if (!user || !userDocRef) {
       setShowLoginDialog(true);
       return;
     }
@@ -165,6 +165,28 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
     }
 
     try {
+      // Check for existing requests for the same vendor on the same day
+      const requestsQuery = query(
+        collection(firestore, 'bookingRequests'),
+        where('customerId', '==', user.uid),
+        where('vendorId', '==', vendor.id)
+      );
+      const querySnapshot = await getDocs(requestsQuery);
+      const existingRequest = querySnapshot.docs.find(doc => {
+        const data = doc.data();
+        return new Date(data.eventDate).toDateString() === bookingDate.toDateString();
+      });
+
+      if (existingRequest) {
+        toast({
+          variant: 'destructive',
+          title: 'Request Already Sent',
+          description: 'You have already sent a request to this vendor for this date.',
+        });
+        return;
+      }
+      
+      // Add to bookingRequests collection
       const bookingRequestsRef = collection(firestore, 'bookingRequests');
       await addDoc(bookingRequestsRef, {
         customerId: user.uid,
@@ -179,6 +201,19 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
         customerNotified: false,
         vendorNotified: false,
       });
+
+      // Update favorite status
+      const currentFavorites = userData?.favoriteVendors || [];
+      const existingFavorite = currentFavorites.find(v => v.vendorId === vendor.id);
+      if (existingFavorite) {
+        if (existingFavorite.status !== 'Booking Requested') {
+          const updatedFavorites = currentFavorites.map(fav => fav.vendorId === vendor.id ? { ...fav, status: 'Booking Requested' } : fav);
+          await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
+        }
+      } else {
+        const favoriteObject: FavoriteVendor = { vendorId: vendor.id, status: 'Booking Requested' };
+        await updateDoc(userDocRef, { favoriteVendors: arrayUnion(favoriteObject) });
+      }
 
       toast({ title: 'Booking Request Sent!', description: `Your request has been sent to ${vendor.businessName}.` });
       setIsBookingDialogOpen(false);
