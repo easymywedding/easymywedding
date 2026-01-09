@@ -1,4 +1,5 @@
 
+
 'use client';
 import type { Vendor, UserProfile, FavoriteVendor, FavoriteStatus, Review, BookingRequest, VendorPlan } from '@/lib/types';
 import Link from 'next/link';
@@ -186,6 +187,10 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
         return;
       }
       
+      const planDetails = vendor.plans?.find(p => p.name === selectedPlan);
+      const planAmount = planDetails ? parseFloat(planDetails.price.replace(/[^0-9.-]+/g,"")) : 0;
+
+
       // Add to bookingRequests collection
       const bookingRequestsRef = collection(firestore, 'bookingRequests');
       await addDoc(bookingRequestsRef, {
@@ -197,22 +202,26 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
         vendorCategory: vendor.category,
         eventDate: bookingDate.toISOString(),
         selectedPlan: selectedPlan,
+        amount: planAmount,
         status: 'pending',
         createdAt: serverTimestamp(),
         customerNotified: false,
         vendorNotified: false,
       });
 
-      // Update favorite status
+      // Update favorite status to "Booking Requested"
       const currentFavorites = userData?.favoriteVendors || [];
       const existingFavorite = currentFavorites.find(v => v.vendorId === vendor.id);
+      
+      const newStatus: FavoriteStatus = 'Booking Requested';
+
       if (existingFavorite) {
-        if (existingFavorite.status !== 'Booking Requested') {
-          const updatedFavorites = currentFavorites.map(fav => fav.vendorId === vendor.id ? { ...fav, status: 'Booking Requested' } : fav);
+        if (existingFavorite.status !== newStatus) {
+          const updatedFavorites = currentFavorites.map(fav => fav.vendorId === vendor.id ? { ...fav, status: newStatus } : fav);
           await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
         }
       } else {
-        const favoriteObject: FavoriteVendor = { vendorId: vendor.id, status: 'Booking Requested' };
+        const favoriteObject: FavoriteVendor = { vendorId: vendor.id, status: newStatus };
         await updateDoc(userDocRef, { favoriteVendors: arrayUnion(favoriteObject) });
       }
 

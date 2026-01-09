@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -83,6 +84,14 @@ export default function VendorBookingManagementPage() {
       setAvailability(vendorData.availability);
     }
   }, [vendorData]);
+  
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      minimumFractionDigits: 0,
+    }).format(amount);
+  };
 
   const availabilityModifiers = useMemo(() => {
     return availability.reduce((acc, avail) => {
@@ -251,13 +260,14 @@ export default function VendorBookingManagementPage() {
                           <TableHead>Customer</TableHead>
                           <TableHead>Event Date</TableHead>
                           <TableHead>Plan</TableHead>
+                          <TableHead>Amount</TableHead>
                           <TableHead>Status</TableHead>
                           <TableHead className="text-right">Actions</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
                         {areBookingsLoading ? (
-                            <TableRow><TableCell colSpan={5} className="h-24 text-center">Loading requests...</TableCell></TableRow>
+                            <TableRow><TableCell colSpan={6} className="h-24 text-center">Loading requests...</TableCell></TableRow>
                         ) : pendingRequests.length > 0 ? (
                           pendingRequests.map((request) => (
                             <TableRow key={request.id}>
@@ -269,6 +279,7 @@ export default function VendorBookingManagementPage() {
                                 {new Date(request.eventDate).toLocaleDateString()}
                               </TableCell>
                               <TableCell>{request.selectedPlan}</TableCell>
+                               <TableCell>{request.amount ? formatCurrency(request.amount) : 'N/A'}</TableCell>
                               <TableCell>
                                 <Badge variant={getStatusBadgeVariant(request.status)}>{request.status}</Badge>
                               </TableCell>
@@ -284,7 +295,7 @@ export default function VendorBookingManagementPage() {
                           ))
                         ) : (
                           <TableRow>
-                            <TableCell colSpan={5} className="h-24 text-center">
+                            <TableCell colSpan={6} className="h-24 text-center">
                               No new booking requests yet.
                             </TableCell>
                           </TableRow>
@@ -311,11 +322,12 @@ export default function VendorBookingManagementPage() {
                           <TableHead>Customer</TableHead>
                           <TableHead>Event Date</TableHead>
                           <TableHead>Plan</TableHead>
+                          <TableHead>Amount</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
                         {areBookingsLoading ? (
-                            <TableRow><TableCell colSpan={3} className="h-24 text-center">Loading confirmed bookings...</TableCell></TableRow>
+                            <TableRow><TableCell colSpan={4} className="h-24 text-center">Loading confirmed bookings...</TableCell></TableRow>
                         ) : confirmedRequests.length > 0 ? (
                           confirmedRequests.map((request) => (
                             <TableRow key={request.id}>
@@ -327,11 +339,12 @@ export default function VendorBookingManagementPage() {
                                 {new Date(request.eventDate).toLocaleDateString()}
                               </TableCell>
                               <TableCell>{request.selectedPlan}</TableCell>
+                              <TableCell>{request.amount ? formatCurrency(request.amount) : 'N/A'}</TableCell>
                             </TableRow>
                           ))
                         ) : (
                           <TableRow>
-                            <TableCell colSpan={3} className="h-24 text-center">
+                            <TableCell colSpan={4} className="h-24 text-center">
                               No confirmed bookings yet.
                             </TableCell>
                           </TableRow>

@@ -209,6 +209,7 @@ export interface BookingRequest {
   vendorCategory: string;
   eventDate: string; // ISO string
   selectedPlan: string;
+  amount?: number;
   message?: string;
   status: 'pending' | 'confirmed' | 'rejected';
   createdAt: any; // serverTimestamp
