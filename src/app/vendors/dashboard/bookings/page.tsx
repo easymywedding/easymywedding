@@ -33,7 +33,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
 import { doc, updateDoc, collection, query, where } from 'firebase/firestore';
 import type { Vendor, VendorAvailability, AvailabilityStatus, BookingRequest } from '@/lib/types';
@@ -51,6 +51,8 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { useDebounce } from 'use-debounce';
 
 export default function VendorBookingManagementPage() {
   const { user } = useUser();
@@ -72,6 +74,53 @@ export default function VendorBookingManagementPage() {
   
   const pendingRequests = useMemo(() => bookingRequests?.filter(req => req.status === 'pending') || [], [bookingRequests]);
   const confirmedRequests = useMemo(() => bookingRequests?.filter(req => req.status === 'confirmed') || [], [bookingRequests]);
+  
+  const [localPrices, setLocalPrices] = useState<Record<string, number | string>>({});
+  const [debouncedPrices] = useDebounce(localPrices, 1000);
+
+  useEffect(() => {
+    if (confirmedRequests.length > 0) {
+      const initialPrices = confirmedRequests.reduce((acc, req) => {
+        acc[req.id] = req.amount ?? '';
+        return acc;
+      }, {} as Record<string, number | string>);
+      setLocalPrices(initialPrices);
+    }
+  }, [confirmedRequests]);
+
+  const handlePriceChange = (requestId: string, value: string) => {
+    const numericValue = value === '' ? '' : Number(value);
+    setLocalPrices(prev => ({...prev, [requestId]: numericValue}));
+  };
+
+  const updatePriceInFirestore = useCallback(async (requestId: string, newAmount: number | string) => {
+    if (!firestore || typeof newAmount !== 'number') return;
+    const requestDocRef = doc(firestore, 'bookingRequests', requestId);
+    try {
+      await updateDoc(requestDocRef, { amount: newAmount });
+      toast({
+        title: 'Price Updated',
+        description: `The selling price for the booking has been updated.`,
+      });
+    } catch (error) {
+      console.error('Error updating price:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not update the price.',
+      });
+    }
+  }, [firestore, toast]);
+  
+  useEffect(() => {
+    Object.keys(debouncedPrices).forEach(requestId => {
+      const localPrice = debouncedPrices[requestId];
+      const originalRequest = confirmedRequests.find(r => r.id === requestId);
+      if (originalRequest && originalRequest.amount !== localPrice && typeof localPrice === 'number') {
+        updatePriceInFirestore(requestId, localPrice);
+      }
+    });
+  }, [debouncedPrices, confirmedRequests, updatePriceInFirestore]);
 
 
   const [availability, setAvailability] = useState<VendorAvailability[]>([]);
@@ -347,7 +396,15 @@ export default function VendorBookingManagementPage() {
                                 {new Date(request.eventDate).toLocaleDateString()}
                               </TableCell>
                               <TableCell>{request.selectedPlan}</TableCell>
-                              <TableCell>{request.amount ? formatCurrency(request.amount) : 'N/A'}</TableCell>
+                              <TableCell>
+                                <Input
+                                    type="number"
+                                    value={localPrices[request.id] ?? ''}
+                                    onChange={(e) => handlePriceChange(request.id, e.target.value)}
+                                    className="h-8 w-28"
+                                    placeholder="Enter price"
+                                />
+                              </TableCell>
                               <TableCell>
                                 <Button asChild variant="outline" size="sm">
                                   <a href={`https://wa.me/${request.customerPhone}`} target="_blank" rel="noopener noreferrer">
@@ -468,5 +525,6 @@ export default function VendorBookingManagementPage() {
     </div>
   );
 }
+
 
 
