@@ -257,7 +257,8 @@ export default function VendorBookingManagementPage() {
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead>Customer</TableHead>
+                          <TableHead>Customer Name</TableHead>
+                          <TableHead>Phone Number</TableHead>
                           <TableHead>Event Date</TableHead>
                           <TableHead>Plan</TableHead>
                           <TableHead>Amount</TableHead>
@@ -267,13 +268,15 @@ export default function VendorBookingManagementPage() {
                       </TableHeader>
                       <TableBody>
                         {areBookingsLoading ? (
-                            <TableRow><TableCell colSpan={6} className="h-24 text-center">Loading requests...</TableCell></TableRow>
+                            <TableRow><TableCell colSpan={7} className="h-24 text-center">Loading requests...</TableCell></TableRow>
                         ) : pendingRequests.length > 0 ? (
                           pendingRequests.map((request) => (
                             <TableRow key={request.id}>
                               <TableCell className="font-medium">
-                                <div>{request.customerName}</div>
-                                <div className="text-xs text-muted-foreground">{request.customerPhone}</div>
+                                {request.customerName}
+                              </TableCell>
+                              <TableCell>
+                                {request.customerPhone}
                               </TableCell>
                               <TableCell>
                                 {new Date(request.eventDate).toLocaleDateString()}
@@ -295,7 +298,7 @@ export default function VendorBookingManagementPage() {
                           ))
                         ) : (
                           <TableRow>
-                            <TableCell colSpan={6} className="h-24 text-center">
+                            <TableCell colSpan={7} className="h-24 text-center">
                               No new booking requests yet.
                             </TableCell>
                           </TableRow>
@@ -319,21 +322,24 @@ export default function VendorBookingManagementPage() {
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead>Customer</TableHead>
+                          <TableHead>Customer Name</TableHead>
+                          <TableHead>Phone Number</TableHead>
                           <TableHead>Event Date</TableHead>
-                          <TableHead>Plan</TableHead>
-                          <TableHead>Amount</TableHead>
+                          <TableHead>Event Plan</TableHead>
+                          <TableHead>Selling Price</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
                         {areBookingsLoading ? (
-                            <TableRow><TableCell colSpan={4} className="h-24 text-center">Loading confirmed bookings...</TableCell></TableRow>
+                            <TableRow><TableCell colSpan={5} className="h-24 text-center">Loading confirmed bookings...</TableCell></TableRow>
                         ) : confirmedRequests.length > 0 ? (
                           confirmedRequests.map((request) => (
                             <TableRow key={request.id}>
                               <TableCell className="font-medium">
-                                <div>{request.customerName}</div>
-                                <div className="text-xs text-muted-foreground">{request.customerPhone}</div>
+                                {request.customerName}
+                              </TableCell>
+                               <TableCell>
+                                {request.customerPhone}
                               </TableCell>
                               <TableCell>
                                 {new Date(request.eventDate).toLocaleDateString()}
@@ -344,7 +350,7 @@ export default function VendorBookingManagementPage() {
                           ))
                         ) : (
                           <TableRow>
-                            <TableCell colSpan={4} className="h-24 text-center">
+                            <TableCell colSpan={5} className="h-24 text-center">
                               No confirmed bookings yet.
                             </TableCell>
                           </TableRow>
@@ -452,3 +458,4 @@ export default function VendorBookingManagementPage() {
     </div>
   );
 }
+
