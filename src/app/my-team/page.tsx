@@ -5,11 +5,10 @@ import { doc, collection, query, where, documentId } from 'firebase/firestore';
 import { useEffect, useState, useMemo } from 'react';
 import type { Vendor, UserProfile } from '@/lib/types';
 import { VendorCard } from '@/components/vendor-card';
-import { Hourglass, HeartHandshake } from 'lucide-react';
+import { HeartHandshake } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 type GroupedVendors = {
   [category: string]: Vendor[];
@@ -19,7 +18,6 @@ export default function MyTeamPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const [bookedVendors, setBookedVendors] = useState<Vendor[]>([]);
-  const [requestedVendors, setRequestedVendors] = useState<Vendor[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const userDocRef = useMemoFirebase(
@@ -28,63 +26,50 @@ export default function MyTeamPage() {
   );
   const { data: userData, isLoading: isUserDataLoading } = useDoc<UserProfile>(userDocRef);
 
-  const favoriteVendorIds = useMemo(() => userData?.favoriteVendors?.map(fav => fav.vendorId) || [], [userData]);
+  const bookedVendorIds = useMemo(() => {
+    return userData?.favoriteVendors?.filter(fav => fav.status === 'Booked').map(fav => fav.vendorId) || [];
+  }, [userData]);
 
   const vendorsQuery = useMemoFirebase(() => {
-    if (!firestore || favoriteVendorIds.length === 0) return null;
-    return query(collection(firestore, 'vendors'), where(documentId(), 'in', favoriteVendorIds));
-  }, [firestore, favoriteVendorIds]);
+    if (!firestore || bookedVendorIds.length === 0) return null;
+    return query(collection(firestore, 'vendors'), where(documentId(), 'in', bookedVendorIds));
+  }, [firestore, bookedVendorIds]);
 
   const { data: fetchedVendors, isLoading: areVendorsLoading } = useCollection<Vendor>(vendorsQuery);
 
   useEffect(() => {
-    if (isUserLoading || isUserDataLoading || areVendorsLoading) return;
-    if (!user) {
-        setIsLoading(false);
+    const allLoading = isUserLoading || isUserDataLoading || areVendorsLoading;
+    setIsLoading(allLoading);
+
+    if (!allLoading && fetchedVendors) {
+        setBookedVendors(fetchedVendors);
+    } else if (!allLoading) {
         setBookedVendors([]);
-        setRequestedVendors([]);
-        return;
     }
-    
-    if (userData && userData.favoriteVendors && fetchedVendors) {
-        const bookedVendorIds = new Set(userData.favoriteVendors
-            .filter(fav => fav.status === 'Booked')
-            .map(fav => fav.vendorId));
+  }, [isUserLoading, isUserDataLoading, areVendorsLoading, fetchedVendors]);
 
-        const requestedVendorIds = new Set(userData.favoriteVendors
-            .filter(fav => fav.status === 'Booking Requested')
-            .map(fav => fav.vendorId));
-            
-        const bookedVendorsData = fetchedVendors.filter(v => bookedVendorIds.has(v.id));
-        const requestedVendorsData = fetchedVendors.filter(v => requestedVendorIds.has(v.id));
-
-        setBookedVendors(bookedVendorsData);
-        setRequestedVendors(requestedVendorsData);
-    } else {
-        setBookedVendors([]);
-        setRequestedVendors([]);
-    }
-    setIsLoading(false);
-
-  }, [userData, user, isUserLoading, isUserDataLoading, fetchedVendors, areVendorsLoading]);
-  
-  const groupVendors = (vendors: Vendor[]) => vendors.reduce<GroupedVendors>((acc, vendor) => {
+  const groupedVendors = useMemo(() => {
+    return bookedVendors.reduce<GroupedVendors>((acc, vendor) => {
       const category = vendor.service || 'Uncategorized';
       if (!acc[category]) {
         acc[category] = [];
       }
       acc[category].push(vendor);
       return acc;
-  }, {});
+    }, {});
+  }, [bookedVendors]);
 
-  
   const renderVendorGrid = (grouped: GroupedVendors, emptyMessage: string, icon: React.ReactNode) => {
     const categories = Object.keys(grouped);
     if (categories.length === 0) {
       return (
-        <div className="text-center py-16 border-2 border-dashed rounded-lg flex flex-col items-center">
+        <div className="text-center py-16 border-2 border-dashed rounded-lg flex flex-col items-center col-span-full">
           {icon}
           <h2 className="text-2xl font-semibold text-muted-foreground mt-4">{emptyMessage}</h2>
+          <p className="mt-2 text-muted-foreground">Go to your <Link href="/favorites" className="text-primary hover:underline">Favorites</Link> and mark vendors as 'Booked' to see them here.</p>
+          <Button asChild className="mt-6">
+            <Link href="/vendors">Browse More Vendors</Link>
+          </Button>
         </div>
       );
     }
@@ -100,22 +85,21 @@ export default function MyTeamPage() {
     ));
   };
 
-
-  if (isLoading || isUserLoading || areVendorsLoading) {
+  if (isLoading) {
     return (
-        <div className="container py-12 md:py-16">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                {[...Array(3)].map((_, i) => (
-                    <div key={i} className="bg-card p-6 rounded-lg shadow-md animate-pulse">
-                        <div className="w-full h-56 bg-muted rounded-t-lg"></div>
-                        <div className="mt-4 space-y-2">
-                            <div className="h-4 bg-muted rounded w-1/4"></div>
-                            <div className="h-8 bg-muted rounded w-3/4"></div>
-                            <div className="h-4 bg-muted rounded w-1/2"></div>
-                        </div>
-                    </div>
-                ))}
+      <div className="container py-12 md:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {[...Array(3)].map((_, i) => (
+            <div key={i} className="bg-card p-6 rounded-lg shadow-md animate-pulse">
+              <div className="w-full h-56 bg-muted rounded-t-lg"></div>
+              <div className="mt-4 space-y-2">
+                <div className="h-4 bg-muted rounded w-1/4"></div>
+                <div className="h-8 bg-muted rounded w-3/4"></div>
+                <div className="h-4 bg-muted rounded w-1/2"></div>
+              </div>
             </div>
+          ))}
+        </div>
       </div>
     );
   }
@@ -128,7 +112,7 @@ export default function MyTeamPage() {
           Login to see your final wedding team.
         </p>
         <Button asChild className="mt-6">
-            <Link href="/login?redirect=/my-team">Login</Link>
+          <Link href="/login?redirect=/my-team">Login</Link>
         </Button>
       </div>
     );
@@ -141,51 +125,17 @@ export default function MyTeamPage() {
           My Wedding Team
         </h1>
         <p className="mt-4 text-muted-foreground text-lg">
-          Here are the vendors you've booked and those you've requested.
+          Here are the vendors you've officially booked for your big day.
         </p>
       </div>
 
-      {bookedVendors.length > 0 || requestedVendors.length > 0 ? (
-          <Tabs defaultValue="booked" className="w-full">
-            <div className="flex justify-center mb-8">
-                <TabsList>
-                <TabsTrigger value="booked">Booked</TabsTrigger>
-                <TabsTrigger value="requested">Requested</TabsTrigger>
-                </TabsList>
-            </div>
-            <TabsContent value="booked">
-                 <div className="grid grid-cols-1 gap-y-12">
-                    {renderVendorGrid(
-                        groupVendors(bookedVendors), 
-                        "You haven't booked any vendors yet.", 
-                        <HeartHandshake className="w-16 h-16 text-muted-foreground" />
-                    )}
-                </div>
-            </TabsContent>
-            <TabsContent value="requested">
-                <div className="grid grid-cols-1 gap-y-12">
-                    {renderVendorGrid(
-                        groupVendors(requestedVendors), 
-                        "You have no pending booking requests.",
-                        <Hourglass className="w-16 h-16 text-muted-foreground" />
-                    )}
-                </div>
-            </TabsContent>
-          </Tabs>
-      ) : (
-        <div className="text-center py-16 border-2 border-dashed rounded-lg flex flex-col items-center">
-          <HeartHandshake className="w-16 h-16 text-muted-foreground mb-4" />
-          <h2 className="text-2xl font-semibold text-muted-foreground">
-            Your team is not yet assembled.
-          </h2>
-          <p className="mt-2 text-muted-foreground">
-            Go to your <Link href="/favorites" className="text-primary hover:underline">Favorites</Link> and mark vendors as 'Booked' or 'Booking Requested'.
-          </p>
-           <Button asChild className="mt-6">
-                <Link href="/vendors">Browse More Vendors</Link>
-            </Button>
-        </div>
-      )}
+      <div className="grid grid-cols-1 gap-y-12">
+        {renderVendorGrid(
+            groupedVendors,
+            "Your team is not yet assembled.",
+            <HeartHandshake className="w-16 h-16 text-muted-foreground" />
+        )}
+      </div>
     </div>
   );
 }
