@@ -27,7 +27,10 @@ export default function MyTeamPage() {
   const { data: userData, isLoading: isUserDataLoading } = useDoc<UserProfile>(userDocRef);
 
   const bookedVendorIds = useMemo(() => {
-    return userData?.favoriteVendors?.filter(fav => fav.status === 'Booked').map(fav => fav.vendorId) || [];
+    if (!userData || !userData.favoriteVendors) return [];
+    return userData.favoriteVendors
+      .filter(fav => fav.status === 'Booked')
+      .map(fav => fav.vendorId);
   }, [userData]);
 
   const vendorsQuery = useMemoFirebase(() => {
@@ -41,10 +44,8 @@ export default function MyTeamPage() {
     const allLoading = isUserLoading || isUserDataLoading || areVendorsLoading;
     setIsLoading(allLoading);
 
-    if (!allLoading && fetchedVendors) {
-        setBookedVendors(fetchedVendors);
-    } else if (!allLoading) {
-        setBookedVendors([]);
+    if (!allLoading) {
+      setBookedVendors(fetchedVendors || []);
     }
   }, [isUserLoading, isUserDataLoading, areVendorsLoading, fetchedVendors]);
 
@@ -59,43 +60,21 @@ export default function MyTeamPage() {
     }, {});
   }, [bookedVendors]);
 
-  const renderVendorGrid = (grouped: GroupedVendors, emptyMessage: string, icon: React.ReactNode) => {
-    const categories = Object.keys(grouped);
-    if (categories.length === 0) {
-      return (
-        <div className="text-center py-16 border-2 border-dashed rounded-lg flex flex-col items-center col-span-full">
-          {icon}
-          <h2 className="text-2xl font-semibold text-muted-foreground mt-4">{emptyMessage}</h2>
-          <p className="mt-2 text-muted-foreground">Go to your <Link href="/favorites" className="text-primary hover:underline">Favorites</Link> and mark vendors as 'Booked' to see them here.</p>
-          <Button asChild className="mt-6">
-            <Link href="/vendors">Browse More Vendors</Link>
-          </Button>
-        </div>
-      );
-    }
-    return categories.map(category => (
-      <div key={category} className='col-span-full'>
-        <h2 className='font-headline text-2xl font-bold mb-4 pb-2 border-b-2 border-primary'>{category}</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {grouped[category].map((vendor) => (
-            <VendorCard key={vendor.id} vendor={vendor} />
-          ))}
-        </div>
-      </div>
-    ));
-  };
-
   if (isLoading) {
     return (
       <div className="container py-12 md:py-16">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+            <Skeleton className="h-12 w-2/3 mx-auto" />
+            <Skeleton className="h-6 w-full mt-4 mx-auto" />
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="bg-card p-6 rounded-lg shadow-md animate-pulse">
-              <div className="w-full h-56 bg-muted rounded-t-lg"></div>
-              <div className="mt-4 space-y-2">
-                <div className="h-4 bg-muted rounded w-1/4"></div>
-                <div className="h-8 bg-muted rounded w-3/4"></div>
-                <div className="h-4 bg-muted rounded w-1/2"></div>
+            <div key={i} className="bg-card rounded-lg shadow-md animate-pulse">
+              <Skeleton className="w-full h-56 rounded-t-lg" />
+              <div className="p-6 space-y-3">
+                <Skeleton className="h-4 w-1/4" />
+                <Skeleton className="h-8 w-3/4" />
+                <Skeleton className="h-4 w-1/2" />
               </div>
             </div>
           ))}
@@ -117,6 +96,33 @@ export default function MyTeamPage() {
       </div>
     );
   }
+  
+  const renderVendorGrid = () => {
+    const categories = Object.keys(groupedVendors);
+    if (categories.length === 0) {
+      return (
+        <div className="text-center py-16 border-2 border-dashed rounded-lg flex flex-col items-center col-span-full">
+          <HeartHandshake className="w-16 h-16 text-muted-foreground" />
+          <h2 className="text-2xl font-semibold text-muted-foreground mt-4">Your team is not yet assembled.</h2>
+          <p className="mt-2 text-muted-foreground">Go to your <Link href="/favorites" className="text-primary hover:underline">Favorites</Link> and mark vendors as 'Booked' to see them here.</p>
+          <Button asChild className="mt-6">
+            <Link href="/vendors">Browse More Vendors</Link>
+          </Button>
+        </div>
+      );
+    }
+    return categories.map(category => (
+      <div key={category} className='col-span-full'>
+        <h2 className='font-headline text-2xl font-bold mb-4 pb-2 border-b-2 border-primary'>{category}</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {groupedVendors[category].map((vendor) => (
+            <VendorCard key={vendor.id} vendor={vendor} />
+          ))}
+        </div>
+      </div>
+    ));
+  };
+
 
   return (
     <div className="container py-12 md:py-16">
@@ -130,12 +136,9 @@ export default function MyTeamPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-y-12">
-        {renderVendorGrid(
-            groupedVendors,
-            "Your team is not yet assembled.",
-            <HeartHandshake className="w-16 h-16 text-muted-foreground" />
-        )}
+        {renderVendorGrid()}
       </div>
     </div>
   );
 }
+
