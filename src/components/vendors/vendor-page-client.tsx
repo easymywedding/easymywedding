@@ -125,29 +125,37 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
 
     try {
       const currentFavorites = userData?.favoriteVendors || [];
-      const existingFavorite = currentFavorites.find(v => v.vendorId === vendor.id);
+      const existingFavoriteIndex = currentFavorites.findIndex(v => v.vendorId === vendor.id);
 
-      if (newStatus === null) {
-        if (existingFavorite) {
-          await updateDoc(userDocRef, { favoriteVendors: arrayRemove(existingFavorite) });
-          toast({ title: 'Removed from list.' });
+      let updatedFavorites = [...currentFavorites];
+
+      if (newStatus === null) { // Remove from favorites
+        if (existingFavoriteIndex > -1) {
+          updatedFavorites.splice(existingFavoriteIndex, 1);
         }
-      } else {
+      } else { // Add or update favorite
+        const favoriteObject: FavoriteVendor = { vendorId: vendor.id, status: newStatus };
+        if (existingFavoriteIndex > -1) {
+          updatedFavorites[existingFavoriteIndex] = favoriteObject;
+        } else {
+          updatedFavorites.push(favoriteObject);
+        }
+      }
+
+      await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
+      
+      if(newStatus) {
         const toastMessages = {
           'Favorited': 'Added to favorites!',
           'Contacted': 'Status updated to Contacted!',
           'Booking Requested': 'Status updated to Booking Requested!',
           'Booked': 'Vendor marked as Booked!'
         };
-        if (existingFavorite) {
-          const updatedFavorites = currentFavorites.map(fav => fav.vendorId === vendor.id ? { ...fav, status: newStatus } : fav);
-          await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
-        } else {
-          const favoriteObject: FavoriteVendor = { vendorId: vendor.id, status: newStatus };
-          await setDoc(userDocRef, { favoriteVendors: arrayUnion(favoriteObject) }, { merge: true });
-        }
         toast({ title: toastMessages[newStatus] });
+      } else {
+        toast({ title: 'Removed from list.' });
       }
+
     } catch (error) {
       console.error("Error updating favorites:", error);
       toast({ variant: 'destructive', title: 'Could not update status.' });
@@ -318,6 +326,7 @@ const handleBookingRequest = async () => {
 
   const getStatusButton = () => {
     if (favoriteStatus === 'Booked') return <Button variant="secondary" className="bg-green-600 hover:bg-green-700 text-white"><Check className="mr-2 h-4 w-4" /> Booked</Button>;
+    if (favoriteStatus === 'Booking Requested') return <Button variant="secondary"><Hourglass className="mr-2 h-4 w-4" /> Requested</Button>;
     if (favoriteStatus === 'Contacted') return <Button variant="secondary"><MessageCircle className="mr-2 h-4 w-4" /> Contacted</Button>;
     if (favoriteStatus === 'Favorited') return <Button variant="secondary" className="bg-pink-100 text-pink-700 hover:bg-pink-200"><Heart className="mr-2 h-4 w-4 fill-current" /> Favorited</Button>;
     return <Button variant="outline"><Heart className="mr-2 h-4 w-4" /> Add to Favorites</Button>;

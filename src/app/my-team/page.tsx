@@ -47,15 +47,16 @@ export default function MyTeamPage() {
     }
     
     if (userData && userData.favoriteVendors && fetchedVendors) {
-        const bookedVendorIds = userData.favoriteVendors
+        const bookedVendorIds = new Set(userData.favoriteVendors
             .filter(fav => fav.status === 'Booked')
-            .map(fav => fav.vendorId);
-        const requestedVendorIds = userData.favoriteVendors
+            .map(fav => fav.vendorId));
+
+        const requestedVendorIds = new Set(userData.favoriteVendors
             .filter(fav => fav.status === 'Booking Requested')
-            .map(fav => fav.vendorId);
+            .map(fav => fav.vendorId));
             
-        const bookedVendorsData = fetchedVendors.filter(v => bookedVendorIds.includes(v.id));
-        const requestedVendorsData = fetchedVendors.filter(v => requestedVendorIds.includes(v.id));
+        const bookedVendorsData = fetchedVendors.filter(v => bookedVendorIds.has(v.id));
+        const requestedVendorsData = fetchedVendors.filter(v => requestedVendorIds.has(v.id));
 
         setBookedVendors(bookedVendorsData);
         setRequestedVendors(requestedVendorsData);
@@ -127,7 +128,7 @@ export default function MyTeamPage() {
           Login to see your final wedding team.
         </p>
         <Button asChild className="mt-6">
-            <Link href="/login">Login</Link>
+            <Link href="/login?redirect=/my-team">Login</Link>
         </Button>
       </div>
     );
