@@ -42,12 +42,19 @@ export default function MyTeamPage() {
 
   useEffect(() => {
     const allLoading = isUserLoading || isUserDataLoading || areVendorsLoading;
-    setIsLoading(allLoading);
 
-    if (!allLoading) {
-      setBookedVendors(fetchedVendors || []);
+    if (user && !isUserDataLoading && bookedVendorIds.length > 0) {
+        setIsLoading(areVendorsLoading);
+    } else {
+        setIsLoading(isUserLoading || isUserDataLoading);
     }
-  }, [isUserLoading, isUserDataLoading, areVendorsLoading, fetchedVendors]);
+    
+    if (fetchedVendors) {
+      setBookedVendors(fetchedVendors);
+    } else if (!areVendorsLoading) {
+      setBookedVendors([]);
+    }
+  }, [isUserLoading, isUserDataLoading, areVendorsLoading, fetchedVendors, user, bookedVendorIds]);
 
   const groupedVendors = useMemo(() => {
     return bookedVendors.reduce<GroupedVendors>((acc, vendor) => {
@@ -141,4 +148,3 @@ export default function MyTeamPage() {
     </div>
   );
 }
-
