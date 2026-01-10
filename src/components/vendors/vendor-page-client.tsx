@@ -50,7 +50,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc, setDoc, updateDoc, arrayUnion, arrayRemove, collection, addDoc, serverTimestamp, query, where, getDocs } from 'firebase/firestore';
+import { doc, setDoc, updateDoc, arrayUnion, arrayRemove, collection, addDoc, serverTimestamp, query, where, getDocs, getDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { ReviewForm } from '@/components/review-form';
 import {
@@ -211,30 +211,8 @@ const handleBookingRequest = async () => {
       toast({ title: 'Booking Request Sent!', description: `Your request has been sent to ${vendor.businessName}.` });
       setIsBookingDialogOpen(false);
       
-      // 2. Update the user's favorites list. This is now a separate step.
-      try {
-        const newStatus: FavoriteStatus = 'Booking Requested';
-        const currentFavorites = userData?.favoriteVendors || [];
-        const existingFavoriteIndex = currentFavorites.findIndex(v => v.vendorId === vendor.id);
-
-        let updatedFavorites;
-
-        if (existingFavoriteIndex > -1) {
-          // Update existing favorite
-          updatedFavorites = currentFavorites.map((fav, index) => 
-            index === existingFavoriteIndex ? { ...fav, status: newStatus } : fav
-          );
-        } else {
-          // Add new favorite
-          const favoriteObject: FavoriteVendor = { vendorId: vendor.id, status: newStatus };
-          updatedFavorites = [...currentFavorites, favoriteObject];
-        }
-
-        await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
-      } catch (favError) {
-        console.error("Could not update favorites list, but booking request was sent.", favError);
-        // Optional: toast a warning that the "My Team" page might not be up to date immediately.
-      }
+       // 2. Update the user's favorites list.
+      await handleStatusChange('Booking Requested');
 
     } catch(error) {
         console.error("Error creating booking request:", error);
