@@ -221,32 +221,27 @@ export default function VendorBookingManagementPage() {
       const requestDocRef = doc(firestore, 'bookingRequests', requestId);
       
       try {
-          // Update the booking request status
           await updateDoc(requestDocRef, { status: newStatus, vendorNotified: false });
 
-          // If confirmed, update vendor's calendar and customer's favorite status
           if (newStatus === 'confirmed') {
               const eventDate = new Date(request.eventDate);
               const eventDateString = eventDate.toISOString();
               
-              let updatedAvailability = [...(vendorData?.availability || [])];
-              const existingIndex = updatedAvailability.findIndex(
+              let updatedVendorAvailability = [...(vendorData?.availability || [])];
+              const existingAvailIndex = updatedVendorAvailability.findIndex(
                   (a) => new Date(a.date).toDateString() === eventDate.toDateString()
               );
 
-              if (existingIndex !== -1) {
-                  if (updatedAvailability[existingIndex].status !== 'booked') {
-                     updatedAvailability[existingIndex].status = 'limited';
+              if (existingAvailIndex !== -1) {
+                  if (updatedVendorAvailability[existingAvailIndex].status !== 'booked') {
+                     updatedVendorAvailability[existingAvailIndex].status = 'limited';
                   }
               } else {
-                  updatedAvailability.push({
-                      date: eventDateString,
-                      status: 'limited',
-                  });
+                  updatedVendorAvailability.push({ date: eventDateString, status: 'limited' });
               }
-              await updateDoc(vendorDocRef, { availability: updatedAvailability });
+              await updateDoc(vendorDocRef, { availability: updatedVendorAvailability });
 
-              // Update the customer's favorite list
+              // Update the customer's favorite list status to 'Booked'
               const customerDocRef = doc(firestore, 'users', request.customerId);
               const customerDocSnap = await getDoc(customerDocRef);
               if (customerDocSnap.exists()) {
@@ -255,6 +250,10 @@ export default function VendorBookingManagementPage() {
                   const updatedFavorites = currentFavorites.map(fav =>
                       fav.vendorId === request.vendorId ? { ...fav, status: 'Booked' } : fav
                   );
+                  // Ensure the vendor is in the list if they weren't favorited before booking
+                  if (!updatedFavorites.some(fav => fav.vendorId === request.vendorId)) {
+                      updatedFavorites.push({ vendorId: request.vendorId, status: 'Booked' });
+                  }
                   await setDoc(customerDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
               }
           }

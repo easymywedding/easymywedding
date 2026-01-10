@@ -1,4 +1,3 @@
-
 'use client';
 import { useUser, useDoc, useMemoFirebase, useFirestore, useCollection } from '@/firebase';
 import { doc, collection, query, where, documentId } from 'firebase/firestore';
@@ -17,8 +16,6 @@ type GroupedVendors = {
 export default function MyTeamPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
-  const [bookedVendors, setBookedVendors] = useState<Vendor[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
 
   const userDocRef = useMemoFirebase(
     () => (user ? doc(firestore, 'users', user.uid) : null),
@@ -38,25 +35,10 @@ export default function MyTeamPage() {
     return query(collection(firestore, 'vendors'), where(documentId(), 'in', bookedVendorIds));
   }, [firestore, bookedVendorIds]);
 
-  const { data: fetchedVendors, isLoading: areVendorsLoading } = useCollection<Vendor>(vendorsQuery);
-
-  useEffect(() => {
-    const allLoading = isUserLoading || isUserDataLoading || areVendorsLoading;
-
-    if (user && !isUserDataLoading && bookedVendorIds.length > 0) {
-        setIsLoading(areVendorsLoading);
-    } else {
-        setIsLoading(isUserLoading || isUserDataLoading);
-    }
-    
-    if (fetchedVendors) {
-      setBookedVendors(fetchedVendors);
-    } else if (!areVendorsLoading) {
-      setBookedVendors([]);
-    }
-  }, [isUserLoading, isUserDataLoading, areVendorsLoading, fetchedVendors, user, bookedVendorIds]);
+  const { data: bookedVendors, isLoading: areVendorsLoading } = useCollection<Vendor>(vendorsQuery);
 
   const groupedVendors = useMemo(() => {
+    if (!bookedVendors) return {};
     return bookedVendors.reduce<GroupedVendors>((acc, vendor) => {
       const category = vendor.service || 'Uncategorized';
       if (!acc[category]) {
@@ -66,6 +48,8 @@ export default function MyTeamPage() {
       return acc;
     }, {});
   }, [bookedVendors]);
+
+  const isLoading = isUserLoading || isUserDataLoading || areVendorsLoading;
 
   if (isLoading) {
     return (
