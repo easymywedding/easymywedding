@@ -5,11 +5,13 @@ import { doc, collection, query, where, documentId } from 'firebase/firestore';
 import { useMemo } from 'react';
 import type { Vendor, BookingRequest } from '@/lib/types';
 import { VendorCard } from '@/components/vendor-card';
-import { HeartHandshake, Hourglass, XCircle } from 'lucide-react';
+import { HeartHandshake, Hourglass, XCircle, Wallet } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import ImageWithFallback from '@/components/image-with-fallback';
 
 type GroupedVendors = {
   [key: string]: Vendor[];
@@ -29,15 +31,15 @@ export default function MyTeamPage() {
 
   const { data: bookingRequests, isLoading: areRequestsLoading } = useCollection<BookingRequest>(requestsQuery);
 
-  const confirmedVendorIds = useMemo(() => bookingRequests?.filter(req => req.status === 'confirmed').map(req => req.vendorId) || [], [bookingRequests]);
-  const pendingVendorIds = useMemo(() => bookingRequests?.filter(req => req.status === 'pending').map(req => req.vendorId) || [], [bookingRequests]);
-  const rejectedVendorIds = useMemo(() => bookingRequests?.filter(req => req.status === 'rejected').map(req => req.vendorId) || [], [bookingRequests]);
-
+  const confirmedRequests = useMemo(() => bookingRequests?.filter(req => req.status === 'confirmed') || [], [bookingRequests]);
+  const pendingRequests = useMemo(() => bookingRequests?.filter(req => req.status === 'pending') || [], [bookingRequests]);
+  const rejectedRequests = useMemo(() => bookingRequests?.filter(req => req.status === 'rejected') || [], [bookingRequests]);
+  
   const allVendorIds = useMemo(() => {
-      const allIds = [...confirmedVendorIds, ...pendingVendorIds, ...rejectedVendorIds];
-      return [...new Set(allIds)]; // Get unique IDs
-  }, [confirmedVendorIds, pendingVendorIds, rejectedVendorIds]);
-
+    if (!bookingRequests) return [];
+    const ids = bookingRequests.map(req => req.vendorId);
+    return [...new Set(ids)]; // Get unique IDs
+  }, [bookingRequests]);
 
   const vendorsQuery = useMemoFirebase(() => {
     if (!firestore || allVendorIds.length === 0) return null;
@@ -51,13 +53,22 @@ export default function MyTeamPage() {
       return new Map(vendors.map(vendor => [vendor.id, vendor]));
   }, [vendors]);
 
-  const confirmedVendors = useMemo(() => confirmedVendorIds.map(id => vendorsMap.get(id)).filter((v): v is Vendor => !!v), [confirmedVendorIds, vendorsMap]);
-  const pendingVendors = useMemo(() => pendingVendorIds.map(id => vendorsMap.get(id)).filter((v): v is Vendor => !!v), [pendingVendorIds, vendorsMap]);
-  const rejectedVendors = useMemo(() => rejectedVendorIds.map(id => vendorsMap.get(id)).filter((v): v is Vendor => !!v), [rejectedVendorIds, vendorsMap]);
+  const confirmedVendors = useMemo(() => confirmedRequests.map(req => ({ vendor: vendorsMap.get(req.vendorId), request: req })).filter((v): v is { vendor: Vendor, request: BookingRequest } => !!v.vendor), [confirmedRequests, vendorsMap]);
+  const pendingVendors = useMemo(() => pendingRequests.map(req => vendorsMap.get(req.vendorId)).filter((v): v is Vendor => !!v), [pendingRequests, vendorsMap]);
+  const rejectedVendors = useMemo(() => rejectedRequests.map(req => vendorsMap.get(req.vendorId)).filter((v): v is Vendor => !!v), [rejectedRequests, vendorsMap]);
 
-  const isLoading = isUserLoading || areRequestsLoading || areVendorsLoading;
 
-  if (isLoading && allVendorIds.length === 0 && !areRequestsLoading) {
+  const isLoading = isUserLoading || areRequestsLoading || (allVendorIds.length > 0 && areVendorsLoading);
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      minimumFractionDigits: 0,
+    }).format(amount);
+  };
+
+  if (isLoading) {
      return (
       <div className="container py-12 md:py-16">
         <div className="text-center max-w-2xl mx-auto mb-12">
@@ -136,14 +147,43 @@ export default function MyTeamPage() {
             <TabsTrigger value="cancelled">Cancelled ({rejectedVendors.length})</TabsTrigger>
         </TabsList>
         <TabsContent value="confirmed">
-            {renderVendorGrid(confirmedVendors, 
-              <EmptyState 
-                icon={HeartHandshake} 
-                title="Your team is not yet assembled." 
-                description="Once a vendor confirms your booking, they will appear here." 
-                buttonText="Browse More Vendors"
-                buttonHref="/vendors"
-              />
+            {confirmedVendors.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {confirmedVendors.map(({ vendor, request }) => (
+                        <Card key={vendor.id} className="flex flex-col">
+                            <CardHeader className="flex-row gap-4 items-start p-4">
+                                <div className="relative w-24 h-24 rounded-lg overflow-hidden flex-shrink-0">
+                                    <ImageWithFallback src={vendor.businessLogo?.url || ''} alt={vendor.businessName} fill className="object-cover" />
+                                </div>
+                                <div>
+                                    <p className="text-sm text-muted-foreground">{vendor.category}</p>
+                                    <CardTitle className="text-xl font-bold">{vendor.businessName}</CardTitle>
+                                </div>
+                            </CardHeader>
+                             <CardContent className="p-4 pt-0 flex-grow">
+                                <div className="text-sm space-y-2">
+                                  <div className="flex items-center gap-2">
+                                      <Wallet className="h-4 w-4 text-muted-foreground"/>
+                                      <span>Agreed Price: <span className="font-bold">{request.amount ? formatCurrency(request.amount) : 'Not set'}</span></span>
+                                  </div>
+                                </div>
+                            </CardContent>
+                             <CardFooter className="p-4">
+                                <Button asChild className="w-full">
+                                    <Link href={`/vendors/${vendor.categorySlug}/${vendor.slug}`}>View Profile</Link>
+                                </Button>
+                            </CardFooter>
+                        </Card>
+                    ))}
+                </div>
+            ) : (
+                <EmptyState 
+                    icon={HeartHandshake} 
+                    title="Your team is not yet assembled." 
+                    description="Once a vendor confirms your booking, they will appear here." 
+                    buttonText="Browse More Vendors"
+                    buttonHref="/vendors"
+                />
             )}
         </TabsContent>
         <TabsContent value="pending">
