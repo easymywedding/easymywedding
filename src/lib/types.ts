@@ -156,7 +156,7 @@ export interface UserProfile {
     email?: string;
     role?: 'Customer' | 'Vendor' | 'Admin';
     vendorId?: string;
-    favoriteVendors?: FavoriteVendor[];
+    favoriteVendorIds?: string[];
     brideName?: string;
     groomName?: string;
     weddingDate?: string;

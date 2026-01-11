@@ -1,6 +1,6 @@
 
 'use client';
-import type { Vendor, UserProfile, FavoriteVendor, FavoriteStatus, Review, BookingRequest, VendorPlan } from '@/lib/types';
+import type { Vendor, UserProfile, Review, BookingRequest, VendorPlan } from '@/lib/types';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -50,17 +50,9 @@ import { Calendar } from '@/components/ui/calendar';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc, setDoc, updateDoc, arrayUnion, arrayRemove, collection, addDoc, serverTimestamp, query, where, getDocs, getDoc } from 'firebase/firestore';
+import { doc, setDoc, updateDoc, arrayUnion, arrayRemove, collection, addDoc, serverTimestamp, query, where, getDocs } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { ReviewForm } from '@/components/review-form';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import {
   Select,
   SelectContent,
@@ -91,7 +83,7 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
   const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [firestore, user]);
   const { data: userData } = useDoc<UserProfile>(userDocRef);
 
-  const [favoriteStatus, setFavoriteStatus] = useState<FavoriteStatus | null>(null);
+  const [isFavorite, setIsFavorite] = useState(false);
   const [showLoginDialog, setShowLoginDialog] = useState(false);
   const [showReviewDialog, setShowReviewDialog] = useState(false);
   const [showReviewInfoDialog, setShowReviewInfoDialog] = useState(false);
@@ -108,15 +100,14 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
   const isAdmin = userData?.role === 'Admin';
 
   useEffect(() => {
-    if (userData?.favoriteVendors && vendor?.id) {
-      const favorite = userData.favoriteVendors.find(fav => fav.vendorId === vendor.id);
-      setFavoriteStatus(favorite ? favorite.status : null);
+    if (userData?.favoriteVendorIds && vendor?.id) {
+      setIsFavorite(userData.favoriteVendorIds.includes(vendor.id));
     } else {
-      setFavoriteStatus(null);
+      setIsFavorite(false);
     }
   }, [userData, vendor?.id]);
 
-  const handleStatusChange = async (newStatus: FavoriteStatus | null) => {
+  const handleFavoriteToggle = async () => {
     if (!user) {
       setShowLoginDialog(true);
       return;
@@ -124,41 +115,16 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
     if (!userDocRef || !vendor) return;
 
     try {
-      const currentFavorites = userData?.favoriteVendors || [];
-      const existingFavoriteIndex = currentFavorites.findIndex(v => v.vendorId === vendor.id);
-
-      let updatedFavorites = [...currentFavorites];
-
-      if (newStatus === null) { // Remove from favorites
-        if (existingFavoriteIndex > -1) {
-          updatedFavorites.splice(existingFavoriteIndex, 1);
-        }
-      } else { // Add or update favorite
-        const favoriteObject: FavoriteVendor = { vendorId: vendor.id, status: newStatus };
-        if (existingFavoriteIndex > -1) {
-          updatedFavorites[existingFavoriteIndex] = favoriteObject;
-        } else {
-          updatedFavorites.push(favoriteObject);
-        }
-      }
-
-      await setDoc(userDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
-      
-      if(newStatus) {
-        const toastMessages = {
-          'Favorited': 'Added to favorites!',
-          'Contacted': 'Status updated to Contacted!',
-          'Booking Requested': 'Status updated to Booking Requested!',
-          'Booked': 'Vendor marked as Booked!'
-        };
-        toast({ title: toastMessages[newStatus] });
+      if (isFavorite) {
+        await updateDoc(userDocRef, { favoriteVendorIds: arrayRemove(vendor.id) });
+        toast({ title: 'Removed from favorites' });
       } else {
-        toast({ title: 'Removed from list.' });
+        await updateDoc(userDocRef, { favoriteVendorIds: arrayUnion(vendor.id) });
+        toast({ title: 'Added to favorites!' });
       }
-
     } catch (error) {
       console.error("Error updating favorites:", error);
-      toast({ variant: 'destructive', title: 'Could not update status.' });
+      toast({ variant: 'destructive', title: 'Could not update favorites.' });
     }
   };
   
@@ -173,7 +139,6 @@ const handleBookingRequest = async () => {
     }
 
     try {
-      // Check for existing requests for the same vendor on the same day
       const requestsQuery = query(
         collection(firestore, 'bookingRequests'),
         where('customerId', '==', user.uid),
@@ -197,7 +162,6 @@ const handleBookingRequest = async () => {
       const planDetails = vendor.plans?.find(p => p.name === selectedPlan);
       const planAmount = planDetails ? parseFloat(planDetails.price.replace(/[^0-9.-]+/g,"")) : 0;
 
-      // 1. Create the booking request document
       const newBookingRef = doc(collection(firestore, 'bookingRequests'));
       await setDoc(newBookingRef, {
         id: newBookingRef.id,
@@ -219,9 +183,6 @@ const handleBookingRequest = async () => {
       toast({ title: 'Booking Request Sent!', description: `Your request has been sent to ${vendor.businessName}.` });
       setIsBookingDialogOpen(false);
       
-       // 2. Update the user's favorites list.
-      await handleStatusChange('Booking Requested');
-
     } catch(error) {
         console.error("Error creating booking request:", error);
         toast({ variant: 'destructive', title: 'Booking Failed', description: 'There was an error sending your request.' });
@@ -288,11 +249,28 @@ const handleBookingRequest = async () => {
     }
   };
 
-  const handleReviewClick = () => {
-    if (!user) setShowReviewInfoDialog(true);
-    else if (favoriteStatus !== 'Booked') setShowReviewInfoDialog(true);
-    else setShowReviewDialog(true);
+  const handleReviewClick = async () => {
+    if (!user) {
+        setShowReviewInfoDialog(true);
+        return;
+    }
+
+    const requestsQuery = query(
+        collection(firestore, 'bookingRequests'),
+        where('customerId', '==', user.uid),
+        where('vendorId', '==', vendor.id),
+        where('status', '==', 'confirmed')
+    );
+    
+    const querySnapshot = await getDocs(requestsQuery);
+    
+    if (querySnapshot.empty) {
+        setShowReviewInfoDialog(true);
+    } else {
+        setShowReviewDialog(true);
+    }
   };
+
 
   const handleDeleteReview = async () => {
     if (!isAdmin || !reviewToDelete || !firestore || !vendor?.reviewsData) return;
@@ -322,14 +300,6 @@ const handleBookingRequest = async () => {
   const modifierStyles = {
     booked: { color: 'white', backgroundColor: '#dc2626' },
     limited: { color: 'black', backgroundColor: '#f59e0b' },
-  };
-
-  const getStatusButton = () => {
-    if (favoriteStatus === 'Booked') return <Button variant="secondary" className="bg-green-600 hover:bg-green-700 text-white"><Check className="mr-2 h-4 w-4" /> Booked</Button>;
-    if (favoriteStatus === 'Booking Requested') return <Button variant="secondary"><Hourglass className="mr-2 h-4 w-4" /> Requested</Button>;
-    if (favoriteStatus === 'Contacted') return <Button variant="secondary"><MessageCircle className="mr-2 h-4 w-4" /> Contacted</Button>;
-    if (favoriteStatus === 'Favorited') return <Button variant="secondary" className="bg-pink-100 text-pink-700 hover:bg-pink-200"><Heart className="mr-2 h-4 w-4 fill-current" /> Favorited</Button>;
-    return <Button variant="outline"><Heart className="mr-2 h-4 w-4" /> Add to Favorites</Button>;
   };
   
   if (!vendor) {
@@ -366,17 +336,10 @@ const handleBookingRequest = async () => {
             Back to {vendor.service}
             </Link>
             <div className="flex items-center gap-2">
-                 <DropdownMenu>
-                    <DropdownMenuTrigger asChild>{getStatusButton()}</DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                        <DropdownMenuLabel>My Shortlist</DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem onSelect={() => handleStatusChange('Favorited')} disabled={favoriteStatus === 'Favorited'}><Heart className="mr-2 h-4 w-4" /> Mark as Favorited</DropdownMenuItem>
-                        <DropdownMenuItem onSelect={() => handleStatusChange('Contacted')} disabled={favoriteStatus === 'Contacted'}><MessageCircle className="mr-2 h-4 w-4" /> Mark as Contacted</DropdownMenuItem>
-                        <DropdownMenuItem onSelect={() => handleStatusChange('Booked')} disabled={favoriteStatus === 'Booked'}><Check className="mr-2 h-4 w-4" /> Mark as Booked</DropdownMenuItem>
-                        {favoriteStatus && <><DropdownMenuSeparator /><DropdownMenuItem className="text-red-500" onSelect={() => handleStatusChange(null)}>Remove from List</DropdownMenuItem></>}
-                    </DropdownMenuContent>
-                </DropdownMenu>
+                 <Button variant={isFavorite ? "secondary" : "outline"} onClick={handleFavoriteToggle}>
+                    <Heart className={cn("mr-2 h-4 w-4", isFavorite && "fill-current text-pink-500")} />
+                    {isFavorite ? 'Favorited' : 'Add to Favorites'}
+                 </Button>
                  <Button onClick={() => user ? setIsBookingDialogOpen(true) : setShowLoginDialog(true)}>Request to Book</Button>
             </div>
         </div>
@@ -602,10 +565,17 @@ const handleBookingRequest = async () => {
 
         <AlertDialog open={showReviewInfoDialog} onOpenChange={setShowReviewInfoDialog}>
             <AlertDialogContent>
-              <AlertDialogHeader><AlertDialogTitle>Review Requirement</AlertDialogTitle><AlertDialogDescription>{user ? "To leave a review, you must have a confirmed 'Booked' status with this vendor." : "To leave a review, you must first log in and have a confirmed 'Booked' status with this vendor."}</AlertDialogDescription></AlertDialogHeader>
-              <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => { if (!user) router.push('/login'); setShowReviewInfoDialog(false); }}>{user ? "Got it" : "Login"}</AlertDialogAction></AlertDialogFooter>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Review Requirement</AlertDialogTitle>
+                <AlertDialogDescription>{user ? "To leave a review, you must have a confirmed 'Booked' status with this vendor." : "To leave a review, you must first log in and have a confirmed booking with this vendor."}</AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={() => { if (!user) router.push('/login'); setShowReviewInfoDialog(false); }}>{user ? "Got it" : "Login"}</AlertDialogAction>
+              </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
+
 
         <AlertDialog open={!!reviewToDelete} onOpenChange={(open) => !open && setReviewToDelete(null)}>
             <AlertDialogContent>

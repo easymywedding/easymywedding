@@ -36,7 +36,7 @@ import {
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
 import { doc, updateDoc, collection, query, where, getDoc, setDoc } from 'firebase/firestore';
-import type { Vendor, VendorAvailability, AvailabilityStatus, BookingRequest, UserProfile, FavoriteVendor } from '@/lib/types';
+import type { Vendor, VendorAvailability, AvailabilityStatus, BookingRequest, UserProfile } from '@/lib/types';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import {
@@ -240,22 +240,6 @@ export default function VendorBookingManagementPage() {
                   updatedVendorAvailability.push({ date: eventDateString, status: 'limited' });
               }
               await updateDoc(vendorDocRef, { availability: updatedVendorAvailability });
-
-              // Update the customer's favorite list status to 'Booked'
-              const customerDocRef = doc(firestore, 'users', request.customerId);
-              const customerDocSnap = await getDoc(customerDocRef);
-              if (customerDocSnap.exists()) {
-                  const customerData = customerDocSnap.data() as UserProfile;
-                  const currentFavorites = customerData.favoriteVendors || [];
-                  const updatedFavorites = currentFavorites.map(fav =>
-                      fav.vendorId === request.vendorId ? { ...fav, status: 'Booked' } : fav
-                  );
-                  // Ensure the vendor is in the list if they weren't favorited before booking
-                  if (!updatedFavorites.some(fav => fav.vendorId === request.vendorId)) {
-                      updatedFavorites.push({ vendorId: request.vendorId, status: 'Booked' });
-                  }
-                  await setDoc(customerDocRef, { favoriteVendors: updatedFavorites }, { merge: true });
-              }
           }
 
           toast({

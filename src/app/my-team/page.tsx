@@ -1,8 +1,9 @@
+
 'use client';
 import { useUser, useDoc, useMemoFirebase, useFirestore, useCollection } from '@/firebase';
 import { doc, collection, query, where, documentId } from 'firebase/firestore';
 import { useEffect, useState, useMemo } from 'react';
-import type { Vendor, UserProfile } from '@/lib/types';
+import type { Vendor, UserProfile, BookingRequest } from '@/lib/types';
 import { VendorCard } from '@/components/vendor-card';
 import { HeartHandshake } from 'lucide-react';
 import Link from 'next/link';
@@ -17,18 +18,20 @@ export default function MyTeamPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
 
-  const userDocRef = useMemoFirebase(
-    () => (user ? doc(firestore, 'users', user.uid) : null),
-    [firestore, user]
-  );
-  const { data: userData, isLoading: isUserDataLoading } = useDoc<UserProfile>(userDocRef);
+  const requestsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(
+      collection(firestore, 'bookingRequests'), 
+      where('customerId', '==', user.uid),
+      where('status', '==', 'confirmed')
+    );
+  }, [user, firestore]);
+
+  const { data: confirmedRequests, isLoading: areRequestsLoading } = useCollection<BookingRequest>(requestsQuery);
 
   const bookedVendorIds = useMemo(() => {
-    if (!userData || !userData.favoriteVendors) return [];
-    return userData.favoriteVendors
-      .filter(fav => fav.status === 'Booked')
-      .map(fav => fav.vendorId);
-  }, [userData]);
+    return confirmedRequests?.map(req => req.vendorId) || [];
+  }, [confirmedRequests]);
 
   const vendorsQuery = useMemoFirebase(() => {
     if (!firestore || bookedVendorIds.length === 0) return null;
@@ -49,7 +52,7 @@ export default function MyTeamPage() {
     }, {});
   }, [bookedVendors]);
 
-  const isLoading = isUserLoading || isUserDataLoading || areVendorsLoading;
+  const isLoading = isUserLoading || areRequestsLoading || areVendorsLoading;
 
   if (isLoading) {
     return (
@@ -95,7 +98,7 @@ export default function MyTeamPage() {
         <div className="text-center py-16 border-2 border-dashed rounded-lg flex flex-col items-center col-span-full">
           <HeartHandshake className="w-16 h-16 text-muted-foreground" />
           <h2 className="text-2xl font-semibold text-muted-foreground mt-4">Your team is not yet assembled.</h2>
-          <p className="mt-2 text-muted-foreground">Go to your <Link href="/favorites" className="text-primary hover:underline">Favorites</Link> and mark vendors as 'Booked' to see them here.</p>
+          <p className="mt-2 text-muted-foreground">Once a vendor confirms your booking, they will appear here.</p>
           <Button asChild className="mt-6">
             <Link href="/vendors">Browse More Vendors</Link>
           </Button>
