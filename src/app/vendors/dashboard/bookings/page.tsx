@@ -216,45 +216,43 @@ export default function VendorBookingManagementPage() {
 
     const requestDocRef = doc(firestore, 'bookingRequests', request.id);
     const customerDocRef = doc(firestore, 'users', request.customerId);
+    const agreedAmount = typeof localPrices[request.id] === 'number' ? localPrices[request.id] as number : (request.amount || 0);
 
     try {
         await runTransaction(firestore, async (transaction) => {
-            transaction.update(requestDocRef, { status: newStatus, vendorNotified: false, customerNotified: false });
+            transaction.update(requestDocRef, { status: newStatus, amount: agreedAmount });
 
-            if (newStatus === 'confirmed') {
-                const agreedAmount = localPrices[request.id] ?? request.amount;
-                if (typeof agreedAmount === 'number' && agreedAmount > 0) {
-                    const customerDoc = await transaction.get(customerDocRef);
-                    if (customerDoc.exists()) {
-                        const customerData = customerDoc.data() as UserProfile;
-                        const budgetData = customerData.budget || { totalBudget: 0, categories: [] };
-                        const categoryIndex = budgetData.categories.findIndex(c => c.name === vendorData.category);
+            if (newStatus === 'confirmed' && agreedAmount > 0) {
+                const customerDoc = await transaction.get(customerDocRef);
+                if (customerDoc.exists()) {
+                    const customerData = customerDoc.data() as UserProfile;
+                    const budgetData = customerData.budget || { totalBudget: 0, categories: [] };
+                    const categoryIndex = budgetData.categories.findIndex(c => c.name === vendorData.category);
 
-                        const budgetItem: BudgetItem = {
-                            id: `vendor_${vendorData.id}`,
-                            name: vendorData.businessName,
-                            cost: agreedAmount,
-                        };
+                    const budgetItem: BudgetItem = {
+                        id: `vendor_${vendorData.id}`,
+                        name: vendorData.businessName,
+                        cost: agreedAmount,
+                    };
 
-                        if (categoryIndex > -1) {
-                            const items = budgetData.categories[categoryIndex].items || [];
-                            const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
-                            if (existingItemIndex > -1) {
-                                items[existingItemIndex] = budgetItem;
-                            } else {
-                                items.push(budgetItem);
-                            }
-                            budgetData.categories[categoryIndex].items = items;
+                    if (categoryIndex > -1) {
+                        const items = budgetData.categories[categoryIndex].items || [];
+                        const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
+                        if (existingItemIndex > -1) {
+                            items[existingItemIndex] = budgetItem;
                         } else {
-                            budgetData.categories.push({
-                                id: `cat_${vendorData.category.toLowerCase().replace(/\s/g, '-')}_${Date.now()}`,
-                                name: vendorData.category,
-                                items: [budgetItem]
-                            });
+                            items.push(budgetItem);
                         }
-                        
-                        transaction.set(customerDocRef, { budget: budgetData }, { merge: true });
+                        budgetData.categories[categoryIndex].items = items;
+                    } else {
+                        budgetData.categories.push({
+                            id: `cat_${vendorData.category.toLowerCase().replace(/\s/g, '-')}_${Date.now()}`,
+                            name: vendorData.category,
+                            items: [budgetItem]
+                        });
                     }
+                    
+                    transaction.set(customerDocRef, { budget: budgetData }, { merge: true });
                 }
             }
         });
@@ -342,7 +340,15 @@ export default function VendorBookingManagementPage() {
                                 {new Date(request.eventDate).toLocaleDateString()}
                               </TableCell>
                               <TableCell>{request.selectedPlan}</TableCell>
-                               <TableCell>{request.amount ? formatCurrency(request.amount) : 'N/A'}</TableCell>
+                               <TableCell>
+                                <Input
+                                    type="number"
+                                    value={localPrices[request.id] ?? request.amount ?? ''}
+                                    onChange={(e) => handlePriceChange(request.id, e.target.value)}
+                                    className="h-8 w-28"
+                                    placeholder="Set price"
+                                />
+                               </TableCell>
                               <TableCell>
                                 <Badge variant={getStatusBadgeVariant(request.status)}>{request.status}</Badge>
                               </TableCell>
