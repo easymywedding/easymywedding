@@ -88,12 +88,14 @@ export default function VendorBookingManagementPage() {
 
 
   const handlePriceChange = (requestId: string, value: string) => {
-    const numericValue = value === '' ? '' : Number(value);
-    setLocalPrices(prev => ({...prev, [requestId]: numericValue}));
+    setLocalPrices(prev => ({...prev, [requestId]: value}));
   };
 
-  const updatePriceInFirestore = useCallback(async (requestId: string, newAmount: number | string) => {
-    if (!firestore || typeof newAmount !== 'number') return;
+  const updatePriceInFirestore = useCallback(async (requestId: string, newAmountStr: number | string) => {
+    if (!firestore) return;
+    const newAmount = typeof newAmountStr === 'string' ? parseFloat(newAmountStr) : newAmountStr;
+    if (isNaN(newAmount)) return;
+
     const requestDocRef = doc(firestore, 'bookingRequests', requestId);
     try {
       await updateDoc(requestDocRef, { amount: newAmount });
@@ -115,7 +117,7 @@ export default function VendorBookingManagementPage() {
     Object.keys(debouncedPrices).forEach(requestId => {
       const localPrice = debouncedPrices[requestId];
       const originalRequest = bookingRequests?.find(r => r.id === requestId);
-      if (originalRequest && originalRequest.amount !== localPrice && typeof localPrice === 'number') {
+       if (originalRequest && localPrice !== '' && originalRequest.amount !== Number(localPrice)) {
         updatePriceInFirestore(requestId, localPrice);
       }
     });
@@ -216,20 +218,22 @@ export default function VendorBookingManagementPage() {
 
     const requestDocRef = doc(firestore, 'bookingRequests', request.id);
     const customerDocRef = doc(firestore, 'users', request.customerId);
-    const agreedAmount = typeof localPrices[request.id] === 'number' ? localPrices[request.id] as number : (request.amount || 0);
+    
+    // Explicitly convert the price to a number for the transaction
+    const priceString = String(localPrices[request.id] ?? request.amount ?? '0');
+    const agreedAmount = parseFloat(priceString);
 
     try {
         await runTransaction(firestore, async (transaction) => {
             transaction.update(requestDocRef, { status: newStatus, amount: agreedAmount });
-
-            if (newStatus === 'confirmed' && agreedAmount > 0) {
+            
+            if (newStatus === 'confirmed' && typeof agreedAmount === 'number' && agreedAmount > 0) {
                 const customerDoc = await transaction.get(customerDocRef);
                 if (!customerDoc.exists()) {
                     throw "Customer document does not exist!";
                 }
 
                 const customerData = customerDoc.data() as UserProfile;
-                // Make a deep copy to modify
                 const newBudgetData = JSON.parse(JSON.stringify(customerData.budget || { totalBudget: 0, categories: [] }));
 
                 const categoryIndex = newBudgetData.categories.findIndex((c: BudgetCategory) => c.name === vendorData.category);
@@ -262,8 +266,8 @@ export default function VendorBookingManagementPage() {
         });
         
         toast({
-            title: `Request ${newStatus}`,
-            description: `The booking request has been successfully ${newStatus}. Customer budget updated.`
+            title: `Request ${newStatus}!`,
+            description: `The booking request has been successfully ${newStatus}.`
         });
     } catch (error) {
         console.error("Error in booking confirmation transaction: ", error);
@@ -346,8 +350,8 @@ export default function VendorBookingManagementPage() {
                               <TableCell>{request.selectedPlan}</TableCell>
                                <TableCell>
                                 <Input
-                                    type="number"
-                                    value={localPrices[request.id] ?? request.amount ?? ''}
+                                    type="text"
+                                    value={localPrices[request.id] ?? ''}
                                     onChange={(e) => handlePriceChange(request.id, e.target.value)}
                                     className="h-8 w-28"
                                     placeholder="Set price"
@@ -418,7 +422,7 @@ export default function VendorBookingManagementPage() {
                               <TableCell>{request.selectedPlan}</TableCell>
                               <TableCell>
                                 <Input
-                                    type="number"
+                                    type="text"
                                     value={localPrices[request.id] ?? ''}
                                     onChange={(e) => handlePriceChange(request.id, e.target.value)}
                                     className="h-8 w-28"

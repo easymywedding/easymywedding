@@ -1,4 +1,3 @@
-
 'use client';
 import { useUser, useDoc, useMemoFirebase, useFirestore, useCollection } from '@/firebase';
 import { doc, collection, query, where, documentId, setDoc, runTransaction } from 'firebase/firestore';
@@ -82,71 +81,6 @@ export default function MyTeamPage() {
 
   const isLoading = isUserLoading || isUserDataLoading || areRequestsLoading || (allVendorIds.length > 0 && areVendorsLoading);
 
-  const handleSyncToBudget = useCallback(async () => {
-    if (!userDocRef || !userData || confirmedVendors.length === 0) {
-      toast({ title: 'Nothing to sync', description: 'You have no confirmed vendors with a set price.' });
-      return;
-    }
-
-    try {
-      await runTransaction(firestore, async (transaction) => {
-        const userDoc = await transaction.get(userDocRef);
-        if (!userDoc.exists()) {
-          throw 'User document does not exist!';
-        }
-
-        const currentUserData = userDoc.data() as UserProfile;
-        const newBudgetData = JSON.parse(JSON.stringify(currentUserData.budget || { totalBudget: 0, categories: [] }));
-        let itemsSynced = 0;
-
-        for (const { vendor, request } of confirmedVendors) {
-          if (request.amount && request.amount > 0) {
-            const categoryIndex = newBudgetData.categories.findIndex((c: BudgetCategory) => c.name === vendor.category);
-            const budgetItem: BudgetItem = {
-              id: `vendor_${vendor.id}`,
-              name: vendor.businessName,
-              cost: request.amount,
-            };
-
-            if (categoryIndex > -1) {
-              const items = newBudgetData.categories[categoryIndex].items || [];
-              const existingItemIndex = items.findIndex((item: BudgetItem) => item.id === budgetItem.id);
-              if (existingItemIndex > -1) {
-                items[existingItemIndex] = budgetItem;
-              } else {
-                items.push(budgetItem);
-              }
-              newBudgetData.categories[categoryIndex].items = items;
-            } else {
-              newBudgetData.categories.push({
-                id: `cat_${vendor.category.toLowerCase().replace(/\s/g, '-')}_${Date.now()}`,
-                name: vendor.category,
-                items: [budgetItem]
-              });
-            }
-            itemsSynced++;
-          }
-        }
-
-        if (itemsSynced > 0) {
-          transaction.set(userDocRef, { budget: newBudgetData }, { merge: true });
-        } else {
-          // No need to run transaction if there's nothing to update.
-          throw 'NO_CHANGES';
-        }
-      });
-      
-      toast({ title: 'Budget Synced!', description: 'Your confirmed vendors have been added to your budget.' });
-    } catch (error) {
-      if (error !== 'NO_CHANGES') {
-        console.error('Error syncing budget:', error);
-        toast({ variant: 'destructive', title: 'Sync Failed', description: 'Could not update your budget.' });
-      } else {
-        toast({ title: 'Nothing to Sync', description: 'No new vendors with a set price to add to your budget.' });
-      }
-    }
-  }, [userDocRef, userData, confirmedVendors, firestore, toast]);
-
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
@@ -227,10 +161,6 @@ export default function MyTeamPage() {
             Track all your vendor requests and confirmed bookings in one place.
           </p>
         </div>
-         <Button onClick={handleSyncToBudget}>
-            <RefreshCw className="mr-2 h-4 w-4" />
-            Sync Confirmed Team to Budget
-        </Button>
       </div>
       
       <Tabs defaultValue="confirmed" className="w-full mt-8">
