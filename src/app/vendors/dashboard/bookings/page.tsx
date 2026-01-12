@@ -35,7 +35,7 @@ import {
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
 import { doc, updateDoc, collection, query, where, getDoc, setDoc, runTransaction } from 'firebase/firestore';
-import type { Vendor, VendorAvailability, AvailabilityStatus, BookingRequest, UserProfile } from '@/lib/types';
+import type { Vendor, VendorAvailability, AvailabilityStatus, BookingRequest, UserProfile, BudgetItem } from '@/lib/types';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import {
@@ -212,21 +212,65 @@ export default function VendorBookingManagementPage() {
   };
 
   const handleRequestStatusChange = async (request: BookingRequest, newStatus: 'confirmed' | 'rejected') => {
-      if (!firestore || !vendorData) return;
-      
-      const requestDocRef = doc(firestore, 'bookingRequests', request.id);
+    if (!firestore || !vendorData) return;
 
-      try {
-        await updateDoc(requestDocRef, { status: newStatus, vendorNotified: false, customerNotified: false });
+    const requestDocRef = doc(firestore, 'bookingRequests', request.id);
+    const customerDocRef = doc(firestore, 'users', request.customerId);
+
+    try {
+        await runTransaction(firestore, async (transaction) => {
+            // 1. Update the booking request status
+            transaction.update(requestDocRef, { status: newStatus, vendorNotified: false, customerNotified: false });
+
+            // 2. If confirming, update the customer's budget
+            if (newStatus === 'confirmed') {
+                const agreedAmount = localPrices[request.id] ?? request.amount;
+                if (typeof agreedAmount === 'number' && agreedAmount > 0) {
+                    const customerDoc = await transaction.get(customerDocRef);
+                    if (customerDoc.exists()) {
+                        const customerData = customerDoc.data() as UserProfile;
+                        const budgetData = customerData.budget || { totalBudget: 0, categories: [] };
+                        const categoryIndex = budgetData.categories.findIndex(c => c.name === vendorData.category);
+
+                        const budgetItem: BudgetItem = {
+                            id: `vendor_${vendorData.id}`,
+                            name: vendorData.businessName,
+                            cost: agreedAmount,
+                        };
+
+                        if (categoryIndex > -1) {
+                            const items = budgetData.categories[categoryIndex].items || [];
+                            const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
+                            if (existingItemIndex > -1) {
+                                items[existingItemIndex] = budgetItem; // Update
+                            } else {
+                                items.push(budgetItem); // Add new
+                            }
+                            budgetData.categories[categoryIndex].items = items;
+                        } else {
+                            budgetData.categories.push({
+                                id: `cat_${vendorData.category.toLowerCase().replace(/\s/g, '-')}_${Date.now()}`,
+                                name: vendorData.category,
+                                items: [budgetItem]
+                            });
+                        }
+                        
+                        transaction.set(customerDocRef, { budget: budgetData }, { merge: true });
+                    }
+                }
+            }
+        });
+        
         toast({
             title: `Request ${newStatus}`,
-            description: `The booking request has been successfully ${newStatus}.`
+            description: `The booking request has been successfully ${newStatus}. Customer budget updated.`
         });
-      } catch (error) {
-          console.error("Error updating booking status: ", error);
-          toast({ variant: 'destructive', title: 'Error', description: 'Could not update booking status.'});
-      }
+    } catch (error) {
+        console.error("Error in booking confirmation transaction: ", error);
+        toast({ variant: 'destructive', title: 'Error', description: 'Could not update booking status or customer budget.' });
+    }
   };
+
 
   const getStatusBadgeVariant = (status: string) => {
     switch (status) {

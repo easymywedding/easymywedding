@@ -9,10 +9,11 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import ImageWithFallback from '@/components/image-with-fallback';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
+import { VendorCard } from '@/components/vendor-card';
 
 type GroupedVendors = {
   [key: string]: Vendor[];
@@ -79,60 +80,6 @@ export default function MyTeamPage() {
         .map(req => vendorsMap.get(req.vendorId))
         .filter((v): v is Vendor => !!v);
   }, [rejectedRequests, vendorsMap]);
-
-  const handleSyncToBudget = async () => {
-    if (!userDocRef || !userData || confirmedVendors.length === 0) {
-      toast({ title: 'Nothing to sync', description: 'You have no confirmed vendors to sync to your budget.' });
-      return;
-    }
-  
-    try {
-      const budgetData = userData.budget || { totalBudget: 0, categories: [] };
-      let syncedCount = 0;
-  
-      confirmedVendors.forEach(({ vendor, request }) => {
-        // Only sync if the amount is a valid number greater than 0
-        if (request.amount && typeof request.amount === 'number' && request.amount > 0) {
-          syncedCount++;
-          const categoryIndex = budgetData.categories.findIndex(c => c.name === vendor.category);
-  
-          const budgetItem: BudgetItem = {
-            id: `vendor_${vendor.id}`,
-            name: vendor.businessName,
-            cost: request.amount,
-          };
-  
-          if (categoryIndex > -1) {
-            const items = budgetData.categories[categoryIndex].items || [];
-            const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
-            if (existingItemIndex > -1) {
-              items[existingItemIndex] = budgetItem; // Update existing
-            } else {
-              items.push(budgetItem); // Add new
-            }
-            budgetData.categories[categoryIndex].items = items;
-          } else {
-            budgetData.categories.push({
-              id: `cat_${vendor.category.toLowerCase().replace(/\s/g, '-')}_${Date.now()}`,
-              name: vendor.category,
-              items: [budgetItem]
-            });
-          }
-        }
-      });
-      
-      if (syncedCount > 0) {
-        await setDoc(userDocRef, { budget: budgetData }, { merge: true });
-        toast({ title: 'Budget Synced!', description: `${syncedCount} vendor(s) have been added to your budget planner.` });
-      } else {
-        toast({ title: 'Nothing to Sync', description: 'No confirmed vendors with a set price were found.' });
-      }
-
-    } catch (error) {
-      console.error('Error syncing to budget:', error);
-      toast({ variant: 'destructive', title: 'Sync Failed', description: 'There was an error updating your budget.' });
-    }
-  };
 
 
   const isLoading = isUserLoading || areRequestsLoading || (allVendorIds.length > 0 && areVendorsLoading);
@@ -225,42 +172,34 @@ export default function MyTeamPage() {
         </TabsList>
         <TabsContent value="confirmed">
             {confirmedVendors.length > 0 ? (
-              <>
-                <div className="flex justify-end mb-4">
-                  <Button onClick={handleSyncToBudget}>
-                    <Download className="mr-2 h-4 w-4" />
-                    Sync to Budget
-                  </Button>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {confirmedVendors.map(({ vendor, request }) => (
-                        <Card key={vendor.id} className="flex flex-col">
-                            <CardHeader className="flex-row gap-4 items-start p-4">
-                                <div className="relative w-24 h-24 rounded-lg overflow-hidden flex-shrink-0">
-                                    <ImageWithFallback src={vendor.businessLogo?.url || ''} alt={vendor.businessName} fill className="object-cover" />
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {confirmedVendors.map(({ vendor, request }) => (
+                      <Card key={vendor.id} className="flex flex-col">
+                          <CardHeader className="flex-row gap-4 items-start p-4">
+                              <div className="relative w-24 h-24 rounded-lg overflow-hidden flex-shrink-0">
+                                  <ImageWithFallback src={vendor.businessLogo?.url || ''} alt={vendor.businessName} fill className="object-cover" />
+                              </div>
+                              <div>
+                                  <p className="text-sm text-muted-foreground">{vendor.category}</p>
+                                  <CardTitle className="text-xl font-bold">{vendor.businessName}</CardTitle>
+                              </div>
+                          </CardHeader>
+                           <CardContent className="p-4 pt-0 flex-grow">
+                              <div className="text-sm space-y-2">
+                                <div className="flex items-center gap-2">
+                                    <Wallet className="h-4 w-4 text-muted-foreground"/>
+                                    <span>Agreed Price: <span className="font-bold">{request.amount != null && request.amount > 0 ? formatCurrency(request.amount) : 'Not set'}</span></span>
                                 </div>
-                                <div>
-                                    <p className="text-sm text-muted-foreground">{vendor.category}</p>
-                                    <CardTitle className="text-xl font-bold">{vendor.businessName}</CardTitle>
-                                </div>
-                            </CardHeader>
-                             <CardContent className="p-4 pt-0 flex-grow">
-                                <div className="text-sm space-y-2">
-                                  <div className="flex items-center gap-2">
-                                      <Wallet className="h-4 w-4 text-muted-foreground"/>
-                                      <span>Agreed Price: <span className="font-bold">{request.amount != null && request.amount > 0 ? formatCurrency(request.amount) : 'Not set'}</span></span>
-                                  </div>
-                                </div>
-                            </CardContent>
-                             <CardFooter className="p-4">
-                                <Button asChild className="w-full">
-                                    <Link href={`/vendors/${vendor.categorySlug}/${vendor.id}`}>View Profile</Link>
-                                </Button>
-                            </CardFooter>
-                        </Card>
-                    ))}
-                </div>
-              </>
+                              </div>
+                          </CardContent>
+                          <CardContent className="p-4">
+                              <Button asChild className="w-full">
+                                  <Link href={`/vendors/${vendor.categorySlug}/${vendor.id}`}>View Profile</Link>
+                              </Button>
+                          </CardContent>
+                      </Card>
+                  ))}
+              </div>
             ) : (
                 <EmptyState 
                     icon={HeartHandshake} 
