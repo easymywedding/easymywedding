@@ -223,7 +223,7 @@ export default function MyTeamPage() {
                                 <div className="text-sm space-y-2">
                                   <div className="flex items-center gap-2">
                                       <Wallet className="h-4 w-4 text-muted-foreground"/>
-                                      <span>Agreed Price: <span className="font-bold">{request.amount ? formatCurrency(request.amount) : 'Not set'}</span></span>
+                                      <span>Agreed Price: <span className="font-bold">{request.amount != null ? formatCurrency(request.amount) : 'Not set'}</span></span>
                                   </div>
                                 </div>
                             </CardContent>
