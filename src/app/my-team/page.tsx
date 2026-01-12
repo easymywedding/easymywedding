@@ -1,17 +1,18 @@
 
 'use client';
 import { useUser, useDoc, useMemoFirebase, useFirestore, useCollection } from '@/firebase';
-import { doc, collection, query, where, documentId } from 'firebase/firestore';
-import { useMemo } from 'react';
-import type { Vendor, BookingRequest } from '@/lib/types';
-import { VendorCard } from '@/components/vendor-card';
-import { HeartHandshake, Hourglass, XCircle, Wallet } from 'lucide-react';
+import { doc, collection, query, where, documentId, setDoc } from 'firebase/firestore';
+import { useMemo, useState } from 'react';
+import type { Vendor, BookingRequest, UserProfile, BudgetCategory, BudgetItem } from '@/lib/types';
+import { HeartHandshake, Hourglass, XCircle, Wallet, Download } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import ImageWithFallback from '@/components/image-with-fallback';
+import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 type GroupedVendors = {
   [key: string]: Vendor[];
@@ -20,6 +21,11 @@ type GroupedVendors = {
 export default function MyTeamPage() {
   const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userData } = useDoc<UserProfile>(userDocRef);
 
   const requestsQuery = useMemoFirebase(() => {
     if (!user || !firestore) return null;
@@ -56,6 +62,52 @@ export default function MyTeamPage() {
   const confirmedVendors = useMemo(() => confirmedRequests.map(req => ({ vendor: vendorsMap.get(req.vendorId), request: req })).filter((v): v is { vendor: Vendor, request: BookingRequest } => !!v.vendor), [confirmedRequests, vendorsMap]);
   const pendingVendors = useMemo(() => pendingRequests.map(req => vendorsMap.get(req.vendorId)).filter((v): v is Vendor => !!v), [pendingRequests, vendorsMap]);
   const rejectedVendors = useMemo(() => rejectedRequests.map(req => vendorsMap.get(req.vendorId)).filter((v): v is Vendor => !!v), [rejectedRequests, vendorsMap]);
+
+  const handleSyncToBudget = async () => {
+    if (!userDocRef || !userData || confirmedVendors.length === 0) {
+        toast({ title: "Nothing to sync", description: "You have no confirmed vendors to sync to your budget."});
+        return;
+    }
+
+    try {
+      const budgetData = userData.budget || { totalBudget: 0, categories: [] };
+
+      confirmedVendors.forEach(({ vendor, request }) => {
+        if (!request.amount || request.amount === 0) return;
+
+        const categoryIndex = budgetData.categories.findIndex(c => c.name === vendor.category);
+
+        const budgetItem: BudgetItem = {
+          id: `vendor_${vendor.id}`,
+          name: vendor.businessName,
+          cost: request.amount,
+        };
+
+        if (categoryIndex > -1) {
+          const items = budgetData.categories[categoryIndex].items || [];
+          const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
+          if (existingItemIndex > -1) {
+            items[existingItemIndex] = budgetItem; // Update existing
+          } else {
+            items.push(budgetItem); // Add new
+          }
+          budgetData.categories[categoryIndex].items = items;
+        } else {
+          budgetData.categories.push({
+            id: `cat_${vendor.category.toLowerCase().replace(/\s/g, '-')}_${Date.now()}`,
+            name: vendor.category,
+            items: [budgetItem]
+          });
+        }
+      });
+      
+      await setDoc(userDocRef, { budget: budgetData }, { merge: true });
+      toast({ title: "Budget Synced!", description: "Your confirmed vendors have been added to your budget planner."});
+    } catch (error) {
+      console.error("Error syncing to budget:", error);
+      toast({ variant: "destructive", title: "Sync Failed", description: "There was an error updating your budget."});
+    }
+  };
 
 
   const isLoading = isUserLoading || areRequestsLoading || (allVendorIds.length > 0 && areVendorsLoading);
@@ -148,6 +200,13 @@ export default function MyTeamPage() {
         </TabsList>
         <TabsContent value="confirmed">
             {confirmedVendors.length > 0 ? (
+              <>
+                <div className="flex justify-end mb-4">
+                  <Button onClick={handleSyncToBudget}>
+                    <Download className="mr-2 h-4 w-4" />
+                    Sync to Budget
+                  </Button>
+                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {confirmedVendors.map(({ vendor, request }) => (
                         <Card key={vendor.id} className="flex flex-col">
@@ -170,12 +229,13 @@ export default function MyTeamPage() {
                             </CardContent>
                              <CardFooter className="p-4">
                                 <Button asChild className="w-full">
-                                    <Link href={`/vendors/${vendor.categorySlug}/${vendor.slug}`}>View Profile</Link>
+                                    <Link href={`/vendors/${vendor.categorySlug}/${vendor.id}`}>View Profile</Link>
                                 </Button>
                             </CardFooter>
                         </Card>
                     ))}
                 </div>
+              </>
             ) : (
                 <EmptyState 
                     icon={HeartHandshake} 
