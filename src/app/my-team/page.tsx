@@ -221,7 +221,7 @@ export default function MyTeamPage() {
         <TabsList className="grid w-full grid-cols-3 mb-8">
             <TabsTrigger value="confirmed">Confirmed ({confirmedVendors.length})</TabsTrigger>
             <TabsTrigger value="pending">Pending ({pendingVendors.length})</TabsTrigger>
-            <TabsTrigger value="cancelled">Cancelled ({rejectedVendors.length})</TabsTrigger>
+            <TabsTrigger value="cancelled">Cancelled ({rejectedRequests.length})</TabsTrigger>
         </TabsList>
         <TabsContent value="confirmed">
             {confirmedVendors.length > 0 ? (

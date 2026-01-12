@@ -211,10 +211,10 @@ export default function VendorBookingManagementPage() {
     }
   };
 
-  const handleRequestStatusChange = async (requestId: string, newStatus: 'confirmed' | 'rejected') => {
-      if (!firestore) return;
+  const handleRequestStatusChange = async (request: BookingRequest, newStatus: 'confirmed' | 'rejected') => {
+      if (!firestore || !vendorData) return;
       
-      const requestDocRef = doc(firestore, 'bookingRequests', requestId);
+      const requestDocRef = doc(firestore, 'bookingRequests', request.id);
 
       try {
         await updateDoc(requestDocRef, { status: newStatus, vendorNotified: false, customerNotified: false });
@@ -307,8 +307,8 @@ export default function VendorBookingManagementPage() {
                               <TableCell className="text-right">
                                 {request.status === 'pending' && (
                                     <div className='flex gap-2 justify-end'>
-                                        <Button variant="outline" size="sm" onClick={() => handleRequestStatusChange(request.id, 'rejected')}><X className='mr-1 h-4 w-4' />Reject</Button>
-                                        <Button size="sm" onClick={() => handleRequestStatusChange(request.id, 'confirmed')}><Check className='mr-1 h-4 w-4' />Confirm</Button>
+                                        <Button variant="outline" size="sm" onClick={() => handleRequestStatusChange(request, 'rejected')}><X className='mr-1 h-4 w-4' />Reject</Button>
+                                        <Button size="sm" onClick={() => handleRequestStatusChange(request, 'confirmed')}><Check className='mr-1 h-4 w-4' />Confirm</Button>
                                     </div>
                                 )}
                               </TableCell>
