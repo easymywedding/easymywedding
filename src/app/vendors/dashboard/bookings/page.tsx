@@ -232,14 +232,15 @@ export default function VendorBookingManagementPage() {
                   const userData = userDocSnap.data() as UserProfile;
                   
                   // Update budget
-                  if (request.amount && request.amount > 0) {
+                  const agreedAmount = debouncedPrices[requestId] ?? request.amount;
+                  if (typeof agreedAmount === 'number' && agreedAmount > 0) {
                       const budgetData = userData.budget || { totalBudget: 0, categories: [] };
                       const categoryIndex = budgetData.categories.findIndex(c => c.name === request.vendorCategory);
                       
                       const budgetItem = {
                           id: `vendor_${request.vendorId}`,
                           name: request.vendorName,
-                          cost: request.amount,
+                          cost: agreedAmount,
                       };
 
                       if (categoryIndex > -1) {
@@ -538,4 +539,3 @@ export default function VendorBookingManagementPage() {
     </div>
   );
 }
-
