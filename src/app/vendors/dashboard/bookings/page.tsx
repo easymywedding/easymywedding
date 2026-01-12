@@ -34,7 +34,7 @@ import {
 } from '@/components/ui/table';
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
-import { doc, updateDoc, collection, query, where, getDoc, setDoc } from 'firebase/firestore';
+import { doc, updateDoc, collection, query, where, getDoc, setDoc, runTransaction } from 'firebase/firestore';
 import type { Vendor, VendorAvailability, AvailabilityStatus, BookingRequest, UserProfile } from '@/lib/types';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
@@ -212,65 +212,69 @@ export default function VendorBookingManagementPage() {
   };
 
   const handleRequestStatusChange = async (requestId: string, newStatus: 'confirmed' | 'rejected') => {
-      if (!firestore || !vendorDocRef || !bookingRequests) return;
+      if (!firestore || !bookingRequests) return;
       
       const request = bookingRequests.find(req => req.id === requestId);
       if (!request) return;
 
       const requestDocRef = doc(firestore, 'bookingRequests', requestId);
-      
+      const userDocRef = doc(firestore, 'users', request.customerId);
+
       try {
-          await updateDoc(requestDocRef, { status: newStatus, vendorNotified: false });
+        await runTransaction(firestore, async (transaction) => {
+          // 1. Update the booking request status
+          transaction.update(requestDocRef, { status: newStatus, vendorNotified: false });
 
-          // Update customer's user profile if confirmed
+          // 2. If confirmed, update the customer's budget
           if (newStatus === 'confirmed') {
-              const userDocRef = doc(firestore, 'users', request.customerId);
-              const userDocSnap = await getDoc(userDocRef);
+            const userDoc = await transaction.get(userDocRef);
+            if (!userDoc.exists()) {
+              throw "Customer profile not found!";
+            }
+
+            const userData = userDoc.data() as UserProfile;
+            const agreedAmount = localPrices[requestId] ?? request.amount;
+
+            if (typeof agreedAmount === 'number' && agreedAmount > 0) {
+              const budgetData = userData.budget || { totalBudget: 0, categories: [] };
+              const categoryIndex = budgetData.categories.findIndex(c => c.name === request.vendorCategory);
               
-              if (userDocSnap.exists()) {
-                  const userData = userDocSnap.data() as UserProfile;
-                  
-                  // Update budget
-                  const agreedAmount = localPrices[requestId] ?? request.amount;
-                  if (typeof agreedAmount === 'number' && agreedAmount > 0) {
-                      const budgetData = userData.budget || { totalBudget: 0, categories: [] };
-                      const categoryIndex = budgetData.categories.findIndex(c => c.name === request.vendorCategory);
-                      
-                      const budgetItem = {
-                          id: `vendor_${request.vendorId}`,
-                          name: request.vendorName,
-                          cost: agreedAmount,
-                      };
+              const budgetItem = {
+                  id: `vendor_${request.vendorId}`,
+                  name: request.vendorName,
+                  cost: agreedAmount,
+              };
 
-                      if (categoryIndex > -1) {
-                          const items = budgetData.categories[categoryIndex].items || [];
-                          const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
-                          if (existingItemIndex > -1) {
-                            items[existingItemIndex] = budgetItem; // Update existing
-                          } else {
-                            items.push(budgetItem); // Add new
-                          }
-                          budgetData.categories[categoryIndex].items = items;
-                      } else {
-                          budgetData.categories.push({
-                              id: `cat_${request.vendorCategory.toLowerCase().replace(/\s/g, '-')}`,
-                              name: request.vendorCategory,
-                              items: [budgetItem]
-                          });
-                      }
-                      await updateDoc(userDocRef, { budget: budgetData });
-                  }
+              if (categoryIndex > -1) {
+                const items = budgetData.categories[categoryIndex].items || [];
+                const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
+                if (existingItemIndex > -1) {
+                  items[existingItemIndex] = budgetItem; // Update existing
+                } else {
+                  items.push(budgetItem); // Add new
+                }
+                budgetData.categories[categoryIndex].items = items;
+              } else {
+                budgetData.categories.push({
+                    id: `cat_${request.vendorCategory.toLowerCase().replace(/\s/g, '-')}_${Date.now()}`,
+                    name: request.vendorCategory,
+                    items: [budgetItem]
+                });
               }
+              // Update the user document within the transaction
+              transaction.set(userDocRef, { budget: budgetData }, { merge: true });
+            }
           }
+        });
 
-          toast({
-              title: `Request ${newStatus}`,
-              description: `The booking request has been successfully ${newStatus}.`
-          });
+        toast({
+            title: `Request ${newStatus}`,
+            description: `The booking request has been successfully ${newStatus}. The customer's budget has been updated.`
+        });
 
       } catch (error) {
-          console.error("Error updating booking status: ", error);
-          toast({ variant: 'destructive', title: 'Error', description: 'Could not update booking status.'});
+          console.error("Error in booking confirmation transaction: ", error);
+          toast({ variant: 'destructive', title: 'Error', description: 'Could not update booking status or customer budget.'});
       }
   };
 
