@@ -223,23 +223,43 @@ export default function VendorBookingManagementPage() {
       try {
           await updateDoc(requestDocRef, { status: newStatus, vendorNotified: false });
 
+          // Update customer's user profile if confirmed
           if (newStatus === 'confirmed') {
-              const eventDate = new Date(request.eventDate);
-              const eventDateString = eventDate.toISOString();
+              const userDocRef = doc(firestore, 'users', request.customerId);
+              const userDocSnap = await getDoc(userDocRef);
               
-              let updatedVendorAvailability = [...(vendorData?.availability || [])];
-              const existingAvailIndex = updatedVendorAvailability.findIndex(
-                  (a) => new Date(a.date).toDateString() === eventDate.toDateString()
-              );
+              if (userDocSnap.exists()) {
+                  const userData = userDocSnap.data() as UserProfile;
+                  
+                  // Update budget
+                  if (request.amount && request.amount > 0) {
+                      const budgetData = userData.budget || { totalBudget: 0, categories: [] };
+                      const categoryIndex = budgetData.categories.findIndex(c => c.name === request.vendorCategory);
+                      
+                      const budgetItem = {
+                          id: `vendor_${request.vendorId}`,
+                          name: request.vendorName,
+                          cost: request.amount,
+                      };
 
-              if (existingAvailIndex !== -1) {
-                  if (updatedVendorAvailability[existingAvailIndex].status !== 'booked') {
-                     updatedVendorAvailability[existingAvailIndex].status = 'limited';
+                      if (categoryIndex > -1) {
+                          const items = budgetData.categories[categoryIndex].items;
+                          const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
+                          if (existingItemIndex > -1) {
+                            items[existingItemIndex] = budgetItem; // Update existing
+                          } else {
+                            items.push(budgetItem); // Add new
+                          }
+                      } else {
+                          budgetData.categories.push({
+                              id: `cat_${request.vendorCategory.toLowerCase().replace(/\s/g, '-')}`,
+                              name: request.vendorCategory,
+                              items: [budgetItem]
+                          });
+                      }
+                      await updateDoc(userDocRef, { budget: budgetData });
                   }
-              } else {
-                  updatedVendorAvailability.push({ date: eventDateString, status: 'limited' });
               }
-              await updateDoc(vendorDocRef, { availability: updatedVendorAvailability });
           }
 
           toast({
@@ -518,3 +538,4 @@ export default function VendorBookingManagementPage() {
     </div>
   );
 }
+
