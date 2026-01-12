@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -35,7 +34,7 @@ import {
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
 import { doc, updateDoc, collection, query, where, getDoc, setDoc, runTransaction } from 'firebase/firestore';
-import type { Vendor, VendorAvailability, AvailabilityStatus, BookingRequest, UserProfile, BudgetItem } from '@/lib/types';
+import type { Vendor, VendorAvailability, AvailabilityStatus, BookingRequest, UserProfile, BudgetItem, BudgetCategory } from '@/lib/types';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import {
@@ -78,14 +77,15 @@ export default function VendorBookingManagementPage() {
   const [debouncedPrices] = useDebounce(localPrices, 1000);
 
   useEffect(() => {
-    if (confirmedRequests.length > 0) {
-      const initialPrices = confirmedRequests.reduce((acc, req) => {
-        acc[req.id] = req.amount ?? '';
-        return acc;
-      }, {} as Record<string, number | string>);
-      setLocalPrices(initialPrices);
+    if (bookingRequests) {
+        const initialPrices: Record<string, number | string> = {};
+        bookingRequests.forEach(req => {
+            initialPrices[req.id] = req.amount ?? '';
+        });
+        setLocalPrices(initialPrices);
     }
-  }, [confirmedRequests]);
+  }, [bookingRequests]);
+
 
   const handlePriceChange = (requestId: string, value: string) => {
     const numericValue = value === '' ? '' : Number(value);
@@ -114,12 +114,12 @@ export default function VendorBookingManagementPage() {
   useEffect(() => {
     Object.keys(debouncedPrices).forEach(requestId => {
       const localPrice = debouncedPrices[requestId];
-      const originalRequest = confirmedRequests.find(r => r.id === requestId);
+      const originalRequest = bookingRequests?.find(r => r.id === requestId);
       if (originalRequest && originalRequest.amount !== localPrice && typeof localPrice === 'number') {
         updatePriceInFirestore(requestId, localPrice);
       }
     });
-  }, [debouncedPrices, confirmedRequests, updatePriceInFirestore]);
+  }, [debouncedPrices, bookingRequests, updatePriceInFirestore]);
 
 
   const [availability, setAvailability] = useState<VendorAvailability[]>([]);
@@ -224,36 +224,40 @@ export default function VendorBookingManagementPage() {
 
             if (newStatus === 'confirmed' && agreedAmount > 0) {
                 const customerDoc = await transaction.get(customerDocRef);
-                if (customerDoc.exists()) {
-                    const customerData = customerDoc.data() as UserProfile;
-                    const budgetData = customerData.budget || { totalBudget: 0, categories: [] };
-                    const categoryIndex = budgetData.categories.findIndex(c => c.name === vendorData.category);
-
-                    const budgetItem: BudgetItem = {
-                        id: `vendor_${vendorData.id}`,
-                        name: vendorData.businessName,
-                        cost: agreedAmount,
-                    };
-
-                    if (categoryIndex > -1) {
-                        const items = budgetData.categories[categoryIndex].items || [];
-                        const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
-                        if (existingItemIndex > -1) {
-                            items[existingItemIndex] = budgetItem;
-                        } else {
-                            items.push(budgetItem);
-                        }
-                        budgetData.categories[categoryIndex].items = items;
-                    } else {
-                        budgetData.categories.push({
-                            id: `cat_${vendorData.category.toLowerCase().replace(/\s/g, '-')}_${Date.now()}`,
-                            name: vendorData.category,
-                            items: [budgetItem]
-                        });
-                    }
-                    
-                    transaction.set(customerDocRef, { budget: budgetData }, { merge: true });
+                if (!customerDoc.exists()) {
+                    throw "Customer document does not exist!";
                 }
+
+                const customerData = customerDoc.data() as UserProfile;
+                // Make a deep copy to modify
+                const newBudgetData = JSON.parse(JSON.stringify(customerData.budget || { totalBudget: 0, categories: [] }));
+
+                const categoryIndex = newBudgetData.categories.findIndex((c: BudgetCategory) => c.name === vendorData.category);
+                
+                const budgetItem: BudgetItem = {
+                    id: `vendor_${vendorData.id}`,
+                    name: vendorData.businessName,
+                    cost: agreedAmount,
+                };
+
+                if (categoryIndex > -1) {
+                    const items = newBudgetData.categories[categoryIndex].items || [];
+                    const existingItemIndex = items.findIndex((item: BudgetItem) => item.id === budgetItem.id);
+                    if (existingItemIndex > -1) {
+                        items[existingItemIndex] = budgetItem;
+                    } else {
+                        items.push(budgetItem);
+                    }
+                    newBudgetData.categories[categoryIndex].items = items;
+                } else {
+                    newBudgetData.categories.push({
+                        id: `cat_${vendorData.category.toLowerCase().replace(/\s/g, '-')}_${Date.now()}`,
+                        name: vendorData.category,
+                        items: [budgetItem]
+                    });
+                }
+                
+                transaction.set(customerDocRef, { budget: newBudgetData }, { merge: true });
             }
         });
         
