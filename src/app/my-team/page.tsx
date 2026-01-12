@@ -59,9 +59,26 @@ export default function MyTeamPage() {
       return new Map(vendors.map(vendor => [vendor.id, vendor]));
   }, [vendors]);
 
-  const confirmedVendors = useMemo(() => confirmedRequests.map(req => ({ vendor: vendorsMap.get(req.vendorId), request: req })).filter((v): v is { vendor: Vendor, request: BookingRequest } => !!v.vendor), [confirmedRequests, vendorsMap]);
-  const pendingVendors = useMemo(() => pendingRequests.map(req => vendorsMap.get(req.vendorId)).filter((v): v is Vendor => !!v), [pendingRequests, vendorsMap]);
-  const rejectedVendors = useMemo(() => rejectedRequests.map(req => vendorsMap.get(req.vendorId)).filter((v): v is Vendor => !!v), [rejectedRequests, vendorsMap]);
+  const confirmedVendors = useMemo(() => {
+    if (!confirmedRequests || !vendorsMap) return [];
+    return confirmedRequests
+      .map(req => ({ request: req, vendor: vendorsMap.get(req.vendorId) }))
+      .filter((item): item is { request: BookingRequest; vendor: Vendor } => !!item.vendor);
+  }, [confirmedRequests, vendorsMap]);
+
+  const pendingVendors = useMemo(() => {
+    if (!pendingRequests || !vendorsMap) return [];
+    return pendingRequests
+        .map(req => vendorsMap.get(req.vendorId))
+        .filter((v): v is Vendor => !!v);
+  }, [pendingRequests, vendorsMap]);
+
+  const rejectedVendors = useMemo(() => {
+    if (!rejectedRequests || !vendorsMap) return [];
+    return rejectedRequests
+        .map(req => vendorsMap.get(req.vendorId))
+        .filter((v): v is Vendor => !!v);
+  }, [rejectedRequests, vendorsMap]);
 
   const handleSyncToBudget = async () => {
     if (!userDocRef || !userData || confirmedVendors.length === 0) {
@@ -231,7 +248,7 @@ export default function MyTeamPage() {
                                 <div className="text-sm space-y-2">
                                   <div className="flex items-center gap-2">
                                       <Wallet className="h-4 w-4 text-muted-foreground"/>
-                                      <span>Agreed Price: <span className="font-bold">{request.amount != null ? formatCurrency(request.amount) : 'Not set'}</span></span>
+                                      <span>Agreed Price: <span className="font-bold">{request.amount != null && request.amount > 0 ? formatCurrency(request.amount) : 'Not set'}</span></span>
                                   </div>
                                 </div>
                             </CardContent>
