@@ -4,12 +4,12 @@ import { useUser, useDoc, useMemoFirebase, useFirestore, useCollection } from '@
 import { doc, collection, query, where, documentId, setDoc } from 'firebase/firestore';
 import { useMemo, useState } from 'react';
 import type { Vendor, BookingRequest, UserProfile, BudgetCategory, BudgetItem } from '@/lib/types';
-import { HeartHandshake, Hourglass, XCircle, Wallet, Download } from 'lucide-react';
+import { HeartHandshake, Hourglass, XCircle, Wallet, Download, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import ImageWithFallback from '@/components/image-with-fallback';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
@@ -92,6 +92,66 @@ export default function MyTeamPage() {
     }).format(amount);
   };
 
+  const handleSyncToBudget = async () => {
+    if (!user || !userDocRef || !userData || confirmedVendors.length === 0) {
+        toast({ title: 'Nothing to sync.', description: 'No confirmed vendors with a set price found.'});
+        return;
+    }
+
+    let updatedCount = 0;
+    const budgetData = userData.budget || { totalBudget: 0, categories: [] };
+
+    confirmedVendors.forEach(({ request, vendor }) => {
+        // Only sync if there is a valid price set
+        if (request.amount && request.amount > 0) {
+            const categoryIndex = budgetData.categories.findIndex(c => c.name === vendor.category);
+
+            const budgetItem: BudgetItem = {
+                id: `vendor_${vendor.id}`,
+                name: vendor.businessName,
+                cost: request.amount,
+            };
+
+            if (categoryIndex > -1) {
+                const items = budgetData.categories[categoryIndex].items || [];
+                const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
+                if (existingItemIndex > -1) {
+                    // Update if it exists
+                    if(items[existingItemIndex].cost !== budgetItem.cost) {
+                        items[existingItemIndex] = budgetItem;
+                        updatedCount++;
+                    }
+                } else {
+                    // Add if it doesn't
+                    items.push(budgetItem);
+                    updatedCount++;
+                }
+                budgetData.categories[categoryIndex].items = items;
+            } else {
+                // Add new category with the item
+                budgetData.categories.push({
+                    id: `cat_${vendor.category.toLowerCase().replace(/\s/g, '-')}_${Date.now()}`,
+                    name: vendor.category,
+                    items: [budgetItem]
+                });
+                updatedCount++;
+            }
+        }
+    });
+
+    if (updatedCount > 0) {
+        try {
+            await setDoc(userDocRef, { budget: budgetData }, { merge: true });
+            toast({ title: "Budget Synced!", description: `${updatedCount} item(s) were added or updated in your budget.`});
+        } catch (error) {
+            console.error("Error syncing budget:", error);
+            toast({ variant: 'destructive', title: "Sync Failed", description: "Could not update your budget."});
+        }
+    } else {
+        toast({ title: "Budget is Up-to-Date", description: "No new priced services to add." });
+    }
+  };
+
   if (isLoading) {
      return (
       <div className="container py-12 md:py-16">
@@ -155,16 +215,22 @@ export default function MyTeamPage() {
 
   return (
     <div className="container py-12 md:py-16">
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <h1 className="font-headline text-4xl md:text-5xl font-bold">
-          My Wedding Team & Requests
-        </h1>
-        <p className="mt-4 text-muted-foreground text-lg">
-          Track all your vendor requests and confirmed bookings in one place.
-        </p>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+        <div>
+          <h1 className="font-headline text-4xl md:text-5xl font-bold">
+            My Wedding Team & Requests
+          </h1>
+          <p className="mt-2 text-muted-foreground text-lg">
+            Track all your vendor requests and confirmed bookings in one place.
+          </p>
+        </div>
+        <Button onClick={handleSyncToBudget}>
+            <RefreshCw className="mr-2 h-4 w-4" />
+            Sync Confirmed Team to Budget
+        </Button>
       </div>
       
-      <Tabs defaultValue="confirmed" className="w-full">
+      <Tabs defaultValue="confirmed" className="w-full mt-8">
         <TabsList className="grid w-full grid-cols-3 mb-8">
             <TabsTrigger value="confirmed">Confirmed ({confirmedVendors.length})</TabsTrigger>
             <TabsTrigger value="pending">Pending ({pendingVendors.length})</TabsTrigger>
@@ -192,11 +258,11 @@ export default function MyTeamPage() {
                                 </div>
                               </div>
                           </CardContent>
-                          <CardContent className="p-4">
+                          <CardFooter className="p-4">
                               <Button asChild className="w-full">
                                   <Link href={`/vendors/${vendor.categorySlug}/${vendor.id}`}>View Profile</Link>
                               </Button>
-                          </CardContent>
+                          </CardFooter>
                       </Card>
                   ))}
               </div>

@@ -219,10 +219,8 @@ export default function VendorBookingManagementPage() {
 
     try {
         await runTransaction(firestore, async (transaction) => {
-            // 1. Update the booking request status
             transaction.update(requestDocRef, { status: newStatus, vendorNotified: false, customerNotified: false });
 
-            // 2. If confirming, update the customer's budget
             if (newStatus === 'confirmed') {
                 const agreedAmount = localPrices[request.id] ?? request.amount;
                 if (typeof agreedAmount === 'number' && agreedAmount > 0) {
@@ -242,9 +240,9 @@ export default function VendorBookingManagementPage() {
                             const items = budgetData.categories[categoryIndex].items || [];
                             const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
                             if (existingItemIndex > -1) {
-                                items[existingItemIndex] = budgetItem; // Update
+                                items[existingItemIndex] = budgetItem;
                             } else {
-                                items.push(budgetItem); // Add new
+                                items.push(budgetItem);
                             }
                             budgetData.categories[categoryIndex].items = items;
                         } else {
