@@ -65,47 +65,55 @@ export default function MyTeamPage() {
 
   const handleSyncToBudget = async () => {
     if (!userDocRef || !userData || confirmedVendors.length === 0) {
-        toast({ title: "Nothing to sync", description: "You have no confirmed vendors to sync to your budget."});
-        return;
+      toast({ title: 'Nothing to sync', description: 'You have no confirmed vendors to sync to your budget.' });
+      return;
     }
-
+  
     try {
       const budgetData = userData.budget || { totalBudget: 0, categories: [] };
-
+      let syncedCount = 0;
+  
       confirmedVendors.forEach(({ vendor, request }) => {
-        if (!request.amount || request.amount === 0) return;
-
-        const categoryIndex = budgetData.categories.findIndex(c => c.name === vendor.category);
-
-        const budgetItem: BudgetItem = {
-          id: `vendor_${vendor.id}`,
-          name: vendor.businessName,
-          cost: request.amount,
-        };
-
-        if (categoryIndex > -1) {
-          const items = budgetData.categories[categoryIndex].items || [];
-          const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
-          if (existingItemIndex > -1) {
-            items[existingItemIndex] = budgetItem; // Update existing
+        // Only sync if the amount is a valid number greater than 0
+        if (request.amount && typeof request.amount === 'number' && request.amount > 0) {
+          syncedCount++;
+          const categoryIndex = budgetData.categories.findIndex(c => c.name === vendor.category);
+  
+          const budgetItem: BudgetItem = {
+            id: `vendor_${vendor.id}`,
+            name: vendor.businessName,
+            cost: request.amount,
+          };
+  
+          if (categoryIndex > -1) {
+            const items = budgetData.categories[categoryIndex].items || [];
+            const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
+            if (existingItemIndex > -1) {
+              items[existingItemIndex] = budgetItem; // Update existing
+            } else {
+              items.push(budgetItem); // Add new
+            }
+            budgetData.categories[categoryIndex].items = items;
           } else {
-            items.push(budgetItem); // Add new
+            budgetData.categories.push({
+              id: `cat_${vendor.category.toLowerCase().replace(/\s/g, '-')}_${Date.now()}`,
+              name: vendor.category,
+              items: [budgetItem]
+            });
           }
-          budgetData.categories[categoryIndex].items = items;
-        } else {
-          budgetData.categories.push({
-            id: `cat_${vendor.category.toLowerCase().replace(/\s/g, '-')}_${Date.now()}`,
-            name: vendor.category,
-            items: [budgetItem]
-          });
         }
       });
       
-      await setDoc(userDocRef, { budget: budgetData }, { merge: true });
-      toast({ title: "Budget Synced!", description: "Your confirmed vendors have been added to your budget planner."});
+      if (syncedCount > 0) {
+        await setDoc(userDocRef, { budget: budgetData }, { merge: true });
+        toast({ title: 'Budget Synced!', description: `${syncedCount} vendor(s) have been added to your budget planner.` });
+      } else {
+        toast({ title: 'Nothing to Sync', description: 'No confirmed vendors with a set price were found.' });
+      }
+
     } catch (error) {
-      console.error("Error syncing to budget:", error);
-      toast({ variant: "destructive", title: "Sync Failed", description: "There was an error updating your budget."});
+      console.error('Error syncing to budget:', error);
+      toast({ variant: 'destructive', title: 'Sync Failed', description: 'There was an error updating your budget.' });
     }
   };
 
