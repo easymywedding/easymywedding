@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -232,7 +231,7 @@ export default function VendorBookingManagementPage() {
                   const userData = userDocSnap.data() as UserProfile;
                   
                   // Update budget
-                  const agreedAmount = debouncedPrices[requestId] ?? request.amount;
+                  const agreedAmount = localPrices[requestId] ?? request.amount;
                   if (typeof agreedAmount === 'number' && agreedAmount > 0) {
                       const budgetData = userData.budget || { totalBudget: 0, categories: [] };
                       const categoryIndex = budgetData.categories.findIndex(c => c.name === request.vendorCategory);
@@ -244,13 +243,14 @@ export default function VendorBookingManagementPage() {
                       };
 
                       if (categoryIndex > -1) {
-                          const items = budgetData.categories[categoryIndex].items;
+                          const items = budgetData.categories[categoryIndex].items || [];
                           const existingItemIndex = items.findIndex(item => item.id === budgetItem.id);
                           if (existingItemIndex > -1) {
                             items[existingItemIndex] = budgetItem; // Update existing
                           } else {
                             items.push(budgetItem); // Add new
                           }
+                          budgetData.categories[categoryIndex].items = items;
                       } else {
                           budgetData.categories.push({
                               id: `cat_${request.vendorCategory.toLowerCase().replace(/\s/g, '-')}`,
