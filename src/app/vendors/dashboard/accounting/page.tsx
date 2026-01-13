@@ -105,8 +105,12 @@ export default function VendorAccountingPage() {
         }
 
         const filteredBookings = bookings?.filter(b => {
-            const eventDate = new Date(b.eventDate);
-            return eventDate >= startDate && eventDate <= endDate;
+            if (!b.createdAt) return false;
+            // The 'createdAt' field can be a Firestore Timestamp.
+            const confirmationDate = typeof b.createdAt.toDate === 'function' 
+                ? b.createdAt.toDate() 
+                : new Date(b.createdAt);
+            return confirmationDate >= startDate && confirmationDate <= endDate;
         });
 
         const filteredExpenses = expenses?.filter(e => {
