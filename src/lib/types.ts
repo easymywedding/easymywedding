@@ -1,5 +1,6 @@
 
 
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -235,4 +236,12 @@ export interface Booking {
     message: string;
     timestamp: any;
   }[];
+}
+
+export interface VendorExpense {
+    id: string;
+    itemName: string;
+    category: 'Marketing' | 'Travel' | 'Equipment' | 'Office Supplies' | 'Salaries' | 'Utilities' | 'Other';
+    amount: number;
+    date: any; // serverTimestamp
 }

@@ -267,6 +267,20 @@
           "vendorNotified": {"type": "boolean"}
         },
         "required": ["id", "customerId", "vendorId", "eventDate", "selectedPlan", "status", "createdAt"]
+    },
+    "VendorExpense": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "Vendor Expense",
+        "type": "object",
+        "description": "Represents a single business expense for a vendor.",
+        "properties": {
+          "id": { "type": "string" },
+          "itemName": { "type": "string" },
+          "category": { "type": "string", "enum": ["Marketing", "Travel", "Equipment", "Office Supplies", "Salaries", "Utilities", "Other"] },
+          "amount": { "type": "number" },
+          "date": { "type": "string", "format": "date-time" }
+        },
+        "required": ["id", "itemName", "category", "amount", "date"]
     }
   },
   "auth": {
@@ -343,6 +357,14 @@
               "description": "The unique identifier for the image."
             }
           ]
+        }
+      },
+      {
+        "path": "/vendors/{vendorId}/expenses/{expenseId}",
+        "definition": {
+            "entityName": "VendorExpense",
+            "schema": { "$ref": "#/backend/entities/VendorExpense" },
+            "description": "Stores individual business expenses for a vendor. Writable only by the vendor."
         }
       },
       {

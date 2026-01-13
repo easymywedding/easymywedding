@@ -11,7 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import type { Vendor } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Eye, Edit, Image, FileText, CalendarCheck, Star, Trash2, Megaphone } from 'lucide-react';
+import { Eye, Edit, Image, FileText, CalendarCheck, Star, Trash2, Megaphone, BarChart2 } from 'lucide-react';
 
 export default function VendorDashboardPage() {
     const { user, isUserLoading } = useUser();
@@ -149,6 +149,20 @@ export default function VendorDashboardPage() {
                         <Button asChild className="mt-4">
                            <Link href="/vendors/dashboard/bookings">
                                <CalendarCheck className="mr-2 h-4 w-4" /> View Bookings & Calendar
+                           </Link>
+                        </Button>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Accounting</CardTitle>
+                        <CardDescription>Track revenue, add expenses, and view performance.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                         <p className="text-muted-foreground">Analyze your business finances.</p>
+                        <Button asChild className="mt-4">
+                           <Link href="/vendors/dashboard/accounting">
+                               <BarChart2 className="mr-2 h-4 w-4" /> View Accounting
                            </Link>
                         </Button>
                     </CardContent>
