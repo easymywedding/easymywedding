@@ -5,7 +5,7 @@ import { collection, doc, getDoc, setDoc, where, query } from 'firebase/firestor
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Users, Building, PenSquare, Eye, Image, Download, FileImage, BarChart, AlertTriangle, CheckCircle, Clock, FileText, CalendarCheck2, Star, TrendingUp, Wallet, Percent } from 'lucide-react';
+import { Users, Building, PenSquare, Eye, Image, Download, FileImage, BarChart, AlertTriangle, CheckCircle, Clock, FileText, CalendarCheck2, Star, TrendingUp, Wallet, Percent, BarChart2 as AccountingIcon } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor, UserProfile } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -343,6 +343,16 @@ export default function AdminDashboardPage() {
                         </CardContent>
                     </Link>
                 </Card>
+                 <Card className="hover:bg-muted/50 transition-colors">
+                    <Link href="/admin/accounting">
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-lg flex items-center gap-2"><AccountingIcon className="h-5 w-5" /> Accounting Management</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-muted-foreground">Oversee vendor finances</p>
+                        </CardContent>
+                    </Link>
+                </Card>
                 <Card className="hover:bg-muted/50 transition-colors">
                     <Link href="/admin/reviews">
                         <CardHeader className="pb-2">
@@ -373,7 +383,7 @@ export default function AdminDashboardPage() {
                         </CardContent>
                     </Link>
                 </Card>
-                <Card className="hover:bg-muted/50 transition-colors">
+                 <Card className="hover:bg-muted/50 transition-colors">
                     <Link href="/admin/media">
                         <CardHeader className="pb-2">
                             <CardTitle className="text-lg flex items-center gap-2"><Image className="h-5 w-5" /> Site Media</CardTitle>

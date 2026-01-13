@@ -103,6 +103,16 @@ service cloud.firestore {
       allow create: if isSignedIn() && request.auth.uid == vendorId;
       allow update: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
       allow delete: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
+
+      /**
+       * @description Rules for vendor expenses.
+       * @path /vendors/{vendorId}/expenses/{expenseId}
+       * @allow (read, write) A vendor can manage their own expenses. Admins have full access.
+       * @deny (read, write) A vendor cannot access another vendor's expenses.
+       */
+      match /expenses/{expenseId} {
+        allow read, write: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
+      }
     }
 
     /**
@@ -120,16 +130,6 @@ service cloud.firestore {
       allow create: if isSignedIn() && request.auth.uid == vendorId;
       allow update: if isSignedIn() && request.auth.uid == vendorId;
       allow delete: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
-    }
-    
-    /**
-     * @description Rules for vendor expenses.
-     * @path /vendors/{vendorId}/expenses/{expenseId}
-     * @allow (read, write) A vendor can manage their own expenses.
-     * @deny (read, write) A vendor cannot access another vendor's expenses.
-     */
-    match /vendors/{vendorId}/expenses/{expenseId} {
-      allow read, write: if isSignedIn() && request.auth.uid == vendorId;
     }
     
     /**
@@ -170,7 +170,7 @@ service cloud.firestore {
      * @allow (delete) The customer can delete their own request if it's still pending.
      */
     match /bookingRequests/{requestId} {
-      allow create: if isSignedIn() && request.resource.data.customerId == request.auth.uid;
+      allow create: if isSignedIn() && (request.resource.data.customerId == request.auth.uid || isAdmin());
       allow read: if isSignedIn() && (resource.data.customerId == request.auth.uid || resource.data.vendorId == request.auth.uid || isAdmin());
       allow list: if isSignedIn(); // Allow listing for queries by customer or vendor
       allow update: if isSignedIn() && (request.auth.uid == resource.data.vendorId || isAdmin());
