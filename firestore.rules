@@ -123,6 +123,16 @@ service cloud.firestore {
     }
     
     /**
+     * @description Rules for vendor expenses.
+     * @path /vendors/{vendorId}/expenses/{expenseId}
+     * @allow (read, write) A vendor can manage their own expenses.
+     * @deny (read, write) A vendor cannot access another vendor's expenses.
+     */
+    match /vendors/{vendorId}/expenses/{expenseId} {
+      allow read, write: if isSignedIn() && request.auth.uid == vendorId;
+    }
+    
+    /**
      * @description Rules for blog posts.
      * @path /posts/{postId}
      * @allow (get) Publicly readable by anyone.
