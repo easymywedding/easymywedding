@@ -101,16 +101,21 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
 
   useEffect(() => {
     if (vendor?.id && firestore) {
-      // This is a fire-and-forget operation to not block UI rendering.
-      // It also ensures that re-renders of the component don't trigger multiple increments for a single page visit.
-      const vendorRef = doc(firestore, 'vendors', vendor.id);
-      updateDoc(vendorRef, {
-        pageViews: increment(1)
-      }).catch(err => {
-        // Non-critical operation, so we just log the error if it fails.
-        // This could happen due to security rules or network issues.
-        console.error("Failed to increment page views:", err);
-      });
+      const viewedKey = `viewed_vendor_${vendor.id}`;
+      // Check if the vendor has been viewed in this session
+      if (!sessionStorage.getItem(viewedKey)) {
+        const vendorRef = doc(firestore, 'vendors', vendor.id);
+        updateDoc(vendorRef, {
+          pageViews: increment(1)
+        }).then(() => {
+          // If the update is successful (or at least attempted), mark as viewed for this session.
+          sessionStorage.setItem(viewedKey, 'true');
+        }).catch(err => {
+          // Non-critical operation, so we just log the error if it fails.
+          // This could happen due to security rules or network issues.
+          console.error("Failed to increment page views:", err);
+        });
+      }
     }
   }, [vendor?.id, firestore]);
 
