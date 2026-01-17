@@ -11,6 +11,9 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
 } from 'recharts';
 import {
   Table,
@@ -34,7 +37,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, query, where, addDoc, serverTimestamp, deleteDoc, doc, setDoc } from 'firebase/firestore';
-import { startOfDay, startOfWeek, startOfMonth, startOfYear, endOfDay, endOfWeek, endOfMonth, endOfYear } from 'date-fns';
+import { startOfMonth, endOfMonth, startOfYear, endOfYear, startOfDay, endOfDay, startOfWeek, endOfWeek } from 'date-fns';
 import type { BookingRequest, VendorExpense } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { BarChart2, Plus, Wallet, ShoppingCart, TrendingUp, Trash2 } from 'lucide-react';
@@ -109,6 +112,7 @@ export default function VendorAccountingPage() {
                 break;
             case 'weekly':
                 startDate = startOfWeek(now);
+                endDate = endOfWeek(now);
                 break;
             case 'yearly':
                 startDate = startOfYear(now);
@@ -149,6 +153,22 @@ export default function VendorAccountingPage() {
         profit: netProfit > 0 ? netProfit : 0,
     }];
     
+    const expenseByCategory = useMemo(() => {
+        if (!filteredData.filteredExpenses) return [];
+        const categoryTotals = filteredData.filteredExpenses.reduce((acc, expense) => {
+            const category = expense.category;
+            if (!acc[category]) {
+                acc[category] = 0;
+            }
+            acc[category] += expense.amount;
+            return acc;
+        }, {} as Record<string, number>);
+
+        return Object.entries(categoryTotals).map(([name, value]) => ({ name, value }));
+    }, [filteredData.filteredExpenses]);
+
+    const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#ff4d4d', '#4ddbff'];
+
     const formatCurrency = (amount: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(amount);
 
     async function onAddExpense(values: AddExpenseFormValues) {
@@ -351,6 +371,54 @@ export default function VendorAccountingPage() {
                 </CardContent>
             </Card>
 
+            <Card className="mb-8">
+                <CardHeader>
+                    <CardTitle>Expense Breakdown by Category</CardTitle>
+                    <CardDescription>A visual representation of your spending.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    {expenseByCategory.length > 0 ? (
+                        <ResponsiveContainer width="100%" height={300}>
+                            <PieChart>
+                                <Pie
+                                    data={expenseByCategory}
+                                    cx="50%"
+                                    cy="50%"
+                                    labelLine={false}
+                                    label={({ cx, cy, midAngle, innerRadius, outerRadius, percent, index }) => {
+                                        const RADIAN = Math.PI / 180;
+                                        const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+                                        const x = cx + radius * Math.cos(-midAngle * RADIAN);
+                                        const y = cy + radius * Math.sin(-midAngle * RADIAN);
+
+                                        return (
+                                            <text x={x} y={y} fill="white" textAnchor={x > cx ? 'start' : 'end'} dominantBaseline="central">
+                                                {`${(percent * 100).toFixed(0)}%`}
+                                            </text>
+                                        );
+                                    }}
+                                    outerRadius={110}
+                                    innerRadius={60}
+                                    fill="#8884d8"
+                                    dataKey="value"
+                                    paddingAngle={5}
+                                >
+                                    {expenseByCategory.map((entry, index) => (
+                                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                                    ))}
+                                </Pie>
+                                <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                                <Legend />
+                            </PieChart>
+                        </ResponsiveContainer>
+                    ) : (
+                        <div className="h-[300px] flex items-center justify-center text-muted-foreground">
+                            No expenses recorded for this period to display the chart.
+                        </div>
+                    )}
+                </CardContent>
+            </Card>
+
             <div className="grid md:grid-cols-2 gap-8">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between">
@@ -390,5 +458,7 @@ export default function VendorAccountingPage() {
         </div>
     );
 }
+
+    
 
     
