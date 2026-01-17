@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { useState, useMemo } from 'react';
 import {
-  BarChart,
-  Bar,
+  LineChart,
+  Line,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -37,7 +37,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, query, where, addDoc, serverTimestamp, deleteDoc, doc, setDoc } from 'firebase/firestore';
-import { startOfMonth, endOfMonth, startOfYear, endOfYear, startOfDay, endOfDay, startOfWeek, endOfWeek } from 'date-fns';
+import { startOfMonth, endOfMonth, startOfYear, endOfYear, startOfDay, endOfDay, startOfWeek, endOfWeek, format, eachDayOfInterval } from 'date-fns';
 import type { BookingRequest, VendorExpense } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { BarChart2, Plus, Wallet, ShoppingCart, TrendingUp, Trash2 } from 'lucide-react';
@@ -158,12 +158,79 @@ export default function VendorAccountingPage() {
     const totalExpenses = useMemo(() => filteredData.filteredExpenses?.reduce((acc, e) => acc + e.amount, 0) || 0, [filteredData.filteredExpenses]);
     const netProfit = totalRevenue - totalExpenses;
 
-    const chartData = [{
-        name: 'Performance',
-        revenue: totalRevenue,
-        expenses: totalExpenses,
-        profit: netProfit > 0 ? netProfit : 0,
-    }];
+    const lineChartData = useMemo(() => {
+        const now = new Date();
+        if (!bookings && !expenses) return [];
+    
+        switch (timeFilter) {
+            case 'yearly': {
+                const months = Array.from({ length: 12 }, (_, i) => i); // 0-11 for Jan-Dec
+    
+                return months.map(monthIndex => {
+                    const monthName = format(new Date(now.getFullYear(), monthIndex), 'MMM');
+                    
+                    const monthRevenue = bookings?.filter(b => {
+                        const confDate = typeof b.createdAt.toDate === 'function' ? b.createdAt.toDate() : new Date(b.createdAt);
+                        return confDate.getFullYear() === now.getFullYear() && confDate.getMonth() === monthIndex;
+                    }).reduce((acc, b) => acc + (b.amount || 0), 0) || 0;
+    
+                    const monthExpenses = expenses?.filter(e => {
+                        const expDate = e.date.toDate();
+                        return expDate.getFullYear() === now.getFullYear() && expDate.getMonth() === monthIndex;
+                    }).reduce((acc, e) => acc + e.amount, 0) || 0;
+                    
+                    return { name: monthName, revenue: monthRevenue, expenses: monthExpenses };
+                });
+            }
+            case 'monthly': {
+                const monthStart = startOfMonth(now);
+                const monthEnd = endOfMonth(now);
+                const daysInMonth = eachDayOfInterval({ start: monthStart, end: monthEnd });
+    
+                return daysInMonth.map(day => {
+                    const dayRevenue = bookings?.filter(b => {
+                        const confDate = typeof b.createdAt.toDate === 'function' ? b.createdAt.toDate() : new Date(b.createdAt);
+                        return confDate.toDateString() === day.toDateString();
+                    }).reduce((acc, b) => acc + (b.amount || 0), 0) || 0;
+    
+                    const dayExpenses = expenses?.filter(e => {
+                        const expDate = e.date.toDate();
+                        return expDate.toDateString() === day.toDateString();
+                    }).reduce((acc, e) => acc + e.amount, 0) || 0;
+    
+                    return { name: format(day, 'd'), revenue: dayRevenue, expenses: dayExpenses };
+                });
+            }
+            case 'weekly': {
+                const weekStart = startOfWeek(now);
+                const weekEnd = endOfWeek(now);
+                const daysInWeek = eachDayOfInterval({ start: weekStart, end: weekEnd });
+    
+                return daysInWeek.map(day => {
+                    const dayRevenue = bookings?.filter(b => {
+                        const confDate = typeof b.createdAt.toDate === 'function' ? b.createdAt.toDate() : new Date(b.createdAt);
+                        return confDate.toDateString() === day.toDateString();
+                    }).reduce((acc, b) => acc + (b.amount || 0), 0) || 0;
+    
+                    const dayExpenses = expenses?.filter(e => {
+                        const expDate = e.date.toDate();
+                        return expDate.toDateString() === day.toDateString();
+                    }).reduce((acc, e) => acc + e.amount, 0) || 0;
+    
+                    return { name: format(day, 'EEE'), revenue: dayRevenue, expenses: dayExpenses };
+                });
+            }
+            case 'daily': {
+                return [{
+                    name: 'Today',
+                    revenue: totalRevenue,
+                    expenses: totalExpenses,
+                }];
+            }
+            default:
+                return [];
+        }
+    }, [bookings, expenses, timeFilter, totalRevenue, totalExpenses]);
     
     const expenseByCategory = useMemo(() => {
         if (!filteredData.filteredExpenses) return [];
@@ -385,16 +452,15 @@ export default function VendorAccountingPage() {
                 <CardHeader><CardTitle>Performance Overview</CardTitle></CardHeader>
                 <CardContent>
                     <ResponsiveContainer width="100%" height={300}>
-                        <BarChart data={chartData}>
+                        <LineChart data={lineChartData}>
                             <CartesianGrid strokeDasharray="3 3" />
                             <XAxis dataKey="name" />
                             <YAxis tickFormatter={(value) => `₹${value / 1000}k`} />
                             <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--background))', border: '1px solid hsl(var(--border))' }} formatter={(value: number) => formatCurrency(value)} />
                             <Legend />
-                            <Bar dataKey="revenue" fill="hsl(var(--chart-1))" />
-                            <Bar dataKey="expenses" fill="hsl(var(--chart-2))" />
-                            <Bar dataKey="profit" fill="hsl(var(--chart-3))" />
-                        </BarChart>
+                            <Line type="monotone" dataKey="revenue" stroke="hsl(var(--chart-1))" strokeWidth={2} />
+                            <Line type="monotone" dataKey="expenses" stroke="hsl(var(--chart-2))" strokeWidth={2} />
+                        </LineChart>
                     </ResponsiveContainer>
                 </CardContent>
             </Card>
