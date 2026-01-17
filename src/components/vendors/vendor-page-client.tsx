@@ -104,15 +104,15 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
       const viewedKey = `viewed_vendor_${vendor.id}`;
       // Check if the vendor has been viewed in this session
       if (!sessionStorage.getItem(viewedKey)) {
+        // Mark as viewed immediately to prevent double-counting in Strict Mode.
+        sessionStorage.setItem(viewedKey, 'true');
         const vendorRef = doc(firestore, 'vendors', vendor.id);
         updateDoc(vendorRef, {
           pageViews: increment(1)
-        }).then(() => {
-          // If the update is successful (or at least attempted), mark as viewed for this session.
-          sessionStorage.setItem(viewedKey, 'true');
         }).catch(err => {
-          // Non-critical operation, so we just log the error if it fails.
-          // This could happen due to security rules or network issues.
+          // If the update fails, we can optionally remove the session storage key,
+          // but for this use case, it's fine to leave it.
+          // This prevents retries within the same session even on failure.
           console.error("Failed to increment page views:", err);
         });
       }
