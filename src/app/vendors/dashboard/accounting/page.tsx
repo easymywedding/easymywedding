@@ -458,8 +458,8 @@ export default function VendorAccountingPage() {
                             <YAxis tickFormatter={(value) => `₹${value / 1000}k`} />
                             <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--background))', border: '1px solid hsl(var(--border))' }} formatter={(value: number) => formatCurrency(value)} />
                             <Legend />
-                            <Line type="monotone" dataKey="revenue" stroke="hsl(var(--chart-1))" strokeWidth={2} />
-                            <Line type="monotone" dataKey="expenses" stroke="hsl(var(--chart-2))" strokeWidth={2} />
+                            <Line type="monotone" dataKey="revenue" stroke="#22c55e" strokeWidth={2} />
+                            <Line type="monotone" dataKey="expenses" stroke="#ef4444" strokeWidth={2} />
                         </LineChart>
                     </ResponsiveContainer>
                 </CardContent>
