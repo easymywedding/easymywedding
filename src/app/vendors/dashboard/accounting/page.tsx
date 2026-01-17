@@ -116,6 +116,10 @@ export default function VendorAccountingPage() {
     }, [expenses]);
 
     const filteredData = useMemo(() => {
+        if (timeFilter === 'overall') {
+            return { filteredBookings: bookings, filteredExpenses: expenses };
+        }
+        
         const now = new Date();
         let startDate: Date;
         let endDate: Date = endOfDay(now);
@@ -163,6 +167,14 @@ export default function VendorAccountingPage() {
     const lineChartData = useMemo(() => {
         const now = new Date();
         if (!bookings && !expenses) return [];
+
+        if (timeFilter === 'overall') {
+            return [{
+                name: 'Overall Performance',
+                revenue: totalRevenue,
+                expenses: totalExpenses,
+            }];
+        }
     
         switch (timeFilter) {
             case 'yearly': {
@@ -348,7 +360,15 @@ export default function VendorAccountingPage() {
                     <p className="text-muted-foreground mt-2">Track your revenue, expenses, and business performance.</p>
                 </div>
                  <div className="flex items-center gap-2">
-                     <Select value={timeFilter} onValueChange={setTimeFilter}>
+                     <Select 
+                        value={timeFilter} 
+                        onValueChange={(value) => {
+                            setTimeFilter(value);
+                            if (value === 'overall') {
+                                setChartType('bar');
+                            }
+                        }}
+                     >
                         <SelectTrigger className="w-[180px]">
                             <SelectValue placeholder="Filter by time" />
                         </SelectTrigger>
@@ -357,6 +377,7 @@ export default function VendorAccountingPage() {
                             <SelectItem value="weekly">Weekly</SelectItem>
                             <SelectItem value="monthly">Monthly</SelectItem>
                             <SelectItem value="yearly">Yearly</SelectItem>
+                            <SelectItem value="overall">Overall</SelectItem>
                         </SelectContent>
                     </Select>
                      <Dialog open={isExpenseFormOpen} onOpenChange={(isOpen) => { setIsExpenseFormOpen(isOpen); if (!isOpen) setIsCreatingNewCategory(false); }}>
@@ -453,18 +474,20 @@ export default function VendorAccountingPage() {
             <Card className="mb-8">
                 <CardHeader className="flex flex-row items-center justify-between">
                     <CardTitle>Performance Overview</CardTitle>
-                    <Select value={chartType} onValueChange={(value: 'line' | 'bar') => setChartType(value)}>
-                        <SelectTrigger className="w-[120px]">
-                            <SelectValue placeholder="Chart Type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="line">Line</SelectItem>
-                            <SelectItem value="bar">Bar</SelectItem>
-                        </SelectContent>
-                    </Select>
+                     {timeFilter !== 'overall' && (
+                        <Select value={chartType} onValueChange={(value: 'line' | 'bar') => setChartType(value)}>
+                            <SelectTrigger className="w-[120px]">
+                                <SelectValue placeholder="Chart Type" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="line">Line</SelectItem>
+                                <SelectItem value="bar">Bar</SelectItem>
+                            </SelectContent>
+                        </Select>
+                     )}
                 </CardHeader>
                 <CardContent>
-                    {chartType === 'line' ? (
+                    {chartType === 'line' && timeFilter !== 'overall' ? (
                         <ResponsiveContainer width="100%" height={300}>
                             <LineChart data={lineChartData}>
                                 <CartesianGrid strokeDasharray="3 3" />
@@ -472,8 +495,8 @@ export default function VendorAccountingPage() {
                                 <YAxis tickFormatter={(value) => `₹${value / 1000}k`} />
                                 <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--background))', border: '1px solid hsl(var(--border))' }} formatter={(value: number) => formatCurrency(value)} />
                                 <Legend />
-                                <Line type="monotone" dataKey="revenue" stroke="#22c55e" strokeWidth={2} />
-                                <Line type="monotone" dataKey="expenses" stroke="#ef4444" strokeWidth={2} />
+                                <Line type="monotone" dataKey="revenue" stroke="hsl(var(--chart-1))" strokeWidth={2} />
+                                <Line type="monotone" dataKey="expenses" stroke="hsl(var(--chart-2))" strokeWidth={2} />
                             </LineChart>
                         </ResponsiveContainer>
                     ) : (
@@ -484,8 +507,8 @@ export default function VendorAccountingPage() {
                                 <YAxis tickFormatter={(value) => `₹${value / 1000}k`} />
                                 <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--background))', border: '1px solid hsl(var(--border))' }} formatter={(value: number) => formatCurrency(value)} />
                                 <Legend />
-                                <Bar dataKey="revenue" fill="#22c55e" />
-                                <Bar dataKey="expenses" fill="#ef4444" />
+                                <Bar dataKey="revenue" fill="hsl(var(--chart-1))" />
+                                <Bar dataKey="expenses" fill="hsl(var(--chart-2))" />
                             </BarChart>
                         </ResponsiveContainer>
                     )}
@@ -519,7 +542,7 @@ export default function VendorAccountingPage() {
                                         );
                                     }}
                                     outerRadius={110}
-                                    innerRadius={60}
+                                    innerRadius={70}
                                     fill="#8884d8"
                                     dataKey="value"
                                     paddingAngle={5}
