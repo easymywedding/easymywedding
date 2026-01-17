@@ -1,10 +1,11 @@
-
 'use client';
 import Link from 'next/link';
 import { useState, useMemo } from 'react';
 import {
   LineChart,
   Line,
+  BarChart,
+  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -76,6 +77,7 @@ export default function VendorAccountingPage() {
     const firestore = useFirestore();
     const { toast } = useToast();
     const [timeFilter, setTimeFilter] = useState('monthly');
+    const [chartType, setChartType] = useState<'line' | 'bar'>('line');
     const [isExpenseFormOpen, setIsExpenseFormOpen] = useState(false);
     const [isRevenueFormOpen, setIsRevenueFormOpen] = useState(false);
     const [isCreatingNewCategory, setIsCreatingNewCategory] = useState(false);
@@ -449,19 +451,44 @@ export default function VendorAccountingPage() {
             </div>
             
             <Card className="mb-8">
-                <CardHeader><CardTitle>Performance Overview</CardTitle></CardHeader>
+                <CardHeader className="flex flex-row items-center justify-between">
+                    <CardTitle>Performance Overview</CardTitle>
+                    <Select value={chartType} onValueChange={(value: 'line' | 'bar') => setChartType(value)}>
+                        <SelectTrigger className="w-[120px]">
+                            <SelectValue placeholder="Chart Type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="line">Line</SelectItem>
+                            <SelectItem value="bar">Bar</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </CardHeader>
                 <CardContent>
-                    <ResponsiveContainer width="100%" height={300}>
-                        <LineChart data={lineChartData}>
-                            <CartesianGrid strokeDasharray="3 3" />
-                            <XAxis dataKey="name" />
-                            <YAxis tickFormatter={(value) => `₹${value / 1000}k`} />
-                            <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--background))', border: '1px solid hsl(var(--border))' }} formatter={(value: number) => formatCurrency(value)} />
-                            <Legend />
-                            <Line type="monotone" dataKey="revenue" stroke="#22c55e" strokeWidth={2} />
-                            <Line type="monotone" dataKey="expenses" stroke="#ef4444" strokeWidth={2} />
-                        </LineChart>
-                    </ResponsiveContainer>
+                    {chartType === 'line' ? (
+                        <ResponsiveContainer width="100%" height={300}>
+                            <LineChart data={lineChartData}>
+                                <CartesianGrid strokeDasharray="3 3" />
+                                <XAxis dataKey="name" />
+                                <YAxis tickFormatter={(value) => `₹${value / 1000}k`} />
+                                <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--background))', border: '1px solid hsl(var(--border))' }} formatter={(value: number) => formatCurrency(value)} />
+                                <Legend />
+                                <Line type="monotone" dataKey="revenue" stroke="#22c55e" strokeWidth={2} />
+                                <Line type="monotone" dataKey="expenses" stroke="#ef4444" strokeWidth={2} />
+                            </LineChart>
+                        </ResponsiveContainer>
+                    ) : (
+                         <ResponsiveContainer width="100%" height={300}>
+                            <BarChart data={lineChartData}>
+                                <CartesianGrid strokeDasharray="3 3" />
+                                <XAxis dataKey="name" />
+                                <YAxis tickFormatter={(value) => `₹${value / 1000}k`} />
+                                <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--background))', border: '1px solid hsl(var(--border))' }} formatter={(value: number) => formatCurrency(value)} />
+                                <Legend />
+                                <Bar dataKey="revenue" fill="#22c55e" />
+                                <Bar dataKey="expenses" fill="#ef4444" />
+                            </BarChart>
+                        </ResponsiveContainer>
+                    )}
                 </CardContent>
             </Card>
 
