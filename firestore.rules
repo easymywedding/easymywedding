@@ -92,16 +92,22 @@ service cloud.firestore {
      * @description Rules for vendor profiles.
      * @path /vendors/{vendorId}
      * @allow (create) Vendor 'vendor_abc' can create their profile if authenticated as 'vendor_abc'.
-     * @allow (get) Any signed-in user can read vendor profiles. Admins have full access.
+     * @allow (get) Any user can read vendor profiles.
      * @deny (create) Vendor 'vendor_xyz' cannot create a profile for 'vendor_abc'.
-     * @deny (update) Non-admins or non-owners cannot update profiles.
-     * @principle Enforces ownership and admin-level control for writes, public read for approved vendors.
+     * @deny (update) Non-admins or non-owners cannot update profiles unless it's for the page view counter.
+     * @principle Enforces ownership and admin-level control for writes, public read for approved vendors, and public increment for page views.
      */
     match /vendors/{vendorId} {
       allow get: if true;
       allow list: if true;
       allow create: if isSignedIn() && request.auth.uid == vendorId;
-      allow update: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
+      // Allow vendors or admins to update the document.
+      // Also allow anyone to update *only* the pageViews field, and only to increment it by 1.
+      allow update: if (isSignedIn() && (request.auth.uid == vendorId || isAdmin())) ||
+                       (
+                         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pageViews']) &&
+                         request.resource.data.pageViews == resource.data.pageViews + 1
+                       );
       allow delete: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
 
       /**
