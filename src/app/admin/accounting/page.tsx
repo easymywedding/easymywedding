@@ -44,12 +44,17 @@ import * as z from 'zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Checkbox } from '@/components/ui/checkbox';
 
 const addExpenseSchema = z.object({
   itemName: z.string().min(2, { message: 'Item name is required.' }),
-  category: z.string().min(2, { message: "Category is required." }),
+  category: z.string().optional(),
+  newCategory: z.string().optional(),
   amount: z.coerce.number().min(1, { message: 'Amount must be greater than 0.' }),
   date: z.string().min(1, { message: 'Date is required.' }),
+}).refine(data => data.category || data.newCategory, {
+    message: "Please select or create a category.",
+    path: ['category'],
 });
 
 type AddExpenseFormValues = z.infer<typeof addExpenseSchema>;
@@ -70,12 +75,12 @@ export default function AdminAccountingPage() {
     const [timeFilter, setTimeFilter] = useState('monthly');
     const [isExpenseFormOpen, setIsExpenseFormOpen] = useState(false);
     const [isRevenueFormOpen, setIsRevenueFormOpen] = useState(false);
+    const [isCreatingNewCategory, setIsCreatingNewCategory] = useState(false);
 
     const expenseForm = useForm<AddExpenseFormValues>({
         resolver: zodResolver(addExpenseSchema),
         defaultValues: {
             itemName: '',
-            category: 'Other',
             date: new Date().toISOString().split('T')[0],
         }
     });
@@ -159,14 +164,23 @@ export default function AdminAccountingPage() {
 
     async function onAddExpense(values: AddExpenseFormValues) {
         if (!expensesQuery) return;
+        const category = values.newCategory || values.category;
+        if (!category) {
+            toast({ variant: 'destructive', title: 'Error', description: 'Category is required.' });
+            return;
+        }
+
         try {
             await addDoc(expensesQuery, {
-                ...values,
+                itemName: values.itemName,
+                category,
+                amount: values.amount,
                 date: new Date(values.date),
             });
             toast({ title: 'Expense Added', description: `${values.itemName} has been added.` });
             expenseForm.reset();
             setIsExpenseFormOpen(false);
+            setIsCreatingNewCategory(false);
         } catch (error) {
             console.error(error);
             toast({ variant: 'destructive', title: 'Error', description: 'Could not add expense.' });
@@ -332,33 +346,36 @@ export default function AdminAccountingPage() {
                         <Card>
                              <CardHeader className="flex flex-row items-center justify-between">
                                 <CardTitle>Expense Details</CardTitle>
-                                <Dialog open={isExpenseFormOpen} onOpenChange={setIsExpenseFormOpen}>
+                                <Dialog open={isExpenseFormOpen} onOpenChange={(isOpen) => { setIsExpenseFormOpen(isOpen); if (!isOpen) setIsCreatingNewCategory(false); }}>
                                     <DialogTrigger asChild><Button size="sm"><Plus className="mr-2 h-4 w-4" />Add Expense</Button></DialogTrigger>
                                     <DialogContent>
                                         <DialogHeader><DialogTitle>Add a New Expense</DialogTitle></DialogHeader>
                                         <Form {...expenseForm}>
                                             <form onSubmit={expenseForm.handleSubmit(onAddExpense)} className="space-y-4 py-4">
                                                 <FormField control={expenseForm.control} name="itemName" render={({ field }) => (<FormItem><FormLabel>Expense Name</FormLabel><FormControl><Input placeholder="e.g., Office Rent" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                                                <FormField
-                                                    control={expenseForm.control}
-                                                    name="category"
-                                                    render={({ field }) => (
-                                                        <FormItem>
-                                                            <FormLabel>Category</FormLabel>
-                                                            <FormControl>
-                                                                <Input
-                                                                    placeholder="e.g., Marketing or type a new one"
-                                                                    {...field}
-                                                                    list="expense-categories"
-                                                                />
-                                                            </FormControl>
-                                                            <datalist id="expense-categories">
-                                                                {expenseCategories.map(cat => <option key={cat} value={cat} />)}
-                                                            </datalist>
-                                                            <FormMessage />
-                                                        </FormItem>
-                                                    )}
-                                                />
+                                                
+                                                <div className="flex items-center space-x-2">
+                                                    <Checkbox id="new-category-toggle" checked={isCreatingNewCategory} onCheckedChange={(checked) => setIsCreatingNewCategory(Boolean(checked))} />
+                                                    <label htmlFor="new-category-toggle" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Create new category</label>
+                                                </div>
+
+                                                {isCreatingNewCategory ? (
+                                                    <FormField control={expenseForm.control} name="newCategory" render={({ field }) => (
+                                                        <FormItem><FormLabel>New Category Name</FormLabel><FormControl><Input placeholder="e.g., Software Subscriptions" {...field} /></FormControl><FormMessage /></FormItem>
+                                                    )} />
+                                                ) : (
+                                                    <FormField control={expenseForm.control} name="category" render={({ field }) => (
+                                                        <FormItem><FormLabel>Category</FormLabel>
+                                                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                                                <FormControl><SelectTrigger><SelectValue placeholder="Select a category" /></SelectTrigger></FormControl>
+                                                                <SelectContent>
+                                                                    {expenseCategories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+                                                                </SelectContent>
+                                                            </Select>
+                                                        <FormMessage /></FormItem>
+                                                    )} />
+                                                )}
+
                                                 <div className="grid grid-cols-2 gap-4">
                                                     <FormField control={expenseForm.control} name="amount" render={({ field }) => (<FormItem><FormLabel>Amount (₹)</FormLabel><FormControl><Input type="number" placeholder="10000" {...field} /></FormControl><FormMessage /></FormItem>)} />
                                                     <FormField control={expenseForm.control} name="date" render={({ field }) => (<FormItem><FormLabel>Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
@@ -381,5 +398,3 @@ export default function AdminAccountingPage() {
         </div>
     );
 }
-
-    
