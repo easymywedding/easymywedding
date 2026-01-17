@@ -313,6 +313,16 @@ export default function AdminDashboardPage() {
                         </CardContent>
                     </Link>
                 </Card>
+                 <Card className="hover:bg-muted/50 transition-colors">
+                    <Link href="/admin/analytics">
+                        <CardHeader className="pb-2">
+                            <CardTitle className="text-lg flex items-center gap-2"><TrendingUp className="h-5 w-5" /> Vendor Analytics</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-muted-foreground">Track page views for vendors</p>
+                        </CardContent>
+                    </Link>
+                </Card>
                 <Card className="hover:bg-muted/50 transition-colors">
                     <Link href="/admin/clients">
                         <CardHeader className="pb-2">
