@@ -47,7 +47,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 const addExpenseSchema = z.object({
   itemName: z.string().min(2, { message: 'Item name is required.' }),
-  category: z.enum(['Marketing', 'Travel', 'Equipment', 'Office Supplies', 'Salaries', 'Utilities', 'Other']),
+  category: z.string().min(2, { message: "Category is required." }),
   amount: z.coerce.number().min(1, { message: 'Amount must be greater than 0.' }),
   date: z.string().min(1, { message: 'Date is required.' }),
 });
@@ -106,6 +106,12 @@ export default function AdminAccountingPage() {
     const { data: expenses, isLoading: areExpensesLoading } = useCollection<VendorExpense>(expensesQuery);
     
     const isLoading = areVendorsLoading || areBookingsLoading || areExpensesLoading;
+
+    const expenseCategories = useMemo(() => {
+        const defaultCats = ['Marketing', 'Travel', 'Equipment', 'Office Supplies', 'Salaries', 'Utilities', 'Other'];
+        const customCats = expenses?.map(e => e.category) || [];
+        return Array.from(new Set([...defaultCats, ...customCats]));
+    }, [expenses]);
 
     const filteredData = useMemo(() => {
         const now = new Date();
@@ -333,7 +339,26 @@ export default function AdminAccountingPage() {
                                         <Form {...expenseForm}>
                                             <form onSubmit={expenseForm.handleSubmit(onAddExpense)} className="space-y-4 py-4">
                                                 <FormField control={expenseForm.control} name="itemName" render={({ field }) => (<FormItem><FormLabel>Expense Name</FormLabel><FormControl><Input placeholder="e.g., Office Rent" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                                                <FormField control={expenseForm.control} name="category" render={({ field }) => (<FormItem><FormLabel>Category</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Select a category" /></SelectTrigger></FormControl><SelectContent><SelectItem value="Marketing">Marketing</SelectItem><SelectItem value="Travel">Travel</SelectItem><SelectItem value="Equipment">Equipment</SelectItem><SelectItem value="Office Supplies">Office Supplies</SelectItem><SelectItem value="Salaries">Salaries</SelectItem><SelectItem value="Utilities">Utilities</SelectItem><SelectItem value="Other">Other</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
+                                                <FormField
+                                                    control={expenseForm.control}
+                                                    name="category"
+                                                    render={({ field }) => (
+                                                        <FormItem>
+                                                            <FormLabel>Category</FormLabel>
+                                                            <FormControl>
+                                                                <Input
+                                                                    placeholder="e.g., Marketing or type a new one"
+                                                                    {...field}
+                                                                    list="expense-categories"
+                                                                />
+                                                            </FormControl>
+                                                            <datalist id="expense-categories">
+                                                                {expenseCategories.map(cat => <option key={cat} value={cat} />)}
+                                                            </datalist>
+                                                            <FormMessage />
+                                                        </FormItem>
+                                                    )}
+                                                />
                                                 <div className="grid grid-cols-2 gap-4">
                                                     <FormField control={expenseForm.control} name="amount" render={({ field }) => (<FormItem><FormLabel>Amount (₹)</FormLabel><FormControl><Input type="number" placeholder="10000" {...field} /></FormControl><FormMessage /></FormItem>)} />
                                                     <FormField control={expenseForm.control} name="date" render={({ field }) => (<FormItem><FormLabel>Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />

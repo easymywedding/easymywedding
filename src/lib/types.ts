@@ -1,6 +1,5 @@
 
 
-
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -241,7 +240,7 @@ export interface Booking {
 export interface VendorExpense {
     id: string;
     itemName: string;
-    category: 'Marketing' | 'Travel' | 'Equipment' | 'Office Supplies' | 'Salaries' | 'Utilities' | 'Other';
+    category: string;
     amount: number;
     date: any; // serverTimestamp
 }

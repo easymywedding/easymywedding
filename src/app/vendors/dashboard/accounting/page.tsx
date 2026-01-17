@@ -49,7 +49,7 @@ import { Badge } from '@/components/ui/badge';
 
 const addExpenseSchema = z.object({
   itemName: z.string().min(2, { message: 'Item name is required.' }),
-  category: z.enum(['Marketing', 'Travel', 'Equipment', 'Office Supplies', 'Salaries', 'Utilities', 'Other']),
+  category: z.string().min(2, { message: "Category is required." }),
   amount: z.coerce.number().min(1, { message: 'Amount must be greater than 0.' }),
   date: z.string().min(1, { message: 'Date is required.' }),
 });
@@ -100,6 +100,12 @@ export default function VendorAccountingPage() {
 
     const { data: bookings } = useCollection<BookingRequest>(bookingsQuery);
     const { data: expenses } = useCollection<VendorExpense>(expensesQuery);
+
+    const expenseCategories = useMemo(() => {
+        const defaultCats = ['Marketing', 'Travel', 'Equipment', 'Office Supplies', 'Salaries', 'Utilities', 'Other'];
+        const customCats = expenses?.map(e => e.category) || [];
+        return Array.from(new Set([...defaultCats, ...customCats]));
+    }, [expenses]);
 
     const filteredData = useMemo(() => {
         const now = new Date();
@@ -291,24 +297,22 @@ export default function VendorAccountingPage() {
                                             </FormItem>
                                         )}
                                     />
-                                     <FormField
+                                    <FormField
                                         control={expenseForm.control}
                                         name="category"
                                         render={({ field }) => (
                                             <FormItem>
                                                 <FormLabel>Category</FormLabel>
-                                                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                                    <FormControl><SelectTrigger><SelectValue placeholder="Select a category" /></SelectTrigger></FormControl>
-                                                    <SelectContent>
-                                                        <SelectItem value="Marketing">Marketing</SelectItem>
-                                                        <SelectItem value="Travel">Travel</SelectItem>
-                                                        <SelectItem value="Equipment">Equipment</SelectItem>
-                                                        <SelectItem value="Office Supplies">Office Supplies</SelectItem>
-                                                        <SelectItem value="Salaries">Salaries</SelectItem>
-                                                        <SelectItem value="Utilities">Utilities</SelectItem>
-                                                        <SelectItem value="Other">Other</SelectItem>
-                                                    </SelectContent>
-                                                </Select>
+                                                <FormControl>
+                                                    <Input
+                                                        placeholder="e.g., Marketing or type a new one"
+                                                        {...field}
+                                                        list="expense-categories"
+                                                    />
+                                                </FormControl>
+                                                <datalist id="expense-categories">
+                                                    {expenseCategories.map(cat => <option key={cat} value={cat} />)}
+                                                </datalist>
                                                 <FormMessage />
                                             </FormItem>
                                         )}
