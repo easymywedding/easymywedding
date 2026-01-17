@@ -53,6 +53,19 @@ service cloud.firestore {
     function isExistingOwner(userId) {
         return isOwner(userId) && resource != null;
     }
+    
+    /**
+     * @description Checks if the request is only incrementing the pageViews field by 1.
+     * This handles both the initial increment (when the field doesn't exist) and subsequent increments.
+     */
+    function isIncrementingPageViews() {
+      let isInitialIncrement = !('pageViews' in resource.data) && request.resource.data.pageViews == 1;
+      let isSubsequentIncrement = 'pageViews' in resource.data && request.resource.data.pageViews == resource.data.pageViews + 1;
+
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pageViews']) &&
+            (isInitialIncrement || isSubsequentIncrement);
+    }
+
 
     /**
      * @description Rules for user profiles.
@@ -101,13 +114,7 @@ service cloud.firestore {
       allow get: if true;
       allow list: if true;
       allow create: if isSignedIn() && request.auth.uid == vendorId;
-      // Allow vendors or admins to update the document.
-      // Also allow anyone to update *only* the pageViews field, and only to increment it by 1.
-      allow update: if (isSignedIn() && (request.auth.uid == vendorId || isAdmin())) ||
-                       (
-                         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pageViews']) &&
-                         request.resource.data.pageViews == resource.data.pageViews + 1
-                       );
+      allow update: if (isSignedIn() && (request.auth.uid == vendorId || isAdmin())) || isIncrementingPageViews();
       allow delete: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
 
       /**
