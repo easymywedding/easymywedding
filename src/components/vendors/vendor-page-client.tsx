@@ -101,19 +101,27 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
 
   useEffect(() => {
     if (vendor?.id && firestore) {
-      const viewedKey = `viewed_vendor_${vendor.id}`;
-      // Check if the vendor has been viewed in this session
-      if (!sessionStorage.getItem(viewedKey)) {
-        // Mark as viewed immediately to prevent double-counting in Strict Mode.
-        sessionStorage.setItem(viewedKey, 'true');
+      const updates: { [key: string]: any } = {};
+
+      // 1. Handle session-based pageView
+      const sessionKey = `viewed_vendor_session_${vendor.id}`;
+      if (!sessionStorage.getItem(sessionKey)) {
+        sessionStorage.setItem(sessionKey, 'true');
+        updates.pageViews = increment(1);
+      }
+
+      // 2. Handle persistent uniqueVisitor
+      const persistentKey = `viewed_vendor_persistent_${vendor.id}`;
+      if (!localStorage.getItem(persistentKey)) {
+        localStorage.setItem(persistentKey, 'true');
+        updates.uniqueVisitors = increment(1);
+      }
+      
+      // 3. Perform update if there are any changes
+      if (Object.keys(updates).length > 0) {
         const vendorRef = doc(firestore, 'vendors', vendor.id);
-        updateDoc(vendorRef, {
-          pageViews: increment(1)
-        }).catch(err => {
-          // If the update fails, we can optionally remove the session storage key,
-          // but for this use case, it's fine to leave it.
-          // This prevents retries within the same session even on failure.
-          console.error("Failed to increment page views:", err);
+        updateDoc(vendorRef, updates).catch(err => {
+          console.error("Failed to increment analytics:", err);
         });
       }
     }

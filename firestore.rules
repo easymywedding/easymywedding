@@ -55,15 +55,25 @@ service cloud.firestore {
     }
     
     /**
-     * @description Checks if the request is only incrementing the pageViews field by 1.
-     * This handles both the initial increment (when the field doesn't exist) and subsequent increments.
+     * @description Checks if the request is only incrementing analytics fields by 1.
+     * This handles both the initial increment (when a field doesn't exist) and subsequent increments.
      */
-    function isIncrementingPageViews() {
-      let isInitialIncrement = !('pageViews' in resource.data) && request.resource.data.pageViews == 1;
-      let isSubsequentIncrement = 'pageViews' in resource.data && request.resource.data.pageViews == resource.data.pageViews + 1;
+    function isIncrementingAnalytics() {
+      let affected = request.resource.data.diff(resource.data).affectedKeys();
+      let analyticsKeys = ['pageViews', 'uniqueVisitors'];
+      if (!affected.hasOnly(analyticsKeys)) {
+        return false;
+      }
+      
+      let pageViewsValid = !affected.has('pageViews') || 
+        (request.resource.data.pageViews == 1 && !('pageViews' in resource.data)) || 
+        (request.resource.data.pageViews == resource.data.pageViews + 1);
 
-      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pageViews']) &&
-            (isInitialIncrement || isSubsequentIncrement);
+      let uniqueVisitorsValid = !affected.has('uniqueVisitors') ||
+        (request.resource.data.uniqueVisitors == 1 && !('uniqueVisitors' in resource.data)) ||
+        (request.resource.data.uniqueVisitors == resource.data.uniqueVisitors + 1);
+        
+      return pageViewsValid && uniqueVisitorsValid;
     }
 
 
@@ -114,7 +124,7 @@ service cloud.firestore {
       allow get: if true;
       allow list: if true;
       allow create: if isSignedIn() && request.auth.uid == vendorId;
-      allow update: if (isSignedIn() && (request.auth.uid == vendorId || isAdmin())) || isIncrementingPageViews();
+      allow update: if (isSignedIn() && (request.auth.uid == vendorId || isAdmin())) || isIncrementingAnalytics();
       allow delete: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
 
       /**

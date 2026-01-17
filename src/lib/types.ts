@@ -99,6 +99,7 @@ export interface Vendor {
   allowsMultipleBookings?: boolean;
   autoSyncGoogleCalendar?: boolean;
   pageViews?: number;
+  uniqueVisitors?: number;
 }
 
 export interface BlogPost {

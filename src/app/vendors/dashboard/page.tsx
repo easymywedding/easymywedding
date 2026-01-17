@@ -168,17 +168,25 @@ export default function VendorDashboardPage() {
                         </Button>
                     </CardContent>
                 </Card>
-                <Card>
+                 <Card className="lg:col-span-2">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                             <TrendingUp className="h-5 w-5" />
                             Profile Analytics
                         </CardTitle>
-                        <CardDescription>Total views of your public profile page.</CardDescription>
+                        <CardDescription>Insights into your profile's performance.</CardDescription>
                     </CardHeader>
-                    <CardContent>
-                        <p className="text-4xl font-bold">{vendorData.pageViews || 0}</p>
-                        <p className="text-sm text-muted-foreground">Total profile visits</p>
+                    <CardContent className="grid grid-cols-2 gap-4">
+                        <div>
+                            <p className="text-4xl font-bold">{vendorData.pageViews || 0}</p>
+                            <p className="text-sm text-muted-foreground">Total Profile Visits</p>
+                            <p className="text-xs text-muted-foreground">(counted once per session)</p>
+                        </div>
+                        <div>
+                            <p className="text-4xl font-bold">{vendorData.uniqueVisitors || 0}</p>
+                            <p className="text-sm text-muted-foreground">Total Unique Visitors</p>
+                            <p className="text-xs text-muted-foreground">(counted once per user)</p>
+                        </div>
                     </CardContent>
                 </Card>
                  <Card>

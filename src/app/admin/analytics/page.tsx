@@ -68,6 +68,7 @@ export default function AnalyticsPage() {
                   <TableRow>
                     <TableHead>Vendor Name</TableHead>
                     <TableHead>Category</TableHead>
+                    <TableHead className="text-right">Unique Visitors</TableHead>
                     <TableHead className="text-right">Total Page Views</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -75,7 +76,7 @@ export default function AnalyticsPage() {
                   {isUserLoading || isVendorsLoading ? (
                     [...Array(5)].map((_, i) => (
                       <TableRow key={i}>
-                        <TableCell colSpan={3}><Skeleton className="h-8 w-full" /></TableCell>
+                        <TableCell colSpan={4}><Skeleton className="h-8 w-full" /></TableCell>
                       </TableRow>
                     ))
                   ) : vendors && vendors.length > 0 ? (
@@ -85,12 +86,13 @@ export default function AnalyticsPage() {
                         <TableRow key={vendor.id}>
                           <TableCell className="font-medium">{vendor.businessName}</TableCell>
                           <TableCell>{vendor.category}</TableCell>
+                          <TableCell className="text-right font-semibold">{vendor.uniqueVisitors || 0}</TableCell>
                           <TableCell className="text-right font-semibold">{vendor.pageViews || 0}</TableCell>
                         </TableRow>
                       ))
                   ) : (
                     <TableRow>
-                      <TableCell colSpan={3} className="h-24 text-center">
+                      <TableCell colSpan={4} className="h-24 text-center">
                         No vendors found.
                       </TableCell>
                     </TableRow>
