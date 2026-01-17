@@ -33,17 +33,16 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, query, where, addDoc, serverTimestamp } from 'firebase/firestore';
-import { startOfDay, startOfWeek, startOfMonth, startOfYear, endOfDay, endOfWeek, endOfMonth, endOfYear, subDays } from 'date-fns';
+import { collection, query, where, addDoc, serverTimestamp, deleteDoc, doc, setDoc } from 'firebase/firestore';
+import { startOfDay, startOfWeek, startOfMonth, startOfYear, endOfDay, endOfWeek, endOfMonth, endOfYear } from 'date-fns';
 import type { BookingRequest, VendorExpense } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
-import { BarChart2, Plus, Wallet, ShoppingCart, TrendingUp } from 'lucide-react';
+import { BarChart2, Plus, Wallet, ShoppingCart, TrendingUp, Trash2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Badge } from '@/components/ui/badge';
-
 
 const addExpenseSchema = z.object({
   itemName: z.string().min(2, { message: 'Item name is required.' }),
@@ -54,19 +53,36 @@ const addExpenseSchema = z.object({
 
 type AddExpenseFormValues = z.infer<typeof addExpenseSchema>;
 
+const addRevenueSchema = z.object({
+  itemName: z.string().min(2, { message: 'Item name is required.' }),
+  amount: z.coerce.number().min(1, { message: 'Amount must be greater than 0.' }),
+  date: z.string().min(1, { message: 'Date is required.' }),
+});
+
+type AddRevenueFormValues = z.infer<typeof addRevenueSchema>;
+
 
 export default function VendorAccountingPage() {
     const { user } = useUser();
     const firestore = useFirestore();
     const { toast } = useToast();
     const [timeFilter, setTimeFilter] = useState('monthly');
-    const [isFormOpen, setIsFormOpen] = useState(false);
+    const [isExpenseFormOpen, setIsExpenseFormOpen] = useState(false);
+    const [isRevenueFormOpen, setIsRevenueFormOpen] = useState(false);
 
-    const form = useForm<AddExpenseFormValues>({
+    const expenseForm = useForm<AddExpenseFormValues>({
         resolver: zodResolver(addExpenseSchema),
         defaultValues: {
             itemName: '',
             category: 'Other',
+            date: new Date().toISOString().split('T')[0],
+        }
+    });
+
+    const revenueForm = useForm<AddRevenueFormValues>({
+        resolver: zodResolver(addRevenueSchema),
+        defaultValues: {
+            itemName: '',
             date: new Date().toISOString().split('T')[0],
         }
     });
@@ -143,13 +159,67 @@ export default function VendorAccountingPage() {
                 date: new Date(values.date),
             });
             toast({ title: 'Expense Added', description: `${values.itemName} has been added to your expenses.` });
-            form.reset();
-            setIsFormOpen(false);
+            expenseForm.reset();
+            setIsExpenseFormOpen(false);
         } catch (error) {
             console.error(error);
             toast({ variant: 'destructive', title: 'Error', description: 'Could not add expense.' });
         }
     }
+
+    async function onAddRevenue(values: AddRevenueFormValues) {
+        if (!user || !firestore) return;
+        
+        const manualRevenueData = {
+            id: '', // Firestore will generate this
+            customerId: 'vendor_manual',
+            customerName: 'Manual Entry',
+            vendorId: user.uid,
+            vendorName: '', // not needed for vendor's own view
+            vendorCategory: 'Manual Revenue',
+            eventDate: values.date,
+            selectedPlan: values.itemName,
+            amount: values.amount,
+            status: 'confirmed',
+            createdAt: new Date(values.date),
+            customerNotified: false,
+            vendorNotified: true, // vendor added it, so they are notified.
+        };
+        
+        try {
+            const newDocRef = doc(collection(firestore, 'bookingRequests'));
+            await setDoc(newDocRef, {...manualRevenueData, id: newDocRef.id});
+            toast({ title: 'Revenue Added', description: `${values.itemName} has been added.` });
+            revenueForm.reset();
+            setIsRevenueFormOpen(false);
+        } catch (error) {
+            console.error(error);
+            toast({ variant: 'destructive', title: 'Error', description: 'Could not add revenue.' });
+        }
+    }
+
+    const handleDeleteExpense = async (expenseId: string) => {
+        if (!user || !firestore) return;
+        try {
+            await deleteDoc(doc(firestore, 'vendors', user.uid, 'expenses', expenseId));
+            toast({ title: 'Expense Deleted' });
+        } catch (error) {
+            console.error(error);
+            toast({ variant: 'destructive', title: 'Error deleting expense.' });
+        }
+    };
+
+    const handleDeleteRevenue = async (bookingId: string) => {
+        if (!firestore) return;
+        try {
+            await deleteDoc(doc(firestore, 'bookingRequests', bookingId));
+            toast({ title: 'Revenue Deleted' });
+        } catch (error) {
+            console.error(error);
+            toast({ variant: 'destructive', title: 'Error deleting revenue.' });
+        }
+    };
+
 
     return (
         <div className="container py-12 md:py-16">
@@ -179,7 +249,7 @@ export default function VendorAccountingPage() {
                             <SelectItem value="yearly">Yearly</SelectItem>
                         </SelectContent>
                     </Select>
-                     <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+                     <Dialog open={isExpenseFormOpen} onOpenChange={setIsExpenseFormOpen}>
                         <DialogTrigger asChild>
                             <Button><Plus className="mr-2 h-4 w-4" />Add Expense</Button>
                         </DialogTrigger>
@@ -188,10 +258,10 @@ export default function VendorAccountingPage() {
                                 <DialogTitle>Add a New Expense</DialogTitle>
                                 <DialogDescription>Enter the details of your business expense below.</DialogDescription>
                             </DialogHeader>
-                             <Form {...form}>
-                                <form onSubmit={form.handleSubmit(onAddExpense)} className="space-y-4">
+                             <Form {...expenseForm}>
+                                <form onSubmit={expenseForm.handleSubmit(onAddExpense)} className="space-y-4">
                                      <FormField
-                                        control={form.control}
+                                        control={expenseForm.control}
                                         name="itemName"
                                         render={({ field }) => (
                                             <FormItem>
@@ -202,7 +272,7 @@ export default function VendorAccountingPage() {
                                         )}
                                     />
                                      <FormField
-                                        control={form.control}
+                                        control={expenseForm.control}
                                         name="category"
                                         render={({ field }) => (
                                             <FormItem>
@@ -225,7 +295,7 @@ export default function VendorAccountingPage() {
                                     />
                                     <div className="grid grid-cols-2 gap-4">
                                         <FormField
-                                            control={form.control}
+                                            control={expenseForm.control}
                                             name="amount"
                                             render={({ field }) => (
                                                 <FormItem>
@@ -236,7 +306,7 @@ export default function VendorAccountingPage() {
                                             )}
                                         />
                                          <FormField
-                                            control={form.control}
+                                            control={expenseForm.control}
                                             name="date"
                                             render={({ field }) => (
                                                 <FormItem>
@@ -283,22 +353,42 @@ export default function VendorAccountingPage() {
 
             <div className="grid md:grid-cols-2 gap-8">
                 <Card>
-                    <CardHeader><CardTitle>Revenue Details</CardTitle></CardHeader>
-                    <CardContent><Table><TableHeader><TableRow><TableHead>Customer</TableHead><TableHead>Date</TableHead><TableHead className="text-right">Amount</TableHead></TableRow></TableHeader><TableBody>
+                    <CardHeader className="flex flex-row items-center justify-between">
+                        <CardTitle>Revenue Details</CardTitle>
+                        <Dialog open={isRevenueFormOpen} onOpenChange={setIsRevenueFormOpen}>
+                            <DialogTrigger asChild><Button size="sm"><Plus className="mr-2 h-4 w-4" />Add Revenue</Button></DialogTrigger>
+                            <DialogContent>
+                                <DialogHeader><DialogTitle>Add Manual Revenue</DialogTitle></DialogHeader>
+                                <Form {...revenueForm}>
+                                    <form onSubmit={revenueForm.handleSubmit(onAddRevenue)} className="space-y-4 py-4">
+                                        <FormField control={revenueForm.control} name="itemName" render={({ field }) => (<FormItem><FormLabel>Revenue Source</FormLabel><FormControl><Input placeholder="e.g., Direct Client Payment" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <FormField control={revenueForm.control} name="amount" render={({ field }) => (<FormItem><FormLabel>Amount (₹)</FormLabel><FormControl><Input type="number" placeholder="5000" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                                            <FormField control={revenueForm.control} name="date" render={({ field }) => (<FormItem><FormLabel>Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                                        </div>
+                                        <DialogFooter><Button type="submit">Save Revenue</Button></DialogFooter>
+                                    </form>
+                                </Form>
+                            </DialogContent>
+                        </Dialog>
+                    </CardHeader>
+                    <CardContent><Table><TableHeader><TableRow><TableHead>Customer</TableHead><TableHead>Date</TableHead><TableHead className="text-right">Amount</TableHead><TableHead></TableHead></TableRow></TableHeader><TableBody>
                         {filteredData.filteredBookings?.length ? filteredData.filteredBookings.map(b => (
-                            <TableRow key={b.id}><TableCell>{b.customerName}</TableCell><TableCell>{new Date(b.eventDate).toLocaleDateString()}</TableCell><TableCell className="text-right">{formatCurrency(b.amount || 0)}</TableCell></TableRow>
-                        )) : <TableRow><TableCell colSpan={3} className="h-24 text-center">No revenue this period.</TableCell></TableRow>}
+                            <TableRow key={b.id}><TableCell>{b.customerName}</TableCell><TableCell>{new Date(b.eventDate).toLocaleDateString()}</TableCell><TableCell className="text-right">{formatCurrency(b.amount || 0)}</TableCell><TableCell><Button variant="ghost" size="icon" onClick={() => handleDeleteRevenue(b.id)}><Trash2 className="h-4 w-4 text-destructive"/></Button></TableCell></TableRow>
+                        )) : <TableRow><TableCell colSpan={4} className="h-24 text-center">No revenue this period.</TableCell></TableRow>}
                     </TableBody></Table></CardContent>
                 </Card>
                 <Card>
                     <CardHeader><CardTitle>Expense Details</CardTitle></CardHeader>
-                    <CardContent><Table><TableHeader><TableRow><TableHead>Item</TableHead><TableHead>Category</TableHead><TableHead className="text-right">Amount</TableHead></TableRow></TableHeader><TableBody>
+                    <CardContent><Table><TableHeader><TableRow><TableHead>Item</TableHead><TableHead>Category</TableHead><TableHead className="text-right">Amount</TableHead><TableHead></TableHead></TableRow></TableHeader><TableBody>
                         {filteredData.filteredExpenses?.length ? filteredData.filteredExpenses.map(e => (
-                             <TableRow key={e.id}><TableCell>{e.itemName}</TableCell><TableCell><Badge variant="outline">{e.category}</Badge></TableCell><TableCell className="text-right">{formatCurrency(e.amount)}</TableCell></TableRow>
-                        )) : <TableRow><TableCell colSpan={3} className="h-24 text-center">No expenses this period.</TableCell></TableRow>}
+                             <TableRow key={e.id}><TableCell>{e.itemName}</TableCell><TableCell><Badge variant="outline">{e.category}</Badge></TableCell><TableCell className="text-right">{formatCurrency(e.amount)}</TableCell><TableCell><Button variant="ghost" size="icon" onClick={() => handleDeleteExpense(e.id)}><Trash2 className="h-4 w-4 text-destructive"/></Button></TableCell></TableRow>
+                        )) : <TableRow><TableCell colSpan={4} className="h-24 text-center">No expenses this period.</TableCell></TableRow>}
                     </TableBody></Table></CardContent>
                 </Card>
             </div>
         </div>
     );
 }
+
+    
