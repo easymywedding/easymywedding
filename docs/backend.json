@@ -115,6 +115,10 @@
             "type": "boolean",
             "description": "Whether the vendor should be displayed in the featured section on the homepage."
         },
+        "pageViews": {
+            "type": "number",
+            "description": "Total number of views for the vendor's profile page."
+        },
         "plans": {
             "type": "array",
             "description": "Pricing plans or packages offered by the vendor.",

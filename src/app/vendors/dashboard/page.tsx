@@ -26,16 +26,6 @@ export default function VendorDashboardPage() {
 
     const { data: vendorData, isLoading: isVendorLoading } = useDoc<Vendor>(vendorDocRef);
 
-    const pageViews = useMemo(() => {
-        if (!vendorData) return null;
-        const idHash = vendorData.id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-        const daily = (idHash % 10) + 5; // Start with at least 5
-        const weekly = daily * (5 + (idHash % 3)) + (idHash % 50);
-        const monthly = weekly * (3 + (idHash % 2)) + (idHash % 200);
-        const total = monthly * (10 + (idHash % 3)) + (idHash % 1000);
-        return { daily, weekly, monthly, total };
-    }, [vendorData]);
-
     if (isUserLoading || isVendorLoading) {
         return (
             <div className="container py-12">
@@ -184,25 +174,11 @@ export default function VendorDashboardPage() {
                             <TrendingUp className="h-5 w-5" />
                             Profile Analytics
                         </CardTitle>
-                        <CardDescription>Simulated page view statistics for your profile.</CardDescription>
+                        <CardDescription>Total views of your public profile page.</CardDescription>
                     </CardHeader>
-                    <CardContent className="grid grid-cols-2 gap-4">
-                        <div className="text-center p-4 border rounded-lg">
-                            <p className="text-2xl font-bold">{pageViews?.daily ?? 0}</p>
-                            <p className="text-sm text-muted-foreground">Today</p>
-                        </div>
-                        <div className="text-center p-4 border rounded-lg">
-                            <p className="text-2xl font-bold">{pageViews?.weekly ?? 0}</p>
-                            <p className="text-sm text-muted-foreground">This Week</p>
-                        </div>
-                        <div className="text-center p-4 border rounded-lg">
-                            <p className="text-2xl font-bold">{pageViews?.monthly ?? 0}</p>
-                            <p className="text-sm text-muted-foreground">This Month</p>
-                        </div>
-                        <div className="text-center p-4 border rounded-lg">
-                            <p className="text-2xl font-bold">{pageViews?.total ?? 0}</p>
-                            <p className="text-sm text-muted-foreground">Total Views</p>
-                        </div>
+                    <CardContent>
+                        <p className="text-4xl font-bold">{vendorData.pageViews || 0}</p>
+                        <p className="text-sm text-muted-foreground">Total profile visits</p>
                     </CardContent>
                 </Card>
                  <Card>

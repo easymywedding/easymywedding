@@ -98,13 +98,7 @@ export interface Vendor {
   promotion?: string;
   allowsMultipleBookings?: boolean;
   autoSyncGoogleCalendar?: boolean;
-  pageViews?: {
-    total: number;
-    yearly: number;
-    monthly: number;
-    weekly: number;
-    daily: number;
-  };
+  pageViews?: number;
 }
 
 export interface BlogPost {

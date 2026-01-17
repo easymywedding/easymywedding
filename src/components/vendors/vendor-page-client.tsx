@@ -50,7 +50,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc, setDoc, updateDoc, arrayUnion, arrayRemove, collection, addDoc, serverTimestamp, query, where, getDocs } from 'firebase/firestore';
+import { doc, setDoc, updateDoc, arrayUnion, arrayRemove, collection, addDoc, serverTimestamp, query, where, getDocs, increment } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { ReviewForm } from '@/components/review-form';
 import {
@@ -98,6 +98,21 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
   const [visiblePhotos, setVisiblePhotos] = useState(INITIAL_VISIBLE_PHOTOS);
 
   const isAdmin = userData?.role === 'Admin';
+
+  useEffect(() => {
+    if (vendor?.id && firestore) {
+      // This is a fire-and-forget operation to not block UI rendering.
+      // It also ensures that re-renders of the component don't trigger multiple increments for a single page visit.
+      const vendorRef = doc(firestore, 'vendors', vendor.id);
+      updateDoc(vendorRef, {
+        pageViews: increment(1)
+      }).catch(err => {
+        // Non-critical operation, so we just log the error if it fails.
+        // This could happen due to security rules or network issues.
+        console.error("Failed to increment page views:", err);
+      });
+    }
+  }, [vendor?.id, firestore]);
 
   useEffect(() => {
     if (userData?.favoriteVendorIds && vendor?.id) {
