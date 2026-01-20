@@ -1,12 +1,9 @@
 
-'use server';
 import type { Vendor } from '@/lib/types';
 import { notFound } from 'next/navigation';
 import { collection, query, where, getDocs, limit, doc, getDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase/server-init';
 import { VendorPageClient } from '@/components/vendors/vendor-page-client';
-
-export const dynamic = 'force-dynamic';
 
 async function getVendor(slugOrId: string): Promise<Vendor | null> {
   if (!slugOrId) return null;
