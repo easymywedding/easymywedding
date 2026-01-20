@@ -13,7 +13,6 @@ async function getVendor(slugOrId: string): Promise<Vendor | null> {
   const vendorQuery = query(
     collection(firestore, "vendors"),
     where("slug", "==", slugOrId),
-    where("status", "==", "Approved"),
     limit(1)
   );
 
@@ -34,7 +33,7 @@ async function getVendor(slugOrId: string): Promise<Vendor | null> {
     const vendorDocRef = doc(firestore, "vendors", slugOrId);
     const docSnap = await getDoc(vendorDocRef);
 
-    if (docSnap.exists() && docSnap.data().status === 'Approved') {
+    if (docSnap.exists()) {
       const vendorData = docSnap.data() as Omit<Vendor, 'id'>;
       return { id: docSnap.id, ...vendorData };
     }
@@ -43,7 +42,7 @@ async function getVendor(slugOrId: string): Promise<Vendor | null> {
       console.log(`Could not fetch by ID, probably not a valid ID: ${slugOrId}`);
   }
 
-  console.log(`No approved vendor found for slug or ID: ${slugOrId}`);
+  console.log(`No vendor found for slug or ID: ${slugOrId}`);
   return null;
 }
 
