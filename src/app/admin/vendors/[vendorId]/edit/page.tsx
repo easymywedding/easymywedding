@@ -135,6 +135,10 @@ export default function EditVendorPage() {
         plans: values.plans?.map(p => ({...p, features: p.features.split('\n').map(f => f.trim()).filter(f => f)})) || [],
       };
       
+      if (!vendorData?.slug) {
+        vendorDataToSave.slug = values.businessName.toLowerCase().replace(/ & /g, ' and ').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
+      }
+      
       if (userData?.role === 'Admin') {
           vendorDataToSave.listingType = values.listingType;
           vendorDataToSave.featured = values.featured;
