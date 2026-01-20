@@ -14,6 +14,7 @@ import type { Vendor } from '@/lib/types';
 import Link from 'next/link';
 import { ArrowRight, MapPin, Star } from 'lucide-react';
 import { Badge } from './ui/badge';
+import { vendorCategories } from '@/lib/data';
 
 interface VendorCardProps {
   vendor: Vendor;
@@ -22,8 +23,12 @@ interface VendorCardProps {
 export function VendorCard({ vendor }: VendorCardProps) {
   const shortAbout = vendor.about ? vendor.about.substring(0, 100) + (vendor.about.length > 100 ? '...' : '') : 'No description available.';
   
+  const findCategory = vendorCategories.find(cat => cat.name === vendor.category);
+  const categorySlug = vendor.categorySlug || findCategory?.slug;
+  const linkIdentifier = vendor.slug || vendor.id;
+  
   return (
-    <Link href={`/vendors/${vendor.categorySlug}/${vendor.slug}`} className="group h-full">
+    <Link href={categorySlug && linkIdentifier ? `/vendors/${categorySlug}/${linkIdentifier}` : '#'} className="group h-full">
       <Card className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl h-full">
         <CardHeader className="p-0 relative">
           <div className="aspect-[4/3] w-full overflow-hidden rounded-t-lg">
