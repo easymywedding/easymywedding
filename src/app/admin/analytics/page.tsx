@@ -18,7 +18,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor } from '@/lib/types';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
-import { TrendingUp } from 'lucide-react';
+import { Eye, TrendingUp, Users } from 'lucide-react';
 
 export default function AnalyticsPage() {
   const { user, isUserLoading } = useUser();
@@ -32,9 +32,24 @@ export default function AnalyticsPage() {
   
   const { data: vendors, isLoading: isVendorsLoading } = useCollection<Vendor>(vendorsQuery);
 
+  const analyticsSummary = useMemo(() => {
+    if (!vendors) {
+      return { totalVendors: 0, totalPageViews: 0, totalUniqueVisitors: 0 };
+    }
+    const totalPageViews = vendors.reduce((sum, vendor) => sum + (vendor.pageViews || 0), 0);
+    const totalUniqueVisitors = vendors.reduce((sum, vendor) => sum + (vendor.uniqueVisitors || 0), 0);
+    return {
+      totalVendors: vendors.length,
+      totalPageViews,
+      totalUniqueVisitors,
+    };
+  }, [vendors]);
+
   if (!isUserLoading && !user) {
     router.push('/login?redirect=/admin/analytics');
   }
+
+  const isLoading = isUserLoading || isVendorsLoading;
 
   return (
     <div className="min-h-screen bg-muted/40">
@@ -52,6 +67,61 @@ export default function AnalyticsPage() {
               </Button>
             </div>
           </div>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4 mb-8">
+            <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">
+                    Today's Visitors
+                </CardTitle>
+                <Users className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                <div className="text-2xl font-bold">N/A</div>
+                <p className="text-xs text-muted-foreground">
+                    Data not available
+                </p>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">
+                    This Month's Visitors
+                </CardTitle>
+                <Users className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                <div className="text-2xl font-bold">N/A</div>
+                <p className="text-xs text-muted-foreground">
+                    Data not available
+                </p>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Total Profile Views</CardTitle>
+                <Eye className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                {isLoading ? <Skeleton className="h-8 w-1/2" /> : <div className="text-2xl font-bold">{analyticsSummary.totalPageViews}</div>}
+                <p className="text-xs text-muted-foreground">
+                    Sum of all vendor profile views
+                </p>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Total Unique Views</CardTitle>
+                <Users className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                {isLoading ? <Skeleton className="h-8 w-1/2" /> : <div className="text-2xl font-bold">{analyticsSummary.totalUniqueVisitors}</div>}
+                <p className="text-xs text-muted-foreground">
+                    Sum of all unique vendor views
+                </p>
+                </CardContent>
+            </Card>
         </div>
 
         <Card>
@@ -73,7 +143,7 @@ export default function AnalyticsPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {isUserLoading || isVendorsLoading ? (
+                  {isLoading ? (
                     [...Array(5)].map((_, i) => (
                       <TableRow key={i}>
                         <TableCell colSpan={4}><Skeleton className="h-8 w-full" /></TableCell>
