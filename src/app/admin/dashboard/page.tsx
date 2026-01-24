@@ -1,17 +1,17 @@
 
 'use client';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, doc, getDoc, setDoc, where, query } from 'firebase/firestore';
+import { collection, doc, getDoc, setDoc, where, query, documentId } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Users, Building, PenSquare, Eye, Image, Download, FileImage, BarChart, AlertTriangle, CheckCircle, Clock, FileText, CalendarCheck2, Star, TrendingUp, Wallet, Percent, BarChart2 as AccountingIcon } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import type { Vendor, UserProfile } from '@/lib/types';
+import type { Vendor, UserProfile, DailyAnalytics } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
-
+import { format } from 'date-fns';
 
 export default function AdminDashboardPage() {
   const { user, isUserLoading } = useUser();
@@ -60,6 +60,22 @@ export default function AdminDashboardPage() {
   const { data: vendors, isLoading: isVendorsLoading } = useCollection<Vendor>(vendorsQuery);
   const { data: clients, isLoading: areClientsLoading } = useCollection<UserProfile>(clientsQuery);
   
+  const monthPrefix = useMemo(() => format(new Date(), 'yyyy-MM'), []);
+  const monthlyAnalyticsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(
+      collection(firestore, 'dailyAnalytics'), 
+      where(documentId(), '>=', `${monthPrefix}-01`),
+      where(documentId(), '<=', `${monthPrefix}-31`)
+    );
+  }, [firestore, monthPrefix]);
+  
+  const { data: monthAnalyticsDocs, isLoading: isMonthLoading } = useCollection<DailyAnalytics>(monthlyAnalyticsQuery);
+
+  const monthTotalVisitors = useMemo(() => {
+    return monthAnalyticsDocs?.reduce((sum, doc) => sum + doc.uniqueVisitors, 0) || 0;
+  }, [monthAnalyticsDocs]);
+  
   const pendingVendors = useMemo(() => vendors?.filter(v => v.status === 'Pending') || [], [vendors]);
   const pendingMediaCount = useMemo(() => {
     if (!vendors) return 0;
@@ -102,7 +118,7 @@ export default function AdminDashboardPage() {
     }
   };
 
-  const isLoading = isUserLoading || isCheckingAdmin || isVendorsLoading || areClientsLoading;
+  const isLoading = isUserLoading || isCheckingAdmin || isVendorsLoading || areClientsLoading || isMonthLoading;
 
   if (isLoading && !user) {
     return (
@@ -203,8 +219,8 @@ export default function AdminDashboardPage() {
                         <TrendingUp className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">12,405</div>
-                        <p className="text-xs text-muted-foreground">+15% from last month</p>
+                        {isLoading ? <Skeleton className="h-8 w-1/2"/> : <div className="text-2xl font-bold">{monthTotalVisitors}</div>}
+                        <p className="text-xs text-muted-foreground">Unique visitors this month</p>
                     </CardContent>
                 </Card>
                 <Card>
@@ -213,7 +229,7 @@ export default function AdminDashboardPage() {
                         <CalendarCheck2 className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">+54</div>
+                        <div className="text-2xl font-bold">54</div>
                         <p className="text-xs text-muted-foreground">This month</p>
                     </CardContent>
                 </Card>
@@ -409,3 +425,5 @@ export default function AdminDashboardPage() {
     </>
   );
 }
+
+    

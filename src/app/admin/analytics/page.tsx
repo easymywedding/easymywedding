@@ -1,8 +1,8 @@
 
 'use client';
 
-import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase } from '@/firebase';
+import { collection, doc, query, where } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 import {
@@ -15,10 +15,11 @@ import {
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import type { Vendor } from '@/lib/types';
+import type { Vendor, DailyAnalytics } from '@/lib/types';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Eye, TrendingUp, Users } from 'lucide-react';
+import { format, startOfMonth } from 'date-fns';
 
 export default function AnalyticsPage() {
   const { user, isUserLoading } = useUser();
@@ -31,6 +32,32 @@ export default function AnalyticsPage() {
   );
   
   const { data: vendors, isLoading: isVendorsLoading } = useCollection<Vendor>(vendorsQuery);
+
+  const todayStr = useMemo(() => new Date().toISOString().split('T')[0], []);
+  
+  const dailyAnalyticsDocRef = useMemoFirebase(
+    () => (firestore ? doc(firestore, 'dailyAnalytics', todayStr) : null),
+    [firestore, todayStr]
+  );
+  
+  const { data: todayAnalytics, isLoading: isTodayLoading } = useDoc<DailyAnalytics>(dailyAnalyticsDocRef);
+
+  const monthPrefix = useMemo(() => format(new Date(), 'yyyy-MM'), []);
+
+  const monthlyAnalyticsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(
+      collection(firestore, 'dailyAnalytics'), 
+      where(documentId(), '>=', `${monthPrefix}-01`),
+      where(documentId(), '<=', `${monthPrefix}-31`)
+    );
+  }, [firestore, monthPrefix]);
+  
+  const { data: monthAnalyticsDocs, isLoading: isMonthLoading } = useCollection<DailyAnalytics>(monthlyAnalyticsQuery);
+
+  const monthTotalVisitors = useMemo(() => {
+    return monthAnalyticsDocs?.reduce((sum, doc) => sum + doc.uniqueVisitors, 0) || 0;
+  }, [monthAnalyticsDocs]);
 
   const analyticsSummary = useMemo(() => {
     if (!vendors) {
@@ -49,7 +76,7 @@ export default function AnalyticsPage() {
     router.push('/login?redirect=/admin/analytics');
   }
 
-  const isLoading = isUserLoading || isVendorsLoading;
+  const isLoading = isUserLoading || isVendorsLoading || isTodayLoading || isMonthLoading;
 
   return (
     <div className="min-h-screen bg-muted/40">
@@ -78,9 +105,9 @@ export default function AnalyticsPage() {
                 <Users className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                <div className="text-2xl font-bold">N/A</div>
+                {isLoading ? <Skeleton className="h-8 w-1/2" /> : <div className="text-2xl font-bold">{todayAnalytics?.uniqueVisitors || 0}</div>}
                 <p className="text-xs text-muted-foreground">
-                    Data not available
+                    Unique site visitors today
                 </p>
                 </CardContent>
             </Card>
@@ -92,9 +119,9 @@ export default function AnalyticsPage() {
                 <Users className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                <div className="text-2xl font-bold">N/A</div>
+                {isLoading ? <Skeleton className="h-8 w-1/2" /> : <div className="text-2xl font-bold">{monthTotalVisitors}</div>}
                 <p className="text-xs text-muted-foreground">
-                    Data not available
+                    Unique site visitors this month
                 </p>
                 </CardContent>
             </Card>
@@ -176,3 +203,5 @@ export default function AnalyticsPage() {
     </div>
   );
 }
+
+    

@@ -246,3 +246,11 @@ export interface VendorExpense {
     amount: number;
     date: any; // serverTimestamp
 }
+
+export interface DailyAnalytics {
+  date: string;
+  totalVisitors: number;
+  uniqueVisitors: number;
+}
+
+    
