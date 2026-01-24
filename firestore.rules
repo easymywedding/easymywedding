@@ -41,10 +41,17 @@ service cloud.firestore {
     }
 
     /**
-     * @description Checks if the authenticated user is an admin by verifying the existence of a document in /roles_admin/{userId}.
+     * @description Checks if the user is a super admin based on email.
+     */
+    function isSuperAdmin() {
+      return request.auth.token.email == 'amanathshadiya@gmail.com' || request.auth.token.email == 'ktshuhaibs@gmail.com';
+    }
+
+    /**
+     * @description Checks if the authenticated user is an admin by verifying document existence or super admin status.
      */
     function isAdmin() {
-      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid)) || isSuperAdmin();
     }
 
     /**
@@ -57,11 +64,6 @@ service cloud.firestore {
     /**
      * @description Rules for user profiles.
      * @path /users/{userId}
-     * @allow (create) User 'user_abc' can create their profile if authenticated as 'user_abc'.
-     * @allow (get) User 'user_abc' can read their profile if authenticated as 'user_abc'.
-     * @deny (create) User 'user_xyz' cannot create a profile for 'user_abc'.
-     * @deny (get) User 'user_xyz' cannot read the profile of 'user_abc' if not an admin.
-     * @principle Enforces document ownership and admin-level access control.
      */
     match /users/{userId} {
       allow get: if isSignedIn() && (isOwner(userId) || isAdmin());
@@ -72,30 +74,20 @@ service cloud.firestore {
     }
 
     /**
-     * @description Rules for admin roles. The existence of a document grants admin privileges.
+     * @description Rules for admin roles.
      * @path /roles_admin/{userId}
-     * @allow (create) Only Admins can create an admin role document. Exception for the initial admin.
-     * @allow (get) Admins can check for other admins.
-     * @deny (create) Non-admins cannot create admin role documents.
-     * @deny (update) No one can update admin role documents (should be managed by backend).
-     * @principle Grants admin privileges based on document existence.
      */
     match /roles_admin/{userId} {
-      allow get: if isSignedIn() && (isOwner(userId) || request.auth.token.email == 'amanathshadiya@gmail.com');
-      allow list: if isSignedIn() && (isAdmin() || request.auth.token.email == 'amanathshadiya@gmail.com');
-      allow create: if isSignedIn() && (isAdmin() || request.auth.token.email == 'amanathshadiya@gmail.com');
+      allow get: if isSignedIn() && (isOwner(userId) || isSuperAdmin());
+      allow list: if isSignedIn() && isSuperAdmin();
+      allow create: if isSignedIn() && isSuperAdmin();
       allow update: if false;
-      allow delete: if isSignedIn() && isAdmin();
+      allow delete: if isSignedIn() && isSuperAdmin();
     }
 
     /**
      * @description Rules for vendor profiles.
      * @path /vendors/{vendorId}
-     * @allow (create) Vendor 'vendor_abc' can create their profile if authenticated as 'vendor_abc'.
-     * @allow (get) Any user can read vendor profiles.
-     * @deny (create) Vendor 'vendor_xyz' cannot create a profile for 'vendor_abc'.
-     * @deny (update) Non-admins or non-owners cannot update profiles unless it's for the page view counter.
-     * @principle Enforces ownership and admin-level control for writes, public read for approved vendors, and public increment for page views.
      */
     match /vendors/{vendorId} {
       allow get: if true;
@@ -107,8 +99,6 @@ service cloud.firestore {
       /**
        * @description Rules for vendor expenses.
        * @path /vendors/{vendorId}/expenses/{expenseId}
-       * @allow (read, write) A vendor can manage their own expenses. Admins have full access.
-       * @deny (read, write) A vendor cannot access another vendor's expenses.
        */
       match /expenses/{expenseId} {
         allow read, write: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
@@ -118,11 +108,6 @@ service cloud.firestore {
     /**
      * @description Rules for vendor gallery images.
      * @path /vendors/{vendorId}/gallery/{imageId}
-     * @allow (create) Vendor 'vendor_abc' can add images to their gallery.
-     * @allow (get) Anyone can view images in a vendor's gallery.
-     * @deny (create) Vendor 'vendor_xyz' cannot add images to 'vendor_abc' gallery.
-     * @deny (delete) Vendor 'vendor_xyz' cannot delete images from 'vendor_abc' gallery.
-     * @principle Enforces vendor ownership for gallery management and public read access.
      */
     match /vendors/{vendorId}/gallery/{imageId} {
       allow get: if true;
@@ -135,10 +120,6 @@ service cloud.firestore {
     /**
      * @description Rules for blog posts.
      * @path /posts/{postId}
-     * @allow (get) Publicly readable by anyone.
-     * @allow (list) Publicly listable by anyone.
-     * @allow (create, update, delete) Only admins can manage blog posts.
-     * @principle Public read access for content, with admin-only write control.
      */
     match /posts/{postId} {
       allow get: if true;
@@ -149,10 +130,6 @@ service cloud.firestore {
     /**
      * @description Rules for wedding websites created by users.
      * @path /weddingWebsites/{slug}
-     * @allow (get) Publicly readable.
-     * @allow (create, update) Only the owner of the website can create or modify it.
-     * @allow (delete) Only the owner can delete their website.
-     * @principle Public read access for sharing, with ownership restrictions for all write operations.
      */
     match /weddingWebsites/{slug} {
       allow get: if true;
@@ -164,10 +141,6 @@ service cloud.firestore {
     /**
      * @description Rules for booking requests made by customers to vendors.
      * @path /bookingRequests/{requestId}
-     * @allow (create) A signed-in user can create a booking request for themselves.
-     * @allow (read) The customer who made the request or the vendor it's for can read it.
-     * @allow (update) The vendor can update the status of the request.
-     * @allow (delete) The customer can delete their own request if it's still pending.
      */
     match /bookingRequests/{requestId} {
       allow create: if isSignedIn() && (request.resource.data.customerId == request.auth.uid || isAdmin());
@@ -180,12 +153,10 @@ service cloud.firestore {
     /**
      * @description Rules for vendor profile views.
      * @path /vendor_views/{viewId}
-     * @allow (read) Vendors can read their own view data, admins can read all.
-     * @allow (write) Denied for all clients. Write operations should be handled by a trusted server environment.
      */
     match /vendor_views/{viewId} {
       allow get: if (isSignedIn() && request.auth.uid == resource.data.vendorId) || isAdmin();
-      allow list: if (isSignedIn() && (isAdmin() || request.auth.token.email == 'amanathshadiya@gmail.com'));
+      allow list: if isSignedIn() && isAdmin();
       allow write: if false;
     }
   }
