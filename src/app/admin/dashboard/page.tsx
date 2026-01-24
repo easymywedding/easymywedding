@@ -374,12 +374,12 @@ export default function AdminDashboardPage() {
                     </Link>
                 </Card>
                  <Card className="hover:bg-muted/50 transition-colors">
-                    <Link href="/admin/media">
+                    <Link href="/admin/analytics">
                         <CardHeader className="pb-2">
-                            <CardTitle className="text-lg flex items-center gap-2"><Image className="h-5 w-5" /> Site Media</CardTitle>
+                            <CardTitle className="text-lg flex items-center gap-2"><BarChart className="h-5 w-5" /> Site Analytics</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <p className="text-sm text-muted-foreground">Manage common site images</p>
+                            <p className="text-sm text-muted-foreground">View visitor and traffic data</p>
                         </CardContent>
                     </Link>
                 </Card>

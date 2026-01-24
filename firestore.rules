@@ -176,6 +176,18 @@ service cloud.firestore {
       allow update: if isSignedIn() && (request.auth.uid == resource.data.vendorId || isAdmin());
       allow delete: if isSignedIn() && (resource.data.customerId == request.auth.uid && resource.data.status == 'pending' || isAdmin());
     }
+
+    /**
+     * @description Rules for vendor profile views.
+     * @path /vendor_views/{viewId}
+     * @allow (read) Vendors can read their own view data, admins can read all.
+     * @allow (write) Denied for all clients. Write operations should be handled by a trusted server environment.
+     */
+    match /vendor_views/{viewId} {
+      allow read: if (isSignedIn() && request.auth.uid == resource.data.vendorId) || isAdmin();
+      allow list: if (isSignedIn() && isAdmin());
+      allow write: if false;
+    }
   }
 }
 service firebase.storage {

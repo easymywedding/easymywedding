@@ -1,14 +1,14 @@
 
 import type { Vendor } from '@/lib/types';
 import { notFound } from 'next/navigation';
-import { collection, query, where, getDocs, limit, doc, getDoc } from 'firebase/firestore';
+import { collection, query, where, getDocs, limit, doc, getDoc, addDoc, serverTimestamp } from 'firebase/firestore';
 import { firestore } from '@/firebase/server-init';
 import { VendorPageClient } from '@/components/vendors/vendor-page-client';
+import { format } from 'date-fns';
 
 async function getVendor(slugOrId: string): Promise<Vendor | null> {
   if (!slugOrId) return null;
 
-  // 1. Try to fetch by slug
   const vendorQuery = query(
     collection(firestore, "vendors"),
     where("slug", "==", slugOrId),
@@ -24,10 +24,8 @@ async function getVendor(slugOrId: string): Promise<Vendor | null> {
     }
   } catch (error) {
     console.error("Error fetching vendor by slug:", error);
-    // Don't return, proceed to check by ID
   }
 
-  // 2. If not found by slug, try to fetch by ID
   try {
     const vendorDocRef = doc(firestore, "vendors", slugOrId);
     const docSnap = await getDoc(vendorDocRef);
@@ -37,7 +35,6 @@ async function getVendor(slugOrId: string): Promise<Vendor | null> {
       return { id: docSnap.id, ...vendorData };
     }
   } catch(e) {
-      // This can happen if slugOrId is not a valid document path string.
       console.log(`Could not fetch by ID, probably not a valid ID: ${slugOrId}`);
   }
 
@@ -68,6 +65,19 @@ async function getSimilarVendors(vendor: Vendor): Promise<Vendor[]> {
     }
 }
 
+async function trackVendorView(vendor: Vendor) {
+    if (!vendor) return;
+    try {
+        await addDoc(collection(firestore, 'vendor_views'), {
+            vendorId: vendor.id,
+            category: vendor.category,
+            timestamp: serverTimestamp(),
+            date: format(new Date(), 'yyyy-MM-dd')
+        });
+    } catch (error) {
+        console.error("Error tracking vendor view:", error);
+    }
+}
 
 export default async function VendorDetailPage({ params }: { params: { slug: string; category: string } }) {
   const vendor = await getVendor(params.slug);
@@ -75,6 +85,9 @@ export default async function VendorDetailPage({ params }: { params: { slug: str
   if (!vendor) {
     notFound();
   }
+  
+  // Track the view server-side
+  await trackVendorView(vendor);
   
   const similarVendors = await getSimilarVendors(vendor);
 

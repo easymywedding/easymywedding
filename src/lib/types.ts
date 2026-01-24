@@ -100,6 +100,14 @@ export interface Vendor {
   autoSyncGoogleCalendar?: boolean;
 }
 
+export interface VendorView {
+    id?: string;
+    vendorId: string;
+    category: string;
+    timestamp: any; // serverTimestamp
+    date: string; // YYYY-MM-DD
+}
+
 export interface BlogPost {
   slug: string;
   title: string;

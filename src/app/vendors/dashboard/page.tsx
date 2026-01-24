@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -176,6 +177,19 @@ export default function VendorDashboardPage() {
                         <Button asChild className="mt-4">
                            <Link href="/vendors/dashboard/reviews">
                                <Star className="mr-2 h-4 w-4" /> View Reviews
+                           </Link>
+                        </Button>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle>Profile Analytics</CardTitle>
+                        <CardDescription>See how many people are viewing your profile.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                         <Button asChild>
+                           <Link href="/vendors/dashboard/analytics">
+                               <BarChart2 className="mr-2 h-4 w-4" /> View Analytics
                            </Link>
                         </Button>
                     </CardContent>
