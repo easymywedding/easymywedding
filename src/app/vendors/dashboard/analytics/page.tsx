@@ -40,7 +40,7 @@ export default function VendorAnalyticsPage() {
     const { data: views, isLoading } = useCollection<VendorView>(vendorViewsQuery);
 
     const { filteredViews, timeRange, timeUnit } = useMemo(() => {
-        if (!views) return { filteredViews: [], timeRange: { start: new Date(), end: new Date() }, timeUnit: 'day' };
+        if (!views) return { filteredViews: [], timeRange: { start: new Date(), end: new Date() }, timeUnit: 'day' as 'day' | 'month' };
 
         const now = new Date();
         let start: Date, end: Date;
@@ -74,7 +74,7 @@ export default function VendorAnalyticsPage() {
             return viewDate >= start && viewDate <= end;
         });
 
-        return { filteredViews: filtered, timeRange: { start, end }, timeUnit };
+        return { filteredViews: filtered, timeRange: { start, end }, timeUnit: unit };
     }, [views, timeFilter]);
     
     const totalViews = filteredViews.length;
