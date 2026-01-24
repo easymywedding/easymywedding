@@ -55,50 +55,6 @@ service cloud.firestore {
     }
     
     /**
-     * @description Checks if the request is only incrementing vendor analytics fields by 1.
-     */
-    function isIncrementingVendorAnalytics() {
-      let affected = request.resource.data.diff(resource.data).affectedKeys();
-      let analyticsKeys = ['pageViews', 'uniqueVisitors'];
-      if (!affected.hasOnly(analyticsKeys)) {
-        return false;
-      }
-      
-      let pageViewsValid = !affected.has('pageViews') || 
-        (request.resource.data.pageViews == 1 && !('pageViews' in resource.data)) || 
-        (request.resource.data.pageViews == resource.data.pageViews + 1);
-
-      let uniqueVisitorsValid = !affected.has('uniqueVisitors') ||
-        (request.resource.data.uniqueVisitors == 1 && !('uniqueVisitors' in resource.data)) ||
-        (request.resource.data.uniqueVisitors == resource.data.uniqueVisitors + 1);
-        
-      return pageViewsValid && uniqueVisitorsValid;
-    }
-
-    /**
-     * @description Checks if the request is only incrementing site-wide analytics fields by 1.
-     */
-    function isIncrementingSiteAnalytics() {
-      // For create operation
-      if (resource == null) {
-        return request.resource.data.totalVisitors == 1 && 
-               (!('uniqueVisitors' in request.resource.data) || request.resource.data.uniqueVisitors == 1);
-      }
-      // For update operation
-      let affected = request.resource.data.diff(resource.data).affectedKeys();
-      let analyticsKeys = ['totalVisitors', 'uniqueVisitors'];
-      if (!affected.hasOnly(analyticsKeys)) {
-        return false;
-      }
-      
-      let totalVisitorsValid = !affected.has('totalVisitors') || (request.resource.data.totalVisitors == resource.data.totalVisitors + 1);
-      let uniqueVisitorsValid = !affected.has('uniqueVisitors') || (request.resource.data.uniqueVisitors == resource.data.uniqueVisitors + 1);
-        
-      return totalVisitorsValid && uniqueVisitorsValid;
-    }
-
-
-    /**
      * @description Rules for user profiles.
      * @path /users/{userId}
      * @allow (create) User 'user_abc' can create their profile if authenticated as 'user_abc'.
@@ -145,7 +101,7 @@ service cloud.firestore {
       allow get: if true;
       allow list: if true;
       allow create: if isSignedIn() && request.auth.uid == vendorId;
-      allow update: if (isSignedIn() && (request.auth.uid == vendorId || isAdmin())) || isIncrementingVendorAnalytics();
+      allow update: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
       allow delete: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
 
       /**
@@ -219,20 +175,6 @@ service cloud.firestore {
       allow list: if isSignedIn(); // Allow listing for queries by customer or vendor
       allow update: if isSignedIn() && (request.auth.uid == resource.data.vendorId || isAdmin());
       allow delete: if isSignedIn() && (resource.data.customerId == request.auth.uid && resource.data.status == 'pending' || isAdmin());
-    }
-
-    /**
-     * @description Rules for daily analytics aggregation.
-     * @path /dailyAnalytics/{date}
-     * @allow (read) Only admins can read analytics data.
-     * @allow (write) Anyone can update analytics, but only to increment counters.
-     * @principle Public write for analytics aggregation with strict validation.
-     */
-    match /dailyAnalytics/{date} {
-      allow read: if isSignedIn() && (isAdmin() || request.auth.token.email == 'amanathshadiya@gmail.com');
-      allow list: if isSignedIn() && (isAdmin() || request.auth.token.email == 'amanathshadiya@gmail.com');
-      allow write: if isIncrementingSiteAnalytics();
-      allow delete: if false; // Analytics should not be deleted
     }
   }
 }

@@ -100,49 +100,6 @@ export function VendorPageClient({ vendor, similarVendors }: VendorPageClientPro
   const isAdmin = userData?.role === 'Admin';
 
   useEffect(() => {
-    if (!vendor?.id || !firestore) return;
-
-    const trackView = () => {
-      const vendorRef = doc(firestore, 'vendors', vendor.id);
-      
-      // 1. Handle session-based pageView
-      const sessionKey = `viewed_vendor_session_${vendor.id}`;
-      if (!sessionStorage.getItem(sessionKey)) {
-        sessionStorage.setItem(sessionKey, 'true');
-        updateDoc(vendorRef, { pageViews: increment(1) }).catch(console.error);
-      }
-
-      // 2. Handle persistent uniqueVisitor for the vendor
-      const vendorPersistentKey = `viewed_vendor_persistent_${vendor.id}`;
-      if (!localStorage.getItem(vendorPersistentKey)) {
-          localStorage.setItem(vendorPersistentKey, 'true');
-          updateDoc(vendorRef, { uniqueVisitors: increment(1) }).catch(console.error);
-      }
-
-      // 3. Handle site-wide daily analytics
-      const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
-      const dailyAnalyticsRef = doc(firestore, 'dailyAnalytics', today);
-      const sitePersistentKey = `viewed_site_persistent_${today}`;
-      
-      const analyticsUpdate: { totalVisitors: any, uniqueVisitors?: any, date?: string } = {
-        totalVisitors: increment(1)
-      };
-
-      if (!localStorage.getItem(sitePersistentKey)) {
-          localStorage.setItem(sitePersistentKey, 'true');
-          analyticsUpdate.uniqueVisitors = increment(1);
-          analyticsUpdate.date = today;
-      }
-      
-      setDoc(dailyAnalyticsRef, analyticsUpdate, { merge: true }).catch(err => {
-          console.error("Failed to update daily analytics:", err);
-      });
-    };
-
-    trackView();
-  }, [vendor?.id, firestore]);
-
-  useEffect(() => {
     if (userData?.favoriteVendorIds && vendor?.id) {
       setIsFavorite(userData.favoriteVendorIds.includes(vendor.id));
     } else {
@@ -629,5 +586,3 @@ const handleBookingRequest = async () => {
     </>
   );
 }
-
-    

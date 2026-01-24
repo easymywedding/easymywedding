@@ -98,8 +98,6 @@ export interface Vendor {
   promotion?: string;
   allowsMultipleBookings?: boolean;
   autoSyncGoogleCalendar?: boolean;
-  pageViews?: number;
-  uniqueVisitors?: number;
 }
 
 export interface BlogPost {
@@ -246,11 +244,3 @@ export interface VendorExpense {
     amount: number;
     date: any; // serverTimestamp
 }
-
-export interface DailyAnalytics {
-  date: string;
-  totalVisitors: number;
-  uniqueVisitors: number;
-}
-
-    

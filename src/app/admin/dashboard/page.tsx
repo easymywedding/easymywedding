@@ -7,7 +7,7 @@ import { useMemo, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Users, Building, PenSquare, Eye, Image, Download, FileImage, BarChart, AlertTriangle, CheckCircle, Clock, FileText, CalendarCheck2, Star, TrendingUp, Wallet, Percent, BarChart2 as AccountingIcon } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import type { Vendor, UserProfile, DailyAnalytics } from '@/lib/types';
+import type { Vendor, UserProfile } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -60,22 +60,6 @@ export default function AdminDashboardPage() {
   const { data: vendors, isLoading: isVendorsLoading } = useCollection<Vendor>(vendorsQuery);
   const { data: clients, isLoading: areClientsLoading } = useCollection<UserProfile>(clientsQuery);
   
-  const monthPrefix = useMemo(() => format(new Date(), 'yyyy-MM'), []);
-  const monthlyAnalyticsQuery = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return query(
-      collection(firestore, 'dailyAnalytics'), 
-      where(documentId(), '>=', `${monthPrefix}-01`),
-      where(documentId(), '<=', `${monthPrefix}-31`)
-    );
-  }, [firestore, monthPrefix]);
-  
-  const { data: monthAnalyticsDocs, isLoading: isMonthLoading } = useCollection<DailyAnalytics>(monthlyAnalyticsQuery);
-
-  const monthTotalVisitors = useMemo(() => {
-    return monthAnalyticsDocs?.reduce((sum, doc) => sum + doc.uniqueVisitors, 0) || 0;
-  }, [monthAnalyticsDocs]);
-  
   const pendingVendors = useMemo(() => vendors?.filter(v => v.status === 'Pending') || [], [vendors]);
   const pendingMediaCount = useMemo(() => {
     if (!vendors) return 0;
@@ -118,7 +102,7 @@ export default function AdminDashboardPage() {
     }
   };
 
-  const isLoading = isUserLoading || isCheckingAdmin || isVendorsLoading || areClientsLoading || isMonthLoading;
+  const isLoading = isUserLoading || isCheckingAdmin || isVendorsLoading || areClientsLoading;
 
   if (isLoading && !user) {
     return (
@@ -213,16 +197,6 @@ export default function AdminDashboardPage() {
                 </Card>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Monthly Visitors</CardTitle>
-                        <TrendingUp className="h-4 w-4 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        {isLoading ? <Skeleton className="h-8 w-1/2"/> : <div className="text-2xl font-bold">{monthTotalVisitors}</div>}
-                        <p className="text-xs text-muted-foreground">Unique visitors this month</p>
-                    </CardContent>
-                </Card>
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
                         <CardTitle className="text-sm font-medium">Confirmed Bookings</CardTitle>
@@ -329,16 +303,6 @@ export default function AdminDashboardPage() {
                         </CardContent>
                     </Link>
                 </Card>
-                 <Card className="hover:bg-muted/50 transition-colors">
-                    <Link href="/admin/analytics">
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-lg flex items-center gap-2"><TrendingUp className="h-5 w-5" /> Vendor Analytics</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">Track page views for vendors</p>
-                        </CardContent>
-                    </Link>
-                </Card>
                 <Card className="hover:bg-muted/50 transition-colors">
                     <Link href="/admin/clients">
                         <CardHeader className="pb-2">
@@ -425,5 +389,3 @@ export default function AdminDashboardPage() {
     </>
   );
 }
-
-    

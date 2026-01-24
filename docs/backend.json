@@ -115,14 +115,6 @@
             "type": "boolean",
             "description": "Whether the vendor should be displayed in the featured section on the homepage."
         },
-        "pageViews": {
-            "type": "number",
-            "description": "Total number of views for the vendor's profile page."
-        },
-        "uniqueVisitors": {
-            "type": "number",
-            "description": "Total number of unique visitors for the vendor's profile page."
-        },
         "plans": {
             "type": "array",
             "description": "Pricing plans or packages offered by the vendor.",
@@ -289,28 +281,6 @@
           "date": { "type": "string", "format": "date-time" }
         },
         "required": ["id", "itemName", "category", "amount", "date"]
-    },
-    "DailyAnalytics": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Daily Analytics",
-      "type": "object",
-      "description": "Aggregated daily analytics for the platform.",
-      "properties": {
-        "date": {
-          "type": "string",
-          "format": "date",
-          "description": "The date for which the analytics are recorded (YYYY-MM-DD)."
-        },
-        "totalVisitors": {
-          "type": "number",
-          "description": "Total number of page views for the day across all vendors."
-        },
-        "uniqueVisitors": {
-          "type": "number",
-          "description": "Number of unique visitors for the day across the entire site."
-        }
-      },
-      "required": ["date", "totalVisitors", "uniqueVisitors"]
     }
   },
   "auth": {
@@ -420,26 +390,8 @@
           "schema": { "$ref": "#/backend/entities/BookingRequest" },
           "description": "Stores customer booking requests for vendors. Writable by customers, readable/updatable by involved vendor."
         }
-      },
-      {
-        "path": "/dailyAnalytics/{date}",
-        "definition": {
-          "entityName": "DailyAnalytics",
-          "schema": {
-            "$ref": "#/backend/entities/DailyAnalytics"
-          },
-          "description": "Stores aggregated daily visitor metrics. The document ID is the date in YYYY-MM-DD format.",
-          "params": [
-            {
-              "name": "date",
-              "description": "The date of the analytics record in YYYY-MM-DD format."
-            }
-          ]
-        }
       }
     ],
     "reasoning": "This Firestore data structure is designed to support a wedding vendor platform with secure role-based access control and vendor management. The design prioritizes authorization independence and facilitates robust security rules. We are employing denormalization of authorization data to avoid `get()` calls in security rules. The structure also uses structural segregation, access modeling, and data clarity to ensure maintainability and predictability.\n\nKey structural decisions:\n\n*   **/users/{userId}:** Stores user profiles. This is private user data, accessible only to the user or admins.\n*   **/roles_admin/{userId}:**  Indicates admin roles based on document existence. This simplifies admin role checks in security rules (existence check vs. data content check).\n*   **/vendors/{vendorId}:** Stores vendor profiles and associated data.\n*   **/vendors/{vendorId}/gallery/{imageId}:** Stores vendor specific images. Vendor Id is denormalized into gallery object for authorization independence. \n*   **/bookingRequests/{requestId}:** Manages customer booking requests to vendors. Access is controlled so customers can create, and vendors/admins can manage."
   }
 }
-
-    

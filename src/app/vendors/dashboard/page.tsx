@@ -1,5 +1,3 @@
-
-
 'use client';
 
 import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
@@ -12,7 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import type { Vendor } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Eye, Edit, Image, FileText, CalendarCheck, Star, Trash2, Megaphone, BarChart2, TrendingUp } from 'lucide-react';
+import { Eye, Edit, Image, FileText, CalendarCheck, Star, Trash2, Megaphone, BarChart2 } from 'lucide-react';
 
 export default function VendorDashboardPage() {
     const { user, isUserLoading } = useUser();
@@ -168,27 +166,6 @@ export default function VendorDashboardPage() {
                         </Button>
                     </CardContent>
                 </Card>
-                 <Card className="lg:col-span-2">
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                            <TrendingUp className="h-5 w-5" />
-                            Profile Analytics
-                        </CardTitle>
-                        <CardDescription>Insights into your profile's performance.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="grid grid-cols-2 gap-4">
-                        <div>
-                            <p className="text-4xl font-bold">{vendorData.pageViews || 0}</p>
-                            <p className="text-sm text-muted-foreground">Total Profile Visits</p>
-                            <p className="text-xs text-muted-foreground">(counted once per session)</p>
-                        </div>
-                        <div>
-                            <p className="text-4xl font-bold">{vendorData.uniqueVisitors || 0}</p>
-                            <p className="text-sm text-muted-foreground">Total Unique Visitors</p>
-                            <p className="text-xs text-muted-foreground">(counted once per user)</p>
-                        </div>
-                    </CardContent>
-                </Card>
                  <Card>
                     <CardHeader>
                         <CardTitle>Customer Reviews</CardTitle>
@@ -198,7 +175,7 @@ export default function VendorDashboardPage() {
                          <p className="text-muted-foreground">No reviews yet.</p>
                         <Button asChild className="mt-4">
                            <Link href="/vendors/dashboard/reviews">
-                                <Star className="mr-2 h-4 w-4" /> View Reviews
+                               <Star className="mr-2 h-4 w-4" /> View Reviews
                            </Link>
                         </Button>
                     </CardContent>
