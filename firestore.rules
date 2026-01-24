@@ -184,7 +184,7 @@ service cloud.firestore {
      * @allow (write) Denied for all clients. Write operations should be handled by a trusted server environment.
      */
     match /vendor_views/{viewId} {
-      allow read: if (isSignedIn() && request.auth.uid == resource.data.vendorId) || isAdmin();
+      allow get: if (isSignedIn() && request.auth.uid == resource.data.vendorId) || isAdmin();
       allow list: if (isSignedIn() && (isAdmin() || request.auth.token.email == 'amanathshadiya@gmail.com'));
       allow write: if false;
     }
