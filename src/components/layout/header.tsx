@@ -69,19 +69,15 @@ import { usePathname, useRouter } from 'next/navigation';
 
 const ListItem = React.forwardRef<
   React.ElementRef<'a'>,
-  React.ComponentPropsWithoutRef<'a'> & { icon?: React.ElementType }
+  React.ComponentPropsWithoutRef<'a'> & { icon?: React.ElementType, title: string }
 >(({ className, title, icon: Icon, children, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>
-        <a
-          ref={ref}
-          className={cn(
-            'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
-            className
-          )}
-          {...props}
-        >
+        <Link {...props} ref={ref} className={cn(
+          'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
+          className
+        )}>
           <div className="flex items-center gap-2">
             {Icon && <Icon className="h-5 w-5 text-primary" />}
             <div className="text-sm font-medium leading-none">{title}</div>
@@ -89,7 +85,7 @@ const ListItem = React.forwardRef<
           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground ml-7">
             {children}
           </p>
-        </a>
+        </Link>
       </NavigationMenuLink>
     </li>
   );
@@ -335,10 +331,8 @@ const DesktopNav = () => (
                 </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <Link href="/blog" legacyBehavior passHref>
-                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                  Blog
-                </NavigationMenuLink>
+              <Link href="/blog" className={navigationMenuTriggerStyle()}>
+                Blog
               </Link>
             </NavigationMenuItem>
         </NavigationMenuList>
