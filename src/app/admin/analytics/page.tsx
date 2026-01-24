@@ -1,4 +1,3 @@
-
 'use client'
 
 import { useFirestore, useMemoFirebase, useCollection } from '@/firebase';
@@ -97,7 +96,7 @@ export default function AdminAnalyticsPage() {
       return viewDate >= start && viewDate <= end;
     });
 
-    return { filteredViews: filtered, timeRange: { start, end }, timeUnit };
+    return { filteredViews: filtered, timeRange: { start, end }, timeUnit: unit };
   }, [allViews, timeFilter]);
 
   const totalVisitors = filteredViews.length;
