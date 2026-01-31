@@ -70,7 +70,7 @@ export default function VendorRankManagementPage() {
         }
 
         // For stable sorting if ranks are equal
-        return a.businessName.localeCompare(b.businessName);
+        return (a.businessName || '').localeCompare(b.businessName || '');
     });
   }, []);
 
