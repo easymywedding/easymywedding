@@ -55,44 +55,23 @@ export default function VendorRankManagementPage() {
 
   const rebalanceRanks = useCallback((currentVendors: VendorWithChanges[]): VendorWithChanges[] => {
     const listingOrder: ListingType[] = ['Sponsored', 'Premium', 'Free'];
-    let globalRank = 1;
-    let changed = false;
 
-    const newVendors = [...currentVendors].sort((a, b) => {
+    return [...currentVendors].sort((a, b) => {
         const tierIndexA = listingOrder.indexOf(a.listingType || 'Free');
         const tierIndexB = listingOrder.indexOf(b.listingType || 'Free');
         if (tierIndexA !== tierIndexB) {
             return tierIndexA - tierIndexB;
         }
-        return (a.priorityRank || Infinity) - (b.priorityRank || Infinity);
+
+        const rankA = a.priorityRank ?? Infinity;
+        const rankB = b.priorityRank ?? Infinity;
+        if (rankA !== rankB) {
+            return rankA - rankB;
+        }
+
+        // For stable sorting if ranks are equal
+        return a.businessName.localeCompare(b.businessName);
     });
-
-    const finalVendors: VendorWithChanges[] = [];
-
-    listingOrder.forEach(tier => {
-        const tierVendors = newVendors
-            .filter(v => (v.listingType || 'Free') === tier)
-            .sort((a, b) => (a.priorityRank || Infinity) - (b.priorityRank || Infinity));
-
-        tierVendors.forEach(vendor => {
-            if (vendor.priorityRank !== globalRank) {
-                vendor.priorityRank = globalRank;
-                if (!vendor.hasChanged) { // Only mark as changed if it's an auto-rebalance, not a user-initiated one.
-                    vendor.hasChanged = true;
-                    changed = true;
-                }
-            }
-            finalVendors.push(vendor);
-            globalRank++;
-        });
-    });
-
-    if (changed) {
-        setHasChanges(true);
-    }
-    
-    // Sort final array by rank for display
-    return finalVendors.sort((a,b) => (a.priorityRank || Infinity) - (b.priorityRank || Infinity));
   }, []);
 
   useEffect(() => {
@@ -133,20 +112,14 @@ export default function VendorRankManagementPage() {
   };
 
   const handleRankChange = (vendorId: string, newRankStr: string) => {
-     if (newRankStr === '') {
-        return;
-    }
-    const newRank = parseInt(newRankStr, 10);
-    if (isNaN(newRank)) return;
+    const newRank = newRankStr === '' ? undefined : parseInt(newRankStr, 10);
+    if (newRankStr !== '' && isNaN(newRank!)) return;
 
     setVendors(prevVendors => {
-        const vendorToMoveIdx = prevVendors.findIndex(v => v.id === vendorId);
-        if (vendorToMoveIdx === -1) return prevVendors;
-
-        const updatedVendors = [...prevVendors];
-        updatedVendors[vendorToMoveIdx] = { ...updatedVendors[vendorToMoveIdx], priorityRank: newRank, hasChanged: true };
-        
-        return rebalanceRanks(updatedVendors);
+        const vendorsWithChange = prevVendors.map(v => 
+            v.id === vendorId ? { ...v, priorityRank: newRank, hasChanged: true } : v
+        );
+        return rebalanceRanks(vendorsWithChange);
     });
      setHasChanges(true);
   };
