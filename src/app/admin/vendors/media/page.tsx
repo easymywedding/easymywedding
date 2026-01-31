@@ -124,7 +124,7 @@ export default function VendorMediaPage() {
       if (vendor.businessLogo) {
           images.push({ ...vendor.businessLogo, isLogo: true }); 
       }
-      return [...images, ...vendor.galleryImages.map(img => ({...img, isLogo: false}))];
+      return [...images, ...(vendor.galleryImages || []).map(img => ({...img, isLogo: false}))];
   }
 
   return (
