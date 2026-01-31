@@ -47,7 +47,7 @@ export default function VendorMediaPage() {
   const filteredVendors = useMemo(() => {
       if (!vendorList) return [];
       return vendorList.filter(vendor =>
-        vendor.businessName.toLowerCase().includes(filter.toLowerCase())
+        (vendor.businessName || '').toLowerCase().includes(filter.toLowerCase())
       );
   }, [vendorList, filter]);
 
@@ -181,7 +181,7 @@ export default function VendorMediaPage() {
                                           return (
                                             <Card key={image.url} className="overflow-hidden">
                                                 <div className="relative h-48 w-full">
-                                                  <ImageWithFallback src={image.url} alt={vendor.businessName} fill className="object-cover" />
+                                                  <ImageWithFallback src={image.url} alt={vendor.businessName || 'Vendor Image'} fill className="object-cover" />
                                                   <Badge className={`${getStatusVariant(image.status)} absolute top-2 right-2`}>{image.status}</Badge>
                                                 </div>
                                                 <CardFooter className="p-4 flex justify-end gap-2">
