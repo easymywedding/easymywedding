@@ -1,4 +1,3 @@
-
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -173,12 +172,18 @@ export default function LoginPage() {
         const userDocRef = doc(firestore, 'users', user.uid);
         const userDocSnap = await getDoc(userDocRef);
 
-        if (userDocSnap.exists() && userDocSnap.data().role === 'Vendor') {
-            await signOut(auth);
+        if (userDocSnap.exists()) {
+            const role = userDocSnap.data().role;
+            if (role === 'Vendor') {
+                router.push('/vendors/dashboard');
+            } else if (role === 'Admin') {
+                router.push('/admin/dashboard');
+            } else {
+                router.push(redirectUrl);
+            }
             toast({
-                variant: 'destructive',
-                title: 'Login Error',
-                description: 'This is a vendor account. Please use the vendor login page.',
+                title: 'Logged In!',
+                description: 'Welcome back!',
             });
         } else {
             router.push(redirectUrl);
@@ -262,15 +267,28 @@ export default function LoginPage() {
           const userDocRef = doc(firestore, 'users', user.uid);
           const userDocSnap = await getDoc(userDocRef);
 
-          if (userDocSnap.exists() && userDocSnap.data().role === 'Vendor') {
-              await signOut(auth);
+          if (userDocSnap.exists()) {
+              const role = userDocSnap.data().role;
+              if (role === 'Vendor') {
+                  router.push('/vendors/dashboard');
+              } else if (role === 'Admin') {
+                  router.push('/admin/dashboard');
+              } else {
+                  // Create or merge user profile for existing customer
+                  await setDoc(userDocRef, {
+                    id: user.uid,
+                    email: user.email,
+                    role: 'Customer',
+                    dateOfRegistration: serverTimestamp(),
+                  }, { merge: true });
+                  router.push(redirectUrl);
+              }
               toast({
-                  variant: 'destructive',
-                  title: 'Login Error',
-                  description: 'This is a vendor account. Please use the vendor login page.',
+                  title: 'Logged In!',
+                  description: `You have been successfully signed in with ${provider.charAt(0).toUpperCase() + provider.slice(1)}.`,
               });
           } else {
-            // Create or merge user profile
+            // New user via social login
              await setDoc(userDocRef, {
                 id: user.uid,
                 email: user.email,

@@ -1,4 +1,3 @@
-
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -66,18 +65,30 @@ export default function VendorLoginPage() {
       const userDocRef = doc(firestore, 'users', user.uid);
       const userDocSnap = await getDoc(userDocRef);
 
-      if (userDocSnap.exists() && userDocSnap.data().role !== 'Vendor' && userDocSnap.data().role !== 'Admin') {
+      if (userDocSnap.exists()) {
+        const role = userDocSnap.data().role;
+        if (role === 'Admin') {
+            router.push('/admin/dashboard');
+            toast({ title: 'Logged In!', description: 'Welcome Admin!' });
+        } else if (role === 'Vendor') {
+            router.push('/vendors/dashboard');
+            toast({ title: 'Logged In!', description: 'Welcome back!' });
+        } else {
+            // It's a customer trying to use vendor login
+            await signOut(auth);
+            toast({
+                variant: 'destructive',
+                title: 'Login Error',
+                description: 'This is a customer account. Please use the customer login page.',
+            });
+        }
+      } else {
+        // No profile found, treat as customer or error
         await signOut(auth);
         toast({
           variant: 'destructive',
           title: 'Login Error',
-          description: 'This is a customer account. Please use the customer login page.',
-        });
-      } else {
-        router.push('/vendors/dashboard');
-        toast({
-          title: 'Logged In!',
-          description: 'Welcome back!',
+          description: 'No vendor profile found for this account.',
         });
       }
     } catch (error) {
