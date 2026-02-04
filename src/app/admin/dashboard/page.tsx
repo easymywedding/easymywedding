@@ -1,17 +1,16 @@
 
 'use client';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, doc, getDoc, setDoc, where, query, documentId } from 'firebase/firestore';
+import { collection, doc, getDoc, setDoc, where, query } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Users, Building, PenSquare, Eye, Image, Download, FileImage, BarChart, AlertTriangle, CheckCircle, Clock, FileText, CalendarCheck2, Star, TrendingUp, Wallet, Percent, BarChart2 as AccountingIcon } from 'lucide-react';
+import { Users, Building, PenSquare, Eye, Image, Download, FileImage, BarChart, AlertTriangle, CheckCircle, Clock, FileText, CalendarCheck2, Star, TrendingUp, Wallet, Percent, BarChart2 as AccountingIcon, Megaphone } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Vendor, UserProfile } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
-import { format } from 'date-fns';
 
 export default function AdminDashboardPage() {
   const { user, isUserLoading } = useUser();
@@ -131,7 +130,7 @@ export default function AdminDashboardPage() {
         <p className="mt-4 text-muted-foreground">
           You do not have permission to view this page.
         </p>
-        {user && user.email === 'amanathshadiya@gmail.com' && (
+        {user && (user.email === 'amanathshadiya@gmail.com' || user.email === 'ktshuhaibs@gmail.com') && (
           <Button onClick={makeAdmin} className="mt-6">
             Make Me Admin
           </Button>
@@ -196,88 +195,35 @@ export default function AdminDashboardPage() {
                     </CardContent>
                 </Card>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Confirmed Bookings</CardTitle>
-                        <CalendarCheck2 className="h-4 w-4 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">54</div>
-                        <p className="text-xs text-muted-foreground">This month</p>
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Conversion Rate</CardTitle>
-                        <Percent className="h-4 w-4 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">12.5%</div>
-                        <p className="text-xs text-muted-foreground">Leads to Bookings</p>
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
-                        <Wallet className="h-4 w-4 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">₹12,50,000</div>
-                        <p className="text-xs text-muted-foreground">This fiscal year</p>
-                    </CardContent>
-                </Card>
-            </div>
-
 
             {/* Alerts & Quick Actions */}
-            <Card className="mb-8">
+            <Card className="mb-8 border-primary/20 bg-primary/5">
                 <CardHeader>
-                    <CardTitle>Alerts & Quick Actions</CardTitle>
+                    <CardTitle className="flex items-center gap-2"><Megaphone className="h-5 w-5 text-primary" /> Advertisement & Promotions</CardTitle>
                 </CardHeader>
                 <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {pendingVendors.length > 0 ? (
-                        <Link href="/admin/vendors" className="block p-4 bg-yellow-50 border border-yellow-200 rounded-lg hover:bg-yellow-100 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:hover:bg-yellow-900/30">
-                            <div className="flex items-center">
-                                <AlertTriangle className="h-6 w-6 text-yellow-600 mr-4" />
-                                <div>
-                                    <p className="font-semibold text-yellow-800 dark:text-yellow-300">{pendingVendors.length} New Vendor(s) Pending Approval</p>
-                                    <p className="text-sm text-yellow-600 dark:text-yellow-400">Click here to review and approve new vendors.</p>
-                                </div>
+                    <Link href="/admin/ads" className="block p-4 bg-background border rounded-lg hover:shadow-md transition-shadow">
+                        <div className="flex items-center">
+                            <div className="p-2 bg-primary/10 rounded-full mr-4">
+                                <Megaphone className="h-6 w-6 text-primary" />
                             </div>
-                        </Link>
-                    ) : (
-                         <div className="p-4 bg-green-50 border border-green-200 rounded-lg dark:bg-green-900/20 dark:border-green-800/50">
-                            <div className="flex items-center">
-                                <CheckCircle className="h-6 w-6 text-green-600 mr-4" />
-                                <div>
-                                    <p className="font-semibold text-green-800 dark:text-green-300">Vendor Queue is Clear</p>
-                                    <p className="text-sm text-green-600 dark:text-green-400">No new vendors are waiting for approval.</p>
-                                </div>
+                            <div>
+                                <p className="font-semibold">Manage Site Ads</p>
+                                <p className="text-sm text-muted-foreground">Create popups and targeted banners.</p>
                             </div>
                         </div>
-                    )}
-                    {pendingMediaCount > 0 ? (
-                         <Link href="/admin/vendors/media" className="block p-4 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 dark:bg-blue-900/20 dark:border-blue-800/50 dark:hover:bg-blue-900/30">
-                            <div className="flex items-center">
-                                <AlertTriangle className="h-6 w-6 text-blue-600 mr-4" />
-                                <div>
-                                    <p className="font-semibold text-blue-800 dark:text-blue-300">{pendingMediaCount} New Media Pending Approval</p>
-                                    <p className="text-sm text-blue-600 dark:text-blue-400">Click here to review and approve new images.</p>
-                                </div>
+                    </Link>
+                    <div className="p-4 bg-background border rounded-lg">
+                        <div className="flex items-center">
+                            <div className="p-2 bg-green-500/10 rounded-full mr-4">
+                                <TrendingUp className="h-6 w-6 text-green-600" />
                             </div>
-                        </Link>
-                    ) : (
-                         <div className="p-4 bg-green-50 border border-green-200 rounded-lg dark:bg-green-900/20 dark:border-green-800/50">
-                            <div className="flex items-center">
-                                <CheckCircle className="h-6 w-6 text-green-600 mr-4" />
-                                <div>
-                                    <p className="font-semibold text-green-800 dark:text-green-300">Media Queue is Clear</p>
-                                    <p className="text-sm text-green-600 dark:text-green-400">No new media is waiting for approval.</p>
-                                </div>
+                            <div>
+                                <p className="font-semibold">Current Active Ads</p>
+                                <p className="text-sm text-muted-foreground">Monitor your live promotions.</p>
                             </div>
                         </div>
-                    )}
+                    </div>
                 </CardContent>
             </Card>
             

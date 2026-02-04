@@ -18,7 +18,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
@@ -30,13 +29,11 @@ import {
   ArrowRight,
   ClipboardList,
   Gift,
-  Globe,
   LayoutList,
   BookOpen,
   PiggyBank,
-  Check,
 } from 'lucide-react';
-import { weddingThemes, popularSearches, vendorCategories, keralaCities, planningTools } from '@/lib/data';
+import { popularSearches, vendorCategories, keralaCities } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
 import Autoplay from 'embla-carousel-autoplay';
 import React, { useState, useEffect, useMemo } from 'react';
@@ -46,6 +43,7 @@ import { useUser, useFirestore, useDoc, useMemoFirebase, useCollection } from '@
 import { collection, query, where, doc } from 'firebase/firestore';
 import type { UserProfile, Vendor } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
+import { AdDisplay } from '@/components/ads/ad-display';
 
 const OfferZoneBar = () => {
   const offerText = "Offer Zone";
@@ -139,6 +137,9 @@ export default function Home() {
 
   return (
     <div>
+      <AdDisplay type="popup" />
+      <AdDisplay type="homepage_sub" />
+
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[80vh] w-full text-white">
         {heroImage && (

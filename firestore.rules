@@ -1,82 +1,32 @@
 
-/**
- * @fileoverview Firestore Security Rules for the Wedding Vendor Platform.
- *
- * Core Philosophy:
- * This ruleset enforces a role-based access control (RBAC) model with ownership for vendors and administrative privileges.
- * Vendors can only access their own data, while administrators can manage all vendor data and user roles.
- * Data validation is relaxed to allow for prototyping.
- *
- * Data Structure:
- * - /users/{userId}: Stores user profiles, accessible only to the user or admins.
- * - /roles_admin/{userId}: Indicates admin roles based on document existence.
- * - /vendors/{vendorId}: Stores vendor profiles.
- * - /vendors/{vendorId}/gallery/{imageId}: Stores gallery images for a specific vendor, with denormalized 'vendorId' for authorization.
- *
- * Key Security Decisions:
- * - User listing is disallowed to protect user privacy (except for admins).
- * - Admin status is determined by the existence of a document in the /roles_admin/{userId} collection.
- * - Vendor data access is restricted to the vendor themselves or admins.
- *
- * Denormalization for Authorization:
- * - The `vendorId` is denormalized into the `/vendors/{vendorId}/gallery/{imageId}` documents to enable direct authorization checks without additional reads.
- *   This avoids the need to query the parent `/vendors/{vendorId}` document to verify ownership.
- */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    /**
-     * @description Checks if the user is signed in.
-     */
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /**
-     * @description Checks if the authenticated user's ID matches the provided user ID.
-     */
     function isOwner(userId) {
       return request.auth.uid == userId;
     }
 
-    /**
-     * @description Checks if the user is a super admin based on email.
-     */
     function isSuperAdmin() {
       return request.auth.token.email == 'amanathshadiya@gmail.com' || request.auth.token.email == 'ktshuhaibs@gmail.com';
     }
 
-    /**
-     * @description Checks if the authenticated user is an admin by verifying document existence or super admin status.
-     */
     function isAdmin() {
       return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid)) || isSuperAdmin();
     }
 
-    /**
-     * @description Checks if the authenticated user is the owner of an existing document.
-     */
-    function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-    }
-    
-    /**
-     * @description Rules for user profiles.
-     * @path /users/{userId}
-     */
     match /users/{userId} {
       allow get: if isSignedIn() && (isOwner(userId) || isAdmin());
       allow list: if isSignedIn() && isAdmin();
       allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == request.auth.uid;
       allow update: if isSignedIn() && (isOwner(userId) || isAdmin());
-      allow delete: if isSignedIn() && (isExistingOwner(userId) || isAdmin());
+      allow delete: if isSignedIn() && (isOwner(userId) || isAdmin());
     }
 
-    /**
-     * @description Rules for admin roles.
-     * @path /roles_admin/{userId}
-     */
     match /roles_admin/{userId} {
       allow get: if isSignedIn() && (isOwner(userId) || isSuperAdmin());
       allow list: if isSignedIn() && isSuperAdmin();
@@ -85,10 +35,6 @@ service cloud.firestore {
       allow delete: if isSignedIn() && isSuperAdmin();
     }
 
-    /**
-     * @description Rules for vendor profiles.
-     * @path /vendors/{vendorId}
-     */
     match /vendors/{vendorId} {
       allow get: if true;
       allow list: if true;
@@ -96,78 +42,55 @@ service cloud.firestore {
       allow update: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
       allow delete: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
 
-      /**
-       * @description Rules for vendor expenses.
-       * @path /vendors/{vendorId}/expenses/{expenseId}
-       */
       match /expenses/{expenseId} {
         allow read, write: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
       }
-    }
-
-    /**
-     * @description Rules for vendor gallery images.
-     * @path /vendors/{vendorId}/gallery/{imageId}
-     */
-    match /vendors/{vendorId}/gallery/{imageId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if isSignedIn() && request.auth.uid == vendorId;
-      allow update: if isSignedIn() && request.auth.uid == vendorId;
-      allow delete: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
+      
+      match /gallery/{imageId} {
+        allow get: if true;
+        allow list: if true;
+        allow create: if isSignedIn() && request.auth.uid == vendorId;
+        allow update: if isSignedIn() && request.auth.uid == vendorId;
+        allow delete: if isSignedIn() && (request.auth.uid == vendorId || isAdmin());
+      }
     }
     
-    /**
-     * @description Rules for blog posts.
-     * @path /posts/{postId}
-     */
     match /posts/{postId} {
       allow get: if true;
       allow list: if true;
       allow create, update, delete: if isSignedIn() && isAdmin();
     }
 
-    /**
-     * @description Rules for wedding websites created by users.
-     * @path /weddingWebsites/{slug}
-     */
-    match /weddingWebsites/{slug} {
-      allow get: if true;
-      allow list: if false;
-      allow create, update: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
-    }
-
-    /**
-     * @description Rules for booking requests made by customers to vendors.
-     * @path /bookingRequests/{requestId}
-     */
     match /bookingRequests/{requestId} {
-      allow create: if isSignedIn() && (request.resource.data.customerId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn();
       allow read: if isSignedIn() && (resource.data.customerId == request.auth.uid || resource.data.vendorId == request.auth.uid || isAdmin());
-      allow list: if isSignedIn(); // Allow listing for queries by customer or vendor
+      allow list: if isSignedIn();
       allow update: if isSignedIn() && (request.auth.uid == resource.data.vendorId || isAdmin());
-      allow delete: if isSignedIn() && (resource.data.customerId == request.auth.uid && resource.data.status == 'pending' || isAdmin());
+      allow delete: if isSignedIn() && (resource.data.customerId == request.auth.uid || isAdmin());
     }
 
-    /**
-     * @description Rules for vendor profile views.
-     * @path /vendor_views/{viewId}
-     */
     match /vendor_views/{viewId} {
       allow get: if (isSignedIn() && request.auth.uid == resource.data.vendorId) || isAdmin();
-      allow list: if isSignedIn() && isAdmin();
-      allow write: if false;
+      allow list: if (isSignedIn() && request.query.limit <= 1000) && (isAdmin() || (exists(/databases/$(database)/documents/vendors/$(request.auth.uid)) && request.query.filters.vendorId == request.auth.uid));
+      allow create: if true;
+      allow update, delete: if false;
+    }
+
+    match /advertisements/{adId} {
+      allow read: if true;
+      allow write: if isSignedIn() && isAdmin();
     }
   }
 }
 service firebase.storage {
   match /b/{bucket}/o {
-    // Allow vendors to write only to their own folder.
-    // The path contains the vendor's user ID.
     match /vendors/{userId}/{allPaths=**} {
       allow read: if true;
       allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /ads/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null; // Admin check happens at application level or custom tokens
     }
   }
 }

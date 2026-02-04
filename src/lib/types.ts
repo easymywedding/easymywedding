@@ -1,5 +1,4 @@
 
-
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -82,11 +81,8 @@ export interface Vendor {
   listingType: ListingType;
   priorityRank?: number;
   featured?: boolean;
-  // Fields from old Vendor type if you need to merge
-  name?: string;
   service?: string;
   categorySlug?: string;
-  contact?: string;
   availability?: VendorAvailability[];
   rating?: number;
   reviews?: number;
@@ -96,8 +92,6 @@ export interface Vendor {
   plans?: VendorPlan[];
   reviewsData?: Review[];
   promotion?: string;
-  allowsMultipleBookings?: boolean;
-  autoSyncGoogleCalendar?: boolean;
 }
 
 export interface VendorView {
@@ -106,6 +100,20 @@ export interface VendorView {
     category: string;
     timestamp: any; // serverTimestamp
     date: string; // YYYY-MM-DD
+}
+
+export type AdType = 'popup' | 'homepage_sub' | 'vendor_page';
+export type AdMediaType = 'image' | 'video';
+
+export interface Advertisement {
+  id: string;
+  type: AdType;
+  mediaType: AdMediaType;
+  mediaUrl: string;
+  active: boolean;
+  targetCategory?: string;
+  createdAt: any;
+  updatedAt: any;
 }
 
 export interface BlogPost {
@@ -119,7 +127,6 @@ export interface BlogPost {
   content: string;
 }
 
-
 export interface BudgetItem {
     id: string;
     name: string;
@@ -130,13 +137,6 @@ export interface BudgetCategory {
     id: string;
     name: string;
     items: BudgetItem[];
-}
-
-export type FavoriteStatus = 'Favorited' | 'Contacted' | 'Booking Requested' | 'Booked';
-
-export interface FavoriteVendor {
-  vendorId: string;
-  status: FavoriteStatus;
 }
 
 export interface WeddingWebsiteEvent {
@@ -157,7 +157,6 @@ export interface WeddingWebsite {
     events?: WeddingWebsiteEvent[];
     templateId: TemplateId;
 }
-
 
 export interface UserProfile {
     id: string;
@@ -190,23 +189,6 @@ export interface SearchableItem {
   icon?: React.ElementType;
 }
 
-export interface Lead {
-  id: string;
-  customerId: string;
-  customerName?: string; // Denormalized for easy display
-  vendorId: string;
-  vendorName?: string; // Denormalized for easy display
-  service: string;
-  message: string;
-  status: 'New' | 'Contacted' | 'In-progress' | 'Converted' | 'Closed';
-  createdAt: any; // serverTimestamp
-  history?: {
-    status: string;
-    date: any;
-    notes?: string;
-  }[];
-}
-
 export interface BookingRequest {
   id: string;
   customerId: string;
@@ -223,26 +205,6 @@ export interface BookingRequest {
   createdAt: any; // serverTimestamp
   customerNotified: boolean;
   vendorNotified: boolean;
-}
-
-
-export interface Booking {
-  bookingId: string;
-  vendorId: string;
-  vendorName?: string;
-  customerId: string;
-  customerName?: string;
-  customerPhone?: string;
-  serviceBooked: string;
-  amount: number;
-  status: 'Pending' | 'Confirmed' | 'Completed' | 'Cancelled';
-  bookingDate: any; // Can be Date or serverTimestamp
-  createdAt: any; // serverTimestamp
-  chatHistory?: {
-    senderId: string;
-    message: string;
-    timestamp: any;
-  }[];
 }
 
 export interface VendorExpense {

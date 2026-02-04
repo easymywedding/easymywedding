@@ -66,6 +66,7 @@ import { getImageById } from '@/lib/placeholder-images';
 import { useRouter } from 'next/navigation';
 import { Separator } from '../ui/separator';
 import { VendorCard } from '../vendor-card';
+import { AdDisplay } from '../ads/ad-display';
 
 const INITIAL_VISIBLE_PHOTOS = 10;
 
@@ -308,6 +309,7 @@ const handleBookingRequest = async () => {
   
   return (
     <>
+      <AdDisplay type="vendor_page" category={vendor.category} />
       <div className="container py-12 md:py-16">
          <header className="mb-8">
           <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">
