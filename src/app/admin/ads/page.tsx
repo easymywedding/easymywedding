@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useRef } from 'react';
@@ -15,7 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { Plus, Trash2, Video, Image as ImageIcon, Loader2, Link as LinkIcon, Megaphone, Check } from 'lucide-react';
+import { Plus, Trash2, Video, Image as ImageIcon, Loader2, Megaphone } from 'lucide-react';
 import { vendorCategories } from '@/lib/data';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
@@ -52,11 +51,14 @@ export default function AdminAdsPage() {
     try {
       const adId = doc(collection(firestore, 'advertisements')).id;
       const fileExt = file.name.split('.').pop();
-      const storagePath = `ads/${adId}.${fileExt}`;
+      const storagePath = `ads/${adId}-${Date.now()}.${fileExt}`;
       const storageRef = ref(storage, storagePath);
       
-      const snapshot = await uploadBytes(storageRef, file);
-      const downloadURL = await getDownloadURL(snapshot.ref);
+      // Upload file
+      await uploadBytes(storageRef, file);
+      
+      // Get URL
+      const downloadURL = await getDownloadURL(storageRef);
 
       const newAd: Advertisement = {
         id: adId,
@@ -71,10 +73,16 @@ export default function AdminAdsPage() {
 
       await setDoc(doc(firestore, 'advertisements', adId), newAd);
       toast({ title: 'Ad Created', description: 'Your new advertisement is now live.' });
-      fileInputRef.current.value = '';
-    } catch (error) {
-      console.error(error);
-      toast({ variant: 'destructive', title: 'Upload Failed', description: 'Could not create advertisement.' });
+      
+      // Reset form
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    } catch (error: any) {
+      console.error("Ad upload error:", error);
+      toast({ 
+        variant: 'destructive', 
+        title: 'Upload Failed', 
+        description: error.message || 'Could not create advertisement. Please try a smaller file.' 
+      });
     } finally {
       setIsUploading(false);
     }
@@ -94,10 +102,16 @@ export default function AdminAdsPage() {
     }
   };
 
-  const deleteAd = async (adId: string) => {
-    if (!firestore) return;
+  const deleteAd = async (ad: Advertisement) => {
+    if (!firestore || !storage) return;
     try {
-      await deleteDoc(doc(firestore, 'advertisements', adId));
+      // Delete from storage if it's a storage URL
+      if (ad.mediaUrl.includes('firebasestorage.googleapis.com')) {
+        const storageRef = ref(storage, ad.mediaUrl);
+        await deleteObject(storageRef).catch(e => console.warn("Storage deletion failed, might be already gone:", e));
+      }
+
+      await deleteDoc(doc(firestore, 'advertisements', ad.id));
       toast({ title: 'Ad Deleted' });
     } catch (error) {
       console.error(error);
@@ -139,7 +153,7 @@ export default function AdminAdsPage() {
         )}
       </CardContent>
       <CardFooter className="p-4 pt-0 border-t bg-muted/10">
-        <Button variant="ghost" size="sm" className="text-destructive w-full hover:bg-destructive/10" onClick={() => deleteAd(ad.id)}>
+        <Button variant="ghost" size="sm" className="text-destructive w-full hover:bg-destructive/10" onClick={() => deleteAd(ad)}>
           <Trash2 className="h-4 w-4 mr-2" /> Delete Ad
         </Button>
       </CardFooter>

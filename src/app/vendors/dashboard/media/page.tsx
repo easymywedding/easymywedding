@@ -2,7 +2,7 @@
 
 import { useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
 import { doc, updateDoc, setDoc, serverTimestamp, collection, deleteDoc } from 'firebase/firestore';
-import { ref, getDownloadURL, uploadBytesResumable, deleteObject, type UploadTask } from 'firebase/storage';
+import { ref, getDownloadURL, uploadBytesResumable, deleteObject } from 'firebase/storage';
 import { useRouter } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -13,7 +13,7 @@ import Link from 'next/link';
 import { Image, Upload, Trash2, Loader2, FileImage, Check, AlertCircle } from 'lucide-react';
 import ImageWithFallback from '@/components/image-with-fallback';
 import { useToast } from '@/hooks/use-toast';
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef } from 'react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -55,7 +55,7 @@ export default function VendorMediaDashboardPage() {
     const router = useRouter();
     const { toast } = useToast();
 
-    const [imageToDelete, setImageToDelete] = useState<VendorImage | null>(null);
+    const [imageToDelete, setImageToDelete] = useState<VendorImage & { isLogo?: boolean, id?: string } | null>(null);
     const [isUploadDialogOpen, setIsUploadDialogOpen] = useState(false);
     
     const [uploadType, setUploadType] = useState<'logo' | 'gallery'>('gallery');
@@ -75,20 +75,26 @@ export default function VendorMediaDashboardPage() {
     const { data: vendorData, isLoading: isVendorLoading } = useDoc<Vendor>(vendorDocRef);
     const { data: galleryData, isLoading: isGalleryLoading } = useCollection<VendorImage>(galleryCollectionRef);
 
-    const handleFileSelection = (event: React.ChangeEvent<HTMLInputElement>) => {
-        if (!event.target.files || event.target.files.length === 0 || !user || !storage) return;
+    const handleFileSelection = async (event: React.ChangeEvent<HTMLInputElement>) => {
+        if (!event.target.files || event.target.files.length === 0 || !user || !storage || !firestore) return;
 
-        setIsUploadDialogOpen(false);
         const files = Array.from(event.target.files);
+        setIsUploadDialogOpen(false);
 
         if (uploadType === 'logo' && files.length > 1) {
             toast({ variant: 'destructive', title: 'Single File Only', description: 'You can only upload one file for the logo.' });
             return;
         }
 
+        // Process files sequentially to ensure stability and clear state tracking
         for (const file of files) {
-            const imageId = `${Date.now()}-${file.name}`;
-            const storagePath = uploadType === 'logo' ? `vendors/${user.uid}/logo/${imageId}` : `vendors/${user.uid}/gallery/${imageId}`;
+            const timestamp = Date.now();
+            const random = Math.floor(Math.random() * 1000);
+            const imageId = `${timestamp}-${random}-${file.name.replace(/[^a-zA-Z0-9.]/g, '_')}`;
+            const storagePath = uploadType === 'logo' 
+                ? `vendors/${user.uid}/logo/${imageId}` 
+                : `vendors/${user.uid}/gallery/${imageId}`;
+            
             const storageRef = ref(storage, storagePath);
             const uploadTask = uploadBytesResumable(storageRef, file);
 
@@ -97,55 +103,62 @@ export default function VendorMediaDashboardPage() {
                 [imageId]: { file, progress: 0, error: null, downloadURL: null, status: 'uploading' }
             }));
 
-            uploadTask.on('state_changed',
-                (snapshot) => {
-                    const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-                    setUploads(prev => ({
-                        ...prev,
-                        [imageId]: { ...prev[imageId], progress, status: 'uploading' }
-                    }));
-                },
-                (error) => {
-                    console.error("Upload error:", error);
-                    setUploads(prev => ({
-                        ...prev,
-                        [imageId]: { ...prev[imageId], error: error.message, status: 'error' }
-                    }));
-                    toast({ variant: "destructive", title: `Upload Failed: ${file.name}`, description: error.message });
-                },
-                async () => {
-                    try {
-                        const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-                        
-                        const newImage: Omit<VendorImage, 'id'> = {
-                            url: downloadURL,
-                            status: 'pending' as const,
-                            uploadDate: serverTimestamp(),
-                        };
-                        
-                        if (uploadType === 'logo') {
-                            await updateDoc(vendorDocRef!, { businessLogo: newImage });
-                        } else {
-                            const newImageDocRef = doc(galleryCollectionRef!, imageId);
-                            await setDoc(newImageDocRef, newImage);
+            // Use a promise to track individual task completion
+            const uploadPromise = new Promise<string>((resolve, reject) => {
+                uploadTask.on('state_changed',
+                    (snapshot) => {
+                        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+                        setUploads(prev => ({
+                            ...prev,
+                            [imageId]: { ...prev[imageId], progress, status: 'uploading' }
+                        }));
+                    },
+                    (error) => {
+                        console.error("Storage upload error:", error);
+                        reject(error);
+                    },
+                    async () => {
+                        try {
+                            const url = await getDownloadURL(storageRef);
+                            resolve(url);
+                        } catch (urlError) {
+                            reject(urlError);
                         }
-                        
-                        setUploads(prev => ({
-                            ...prev,
-                            [imageId]: { ...prev[imageId], progress: 100, downloadURL, status: 'success' }
-                        }));
-                        toast({ title: 'Image uploaded!', description: 'Your new image is pending approval.' });
-
-                    } catch (dbError: any) {
-                        console.error("Firestore update error:", dbError);
-                        setUploads(prev => ({
-                            ...prev,
-                            [imageId]: { ...prev[imageId], error: 'Failed to save image URL.', status: 'error' }
-                        }));
-                        toast({ variant: "destructive", title: `Database Error: ${file.name}`, description: dbError.message });
                     }
+                );
+            });
+
+            try {
+                const downloadURL = await uploadPromise;
+                
+                const newImage: Omit<VendorImage, 'id'> = {
+                    url: downloadURL,
+                    status: 'pending' as const,
+                    uploadDate: serverTimestamp(),
+                };
+                
+                if (uploadType === 'logo') {
+                    await updateDoc(vendorDocRef!, { businessLogo: newImage });
+                } else {
+                    const newImageDocRef = doc(galleryCollectionRef!, imageId);
+                    await setDoc(newImageDocRef, newImage);
                 }
-            );
+                
+                setUploads(prev => ({
+                    ...prev,
+                    [imageId]: { ...prev[imageId], progress: 100, downloadURL, status: 'success' }
+                }));
+                
+                toast({ title: 'Upload successful!', description: `${file.name} is now pending approval.` });
+
+            } catch (error: any) {
+                console.error("Full upload process error:", error);
+                setUploads(prev => ({
+                    ...prev,
+                    [imageId]: { ...prev[imageId], error: error.message || 'Upload failed', status: 'error' }
+                }));
+                toast({ variant: "destructive", title: `Error: ${file.name}`, description: "The upload could not be finished. Please check your connection." });
+            }
         }
     };
     
@@ -153,11 +166,11 @@ export default function VendorMediaDashboardPage() {
         if (!vendorDocRef || !vendorData || !imageToDelete || !storage) return;
         
         try {
-            // Delete from storage
+            // Delete from storage first
             const imageRef = ref(storage, imageToDelete.url);
             await deleteObject(imageRef);
 
-            // Delete from firestore
+            // Then delete from firestore
             if (imageToDelete.isLogo) {
                 await updateDoc(vendorDocRef, { businessLogo: null });
             } else if (imageToDelete.id) {
@@ -168,7 +181,7 @@ export default function VendorMediaDashboardPage() {
             toast({ title: 'Image Deleted' });
         } catch (error) {
             console.error("Error deleting image:", error);
-            toast({ variant: "destructive", title: "Error", description: "Could not delete image." });
+            toast({ variant: "destructive", title: "Error", description: "Could not delete image. It may have already been removed." });
         } finally {
             setImageToDelete(null);
         }
@@ -202,7 +215,7 @@ export default function VendorMediaDashboardPage() {
         ...(galleryData || []).map(img => ({...img, isLogo: false}))
     ];
 
-    const currentUploads = Object.values(uploads).filter(u => u.status !== 'success');
+    const currentUploads = Object.values(uploads).filter(u => u.status === 'uploading' || u.status === 'error');
 
     return (
         <>
@@ -216,34 +229,34 @@ export default function VendorMediaDashboardPage() {
                     <CardHeader>
                         <CardTitle className="font-headline text-3xl">Manage Your Gallery</CardTitle>
                         <CardDescription>
-                            Review the status of your uploaded images. Uploaded images require admin approval before they appear on your public profile.
+                            Upload and manage your business media. New uploads require admin approval before being visible to the public.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="flex justify-end mb-6">
                             <Dialog open={isUploadDialogOpen} onOpenChange={setIsUploadDialogOpen}>
                                 <DialogTrigger asChild>
-                                    <Button disabled={currentUploads.length > 0}>
-                                        {currentUploads.length > 0 ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
-                                        {currentUploads.length > 0 ? 'Uploading...' : 'Upload New Images'}
+                                    <Button disabled={Object.values(uploads).some(u => u.status === 'uploading')}>
+                                        <Upload className="mr-2 h-4 w-4" />
+                                        Upload New Media
                                     </Button>
                                 </DialogTrigger>
                                 <DialogContent>
                                     <DialogHeader>
-                                        <DialogTitle>Upload Images</DialogTitle>
+                                        <DialogTitle>Upload Media</DialogTitle>
                                         <DialogDescription>
-                                            Choose whether to upload a new business logo or add images to your gallery.
+                                            Choose to upload a business logo or add to your project gallery.
                                         </DialogDescription>
                                     </DialogHeader>
                                     <div className="space-y-4 py-4">
                                         <RadioGroup value={uploadType} onValueChange={(value: 'logo' | 'gallery') => setUploadType(value)}>
                                             <div className="flex items-center space-x-2">
                                                 <RadioGroupItem value="logo" id="r1" />
-                                                <Label htmlFor="r1">Business Logo (replaces current one)</Label>
+                                                <Label htmlFor="r1">Business Logo</Label>
                                             </div>
                                             <div className="flex items-center space-x-2">
                                                 <RadioGroupItem value="gallery" id="r2" />
-                                                <Label htmlFor="r2">Gallery Images</Label>
+                                                <Label htmlFor="r2">Gallery Photos</Label>
                                             </div>
                                         </RadioGroup>
                                         <Input
@@ -257,7 +270,7 @@ export default function VendorMediaDashboardPage() {
                                         />
                                         <Button onClick={() => fileInputRef.current?.click()} className="w-full">
                                             <FileImage className="mr-2 h-4 w-4" />
-                                            Choose File(s)
+                                            Select {uploadType === 'logo' ? 'File' : 'Files'}
                                         </Button>
                                     </div>
                                 </DialogContent>
@@ -265,24 +278,24 @@ export default function VendorMediaDashboardPage() {
                         </div>
 
                          {currentUploads.length > 0 && (
-                            <div className="mb-6 space-y-2">
-                                <h4 className="font-medium">Current Uploads</h4>
+                            <div className="mb-6 space-y-3">
+                                <h4 className="font-medium text-sm">Active Uploads</h4>
                                 {currentUploads.map(upload => (
-                                    <div key={upload.file.name} className="border p-4 rounded-lg">
-                                        <div className="flex justify-between items-center">
-                                            <p className="text-sm font-medium truncate w-40">{upload.file.name}</p>
+                                    <div key={upload.file.name} className="bg-muted/50 border p-3 rounded-lg">
+                                        <div className="flex justify-between items-center mb-2">
+                                            <p className="text-xs font-medium truncate flex-1 mr-4">{upload.file.name}</p>
                                             {upload.status === 'error' ? (
-                                                <AlertCircle className="h-5 w-5 text-destructive" />
-                                            ) : upload.status === 'success' ? (
-                                                <Check className="h-5 w-5 text-green-500" />
+                                                <div className="flex items-center text-destructive text-xs gap-1">
+                                                    <AlertCircle className="h-3 w-3" /> Failed
+                                                </div>
                                             ) : (
-                                                <p className="text-sm text-muted-foreground">{Math.round(upload.progress)}%</p>
+                                                <p className="text-xs text-muted-foreground">{Math.round(upload.progress)}%</p>
                                             )}
                                         </div>
                                         {upload.status === 'error' ? (
-                                            <p className="text-xs text-destructive mt-1">{upload.error}</p>
+                                            <p className="text-[10px] text-destructive italic">{upload.error}</p>
                                         ) : (
-                                            <Progress value={upload.progress} className="w-full mt-2 h-2" />
+                                            <Progress value={upload.progress} className="h-1.5" />
                                         )}
                                     </div>
                                 ))}
@@ -292,27 +305,27 @@ export default function VendorMediaDashboardPage() {
                         {allImages.length > 0 ? (
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                                 {allImages.map((image) => (
-                                    <Card key={image.url} className="overflow-hidden">
+                                    <Card key={image.url} className="overflow-hidden group">
                                         <div className="relative h-48 w-full">
-                                            <ImageWithFallback src={image.url} alt={image.isLogo ? "Business Logo" : `Gallery Image`} fill className="object-cover" />
-                                            <div className="absolute top-2 right-2 flex items-center gap-1">
-                                                {image.isLogo && <Badge variant="secondary">Logo</Badge>}
-                                                <Badge variant={getStatusVariant(image.status)}>{image.status}</Badge>
+                                            <ImageWithFallback src={image.url} alt="Vendor Work" fill className="object-cover" />
+                                            <div className="absolute top-2 left-2 flex items-center gap-1">
+                                                {image.isLogo && <Badge variant="secondary" className="shadow-sm">Logo</Badge>}
+                                                <Badge variant={getStatusVariant(image.status)} className="shadow-sm">{image.status}</Badge>
+                                            </div>
+                                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                                <Button variant="destructive" size="sm" onClick={() => setImageToDelete(image)}>
+                                                    <Trash2 className="h-4 w-4 mr-2" /> Delete
+                                                </Button>
                                             </div>
                                         </div>
-                                        <CardFooter className="p-2 flex justify-end">
-                                            <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => setImageToDelete(image)}>
-                                                <Trash2 className="h-4 w-4" />
-                                            </Button>
-                                        </CardFooter>
                                     </Card>
                                 ))}
                             </div>
                         ) : (
-                            <div className="text-center py-16 border-2 border-dashed rounded-lg">
-                                <Image className="mx-auto h-12 w-12 text-muted-foreground" />
-                                <h3 className="mt-4 text-lg font-semibold">Your gallery is empty</h3>
-                                <p className="mt-2 text-sm text-muted-foreground">Upload images to showcase your work to potential customers.</p>
+                            <div className="text-center py-20 border-2 border-dashed rounded-xl bg-muted/10">
+                                <Image className="mx-auto h-12 w-12 text-muted-foreground opacity-20 mb-4" />
+                                <h3 className="text-lg font-semibold text-muted-foreground">No Media Found</h3>
+                                <p className="text-sm text-muted-foreground max-w-xs mx-auto">Upload your best work to show potential customers what you can do.</p>
                             </div>
                         )}
                     </CardContent>
@@ -322,15 +335,15 @@ export default function VendorMediaDashboardPage() {
             <AlertDialog open={!!imageToDelete} onOpenChange={(open) => !open && setImageToDelete(null)}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                        <AlertDialogTitle>Delete Media?</AlertDialogTitle>
                         <AlertDialogDescription>
-                            This will permanently delete the image. This action cannot be undone.
+                            This will permanently remove the image from your profile and our servers.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                         <AlertDialogCancel>Cancel</AlertDialogCancel>
                         <AlertDialogAction onClick={handleImageDelete} className="bg-destructive hover:bg-destructive/90">
-                            Confirm Delete
+                            Delete Permanently
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>
