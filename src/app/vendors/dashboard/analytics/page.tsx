@@ -39,9 +39,7 @@ export default function VendorAnalyticsPage() {
 
     const { data: views, isLoading } = useCollection<VendorView>(vendorViewsQuery);
 
-    const { filteredViews, timeRange, timeUnit } = useMemo(() => {
-        if (!views) return { filteredViews: [], timeRange: { start: new Date(), end: new Date() }, timeUnit: 'day' as 'day' | 'month' };
-
+    const memoizedRange = useMemo(() => {
         const now = new Date();
         let start: Date, end: Date;
         let unit: 'day' | 'month' = 'day';
@@ -68,27 +66,29 @@ export default function VendorAnalyticsPage() {
                 start = startOfMonth(now);
                 end = endOfMonth(now);
         }
+        return { start, end, unit };
+    }, [timeFilter]);
 
-        const filtered = views.filter(view => {
+    const filteredViews = useMemo(() => {
+        if (!views) return [];
+        return views.filter(view => {
             const viewDate = new Date(view.date);
-            return viewDate >= start && viewDate <= end;
+            return viewDate >= memoizedRange.start && viewDate <= memoizedRange.end;
         });
-
-        return { filteredViews: filtered, timeRange: { start, end }, timeUnit: unit };
-    }, [views, timeFilter]);
+    }, [views, memoizedRange]);
     
     const totalViews = filteredViews.length;
     const allTimeViews = views?.length || 0;
     
     const trendData = useMemo(() => {
-        const { start, end } = timeRange;
+        const { start, end, unit } = memoizedRange;
         let interval;
         let formatStr: string;
 
-        if (timeUnit === 'day') {
+        if (unit === 'day') {
             interval = eachDayOfInterval({ start, end });
-            formatStr = 'EEE, d'; // Mon, Tue
-        } else { // month
+            formatStr = 'EEE, d';
+        } else {
             interval = eachMonthOfInterval({ start, end });
             formatStr = 'MMM';
         }
@@ -98,15 +98,14 @@ export default function VendorAnalyticsPage() {
             const dayViews = filteredViews.filter(v => format(new Date(v.date), 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd')).length;
             return { name, views: dayViews };
         });
-    }, [filteredViews, timeRange, timeUnit]);
+    }, [filteredViews, memoizedRange]);
     
     if(isLoading) {
         return (
             <div className="container py-12 md:py-16">
                 <Skeleton className="h-10 w-1/3 mb-8" />
                 <div className="grid gap-4 md:grid-cols-2 mb-8">
-                    <Skeleton className="h-24" />
-                    <Skeleton className="h-24" />
+                    <Skeleton className="h-24" /><Skeleton className="h-24" />
                 </div>
                 <Skeleton className="h-80 w-full" />
             </div>
@@ -122,84 +121,53 @@ export default function VendorAnalyticsPage() {
             </div>
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
                 <div>
-                <h1 className="font-headline text-4xl md:text-5xl font-bold flex items-center gap-4">
-                    Your Profile Analytics
+                <h1 className="font-headline text-4xl md:text-5xl font-bold">
+                    Profile Analytics
                 </h1>
-                <p className="text-muted-foreground mt-2">See how many visitors are checking out your profile.</p>
+                <p className="text-muted-foreground mt-2">Performance stats for your business profile.</p>
                 </div>
-                <div className="flex items-center gap-2">
                 <Select value={timeFilter} onValueChange={setTimeFilter}>
-                    <SelectTrigger className="w-[180px]">
-                    <SelectValue placeholder="Filter by time" />
-                    </SelectTrigger>
+                    <SelectTrigger className="w-[180px]"><SelectValue /></SelectTrigger>
                     <SelectContent>
-                    <SelectItem value="daily">Today</SelectItem>
-                    <SelectItem value="weekly">This Week</SelectItem>
-                    <SelectItem value="monthly">This Month</SelectItem>
-                    <SelectItem value="yearly">This Year</SelectItem>
+                        <SelectItem value="daily">Today</SelectItem>
+                        <SelectItem value="weekly">This Week</SelectItem>
+                        <SelectItem value="monthly">This Month</SelectItem>
+                        <SelectItem value="yearly">This Year</SelectItem>
                     </SelectContent>
                 </Select>
-                </div>
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 mb-8">
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Profile Visitors ({timeFilter})</CardTitle>
-                        <Users />
-                    </CardHeader>
-                    <CardContent><div className="text-2xl font-bold">{totalViews}</div></CardContent>
-                </Card>
-                 <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">All-Time Visitors</CardTitle>
-                        <Eye />
-                    </CardHeader>
-                    <CardContent><div className="text-2xl font-bold">{allTimeViews}</div></CardContent>
-                </Card>
+                <Card><CardHeader className="flex flex-row items-center justify-between pb-2"><CardTitle className="text-sm font-medium">Views ({timeFilter})</CardTitle><Users /></CardHeader><CardContent><div className="text-2xl font-bold">{totalViews}</div></CardContent></Card>
+                <Card><CardHeader className="flex flex-row items-center justify-between pb-2"><CardTitle className="text-sm font-medium">All-Time Views</CardTitle><Eye /></CardHeader><CardContent><div className="text-2xl font-bold">{allTimeViews}</div></CardContent></Card>
             </div>
 
             <Card className="mb-8">
-                <CardHeader><CardTitle>Visitor Trends</CardTitle></CardHeader>
+                <CardHeader><CardTitle>View Trends</CardTitle></CardHeader>
                 <CardContent>
                     <ResponsiveContainer width="100%" height={300}>
                         <LineChart data={trendData}>
                             <CartesianGrid strokeDasharray="3 3" />
                             <XAxis dataKey="name" />
                             <YAxis allowDecimals={false} />
-                            <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--background))', border: '1px solid hsl(var(--border))' }} />
-                            <Legend />
-                            <Line type="monotone" dataKey="views" name="Profile Views" stroke="hsl(var(--chart-1))" />
+                            <Tooltip />
+                            <Line type="monotone" dataKey="views" name="Views" stroke="hsl(var(--primary))" strokeWidth={2} />
                         </LineChart>
                     </ResponsiveContainer>
                 </CardContent>
             </Card>
 
             <Card>
-                <CardHeader><CardTitle>Daily View Counts</CardTitle></CardHeader>
+                <CardHeader><CardTitle>Daily Breakdown</CardTitle></CardHeader>
                 <CardContent>
-                    <div className="rounded-md border">
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>Date</TableHead>
-                                    <TableHead className="text-right">Views</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                             <TableBody>
-                                {trendData.length > 0 ? (
-                                    trendData.map(d => (
-                                        <TableRow key={d.name}>
-                                            <TableCell>{d.name}</TableCell>
-                                            <TableCell className="text-right">{d.views}</TableCell>
-                                        </TableRow>
-                                    ))
-                                ) : (
-                                    <TableRow><TableCell colSpan={2} className="h-24 text-center">No views in this period.</TableCell></TableRow>
-                                )}
-                            </TableBody>
-                        </Table>
-                    </div>
+                    <Table>
+                        <TableHeader><TableRow><TableHead>Date</TableHead><TableHead className="text-right">Views</TableHead></TableRow></TableHeader>
+                        <TableBody>
+                            {trendData.length > 0 ? trendData.map(d => (
+                                <TableRow key={d.name}><TableCell>{d.name}</TableCell><TableCell className="text-right">{d.views}</TableCell></TableRow>
+                            )) : <TableRow><TableCell colSpan={2} className="h-24 text-center">No views recorded.</TableCell></TableRow>}
+                        </TableBody>
+                    </Table>
                 </CardContent>
             </Card>
         </div>

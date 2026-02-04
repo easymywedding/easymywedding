@@ -12,27 +12,27 @@ service cloud.firestore {
     }
 
     function isSuperAdmin() {
-      return request.auth.token.email == 'amanathshadiya@gmail.com' || request.auth.token.email == 'ktshuhaibs@gmail.com';
+      return isSignedIn() && (request.auth.token.email == 'amanathshadiya@gmail.com' || request.auth.token.email == 'ktshuhaibs@gmail.com');
     }
 
     function isAdmin() {
-      return exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid)) || isSuperAdmin();
+      return isSuperAdmin() || exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
     }
 
     match /users/{userId} {
       allow get: if isSignedIn() && (isOwner(userId) || isAdmin());
       allow list: if isSignedIn() && isAdmin();
-      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == request.auth.uid;
+      allow create: if isSignedIn() && isOwner(userId);
       allow update: if isSignedIn() && (isOwner(userId) || isAdmin());
-      allow delete: if isSignedIn() && (isOwner(userId) || isAdmin());
+      allow delete: if isSignedIn() && isAdmin();
     }
 
     match /roles_admin/{userId} {
       allow get: if isSignedIn() && (isOwner(userId) || isSuperAdmin());
-      allow list: if isSignedIn() && isSuperAdmin();
-      allow create: if isSignedIn() && isSuperAdmin();
+      allow list: if isSuperAdmin();
+      allow create: if isSuperAdmin();
       allow update: if false;
-      allow delete: if isSignedIn() && isSuperAdmin();
+      allow delete: if isSuperAdmin();
     }
 
     match /vendors/{vendorId} {
@@ -71,7 +71,7 @@ service cloud.firestore {
 
     match /vendor_views/{viewId} {
       allow get: if (isSignedIn() && request.auth.uid == resource.data.vendorId) || isAdmin();
-      allow list: if (isSignedIn() && request.query.limit <= 1000) && (isAdmin() || (exists(/databases/$(database)/documents/vendors/$(request.auth.uid)) && request.query.filters.vendorId == request.auth.uid));
+      allow list: if (isSignedIn() && (isAdmin() || (exists(/databases/$(database)/documents/vendors/$(request.auth.uid)) && request.query.filters.vendorId == request.auth.uid)));
       allow create: if true;
       allow update, delete: if false;
     }
@@ -86,11 +86,11 @@ service firebase.storage {
   match /b/{bucket}/o {
     match /vendors/{userId}/{allPaths=**} {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && (request.auth.uid == userId || exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid)));
     }
     match /ads/{allPaths=**} {
       allow read: if true;
-      allow write: if request.auth != null; // Admin check happens at application level or custom tokens
+      allow write: if request.auth != null && (exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid)) || request.auth.token.email == 'amanathshadiya@gmail.com' || request.auth.token.email == 'ktshuhaibs@gmail.com');
     }
   }
 }
