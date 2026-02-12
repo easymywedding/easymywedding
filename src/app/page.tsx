@@ -50,9 +50,9 @@ const OfferZoneBar = () => {
   const repeatedText = Array(20).fill(offerText).join(" • ");
 
   return (
-    <div className="relative w-full overflow-hidden bg-background text-white h-12 flex items-center">
+    <div className="relative w-full overflow-hidden bg-background text-white h-10 flex items-center">
       <div className="absolute inset-0 whitespace-nowrap animate-scroll">
-        <span className="text-lg font-bold uppercase tracking-wider text-red-600">
+        <span className="text-sm md:text-lg font-bold uppercase tracking-wider text-red-600">
           {repeatedText}
         </span>
       </div>
@@ -115,11 +115,11 @@ export default function Home() {
 
   if (isLoading && (!vendors || !userDocRef)) {
     return (
-       <div className="container py-12">
-        <div className="space-y-8">
-          <Skeleton className="h-[80vh] w-full" />
+       <div className="container py-8">
+        <div className="space-y-6">
+          <Skeleton className="h-[50vh] w-full" />
+          <Skeleton className="h-48 w-full" />
           <Skeleton className="h-64 w-full" />
-          <Skeleton className="h-96 w-full" />
         </div>
       </div>
     );
@@ -129,7 +129,7 @@ export default function Home() {
      return (
       <div className="container py-12">
         <div className="space-y-8">
-          <Skeleton className="h-[80vh] w-full" />
+          <Skeleton className="h-[50vh] w-full" />
         </div>
       </div>
     );
@@ -141,7 +141,7 @@ export default function Home() {
       <AdDisplay type="homepage_sub" />
 
       {/* Hero Section */}
-      <section className="relative h-[60vh] md:h-[80vh] w-full text-white">
+      <section className="relative h-[50vh] md:h-[70vh] w-full text-white">
         {heroImage && (
            <ImageWithFallback
             src={heroImage.imageUrl}
@@ -154,19 +154,19 @@ export default function Home() {
         )}
         <div className="absolute inset-0 bg-black/50" />
         <div className="absolute inset-0 z-10 max-w-4xl p-4 text-center flex flex-col items-center justify-center h-full mx-auto">
-          <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold !leading-tight tracking-tighter">
+          <h1 className="font-headline text-3xl md:text-6xl lg:text-7xl font-bold !leading-tight tracking-tighter">
             Crafting Unforgettable{' '}
             <span className="text-primary">Kerala</span> Weddings
           </h1>
-          <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-neutral-200">
+          <p className="mt-3 max-w-2xl mx-auto text-base md:text-xl text-neutral-200">
             Discover the best vendors and themes to make your special day a
             masterpiece of tradition and elegance.
           </p>
-          <div className="mt-8 w-full max-w-3xl mx-auto bg-white/90 backdrop-blur-sm rounded-lg shadow-lg p-2">
-            <div className="flex flex-col md:flex-row items-center gap-2">
-              <div className="w-full md:flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="mt-6 w-full max-w-3xl mx-auto bg-white/90 backdrop-blur-sm rounded-lg shadow-lg p-1 md:p-2">
+            <div className="flex flex-col md:flex-row items-center gap-1.5 md:gap-2">
+              <div className="w-full md:flex-1 grid grid-cols-1 sm:grid-cols-2 gap-1.5 md:gap-2">
                 <Select onValueChange={setSelectedCategory}>
-                  <SelectTrigger className="w-full h-12 bg-white border-border rounded-md text-foreground focus:ring-primary focus:ring-2 text-left px-4">
+                  <SelectTrigger className="w-full h-10 md:h-12 bg-white border-border rounded-md text-foreground focus:ring-primary focus:ring-2 text-left px-3 md:px-4 text-sm md:text-base">
                     <SelectValue placeholder="Select vendor type" />
                   </SelectTrigger>
                   <SelectContent>
@@ -178,7 +178,7 @@ export default function Home() {
                   </SelectContent>
                 </Select>
                 <Select onValueChange={setSelectedCity}>
-                  <SelectTrigger className="w-full h-12 bg-white border-border rounded-md text-foreground focus:ring-primary focus:ring-2 text-left px-4">
+                  <SelectTrigger className="w-full h-10 md:h-12 bg-white border-border rounded-md text-foreground focus:ring-primary focus:ring-2 text-left px-3 md:px-4 text-sm md:text-base">
                     <SelectValue placeholder="Select city" />
                   </SelectTrigger>
                   <SelectContent>
@@ -190,7 +190,7 @@ export default function Home() {
                   </SelectContent>
                 </Select>
               </div>
-              <Button size="lg" className="h-12 w-full md:w-auto px-8" onClick={handleSearch}>
+              <Button size="lg" className="h-10 md:h-12 w-full md:w-auto px-6 md:px-8 text-sm md:text-base" onClick={handleSearch}>
                 Get Start Planning
               </Button>
             </div>
@@ -199,15 +199,14 @@ export default function Home() {
       </section>
 
       {/* Popular Searches Section */}
-      <section className="bg-secondary py-16 md:py-24">
+      <section className="bg-secondary py-10 md:py-20">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">
+            <h2 className="font-headline text-2xl md:text-4xl font-bold">
               Popular Searches
             </h2>
-            <p className="mt-4 text-muted-foreground text-lg">
-              Find inspiration and the most sought-after vendors for your
-              wedding.
+            <p className="mt-2 text-muted-foreground text-base md:text-lg">
+              Find inspiration and the most sought-after vendors.
             </p>
           </div>
           <Carousel
@@ -220,7 +219,7 @@ export default function Home() {
                 delay: 4000,
               }),
             ]}
-            className="w-full mt-12"
+            className="w-full mt-8 md:mt-12"
           >
             <CarouselContent className="-ml-4">
               {popularSearches.map((search) => {
@@ -231,7 +230,7 @@ export default function Home() {
                     className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5"
                   >
                     <Link href={search.href} className="group block">
-                      <div className="relative aspect-square overflow-hidden rounded-lg">
+                      <div className="relative aspect-square overflow-hidden rounded-lg shadow-sm">
                         {searchImage && (
                           <ImageWithFallback
                             src={searchImage.imageUrl}
@@ -242,8 +241,8 @@ export default function Home() {
                           />
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                        <div className="absolute bottom-0 p-4 text-white">
-                          <h3 className="font-semibold text-lg leading-tight">
+                        <div className="absolute bottom-0 p-3 md:p-4 text-white">
+                          <h3 className="font-semibold text-sm md:text-lg leading-tight">
                             {search.name}
                           </h3>
                         </div>
@@ -260,17 +259,17 @@ export default function Home() {
       </section>
       
        {/* Featured Vendors Section */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="bg-white py-10 md:py-20">
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 md:gap-8 items-center">
             <div className="lg:col-span-1 text-center lg:text-left">
-              <h2 className="font-headline text-3xl md:text-4xl font-bold">
+              <h2 className="font-headline text-2xl md:text-4xl font-bold">
                 Featured Vendors
               </h2>
-              <p className="mt-4 text-muted-foreground text-lg">
-                Handpicked professionals to bring your wedding vision to life.
+              <p className="mt-2 text-muted-foreground text-base md:text-lg">
+                Handpicked professionals for your wedding.
               </p>
-              <Button size="lg" variant="outline" asChild className="mt-8">
+              <Button size="lg" variant="outline" asChild className="mt-6 md:mt-8">
                 <Link href="/vendors">
                   View All Vendors <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
@@ -311,8 +310,8 @@ export default function Home() {
       {vendorsOnPromotion.length > 0 && (
         <section className="bg-card dark:bg-gray-900">
           <OfferZoneBar />
-          <div className="container py-12 md:py-16">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="container py-10 md:py-16">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
               {vendorsOnPromotion.map((vendor) => (
                 <VendorCard key={vendor.id} vendor={vendor} />
               ))}
@@ -322,73 +321,73 @@ export default function Home() {
       )}
       
        {/* Planning Tools Section */}
-        <section className="bg-card py-16 md:py-24">
+        <section className="bg-card py-10 md:py-20">
             <div className="container">
                 <div className="text-center max-w-2xl mx-auto">
-                    <h2 className="font-headline text-3xl md:text-4xl font-bold">
+                    <h2 className="font-headline text-2xl md:text-4xl font-bold">
                         Your Wedding, Your Way
                     </h2>
-                    <p className="mt-4 text-muted-foreground text-lg">
-                        All the tools you need for a stress-free wedding planning experience.
+                    <p className="mt-2 text-muted-foreground text-base md:text-lg">
+                        Simple tools for stress-free planning.
                     </p>
                 </div>
-                <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-                     <Card className="flex flex-col group overflow-hidden">
+                <div className="mt-8 md:mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                     <Card className="flex flex-col group overflow-hidden shadow-sm">
                         {websiteToolImage && (
-                            <div className="relative h-56 overflow-hidden">
+                            <div className="relative h-48 md:h-56 overflow-hidden">
                                 <ImageWithFallback src={websiteToolImage.imageUrl} alt={websiteToolImage.description} fill className="object-cover group-hover:scale-105 transition-transform duration-300" data-ai-hint={websiteToolImage.imageHint} />
                             </div>
                         )}
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl">Build Your Wedding Website</CardTitle>
+                        <CardHeader className="p-4 md:p-6 pb-2">
+                            <CardTitle className="font-headline text-xl md:text-2xl">Wedding Website</CardTitle>
                         </CardHeader>
-                        <CardContent className="flex-grow">
-                            <CardDescription>
-                                Share your story, event details, and photos with a beautiful, free website for your guests.
+                        <CardContent className="flex-grow p-4 md:p-6 pt-0">
+                            <CardDescription className="text-sm md:text-base">
+                                Share your story and event details with a beautiful website for your guests.
                             </CardDescription>
                         </CardContent>
-                        <CardFooter>
-                            <Button variant="link" asChild className="p-0 h-auto">
+                        <CardFooter className="p-4 md:p-6 pt-0">
+                            <Button variant="link" asChild className="p-0 h-auto font-semibold">
                                 <Link href="/website">Get Started <ArrowRight className="ml-2 h-4 w-4" /></Link>
                             </Button>
                         </CardFooter>
                     </Card>
-                     <Card className="flex flex-col group overflow-hidden">
+                     <Card className="flex flex-col group overflow-hidden shadow-sm">
                         {checklistToolImage && (
-                            <div className="relative h-56 overflow-hidden">
+                            <div className="relative h-48 md:h-56 overflow-hidden">
                                 <ImageWithFallback src={checklistToolImage.imageUrl} alt={checklistToolImage.description} fill className="object-cover group-hover:scale-105 transition-transform duration-300" data-ai-hint={checklistToolImage.imageHint} />
                             </div>
                         )}
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl">Planning Tools & Checklist</CardTitle>
+                        <CardHeader className="p-4 md:p-6 pb-2">
+                            <CardTitle className="font-headline text-xl md:text-2xl">Planning Tools</CardTitle>
                         </CardHeader>
-                        <CardContent className="flex-grow">
-                            <CardDescription>
-                                Stay organized with our comprehensive checklist, budget planner, and guest list manager.
+                        <CardContent className="flex-grow p-4 md:p-6 pt-0">
+                            <CardDescription className="text-sm md:text-base">
+                                Stay organized with our checklist, budget planner, and guest list manager.
                             </CardDescription>
                         </CardContent>
-                        <CardFooter>
-                            <Button variant="link" asChild className="p-0 h-auto">
+                        <CardFooter className="p-4 md:p-6 pt-0">
+                            <Button variant="link" asChild className="p-0 h-auto font-semibold">
                                 <Link href="/checklist">Start Planning <ArrowRight className="ml-2 h-4 w-4" /></Link>
                             </Button>
                         </CardFooter>
                     </Card>
-                     <Card className="flex flex-col group overflow-hidden">
+                     <Card className="flex flex-col group overflow-hidden shadow-sm">
                          {realWeddingsToolImage && (
-                            <div className="relative h-56 overflow-hidden">
+                            <div className="relative h-48 md:h-56 overflow-hidden">
                                 <ImageWithFallback src={realWeddingsToolImage.imageUrl} alt={realWeddingsToolImage.description} fill className="object-cover group-hover:scale-105 transition-transform duration-300" data-ai-hint={realWeddingsToolImage.imageHint} />
                             </div>
                         )}
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl">Wedding Blogs & Tips</CardTitle>
+                        <CardHeader className="p-4 md:p-6 pb-2">
+                            <CardTitle className="font-headline text-xl md:text-2xl">Wedding Blogs</CardTitle>
                         </CardHeader>
-                        <CardContent className="flex-grow">
-                           <CardDescription>
-                                Get expert advice and inspiration for planning the perfect Kerala wedding, from traditions to trends.
+                        <CardContent className="flex-grow p-4 md:p-6 pt-0">
+                           <CardDescription className="text-sm md:text-base">
+                                Get expert advice and inspiration for planning the perfect Kerala wedding.
                             </CardDescription>
                         </CardContent>
-                         <CardFooter>
-                            <Button variant="link" asChild className="p-0 h-auto">
+                         <CardFooter className="p-4 md:p-6 pt-0">
+                            <Button variant="link" asChild className="p-0 h-auto font-semibold">
                                 <Link href="/blog">Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
                             </Button>
                         </CardFooter>
@@ -398,42 +397,42 @@ export default function Home() {
         </section>
 
       {/* Why Choose Us Section */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="bg-white py-10 md:py-20">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">
-              Why Choose Ease My Wedding?
+            <h2 className="font-headline text-2xl md:text-4xl font-bold">
+              Why Ease My Wedding?
             </h2>
-            <p className="mt-4 text-muted-foreground text-lg">
-              The simplest way to plan your perfect Kerala wedding.
+            <p className="mt-2 text-muted-foreground text-base md:text-lg">
+              The simplest way to plan your perfect day.
             </p>
           </div>
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="text-center p-8 flex flex-col items-center">
-              <div className="p-4 bg-primary/10 rounded-full mb-4">
-                <PiggyBank className="w-10 h-10 text-primary" />
+          <div className="mt-8 md:mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            <Card className="text-center p-6 md:p-8 flex flex-col items-center shadow-sm">
+              <div className="p-3 bg-primary/10 rounded-full mb-4">
+                <PiggyBank className="w-8 h-8 md:w-10 md:h-10 text-primary" />
               </div>
-              <CardTitle className="font-headline text-2xl">Save More</CardTitle>
-              <CardDescription className="mt-2">
-                Find the best vendors that fit your budget. Compare prices and services to get the most value without compromising on quality.
+              <CardTitle className="font-headline text-xl md:text-2xl">Save More</CardTitle>
+              <CardDescription className="mt-2 text-sm md:text-base">
+                Find the best vendors that fit your budget. Compare prices and services to get the most value.
               </CardDescription>
             </Card>
-            <Card className="text-center p-8 flex flex-col items-center">
-              <div className="p-4 bg-primary/10 rounded-full mb-4">
-                <ClipboardList className="w-10 h-10 text-primary" />
+            <Card className="text-center p-6 md:p-8 flex flex-col items-center shadow-sm">
+              <div className="p-3 bg-primary/10 rounded-full mb-4">
+                <ClipboardList className="w-8 h-8 md:w-10 md:h-10 text-primary" />
               </div>
-              <CardTitle className="font-headline text-2xl">Do More</CardTitle>
-              <CardDescription className="mt-2">
-                Manage all your bookings in one place. Our platform streamlines communication and planning, giving you more time to enjoy the process.
+              <CardTitle className="font-headline text-xl md:text-2xl">Do More</CardTitle>
+              <CardDescription className="mt-2 text-sm md:text-base">
+                Manage all your bookings in one place. Our platform streamlines communication and planning.
               </CardDescription>
             </Card>
-            <Card className="text-center p-8 flex flex-col items-center">
-              <div className="p-4 bg-primary/10 rounded-full mb-4">
-                <Gift className="w-10 h-10 text-primary" />
+            <Card className="text-center p-6 md:p-8 flex flex-col items-center shadow-sm">
+              <div className="p-3 bg-primary/10 rounded-full mb-4">
+                <Gift className="w-8 h-8 md:w-10 md:h-10 text-primary" />
               </div>
-              <CardTitle className="font-headline text-2xl">Experience More</CardTitle>
-              <CardDescription className="mt-2">
-                From traditional themes to modern trends, discover unique ideas to make your wedding an unforgettable experience for everyone.
+              <CardTitle className="font-headline text-xl md:text-2xl">Experience More</CardTitle>
+              <CardDescription className="mt-2 text-sm md:text-base">
+                From traditional themes to modern trends, discover unique ideas for an unforgettable experience.
               </CardDescription>
             </Card>
           </div>
@@ -441,30 +440,30 @@ export default function Home() {
       </section>
 
       {/* Vendor Categories Section */}
-      <section className="py-16 md:py-24 pattern-bg">
+      <section className="py-10 md:py-20 pattern-bg">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">
+            <h2 className="font-headline text-2xl md:text-4xl font-bold">
               Build your vendor team
             </h2>
           </div>
-          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center">
+          <div className="mt-8 md:mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-6 text-center">
             {vendorCategories.filter(cat => !cat.hidden).map((category) => (
               <Link
                 key={category.slug}
                 href={`/vendors/${category.slug}`}
-                className="group relative block bg-background/80 backdrop-blur-sm p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden category-button"
+                className="group relative block bg-background/80 backdrop-blur-sm p-4 md:p-6 rounded-lg shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden category-button"
               >
-                <span className="relative z-10 font-semibold text-lg text-foreground transition-colors duration-300">
+                <span className="relative z-10 font-semibold text-sm md:text-lg text-foreground transition-colors duration-300">
                   {category.name}
                 </span>
               </Link>
             ))}
              <Link
                 href={`/vendors`}
-                className="group relative block bg-background/80 backdrop-blur-sm p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden category-button"
+                className="group relative block bg-background/80 backdrop-blur-sm p-4 md:p-6 rounded-lg shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden category-button"
               >
-                <span className="relative z-10 font-semibold text-lg text-foreground transition-colors duration-300">
+                <span className="relative z-10 font-semibold text-sm md:text-lg text-foreground transition-colors duration-300">
                   View All
                 </span>
               </Link>

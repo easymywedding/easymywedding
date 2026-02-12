@@ -1,3 +1,4 @@
+
 'use client';
 import ImageWithFallback from '@/components/image-with-fallback';
 import Link from 'next/link';
@@ -58,18 +59,18 @@ export default function VendorsPage() {
   };
 
   return (
-    <div className="container py-12 md:py-16">
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <h1 className="font-headline text-4xl md:text-5xl font-bold">
+    <div className="container py-8 md:py-16">
+      <div className="text-center max-w-2xl mx-auto mb-8 md:mb-12">
+        <h1 className="font-headline text-3xl md:text-5xl font-bold">
           Find Your Perfect Vendor
         </h1>
-        <p className="mt-4 text-muted-foreground text-lg">
+        <p className="mt-3 text-muted-foreground text-base md:text-lg">
           Browse through our curated categories to find the professionals who
           will bring your wedding day to life.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
         {vendorCategoriesPage.map((category) => {
           const categoryImage = getImageById(category.imageId);
           return (
@@ -79,7 +80,7 @@ export default function VendorsPage() {
               className="group"
               onClick={(e) => handleCategoryClick(e, category)}
             >
-              <Card className="relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 h-80 hover:shadow-2xl cursor-pointer">
+              <Card className="relative overflow-hidden rounded-lg shadow-sm transition-all duration-300 h-64 md:h-80 hover:shadow-2xl cursor-pointer">
                 {categoryImage && (
                   <ImageWithFallback
                     src={categoryImage.imageUrl}
@@ -91,17 +92,17 @@ export default function VendorsPage() {
                   />
                 )}
                 <div className="absolute inset-0 bg-black/40 transition-all duration-300 group-hover:bg-black/60" />
-                <div className="absolute inset-0 p-6 flex flex-col justify-end text-white">
-                  <h2 className="font-headline text-3xl font-bold">
+                <div className="absolute inset-0 p-4 md:p-6 flex flex-col justify-end text-white">
+                  <h2 className="font-headline text-2xl md:text-3xl font-bold">
                     {category.title}
                   </h2>
-                  <div className="mt-4 transition-all duration-300 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0">
-                    <p className="text-neutral-200 mt-1 max-w-xs">
+                  <div className="mt-2 md:mt-4 transition-all duration-300 md:opacity-0 md:group-hover:opacity-100 transform md:translate-y-4 md:group-hover:translate-y-0">
+                    <p className="text-neutral-200 text-sm md:text-base mt-1 max-w-xs">
                       {category.description}
                     </p>
-                    <div className="mt-4 flex items-center font-semibold text-primary">
+                    <div className="mt-3 md:mt-4 flex items-center font-semibold text-primary text-sm md:text-base">
                       Explore{' '}
-                      <ChevronRight className="h-5 w-5 ml-1 transition-transform duration-300 group-hover:translate-x-1" />
+                      <ChevronRight className="h-4 w-4 md:h-5 md:w-5 ml-1 transition-transform duration-300 group-hover:translate-x-1" />
                     </div>
                   </div>
                 </div>
@@ -123,18 +124,20 @@ export default function VendorsPage() {
               {dialogState.description}
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          <AlertDialogFooter className="flex-col gap-2 sm:flex-row">
             <AlertDialogAction
+              className="w-full sm:w-auto"
               onClick={() => handleNavigation(dialogState.rentalHref)}
             >
               Rental
             </AlertDialogAction>
             <AlertDialogAction
+              className="w-full sm:w-auto"
               onClick={() => handleNavigation(dialogState.purchaseHref)}
             >
               Purchase
             </AlertDialogAction>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel className="w-full sm:w-auto">Cancel</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

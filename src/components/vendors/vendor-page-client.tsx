@@ -1,7 +1,7 @@
 
 'use client';
 import type { Vendor, UserProfile, Review, BookingRequest, VendorPlan } from '@/lib/types';
-import Link from 'next/link';
+import Link from 'link';
 import {
   ArrowLeft,
   Calendar as CalendarIcon,
@@ -68,7 +68,7 @@ import { Separator } from '../ui/separator';
 import { VendorCard } from '../vendor-card';
 import { AdDisplay } from '../ads/ad-display';
 
-const INITIAL_VISIBLE_PHOTOS = 10;
+const INITIAL_VISIBLE_PHOTOS = 8;
 
 interface VendorPageClientProps {
   vendor: Vendor;
@@ -310,16 +310,16 @@ const handleBookingRequest = async () => {
   return (
     <>
       <AdDisplay type="vendor_page" category={vendor.category} />
-      <div className="container py-12 md:py-16">
-         <header className="mb-8">
-          <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">
+      <div className="container py-8 md:py-16">
+         <header className="mb-6 md:mb-8">
+          <h1 className="font-headline text-3xl md:text-5xl font-bold text-primary">
             {vendor.businessName}
           </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground">
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm md:text-base text-muted-foreground">
             <div className="flex items-center gap-1">
               <Star className="w-4 h-4 text-accent" fill="hsl(var(--accent))" />
               <span className="font-semibold">{vendor.rating || 0}</span>
-              <span className="text-sm">({vendor.reviewsData?.length || vendor.reviews || 0} reviews)</span>
+              <span className="text-xs md:text-sm">({vendor.reviewsData?.length || vendor.reviews || 0} reviews)</span>
             </div>
             <div className="flex items-center gap-1">
               <MapPin className="w-4 h-4" />
@@ -332,53 +332,53 @@ const handleBookingRequest = async () => {
           </div>
         </header>
 
-         <div className="mb-8 flex justify-between items-center">
+         <div className="mb-6 md:mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <Link href={`/vendors/${vendor.categorySlug}`} className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to {vendor.service}
             </Link>
-            <div className="flex items-center gap-2">
-                 <Button variant={isFavorite ? "secondary" : "outline"} onClick={handleFavoriteToggle}>
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+                 <Button variant={isFavorite ? "secondary" : "outline"} className="flex-1 sm:flex-none" onClick={handleFavoriteToggle}>
                     <Heart className={cn("mr-2 h-4 w-4", isFavorite && "fill-current text-pink-500")} />
-                    {isFavorite ? 'Favorited' : 'Add to Favorites'}
+                    {isFavorite ? 'Favorited' : 'Favorite'}
                  </Button>
-                 <Button onClick={() => user ? setIsBookingDialogOpen(true) : setShowLoginDialog(true)}>Request to Book</Button>
+                 <Button className="flex-1 sm:flex-none" onClick={() => user ? setIsBookingDialogOpen(true) : setShowLoginDialog(true)}>Request to Book</Button>
             </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            <div className="lg:col-span-2 space-y-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
+            <div className="lg:col-span-2 space-y-8 md:space-y-12">
                 <section>
-                    <h2 className="font-headline text-3xl font-bold mb-6">Gallery</h2>
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <h2 className="font-headline text-2xl md:text-3xl font-bold mb-4 md:mb-6">Gallery</h2>
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
                         {approvedImages.slice(0, visiblePhotos).map((image, index) => (
-                            <div key={image.url} className="relative aspect-square overflow-hidden rounded-lg shadow-md cursor-pointer" onClick={() => openLightbox(index)}>
+                            <div key={image.url} className="relative aspect-square overflow-hidden rounded-lg shadow-sm cursor-pointer" onClick={() => openLightbox(index)}>
                                 <ImageWithFallback src={image.url} alt={`${vendor.businessName} gallery image ${index + 1}`} fill className="object-cover transition-transform duration-300 hover:scale-105" sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw" />
                             </div>
                         ))}
                     </div>
-                    {visiblePhotos < approvedImages.length && <div className="mt-8 text-center"><Button onClick={showMorePhotos} variant="outline">View More</Button></div>}
+                    {visiblePhotos < approvedImages.length && <div className="mt-6 md:mt-8 text-center"><Button onClick={showMorePhotos} variant="outline" size="sm">View More Photos</Button></div>}
                 </section>
                 <Separator />
                 <section>
-                    <h2 className="font-headline text-3xl font-bold mb-4">About {vendor.businessName}</h2>
-                    <p className="text-muted-foreground leading-relaxed">{vendor.about}</p>
+                    <h2 className="font-headline text-2xl md:text-3xl font-bold mb-3 md:mb-4">About {vendor.businessName}</h2>
+                    <p className="text-sm md:text-base text-muted-foreground leading-relaxed">{vendor.about}</p>
                 </section>
                 <Separator />
                 {vendor.plans && vendor.plans.length > 0 && (
                     <section>
-                        <h2 className="font-headline text-3xl font-bold mb-6 text-center">Packages & Pricing</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                        <h2 className="font-headline text-2xl md:text-3xl font-bold mb-6 text-center">Packages & Pricing</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 max-w-4xl mx-auto">
                             {vendor.plans.map((plan) => (
-                                <Card key={plan.name} className="flex flex-col">
-                                    <CardHeader><CardTitle className="font-headline text-2xl text-primary">{plan.name}</CardTitle></CardHeader>
-                                    <CardContent className="flex-grow">
-                                        <p className="text-3xl font-bold mb-4">₹{plan.price}</p>
-                                        <ul className="space-y-3">
+                                <Card key={plan.name} className="flex flex-col shadow-sm">
+                                    <CardHeader className="p-4 md:p-6"><CardTitle className="font-headline text-xl md:text-2xl text-primary">{plan.name}</CardTitle></CardHeader>
+                                    <CardContent className="flex-grow p-4 md:p-6 pt-0 md:pt-0">
+                                        <p className="text-2xl md:text-3xl font-bold mb-4">₹{plan.price}</p>
+                                        <ul className="space-y-2 md:space-y-3">
                                             {plan.features.map((feature, i) => (
-                                                <li key={i} className="flex items-start gap-3">
-                                                    <Check className="w-5 h-5 text-green-500 mt-0.5 shrink-0" />
-                                                    <span className="text-muted-foreground">{feature}</span>
+                                                <li key={i} className="flex items-start gap-2.5 md:gap-3">
+                                                    <Check className="w-4 h-4 md:w-5 md:h-5 text-green-500 mt-0.5 shrink-0" />
+                                                    <span className="text-xs md:text-sm text-muted-foreground">{feature}</span>
                                                 </li>
                                             ))}
                                         </ul>
@@ -392,70 +392,71 @@ const handleBookingRequest = async () => {
                 <>
                 <Separator />
                 <section>
-                    <h2 className="font-headline text-3xl font-bold mb-6">What Our Customers Say</h2>
+                    <h2 className="font-headline text-2xl md:text-3xl font-bold mb-4 md:mb-6">What Customers Say</h2>
                     <Carousel opts={{ align: "start", loop: true }} className="w-full">
                         <CarouselContent>
                         {vendor.reviewsData.filter(r => r.status === 'approved').map((review) => {
                             const avatarImg = getImageById(review.avatarId);
                             return (
-                            <CarouselItem key={review.id} className="md:basis-1/2 lg:basis-1/2">
-                            <div className="p-2 h-full">
-                                <Card className="h-full flex flex-col justify-between group">
-                                <CardContent className="p-6 relative">
+                            <CarouselItem key={review.id} className="basis-full md:basis-1/2">
+                            <div className="p-1 h-full">
+                                <Card className="h-full flex flex-col justify-between group shadow-sm">
+                                <CardContent className="p-4 md:p-6 relative">
                                     {isAdmin && (
                                         <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-7 w-7 opacity-0 group-hover:opacity-100" onClick={() => setReviewToDelete(review)}>
                                             <Trash2 className="h-4 w-4 text-destructive" />
                                         </Button>
                                     )}
-                                    <div className="flex items-center mb-4">
-                                    <Avatar className="h-12 w-12 mr-4">
+                                    <div className="flex items-center mb-3 md:mb-4">
+                                    <Avatar className="h-10 w-10 md:h-12 md:w-12 mr-3 md:mr-4">
                                         {avatarImg && <ImageWithFallback src={avatarImg.imageUrl} alt={review.name} data-ai-hint={avatarImg.imageHint} fill sizes="48px" />}
                                         <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
                                     </Avatar>
                                     <div>
-                                        <CardTitle className="text-lg">{review.name}</CardTitle>
+                                        <CardTitle className="text-base md:text-lg">{review.name}</CardTitle>
                                         <div className="flex items-center">
                                         {Array.from({ length: 5 }).map((_, i) => (
-                                            <Star key={i} className={`h-4 w-4 ${i < review.rating ? 'text-accent fill-accent' : 'text-muted-foreground/50'}`} />
+                                            <Star key={i} className={`h-3 w-3 md:h-4 md:w-4 ${i < review.rating ? 'text-accent fill-accent' : 'text-muted-foreground/50'}`} />
                                         ))}
                                         </div>
                                     </div>
                                     </div>
-                                    <p className="text-muted-foreground italic">"{review.review}"</p>
+                                    <p className="text-xs md:text-sm text-muted-foreground italic">"{review.review}"</p>
                                 </CardContent>
                                 </Card>
                             </div>
                             </CarouselItem>
                         )})}
                         </CarouselContent>
-                        <CarouselPrevious className="hidden sm:flex" />
-                        <CarouselNext className="hidden sm:flex" />
+                        <div className="hidden sm:block">
+                            <CarouselPrevious className="-left-12" />
+                            <CarouselNext className="-right-12" />
+                        </div>
                     </Carousel>
                 </section>
                 </>
                 )}
             </div>
 
-            <aside className="lg:col-span-1 space-y-8">
-                <div className="sticky top-24 space-y-8">
-                    <Card className="shadow-lg">
-                        <CardHeader><CardTitle className="font-headline text-2xl">Contact Information</CardTitle></CardHeader>
-                        <CardContent className="space-y-4">
-                            
-                            <Button asChild className="w-full" variant="secondary"><a href={`mailto:${vendor.emailId}`}><Mail className="mr-2 h-4 w-4" /> Send an Inquiry</a></Button>
-                            {vendor.whatsapp && <Button asChild variant="secondary" className="w-full bg-green-500 hover:bg-green-600 text-white"><a href={`https://wa.me/${vendor.whatsapp}`} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" /> Chat on WhatsApp</a></Button>}
-                            {vendor.instagram && <Button asChild variant="secondary" className="w-full bg-gradient-to-r from-pink-500 to-yellow-500 text-white hover:opacity-90"><a href={`https://instagram.com/${vendor.instagram}`} target="_blank" rel="noopener noreferrer"><Instagram className="mr-2 h-4 w-4" /> Follow on Instagram</a></Button>}
+            <aside className="lg:col-span-1 space-y-6 md:space-y-8">
+                <div className="sticky top-24 space-y-6 md:space-y-8">
+                    <Card className="shadow-md">
+                        <CardHeader className="p-4 md:p-6"><CardTitle className="font-headline text-xl md:text-2xl">Contact Details</CardTitle></CardHeader>
+                        <CardContent className="p-4 md:p-6 pt-0 md:pt-0 space-y-3 md:space-y-4">
+                            <Button asChild className="w-full text-sm md:text-base" variant="secondary"><a href={`mailto:${vendor.emailId}`}><Mail className="mr-2 h-4 w-4" /> Send Inquiry</a></Button>
+                            {vendor.whatsapp && <Button asChild variant="secondary" className="w-full bg-green-500 hover:bg-green-600 text-white text-sm md:text-base"><a href={`https://wa.me/${vendor.whatsapp}`} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" /> Chat on WhatsApp</a></Button>}
+                            {vendor.instagram && <Button asChild variant="secondary" className="w-full bg-gradient-to-r from-pink-500 to-yellow-500 text-white hover:opacity-90 text-sm md:text-base"><a href={`https://instagram.com/${vendor.instagram}`} target="_blank" rel="noopener noreferrer"><Instagram className="mr-2 h-4 w-4" /> Instagram</a></Button>}
                         </CardContent>
                     </Card>
 
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className='font-headline text-2xl'>Review this vendor</CardTitle>
-                            <CardDescription>Share your experience with the community.</CardDescription>
+                    <Card className="shadow-sm">
+                        <CardHeader className="p-4 md:p-6">
+                            <CardTitle className='font-headline text-xl md:text-2xl'>Write a Review</CardTitle>
+                            <CardDescription className="text-xs md:text-sm">Share your experience with the community.</CardDescription>
                         </CardHeader>
-                        <CardContent>
+                        <CardContent className="p-4 md:p-6 pt-0 md:pt-0">
                             <Dialog open={showReviewDialog} onOpenChange={setShowReviewDialog}>
-                                <Button className='w-full' onClick={handleReviewClick} variant="outline"><Edit className='mr-2 h-4 w-4'/> Write a Review</Button>
+                                <Button className='w-full text-sm md:text-base' onClick={handleReviewClick} variant="outline"><Edit className='mr-2 h-4 w-4'/> Write Review</Button>
                                 <DialogContent className='sm:max-w-md'>
                                     <DialogHeader><DialogTitle>Review {vendor.businessName}</DialogTitle></DialogHeader>
                                     <ReviewForm onSubmit={handleReviewSubmit} />
@@ -467,19 +468,19 @@ const handleBookingRequest = async () => {
             </aside>
         </div>
 
-        <Separator className="my-12" />
+        <Separator className="my-8 md:my-12" />
 
         {similarVendors && similarVendors.length > 0 && (
             <section>
                 <div className="text-center max-w-2xl mx-auto">
-                    <h2 className="font-headline text-3xl md:text-4xl font-bold">
+                    <h2 className="font-headline text-2xl md:text-4xl font-bold">
                     Similar Vendors
                     </h2>
-                    <p className="mt-4 text-muted-foreground text-lg">
-                    Explore other professionals in the {vendor.service?.toLowerCase()} category.
+                    <p className="mt-2 text-muted-foreground text-sm md:text-lg">
+                    Explore other professionals in {vendor.service?.toLowerCase()}.
                     </p>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 mt-8 md:mt-12">
                     {similarVendors.map((similarVendor) => (
                         <VendorCard key={similarVendor.id} vendor={similarVendor} />
                     ))}
@@ -489,33 +490,33 @@ const handleBookingRequest = async () => {
       </div>
 
        <Dialog open={isLightboxOpen} onOpenChange={setIsLightboxOpen}>
-            <DialogContent className="max-w-5xl h-[90vh] p-0 border-0 bg-transparent flex flex-col items-center justify-center">
+            <DialogContent className="max-w-5xl h-[90vh] p-0 border-0 bg-transparent flex flex-col items-center justify-center shadow-none">
                 <div className="relative w-full h-full flex items-center justify-center">
                     <ImageWithFallback src={approvedImages[selectedImageIndex]?.url || ''} alt={`${vendor.businessName} gallery image ${selectedImageIndex + 1}`} fill className="object-contain" />
                 </div>
-                <Button variant="ghost" size="icon" className="absolute left-2 top-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white" onClick={(e) => { e.stopPropagation(); goToPreviousImage(); }}><ChevronLeft className="h-8 w-8" /></Button>
-                <Button variant="ghost" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 h-12 w-12 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white" onClick={(e) => { e.stopPropagation(); goToNextImage(); }}><ChevronRight className="h-8 w-8" /></Button>
-                <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-12 w-12 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white" onClick={(e) => { e.stopPropagation(); closeLightbox(); }}><X className="h-8 w-8" /></Button>
+                <Button variant="ghost" size="icon" className="absolute left-2 top-1/2 -translate-y-1/2 h-10 w-10 md:h-12 md:w-12 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white" onClick={(e) => { e.stopPropagation(); goToPreviousImage(); }}><ChevronLeft className="h-6 w-6 md:h-8 md:w-8" /></Button>
+                <Button variant="ghost" size="icon" className="absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 md:h-12 md:w-12 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white" onClick={(e) => { e.stopPropagation(); goToNextImage(); }}><ChevronRight className="h-6 w-6 md:h-8 md:w-8" /></Button>
+                <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-10 w-10 md:h-12 md:w-12 rounded-full bg-black/50 text-white hover:bg-black/70 hover:text-white" onClick={(e) => { e.stopPropagation(); closeLightbox(); }}><X className="h-6 w-6 md:h-8 md:w-8" /></Button>
             </DialogContent>
         </Dialog>
         
         <Dialog open={isBookingDialogOpen} onOpenChange={setIsBookingDialogOpen}>
-            <DialogContent>
+            <DialogContent className="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>Request to Book {vendor.businessName}</DialogTitle>
-                    <DialogDescription>
-                        Select your event date and desired package. The vendor will confirm their availability.
+                    <DialogTitle>Request to Book</DialogTitle>
+                    <DialogDescription className="text-xs">
+                        Select date and package. Vendor will confirm availability.
                     </DialogDescription>
                 </DialogHeader>
-                <div className="py-4 space-y-4">
-                    <div className="space-y-2">
+                <div className="py-2 space-y-4">
+                    <div className="space-y-1">
                         <p className="font-medium text-sm">Select Event Date</p>
                         <Popover>
                             <PopoverTrigger asChild>
                                 <Button
                                 variant={'outline'}
                                 className={cn(
-                                    'w-full justify-start text-left font-normal',
+                                    'w-full justify-start text-left font-normal text-sm',
                                     !bookingDate && 'text-muted-foreground'
                                 )}
                                 >
@@ -523,7 +524,7 @@ const handleBookingRequest = async () => {
                                 {bookingDate ? bookingDate.toLocaleDateString() : <span>Pick a date</span>}
                                 </Button>
                             </PopoverTrigger>
-                            <PopoverContent className="w-auto p-0">
+                            <PopoverContent className="w-auto p-0" align="start">
                                 <Calendar
                                 mode="single"
                                 selected={bookingDate}
@@ -536,24 +537,24 @@ const handleBookingRequest = async () => {
                             </PopoverContent>
                         </Popover>
                     </div>
-                     <div className="space-y-2">
+                     <div className="space-y-1">
                          <p className="font-medium text-sm">Select a Package</p>
                         <Select onValueChange={setSelectedPlan} value={selectedPlan}>
-                            <SelectTrigger>
-                                <SelectValue placeholder="Choose a pricing plan" />
+                            <SelectTrigger className="text-sm">
+                                <SelectValue placeholder="Choose a package" />
                             </SelectTrigger>
                             <SelectContent>
                                 {vendor.plans?.map((plan: VendorPlan) => (
                                     <SelectItem key={plan.name} value={plan.name}>{plan.name} - ₹{plan.price}</SelectItem>
                                 ))}
-                                <SelectItem value="custom">Customize package with vendor</SelectItem>
+                                <SelectItem value="custom">Contact vendor for custom plan</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
                 </div>
-                <DialogFooter>
-                    <Button variant="outline" onClick={() => setIsBookingDialogOpen(false)}>Cancel</Button>
-                    <Button onClick={handleBookingRequest}>Send Request</Button>
+                <DialogFooter className="flex-row gap-2 mt-4">
+                    <Button variant="outline" className="flex-1" onClick={() => setIsBookingDialogOpen(false)}>Cancel</Button>
+                    <Button className="flex-1" onClick={handleBookingRequest}>Send Request</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
@@ -569,7 +570,7 @@ const handleBookingRequest = async () => {
             <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogTitle>Review Requirement</AlertDialogTitle>
-                <AlertDialogDescription>{user ? "To leave a review, you must have a confirmed 'Booked' status with this vendor." : "To leave a review, you must first log in and have a confirmed booking with this vendor."}</AlertDialogDescription>
+                <AlertDialogDescription>{user ? "To leave a review, you must have a confirmed 'Booked' status with this vendor." : "To leave a review, you must first log in and have a confirmed booking."}</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
@@ -581,8 +582,8 @@ const handleBookingRequest = async () => {
 
         <AlertDialog open={!!reviewToDelete} onOpenChange={(open) => !open && setReviewToDelete(null)}>
             <AlertDialogContent>
-              <AlertDialogHeader><AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle><AlertDialogDescription>This action will permanently delete the review by {reviewToDelete?.name}. This cannot be undone.</AlertDialogDescription></AlertDialogHeader>
-              <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={handleDeleteReview} className="bg-destructive hover:bg-destructive/90">Delete Review</AlertDialogAction></AlertDialogFooter>
+              <AlertDialogHeader><AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle><AlertDialogDescription>This will permanently delete the review. This cannot be undone.</AlertDialogDescription></AlertDialogHeader>
+              <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={handleDeleteReview} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction></AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
     </>

@@ -105,13 +105,13 @@ export default function AdminDashboardPage() {
 
   if (isLoading && !user) {
     return (
-      <div className="container py-12 pt-24">
+      <div className="container py-8 pt-20">
         <Skeleton className="h-8 w-1/4 mb-4" />
-        <Skeleton className="h-4 w-1/2 mb-8" />
-        <div className="space-y-4">
-          <Skeleton className="h-12 w-full" />
-          <Skeleton className="h-12 w-full" />
-          <Skeleton className="h-12 w-full" />
+        <Skeleton className="h-4 w-1/2 mb-6" />
+        <div className="space-y-3">
+          <Skeleton className="h-10 w-full" />
+          <Skeleton className="h-10 w-full" />
+          <Skeleton className="h-10 w-full" />
         </div>
       </div>
     );
@@ -123,11 +123,11 @@ export default function AdminDashboardPage() {
 
   if (!isAdmin && !isCheckingAdmin) {
     return (
-      <div className="container py-16 text-center pt-24">
-        <h1 className="font-headline text-4xl font-bold text-destructive">
+      <div className="container py-12 text-center pt-24">
+        <h1 className="font-headline text-3xl md:text-4xl font-bold text-destructive">
           Access Denied
         </h1>
-        <p className="mt-4 text-muted-foreground">
+        <p className="mt-3 text-muted-foreground text-sm md:text-base">
           You do not have permission to view this page.
         </p>
         {user && (user.email === 'amanathshadiya@gmail.com' || user.email === 'ktshuhaibs@gmail.com') && (
@@ -141,86 +141,86 @@ export default function AdminDashboardPage() {
 
   return (
     <>
-    <div className="min-h-screen bg-muted/40 pt-10">
-        <main className="flex-1 p-4 sm:px-6 sm:py-12 mt-16">
-             <div className="flex items-center justify-between mb-8">
+    <div className="min-h-screen bg-muted/40 pt-6">
+        <main className="flex-1 p-4 sm:px-6 sm:py-8 mt-12 md:mt-16">
+             <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h1 className="font-headline text-4xl md:text-5xl font-bold">
+                  <h1 className="font-headline text-3xl md:text-5xl font-bold">
                   Admin Dashboard
                   </h1>
-                  <p className="text-muted-foreground mt-2">An overview of your platform's activity.</p>
+                  <p className="text-muted-foreground mt-1 text-sm md:text-base">Overview of platform activity.</p>
                 </div>
             </div>
             
             {/* Key Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Total Vendors</CardTitle>
-                        <Building className="h-4 w-4 text-muted-foreground" />
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mb-6">
+                <Card className="shadow-sm">
+                    <CardHeader className="flex flex-row items-center justify-between pb-1 md:pb-2 p-3 md:p-6">
+                        <CardTitle className="text-xs md:text-sm font-medium">Vendors</CardTitle>
+                        <Building className="h-3 w-3 md:h-4 md:w-4 text-muted-foreground" />
                     </CardHeader>
-                    <CardContent>
-                        {isLoading ? <Skeleton className="h-8 w-1/2"/> : <div className="text-2xl font-bold">{(vendors || []).length}</div>}
-                        <p className="text-xs text-muted-foreground">All registered vendors</p>
+                    <CardContent className="p-3 md:p-6 pt-0 md:pt-0">
+                        {isLoading ? <Skeleton className="h-6 w-1/2"/> : <div className="text-lg md:text-2xl font-bold">{(vendors || []).length}</div>}
+                        <p className="text-[10px] md:text-xs text-muted-foreground">Total registered</p>
                     </CardContent>
                 </Card>
-                 <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Total Clients</CardTitle>
-                        <Users className="h-4 w-4 text-muted-foreground" />
+                 <Card className="shadow-sm">
+                    <CardHeader className="flex flex-row items-center justify-between pb-1 md:pb-2 p-3 md:p-6">
+                        <CardTitle className="text-xs md:text-sm font-medium">Clients</CardTitle>
+                        <Users className="h-3 w-3 md:h-4 md:w-4 text-muted-foreground" />
                     </CardHeader>
-                    <CardContent>
-                        {isLoading ? <Skeleton className="h-8 w-1/2"/> : <div className="text-2xl font-bold">{(clients || []).length}</div>}
-                        <p className="text-xs text-muted-foreground">All registered customers</p>
+                    <CardContent className="p-3 md:p-6 pt-0 md:pt-0">
+                        {isLoading ? <Skeleton className="h-6 w-1/2"/> : <div className="text-lg md:text-2xl font-bold">{(clients || []).length}</div>}
+                        <p className="text-[10px] md:text-xs text-muted-foreground">Registered customers</p>
                     </CardContent>
                 </Card>
-                 <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Pending Approvals</CardTitle>
-                        <Clock className="h-4 w-4 text-muted-foreground" />
+                 <Card className="shadow-sm">
+                    <CardHeader className="flex flex-row items-center justify-between pb-1 md:pb-2 p-3 md:p-6">
+                        <CardTitle className="text-xs md:text-sm font-medium">Pending</CardTitle>
+                        <Clock className="h-3 w-3 md:h-4 md:w-4 text-muted-foreground" />
                     </CardHeader>
-                    <CardContent>
-                        {isLoading ? <Skeleton className="h-8 w-1/2"/> : <div className="text-2xl font-bold">{pendingVendors.length}</div>}
-                        <p className="text-xs text-muted-foreground">Vendors waiting for review</p>
+                    <CardContent className="p-3 md:p-6 pt-0 md:pt-0">
+                        {isLoading ? <Skeleton className="h-6 w-1/2"/> : <div className="text-lg md:text-2xl font-bold">{pendingVendors.length}</div>}
+                        <p className="text-[10px] md:text-xs text-muted-foreground">Vendor reviews</p>
                     </CardContent>
                 </Card>
-                 <Card>
-                    <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium">Pending Media</CardTitle>
-                        <Image className="h-4 w-4 text-muted-foreground" />
+                 <Card className="shadow-sm">
+                    <CardHeader className="flex flex-row items-center justify-between pb-1 md:pb-2 p-3 md:p-6">
+                        <CardTitle className="text-xs md:text-sm font-medium">Media</CardTitle>
+                        <Image className="h-3 w-3 md:h-4 md:w-4 text-muted-foreground" />
                     </CardHeader>
-                    <CardContent>
-                        {isLoading ? <Skeleton className="h-8 w-1/2"/> : <div className="text-2xl font-bold">{pendingMediaCount}</div>}
-                        <p className="text-xs text-muted-foreground">Images needing approval</p>
+                    <CardContent className="p-3 md:p-6 pt-0 md:pt-0">
+                        {isLoading ? <Skeleton className="h-6 w-1/2"/> : <div className="text-lg md:text-2xl font-bold">{pendingMediaCount}</div>}
+                        <p className="text-[10px] md:text-xs text-muted-foreground">Approval queue</p>
                     </CardContent>
                 </Card>
             </div>
 
             {/* Alerts & Quick Actions */}
-            <Card className="mb-8 border-primary/20 bg-primary/5">
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><Megaphone className="h-5 w-5 text-primary" /> Advertisement & Promotions</CardTitle>
+            <Card className="mb-6 border-primary/20 bg-primary/5 shadow-sm">
+                <CardHeader className="p-4 md:p-6 pb-2">
+                    <CardTitle className="flex items-center gap-2 text-base md:text-lg"><Megaphone className="h-4 w-4 md:h-5 md:w-5 text-primary" /> Ads & Promotions</CardTitle>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <Link href="/admin/ads" className="block p-4 bg-background border rounded-lg hover:shadow-md transition-shadow">
+                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 p-4 md:p-6 pt-0">
+                    <Link href="/admin/ads" className="block p-3 md:p-4 bg-background border rounded-lg hover:shadow-md transition-shadow">
                         <div className="flex items-center">
-                            <div className="p-2 bg-primary/10 rounded-full mr-4">
-                                <Megaphone className="h-6 w-6 text-primary" />
+                            <div className="p-2 bg-primary/10 rounded-full mr-3 md:mr-4">
+                                <Megaphone className="h-5 w-5 md:h-6 md:w-6 text-primary" />
                             </div>
                             <div>
-                                <p className="font-semibold">Manage Site Ads</p>
-                                <p className="text-sm text-muted-foreground">Create popups and targeted banners.</p>
+                                <p className="font-semibold text-sm md:text-base">Manage Site Ads</p>
+                                <p className="text-[10px] md:text-xs text-muted-foreground">Create popups and banners.</p>
                             </div>
                         </div>
                     </Link>
-                    <div className="p-4 bg-background border rounded-lg">
+                    <div className="p-3 md:p-4 bg-background border rounded-lg">
                         <div className="flex items-center">
-                            <div className="p-2 bg-green-500/10 rounded-full mr-4">
-                                <TrendingUp className="h-6 w-6 text-green-600" />
+                            <div className="p-2 bg-green-500/10 rounded-full mr-3 md:mr-4">
+                                <TrendingUp className="h-5 w-5 md:h-6 md:w-6 text-green-600" />
                             </div>
                             <div>
-                                <p className="font-semibold">Current Active Ads</p>
-                                <p className="text-sm text-muted-foreground">Monitor your live promotions.</p>
+                                <p className="font-semibold text-sm md:text-base">Live Ads</p>
+                                <p className="text-[10px] md:text-xs text-muted-foreground">Monitor live campaigns.</p>
                             </div>
                         </div>
                     </div>
@@ -228,104 +228,104 @@ export default function AdminDashboardPage() {
             </Card>
             
             {/* Management Panels */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                 <Card className="hover:bg-muted/50 transition-colors">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                 <Card className="hover:bg-muted/50 transition-colors shadow-sm">
                     <Link href="/admin/vendors">
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-lg flex items-center gap-2"><Building className="h-5 w-5" /> Vendor Management</CardTitle>
+                        <CardHeader className="p-4 md:p-6 pb-1 md:pb-2">
+                            <CardTitle className="text-base md:text-lg flex items-center gap-2"><Building className="h-4 w-4 md:h-5 md:w-5" /> Vendors</CardTitle>
                         </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">Approve, edit, and manage all vendors</p>
+                        <CardContent className="p-4 md:p-6 pt-0 md:pt-0">
+                            <p className="text-xs md:text-sm text-muted-foreground">Approve and edit profiles.</p>
                         </CardContent>
                     </Link>
                 </Card>
-                 <Card className="hover:bg-muted/50 transition-colors">
+                 <Card className="hover:bg-muted/50 transition-colors shadow-sm">
                     <Link href="/admin/ranking">
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-lg flex items-center gap-2"><BarChart className="h-5 w-5" /> Vendor Ranking</CardTitle>
+                        <CardHeader className="p-4 md:p-6 pb-1 md:pb-2">
+                            <CardTitle className="text-base md:text-lg flex items-center gap-2"><BarChart className="h-4 w-4 md:h-5 md:w-5" /> Ranking</CardTitle>
                         </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">Prioritize and reorder vendor listings</p>
+                        <CardContent className="p-4 md:p-6 pt-0 md:pt-0">
+                            <p className="text-xs md:text-sm text-muted-foreground">Set manual listing priorities.</p>
                         </CardContent>
                     </Link>
                 </Card>
-                <Card className="hover:bg-muted/50 transition-colors">
+                <Card className="hover:bg-muted/50 transition-colors shadow-sm">
                     <Link href="/admin/clients">
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-lg flex items-center gap-2"><Users className="h-5 w-5" /> Client Management</CardTitle>
+                        <CardHeader className="p-4 md:p-6 pb-1 md:pb-2">
+                            <CardTitle className="text-base md:text-lg flex items-center gap-2"><Users className="h-4 w-4 md:h-5 md:w-5" /> Clients</CardTitle>
                         </CardHeader>
-                        <CardContent>
-                           <p className="text-sm text-muted-foreground">View and manage customer accounts</p>
+                        <CardContent className="p-4 md:p-6 pt-0 md:pt-0">
+                           <p className="text-xs md:text-sm text-muted-foreground">Manage user accounts.</p>
                         </CardContent>
                     </Link>
                 </Card>
-                 <Card className="hover:bg-muted/50 transition-colors">
+                 <Card className="hover:bg-muted/50 transition-colors shadow-sm">
                     <Link href="/admin/leads">
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-lg flex items-center gap-2"><FileText className="h-5 w-5" /> Lead Management</CardTitle>
+                        <CardHeader className="p-4 md:p-6 pb-1 md:pb-2">
+                            <CardTitle className="text-base md:text-lg flex items-center gap-2"><FileText className="h-4 w-4 md:h-5 md:w-5" /> Leads</CardTitle>
                         </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">Track and manage customer inquiries</p>
+                        <CardContent className="p-4 md:p-6 pt-0 md:pt-0">
+                            <p className="text-xs md:text-sm text-muted-foreground">Track customer inquiries.</p>
                         </CardContent>
                     </Link>
                 </Card>
-                 <Card className="hover:bg-muted/50 transition-colors">
+                 <Card className="hover:bg-muted/50 transition-colors shadow-sm">
                     <Link href="/admin/bookings">
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-lg flex items-center gap-2"><CalendarCheck2 className="h-5 w-5" /> Booking Management</CardTitle>
+                        <CardHeader className="p-4 md:p-6 pb-1 md:pb-2">
+                            <CardTitle className="text-base md:text-lg flex items-center gap-2"><CalendarCheck2 className="h-4 w-4 md:h-5 md:w-5" /> Bookings</CardTitle>
                         </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">View and confirm vendor bookings</p>
+                        <CardContent className="p-4 md:p-6 pt-0 md:pt-0">
+                            <p className="text-xs md:text-sm text-muted-foreground">View platform bookings.</p>
                         </CardContent>
                     </Link>
                 </Card>
-                 <Card className="hover:bg-muted/50 transition-colors">
+                 <Card className="hover:bg-muted/50 transition-colors shadow-sm">
                     <Link href="/admin/accounting">
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-lg flex items-center gap-2"><AccountingIcon className="h-5 w-5" /> Accounting Management</CardTitle>
+                        <CardHeader className="p-4 md:p-6 pb-1 md:pb-2">
+                            <CardTitle className="text-base md:text-lg flex items-center gap-2"><AccountingIcon className="h-4 w-4 md:h-5 md:w-5" /> Accounting</CardTitle>
                         </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">Oversee vendor finances</p>
+                        <CardContent className="p-4 md:p-6 pt-0 md:pt-0">
+                            <p className="text-xs md:text-sm text-muted-foreground">Oversee vendor finances.</p>
                         </CardContent>
                     </Link>
                 </Card>
-                <Card className="hover:bg-muted/50 transition-colors">
+                <Card className="hover:bg-muted/50 transition-colors shadow-sm">
                     <Link href="/admin/reviews">
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-lg flex items-center gap-2"><Star className="h-5 w-5" /> Review Management</CardTitle>
+                        <CardHeader className="p-4 md:p-6 pb-1 md:pb-2">
+                            <CardTitle className="text-base md:text-lg flex items-center gap-2"><Star className="h-4 w-4 md:h-5 md:w-5" /> Reviews</CardTitle>
                         </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">Moderate and manage user reviews</p>
+                        <CardContent className="p-4 md:p-6 pt-0 md:pt-0">
+                            <p className="text-xs md:text-sm text-muted-foreground">Moderate user feedback.</p>
                         </CardContent>
                     </Link>
                 </Card>
-                 <Card className="hover:bg-muted/50 transition-colors">
+                 <Card className="hover:bg-muted/50 transition-colors shadow-sm">
                     <Link href="/admin/blog">
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-lg flex items-center gap-2"><PenSquare className="h-5 w-5" /> Blog Management</CardTitle>
+                        <CardHeader className="p-4 md:p-6 pb-1 md:pb-2">
+                            <CardTitle className="text-base md:text-lg flex items-center gap-2"><PenSquare className="h-4 w-4 md:h-5 md:w-5" /> Blog</CardTitle>
                         </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">Create, edit, and manage posts</p>
+                        <CardContent className="p-4 md:p-6 pt-0 md:pt-0">
+                            <p className="text-xs md:text-sm text-muted-foreground">Manage articles and tips.</p>
                         </CardContent>
                     </Link>
                 </Card>
-                <Card className="hover:bg-muted/50 transition-colors">
+                <Card className="hover:bg-muted/50 transition-colors shadow-sm">
                     <Link href="/admin/vendors/media">
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-lg flex items-center gap-2"><FileImage className="h-5 w-5" /> Vendor Media</CardTitle>
+                        <CardHeader className="p-4 md:p-6 pb-1 md:pb-2">
+                            <CardTitle className="text-base md:text-lg flex items-center gap-2"><FileImage className="h-4 w-4 md:h-5 md:w-5" /> Media Approval</CardTitle>
                         </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">Approve vendor-uploaded images</p>
+                        <CardContent className="p-4 md:p-6 pt-0 md:pt-0">
+                            <p className="text-xs md:text-sm text-muted-foreground">Approve portfolio images.</p>
                         </CardContent>
                     </Link>
                 </Card>
-                 <Card className="hover:bg-muted/50 transition-colors">
+                 <Card className="hover:bg-muted/50 transition-colors shadow-sm">
                     <Link href="/admin/analytics">
-                        <CardHeader className="pb-2">
-                            <CardTitle className="text-lg flex items-center gap-2"><BarChart className="h-5 w-5" /> Site Analytics</CardTitle>
+                        <CardHeader className="p-4 md:p-6 pb-1 md:pb-2">
+                            <CardTitle className="text-base md:text-lg flex items-center gap-2"><BarChart className="h-4 w-4 md:h-5 md:w-5" /> Analytics</CardTitle>
                         </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">View visitor and traffic data</p>
+                        <CardContent className="p-4 md:p-6 pt-0 md:pt-0">
+                            <p className="text-xs md:text-sm text-muted-foreground">Visitor and traffic data.</p>
                         </CardContent>
                     </Link>
                 </Card>

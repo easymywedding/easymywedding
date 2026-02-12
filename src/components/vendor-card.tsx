@@ -29,9 +29,9 @@ export function VendorCard({ vendor }: VendorCardProps) {
   
   return (
     <Link href={categorySlug && linkIdentifier ? `/vendors/${categorySlug}/${linkIdentifier}` : '#'} className="group h-full">
-      <Card className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl h-full">
+      <Card className="flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-lg h-full border shadow-sm">
         <CardHeader className="p-0 relative">
-          <div className="aspect-[4/3] w-full overflow-hidden rounded-t-lg">
+          <div className="aspect-video md:aspect-[4/3] w-full overflow-hidden rounded-t-lg">
             {vendor.businessLogo && (
               <ImageWithFallback
                 src={vendor.businessLogo.url}
@@ -42,41 +42,41 @@ export function VendorCard({ vendor }: VendorCardProps) {
             )}
           </div>
           {vendor.promotion && (
-             <div className="absolute top-2 left-2 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">
+             <div className="absolute top-2 left-2 bg-green-600 text-white text-[10px] md:text-xs font-bold px-2 py-0.5 md:py-1 rounded shadow-sm">
               {vendor.promotion}
             </div>
           )}
         </CardHeader>
-        <CardContent className="p-6 flex-grow flex flex-col">
-           <Badge variant="outline" className="mb-2 w-fit">{vendor.category}</Badge>
-          <CardTitle className="font-headline text-xl mt-1 leading-tight group-hover:text-primary transition-colors">
+        <CardContent className="p-4 md:p-6 flex-grow flex flex-col">
+           <Badge variant="outline" className="mb-1.5 md:mb-2 w-fit text-[10px] md:text-xs">{vendor.category}</Badge>
+          <CardTitle className="font-headline text-lg md:text-xl mt-0.5 md:mt-1 leading-tight group-hover:text-primary transition-colors line-clamp-2">
             {vendor.businessName}
           </CardTitle>
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+          <div className="mt-1.5 md:mt-2 flex flex-wrap items-center gap-x-3 md:gap-x-4 gap-y-1 text-xs md:text-sm text-muted-foreground">
              {vendor.city && (
                 <div className="flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5" />
+                    <MapPin className="w-3 h-3 md:w-3.5 md:h-3.5" />
                     <span>{vendor.city}</span>
                 </div>
             )}
             {vendor.rating && (
                 <div className="flex items-center gap-1">
-                    <Star className="w-3.5 h-3.5 text-accent" fill="hsl(var(--accent))" />
+                    <Star className="w-3 h-3 md:w-3.5 md:h-3.5 text-accent" fill="hsl(var(--accent))" />
                     <span className="font-semibold">{vendor.rating}</span>
-                    <span className="text-xs">({vendor.reviews} reviews)</span>
+                    <span className="text-[10px] md:text-xs">({vendor.reviews} reviews)</span>
                 </div>
             )}
           </div>
            {vendor.priceRange && (
-            <p className="mt-3 font-semibold text-foreground">{vendor.priceRange}</p>
+            <p className="mt-2 md:mt-3 font-semibold text-foreground text-sm md:text-base">{vendor.priceRange}</p>
           )}
-          <CardDescription className="mt-3 text-sm text-muted-foreground flex-grow">
+          <CardDescription className="mt-2 md:mt-3 text-xs md:text-sm text-muted-foreground flex-grow line-clamp-3">
             {shortAbout}
           </CardDescription>
         </CardContent>
-        <CardFooter className="p-6 pt-0">
-           <div className="flex items-center text-sm font-semibold text-primary group-hover:underline">
-            Learn More <ArrowRight className="ml-2 h-4 w-4" />
+        <CardFooter className="p-4 md:p-6 pt-0 border-t bg-muted/10">
+           <div className="flex items-center text-xs md:text-sm font-semibold text-primary group-hover:underline">
+            Learn More <ArrowRight className="ml-1.5 md:ml-2 h-3.5 w-3.5 md:h-4 md:w-4" />
           </div>
         </CardFooter>
       </Card>

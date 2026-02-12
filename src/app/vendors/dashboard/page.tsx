@@ -27,12 +27,12 @@ export default function VendorDashboardPage() {
 
     if (isUserLoading || isVendorLoading) {
         return (
-            <div className="container py-12">
+            <div className="container py-8 pt-20">
                 <Skeleton className="h-8 w-1/4 mb-4" />
-                <Skeleton className="h-4 w-1/2 mb-8" />
-                <div className="grid gap-8 md:grid-cols-2">
-                    <Skeleton className="h-64" />
-                    <Skeleton className="h-64" />
+                <Skeleton className="h-4 w-1/2 mb-6" />
+                <div className="grid gap-4 md:grid-cols-2">
+                    <Skeleton className="h-40" />
+                    <Skeleton className="h-40" />
                 </div>
             </div>
         );
@@ -66,141 +66,135 @@ export default function VendorDashboardPage() {
     }
 
     return (
-        <div className="container py-12 md:py-16">
-            <div className="mb-8">
-                <h1 className="font-headline text-4xl md:text-5xl font-bold">Welcome, {vendorData.vendorName}</h1>
-                <div className="flex items-center gap-4 mt-2">
-                    <p className="text-muted-foreground text-lg">Here's your vendor dashboard.</p>
-                     <Badge variant={getStatusVariant(vendorData.status)}>
+        <div className="container py-8 md:py-16 pt-20">
+            <div className="mb-6">
+                <h1 className="font-headline text-3xl md:text-5xl font-bold leading-tight">Welcome, {vendorData.vendorName}</h1>
+                <div className="flex flex-wrap items-center gap-2 md:gap-4 mt-2">
+                    <p className="text-muted-foreground text-sm md:text-lg">Your business dashboard.</p>
+                     <Badge variant={getStatusVariant(vendorData.status)} className="text-[10px] md:text-xs">
                         Status: {vendorData.status}
                     </Badge>
                 </div>
             </div>
 
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                 <Card className="bg-primary text-primary-foreground lg:col-span-1">
-                    <CardHeader>
-                        <CardTitle>View Your Public Profile</CardTitle>
-                        <CardDescription className="text-primary-foreground/80">See how your profile appears to customers.</CardDescription>
+            <div className="grid gap-4 md:gap-8 md:grid-cols-2 lg:grid-cols-3">
+                 <Card className="bg-primary text-primary-foreground shadow-sm">
+                    <CardHeader className="p-4 md:p-6 pb-2">
+                        <CardTitle className="text-lg md:text-xl">Public Profile</CardTitle>
+                        <CardDescription className="text-primary-foreground/80 text-xs md:text-sm">See how your profile looks.</CardDescription>
                     </CardHeader>
-                    <CardContent>
-                        <Button asChild variant="secondary" className="w-full" disabled={vendorData.status !== 'Approved'}>
+                    <CardContent className="p-4 md:p-6 pt-0">
+                        <Button asChild variant="secondary" className="w-full h-9 md:h-10 text-xs md:text-sm" disabled={vendorData.status !== 'Approved'}>
                            <Link href={`/vendors/${vendorData.categorySlug}/${vendorData.slug}`} target="_blank">
                                 <Eye className="mr-2 h-4 w-4" />
                                 View Live Profile
                             </Link>
                         </Button>
-                         {vendorData.status !== 'Approved' && <p className="text-xs text-primary-foreground/80 mt-2">Your profile must be approved to be visible.</p>}
+                         {vendorData.status !== 'Approved' && <p className="text-[10px] text-primary-foreground/80 mt-2 text-center italic">Approved profiles are public.</p>}
                     </CardContent>
                 </Card>
-                <Card className="lg:col-span-2">
-                    <CardHeader>
-                        <CardTitle>Manage Your Vendor Page</CardTitle>
-                        <CardDescription>Update your profile information, gallery, packages, and more to attract customers.</CardDescription>
+                <Card className="lg:col-span-2 shadow-sm">
+                    <CardHeader className="p-4 md:p-6 pb-2">
+                        <CardTitle className="text-lg md:text-xl">Profile Management</CardTitle>
+                        <CardDescription className="text-xs md:text-sm">Update info, gallery, and packages.</CardDescription>
                     </CardHeader>
-                    <CardContent>
-                        <p><strong>Business Name:</strong> {vendorData.businessName}</p>
-                        <p><strong>Category:</strong> {vendorData.category}</p>
-                        <p><strong>Contact:</strong> {vendorData.contactPerson}</p>
-                         <Button asChild className="mt-4">
+                    <CardContent className="p-4 md:p-6 pt-0">
+                        <div className="text-xs md:text-sm space-y-1">
+                            <p><strong>Business:</strong> {vendorData.businessName}</p>
+                            <p><strong>Category:</strong> {vendorData.category}</p>
+                        </div>
+                         <Button asChild className="mt-3 md:mt-4 h-9 md:h-10 text-xs md:text-sm">
                            <Link href={`/vendors/dashboard/edit`}>
                                 <Edit className="mr-2 h-4 w-4" />
-                                Edit Your Page
+                                Edit Profile
                             </Link>
                         </Button>
                     </CardContent>
                 </Card>
-                 <Card>
-                    <CardHeader>
-                        <CardTitle>Image Gallery</CardTitle>
-                        <CardDescription>Manage your portfolio images and logo.</CardDescription>
+                 <Card className="shadow-sm">
+                    <CardHeader className="p-4 md:p-6 pb-2">
+                        <CardTitle className="text-lg md:text-xl flex items-center gap-2"><Image className="h-4 w-4" /> Gallery</CardTitle>
                     </CardHeader>
-                    <CardContent>
-                        <p className="text-muted-foreground">You have {vendorData.galleryImages?.length || 0} images in your gallery.</p>
-                        <Button asChild className="mt-4">
+                    <CardContent className="p-4 md:p-6 pt-0">
+                        <p className="text-xs md:text-sm text-muted-foreground">{vendorData.galleryImages?.length || 0} images uploaded.</p>
+                        <Button asChild variant="outline" className="mt-3 md:mt-4 w-full h-9 md:h-10 text-xs md:text-sm">
                             <Link href="/vendors/dashboard/media">
-                                <Image className="mr-2 h-4 w-4" />
-                                Manage Gallery
+                                Manage Media
                             </Link>
                         </Button>
                     </CardContent>
                 </Card>
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Updates & Offers</CardTitle>
-                        <CardDescription>Manage your latest updates and promotions.</CardDescription>
+                <Card className="shadow-sm">
+                    <CardHeader className="p-4 md:p-6 pb-2">
+                        <CardTitle className="text-lg md:text-xl flex items-center gap-2"><Megaphone className="h-4 w-4" /> Offers</CardTitle>
                     </CardHeader>
-                    <CardContent>
-                         <p className="text-muted-foreground">Post updates for your customers.</p>
-                        <Button asChild className="mt-4">
+                    <CardContent className="p-4 md:p-6 pt-0">
+                         <p className="text-xs md:text-sm text-muted-foreground">Promote your services.</p>
+                        <Button asChild variant="outline" className="mt-3 md:mt-4 w-full h-9 md:h-10 text-xs md:text-sm">
                            <Link href="/vendors/dashboard/updates">
-                               <Megaphone className="mr-2 h-4 w-4" /> Manage Updates
+                               Manage Updates
                            </Link>
                         </Button>
                     </CardContent>
                 </Card>
-                 <Card>
-                    <CardHeader>
-                        <CardTitle>Booking Management</CardTitle>
-                        <CardDescription>View inquiries, manage bookings, and set your availability.</CardDescription>
+                 <Card className="shadow-sm">
+                    <CardHeader className="p-4 md:p-6 pb-2">
+                        <CardTitle className="text-lg md:text-xl flex items-center gap-2"><CalendarCheck className="h-4 w-4" /> Bookings</CardTitle>
                     </CardHeader>
-                    <CardContent>
-                         <p className="text-muted-foreground">No new inquiries or bookings.</p>
-                        <Button asChild className="mt-4">
+                    <CardContent className="p-4 md:p-6 pt-0">
+                         <p className="text-xs md:text-sm text-muted-foreground">Manage your calendar.</p>
+                        <Button asChild variant="outline" className="mt-3 md:mt-4 w-full h-9 md:h-10 text-xs md:text-sm">
                            <Link href="/vendors/dashboard/bookings">
-                               <CalendarCheck className="mr-2 h-4 w-4" /> View Bookings & Calendar
+                               View Bookings
                            </Link>
                         </Button>
                     </CardContent>
                 </Card>
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Accounting</CardTitle>
-                        <CardDescription>Track revenue, add expenses, and view performance.</CardDescription>
+                <Card className="shadow-sm">
+                    <CardHeader className="p-4 md:p-6 pb-2">
+                        <CardTitle className="text-lg md:text-xl flex items-center gap-2"><BarChart2 className="h-4 w-4" /> Accounting</CardTitle>
                     </CardHeader>
-                    <CardContent>
-                         <p className="text-muted-foreground">Analyze your business finances.</p>
-                        <Button asChild className="mt-4">
+                    <CardContent className="p-4 md:p-6 pt-0">
+                         <p className="text-xs md:text-sm text-muted-foreground">Track your finances.</p>
+                        <Button asChild variant="outline" className="mt-3 md:mt-4 w-full h-9 md:h-10 text-xs md:text-sm">
                            <Link href="/vendors/dashboard/accounting">
-                               <BarChart2 className="mr-2 h-4 w-4" /> View Accounting
+                               View Finances
                            </Link>
                         </Button>
                     </CardContent>
                 </Card>
-                 <Card>
-                    <CardHeader>
-                        <CardTitle>Customer Reviews</CardTitle>
-                        <CardDescription>See what your clients are saying.</CardDescription>
+                 <Card className="shadow-sm">
+                    <CardHeader className="p-4 md:p-6 pb-2">
+                        <CardTitle className="text-lg md:text-xl flex items-center gap-2"><Star className="h-4 w-4" /> Reviews</CardTitle>
                     </CardHeader>
-                    <CardContent>
-                         <p className="text-muted-foreground">No reviews yet.</p>
-                        <Button asChild className="mt-4">
+                    <CardContent className="p-4 md:p-6 pt-0">
+                         <p className="text-xs md:text-sm text-muted-foreground">Client testimonials.</p>
+                        <Button asChild variant="outline" className="mt-3 md:mt-4 w-full h-9 md:h-10 text-xs md:text-sm">
                            <Link href="/vendors/dashboard/reviews">
-                               <Star className="mr-2 h-4 w-4" /> View Reviews
+                               View Reviews
                            </Link>
                         </Button>
                     </CardContent>
                 </Card>
-                 <Card>
-                    <CardHeader>
-                        <CardTitle>Profile Analytics</CardTitle>
-                        <CardDescription>See how many people are viewing your profile.</CardDescription>
+                 <Card className="shadow-sm">
+                    <CardHeader className="p-4 md:p-6 pb-2">
+                        <CardTitle className="text-lg md:text-xl flex items-center gap-2"><BarChart2 className="h-4 w-4" /> Analytics</CardTitle>
                     </CardHeader>
-                    <CardContent>
-                         <Button asChild>
+                    <CardContent className="p-4 md:p-6 pt-0">
+                         <p className="text-xs md:text-sm text-muted-foreground">Profile traffic stats.</p>
+                         <Button asChild variant="outline" className="mt-3 md:mt-4 w-full h-9 md:h-10 text-xs md:text-sm">
                            <Link href="/vendors/dashboard/analytics">
-                               <BarChart2 className="mr-2 h-4 w-4" /> View Analytics
+                               View Analytics
                            </Link>
                         </Button>
                     </CardContent>
                 </Card>
-                 <Card className="border-destructive">
-                    <CardHeader>
-                        <CardTitle className="text-destructive">Delete Account</CardTitle>
-                        <CardDescription>Permanently remove your vendor profile.</CardDescription>
+                 <Card className="border-destructive shadow-sm">
+                    <CardHeader className="p-4 md:p-6 pb-2">
+                        <CardTitle className="text-lg md:text-xl text-destructive">Account</CardTitle>
                     </CardHeader>
-                    <CardContent>
-                         <Button asChild variant="destructive">
+                    <CardContent className="p-4 md:p-6 pt-0">
+                         <Button asChild variant="destructive" className="mt-3 md:mt-4 w-full h-9 md:h-10 text-xs md:text-sm">
                            <Link href="/vendors/dashboard/delete-account">
                                <Trash2 className="mr-2 h-4 w-4" /> Delete Account
                            </Link>
