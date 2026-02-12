@@ -398,7 +398,7 @@ export default function Home() {
                   </div>
                   <div className="flex-1 p-6 md:p-8 flex flex-col justify-center gap-2">
                     <Link href="/checklist" className="flex items-center gap-2 group/title">
-                      <h3 className="text-2xl font-headline font-bold text-gray-900 group-hover/title:text-primary transition-colors">Planning Tools</h3>
+                      <h3 className="text-2xl font-headline font-bold text-gray-900 group-hover/title:text-primary transition-colors">Check List</h3>
                       <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover/title:translate-x-1" />
                     </Link>
                     <p className="text-muted-foreground text-sm md:text-base">Budgeting, vendors website — simplified. Keep track of every detail.</p>
