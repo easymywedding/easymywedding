@@ -32,6 +32,7 @@ import {
   LayoutList,
   BookOpen,
   PiggyBank,
+  ChevronRight,
 } from 'lucide-react';
 import { popularSearches, vendorCategories, keralaCities } from '@/lib/data';
 import { getImageById } from '@/lib/placeholder-images';
@@ -50,7 +51,7 @@ const OfferZoneBar = () => {
   const repeatedText = Array(20).fill(offerText).join(" • ");
 
   return (
-    <div className="relative w-full overflow-hidden bg-background text-white h-10 flex items-center">
+    <div className="relative w-full overflow-hidden bg-background text-white h-10 flex items-center border-y">
       <div className="absolute inset-0 whitespace-nowrap animate-scroll">
         <span className="text-sm md:text-lg font-bold uppercase tracking-wider text-red-600">
           {repeatedText}
@@ -97,6 +98,11 @@ export default function Home() {
   const websiteToolImage = getImageById('planning-tool-website');
   const checklistToolImage = getImageById('planning-tool-checklist');
   const realWeddingsToolImage = getImageById('planning-tool-real-weddings');
+  
+  // Custom images for the new section
+  const guestListImg = getImageById('gallery-photographer-7');
+  const budgetImg = getImageById('gallery-planner-3');
+  const checkListImg = getImageById('planning-tool-checklist');
 
   const vendorsOnPromotion = useMemo(() => vendors?.filter(vendor => vendor.promotion).slice(0, 3) || [], [vendors]);
   const featuredVendors = useMemo(() => vendors?.filter(vendor => vendor.featured) || [], [vendors]);
@@ -199,7 +205,7 @@ export default function Home() {
       </section>
 
       {/* Popular Searches Section */}
-      <section className="bg-secondary py-10 md:py-20">
+      <section className="bg-secondary py-10 md:py-16">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-2xl md:text-4xl font-bold">
@@ -259,7 +265,7 @@ export default function Home() {
       </section>
       
        {/* Featured Vendors Section */}
-      <section className="bg-white py-10 md:py-20">
+      <section className="bg-white py-10 md:py-16">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 md:gap-8 items-center">
             <div className="lg:col-span-1 text-center lg:text-left">
@@ -306,6 +312,107 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Your Dream Wedding, Handled Section (New Visual Style) */}
+      <section className="bg-[#dce4d7] py-12 md:py-20">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
+            {/* Left Content */}
+            <div className="lg:col-span-4 space-y-4 text-center lg:text-left">
+              <h2 className="font-headline text-4xl md:text-6xl font-bold text-gray-900 leading-tight">
+                Your Dream Wedding, Handled.
+              </h2>
+              <p className="text-lg md:text-xl text-gray-700 font-medium">
+                Every step, from the 'yes', to I do away.
+              </p>
+            </div>
+
+            {/* Right Cards */}
+            <div className="lg:col-span-8 space-y-6">
+              {/* Card 1: Guest List */}
+              <Card className="rounded-[2rem] border-none shadow-xl overflow-hidden group">
+                <div className="flex flex-col md:flex-row h-full md:h-48">
+                  <div className="relative w-full md:w-1/3 h-48 md:h-full overflow-hidden">
+                    {guestListImg && (
+                      <ImageWithFallback 
+                        src={guestListImg.imageUrl} 
+                        alt="Guests laughing" 
+                        fill 
+                        className="object-cover transition-transform duration-500 group-hover:scale-105" 
+                        data-ai-hint={guestListImg.imageHint}
+                      />
+                    )}
+                  </div>
+                  <div className="flex-1 p-6 md:p-8 flex flex-col justify-center gap-2">
+                    <Link href="/guests" className="flex items-center gap-2 group/title">
+                      <h3 className="text-2xl font-headline font-bold text-gray-900 group-hover/title:text-primary transition-colors">Invites & Guest List</h3>
+                      <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover/title:translate-x-1" />
+                    </Link>
+                    <p className="text-muted-foreground text-sm md:text-base">Design RSVPS, get to track guests, all one place.</p>
+                    <Button asChild className="mt-4 w-fit rounded-full bg-[#a16464] hover:bg-[#8a5252] text-white font-semibold">
+                      <Link href="/guests">Manage Guests</Link>
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Card 2: Budgets */}
+              <Card className="rounded-[2rem] border-none shadow-xl overflow-hidden group">
+                <div className="flex flex-col md:flex-row h-full md:h-48">
+                  <div className="flex-1 p-6 md:p-8 flex flex-col justify-center gap-2 order-2 md:order-1">
+                    <Link href="/budget" className="flex items-center gap-2 group/title">
+                      <h3 className="text-2xl font-headline font-bold text-gray-900 group-hover/title:text-primary transition-colors">Budgets</h3>
+                      <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover/title:translate-x-1" />
+                    </Link>
+                    <p className="text-muted-foreground text-sm md:text-base">Track your spending and stay on top of your wedding finances with ease.</p>
+                    <Button asChild className="mt-4 w-fit rounded-full bg-[#a16464] hover:bg-[#8a5252] text-white font-semibold">
+                      <Link href="/budget">Manage Budget</Link>
+                    </Button>
+                  </div>
+                  <div className="relative w-full md:w-1/3 h-48 md:h-full overflow-hidden order-1 md:order-2">
+                    {budgetImg && (
+                      <ImageWithFallback 
+                        src={budgetImg.imageUrl} 
+                        alt="Budget planning" 
+                        fill 
+                        className="object-cover transition-transform duration-500 group-hover:scale-105" 
+                        data-ai-hint={budgetImg.imageHint}
+                      />
+                    )}
+                  </div>
+                </div>
+              </Card>
+
+              {/* Card 3: Checklist */}
+              <Card className="rounded-[2rem] border-none shadow-xl overflow-hidden group">
+                <div className="flex flex-col md:flex-row h-full md:h-48">
+                  <div className="relative w-full md:w-1/3 h-48 md:h-full overflow-hidden">
+                    {checkListImg && (
+                      <ImageWithFallback 
+                        src={checkListImg.imageUrl} 
+                        alt="Wedding checklist" 
+                        fill 
+                        className="object-cover transition-transform duration-500 group-hover:scale-105" 
+                        data-ai-hint={checkListImg.imageHint}
+                      />
+                    )}
+                  </div>
+                  <div className="flex-1 p-6 md:p-8 flex flex-col justify-center gap-2">
+                    <Link href="/checklist" className="flex items-center gap-2 group/title">
+                      <h3 className="text-2xl font-headline font-bold text-gray-900 group-hover/title:text-primary transition-colors">Planning Tools</h3>
+                      <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover/title:translate-x-1" />
+                    </Link>
+                    <p className="text-muted-foreground text-sm md:text-base">Budgeting, vendors website — simplified. Keep track of every detail.</p>
+                    <Button asChild className="mt-4 w-fit rounded-full bg-[#a16464] hover:bg-[#8a5252] text-white font-semibold">
+                      <Link href="/checklist">Start Planning</Link>
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
        {/* Offer Zone Section */}
       {vendorsOnPromotion.length > 0 && (
         <section className="bg-card dark:bg-gray-900">
@@ -320,8 +427,8 @@ export default function Home() {
         </section>
       )}
       
-       {/* Planning Tools Section */}
-        <section className="bg-card py-10 md:py-20">
+       {/* Planning Tools Section (Original) */}
+        <section className="bg-card py-10 md:py-16">
             <div className="container">
                 <div className="text-center max-w-2xl mx-auto">
                     <h2 className="font-headline text-2xl md:text-4xl font-bold">
@@ -397,7 +504,7 @@ export default function Home() {
         </section>
 
       {/* Why Choose Us Section */}
-      <section className="bg-white py-10 md:py-20">
+      <section className="bg-white py-10 md:py-16">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-2xl md:text-4xl font-bold">
@@ -440,7 +547,7 @@ export default function Home() {
       </section>
 
       {/* Vendor Categories Section */}
-      <section className="py-10 md:py-20 pattern-bg">
+      <section className="py-10 md:py-16 pattern-bg">
         <div className="container">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-headline text-2xl md:text-4xl font-bold">
