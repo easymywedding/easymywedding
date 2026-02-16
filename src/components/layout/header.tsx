@@ -1,4 +1,3 @@
-
 'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -23,9 +22,11 @@ import {
 } from 'lucide-react';
 import {
   NavigationMenu,
+  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
 import React, { useState, useEffect } from 'react';
@@ -124,6 +125,35 @@ export function Header({ setIsLoading }: { setIsLoading: (isLoading: boolean) =>
                   Vendors
                 </Link>
               </NavigationMenuItem>
+              
+              <NavigationMenuItem>
+                <NavigationMenuTrigger className={cn("bg-transparent hover:bg-white/10", !isScrolled && "text-white hover:text-white data-[state=open]:text-foreground")}>
+                  Planning Tools
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                    {planningTools.map((tool) => (
+                      <li key={tool.name}>
+                        <NavigationMenuLink asChild>
+                          <Link
+                            href={tool.href}
+                            className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                          >
+                            <div className="flex items-center gap-2 text-sm font-medium leading-none">
+                              <tool.icon className="h-4 w-4 text-primary" />
+                              {tool.name}
+                            </div>
+                            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                              {tool.description}
+                            </p>
+                          </Link>
+                        </NavigationMenuLink>
+                      </li>
+                    ))}
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
               <NavigationMenuItem>
                 <Link href="/blog" className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-white/10", !isScrolled && "text-white hover:text-white")}>
                   Blog
