@@ -24,20 +24,7 @@
     --border: 214 32% 91%;
     --input: 214 32% 91%;
     --ring: 340 82% 52%;
-    --chart-1: 340 82% 52%;
-    --chart-2: 43 56% 64%;
-    --chart-3: 220 60% 50%;
-    --chart-4: 270 60% 70%;
-    --chart-5: 300 60% 65%;
-    --radius: 0.5rem;
-    --sidebar-background: 250 40% 15%;
-    --sidebar-foreground: 255 50% 95%;
-    --sidebar-primary: 280 60% 60%;
-    --sidebar-primary-foreground: 255 50% 98%;
-    --sidebar-accent: 250 40% 25%;
-    --sidebar-accent-foreground: 255 50% 95%;
-    --sidebar-border: 250 40% 20%;
-    --sidebar-ring: 280 60% 60%;
+    --radius: 1rem;
   }
 
   .dark {
@@ -60,37 +47,6 @@
     --border: 217 33% 17%;
     --input: 217 33% 17%;
     --ring: 340 82% 52%;
-    --chart-1: 340 82% 62%;
-    --chart-2: 43 56% 64%;
-    --chart-3: 220 70% 60%;
-    --chart-4: 270 70% 65%;
-    --chart-5: 310 70% 60%;
-    --sidebar-background: 247 39% 10%;
-    --sidebar-foreground: 275 40% 90%;
-    --sidebar-primary: 33 100% 50%;
-    --sidebar-primary-foreground: 33 80% 10%;
-    --sidebar-accent: 247 39% 18%;
-    --sidebar-accent-foreground: 275 40% 90%;
-    --sidebar-border: 247 39% 15%;
-    --sidebar-ring: 33 100% 50%;
-  }
-
-  .template-elegant-beige {
-    --background: 40 33% 97%; /* #fbf9f5 */
-    --foreground: 30 20% 25%; /* #4d4744 */
-    --card: 40 33% 97%;
-    --card-foreground: 30 20% 25%;
-    --primary: 30 20% 25%;
-    --primary-foreground: 40 33% 97%;
-    --secondary: 38 28% 85%; /* #e1d9d0 - RSVP button */
-    --secondary-foreground: 30 20% 25%;
-    --accent: 38 28% 85%;
-    --accent-foreground: 30 20% 25%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 30 20% 45%;
-    --border: 38 28% 85%;
-    --input: 38 28% 85%;
-    --ring: 30 20% 25%;
   }
 }
 
@@ -99,110 +55,19 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-body;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
   }
 }
 
 @layer components {
-  .header-container {
-      @apply sticky top-0 z-40 w-full bg-background shadow-md transition-transform duration-300;
-  }
-
-  .header-hidden {
-    @apply -translate-y-full;
-  }
-
-  .header-top-bar {
-      @apply h-10 bg-primary text-primary-foreground;
-  }
-
-  .header-main {
-      @apply h-20 bg-background text-foreground;
-  }
-
-  .header-nav-bar {
-      @apply h-12 bg-background border-b;
-  }
-
-  .text-left .flex {
-    justify-content: flex-start;
-  }
-
-  .category-button::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 9999px;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out, width 0.3s ease-in-out, height 0.3s ease-in-out;
-    z-index: 0;
-    background-image: radial-gradient(circle, hsl(var(--primary) / 0.15) 0%, hsl(var(--primary) / 0.05) 70%, transparent 100%);
-  }
-
-  .category-button:hover::before {
-    opacity: 1;
-    width: 150%;
-    height: 150%;
+  .section-padding {
+    @apply py-16 md:py-24;
   }
   
-  .category-button:hover span {
-    color: hsl(var(--primary));
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-xl;
   }
-  .pattern-bg {
-    background-color: hsl(var(--background));
-    background-image:
-      radial-gradient(hsl(var(--muted)) 1px, transparent 1px),
-      radial-gradient(hsl(var(--muted)) 1px, transparent 1px);
-    background-size: 40px 40px;
-    background-position: 0 0, 20px 20px;
-  }
-  .clip-path-checklist-bg {
-    clip-path: ellipse(100% 80% at 90% 20%);
-  }
-
-  @media (max-width: 1024px) {
-    .clip-path-checklist-bg {
-      clip-path: ellipse(150% 80% at 90% 20%);
-    }
-  }
-
-  .chatbot-messages::-webkit-scrollbar {
-    width: 8px;
-  }
-  .chatbot-messages::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .chatbot-messages::-webkit-scrollbar-thumb {
-    background-color: hsl(var(--border));
-    border-radius: 10px;
-    border: 2px solid hsl(var(--card));
-  }
-
-  .typing-indicator span {
-    height: 8px;
-    width: 8px;
-    background-color: hsl(var(--muted-foreground));
-    border-radius: 50%;
-    display: inline-block;
-    animation: wave 1.3s infinite;
-  }
-  .typing-indicator span:nth-of-type(2) {
-    animation-delay: -1.1s;
-  }
-  .typing-indicator span:nth-of-type(3) {
-    animation-delay: -0.9s;
-  }
-  @keyframes wave {
-    0%, 60%, 100% {
-      transform: initial;
-    }
-    30% {
-      transform: translateY(-8px);
-    }
-  }
-
 }
