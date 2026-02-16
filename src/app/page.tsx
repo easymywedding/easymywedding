@@ -1,4 +1,3 @@
-
 'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -39,6 +38,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { AdDisplay } from '@/components/ads/ad-display';
 import { UnifiedSearchPill } from '@/components/layout/unified-search-pill';
 import ImageWithFallback from '@/components/image-with-fallback';
+import { Badge } from '@/components/ui/badge';
 
 const TrustBar = () => (
   <div className="bg-background py-8 border-y">
