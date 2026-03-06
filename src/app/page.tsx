@@ -106,7 +106,7 @@ export default function Home() {
           playsInline
           className="absolute inset-0 z-0 w-full h-full object-cover"
         >
-          <source src="https://player.vimeo.com/external/434045526.sd.mp4?s=c355cc99361658c5a89466fdc50970f828c07156&profile_id=164&oauth2_token_id=57447761" type="video/mp4" />
+          <source src="/images/0305.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 z-10 bg-black/40 backdrop-blur-[1px]" />
         
